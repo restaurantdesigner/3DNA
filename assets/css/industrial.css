@@ -1044,3 +1044,7 @@ body.twpage:has(.tw.is-tour) .wa-float{ display: none; }
   .tw-in__panel{ left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 44%; border-radius: 14px; }
   .tw-in__l{ font-size: 10px; padding: 2px 6px; }
 }
+/* original 3DNA.ES logo in the tool headers (monochrome, like the site header) */
+.x-logo{ display: inline-block; width: auto; height: 15px; margin-right: 3px; vertical-align: -1px; filter: brightness(0) invert(1); }
+.tw__brand .x-logo, .fb__brand .x-logo{ align-self: center; }
+.tw--light .x-logo, .pc__brand .x-logo{ filter: brightness(0); }

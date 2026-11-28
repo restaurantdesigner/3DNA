@@ -166,3 +166,4 @@ body.pcpage{ background: #fbfbfc; }
   .pc .pc__layouts button{ height: 32px; padding: 0 8px 0 4px; font-size: 11px; }
   .pc__layouts svg{ width: 24px; height: 20px; }
 }
+.pc__brand .x-logo{ display: inline-block; width: auto; height: 14px; margin-right: 3px; vertical-align: -1px; filter: brightness(0); }

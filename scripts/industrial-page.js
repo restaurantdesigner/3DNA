@@ -180,7 +180,7 @@ ${twinBand(lang, s)}`);
     const t = T(lang).twin;
     return `<div class="tw left-open right-open" data-twin data-factory="${factoryId}" data-lang="${lang}">
   <header class="tw__top">
-    <a class="tw__brand" href="${landingPath(lang)}"><b>3DNA</b> Industrial <span>Digital Twin</span></a>
+    <a class="tw__brand" href="${landingPath(lang)}"><img class="x-logo" src="/img/logo-3dna.webp" alt="3DNA.ES" width="960" height="147" decoding="async"> Industrial <span>Digital Twin</span></a>
     <div class="tw__title"><h1>${esc(nameText)}</h1><span class="tw__loc">${FLAG}${esc(t.location)}</span><span class="tw__badge">${esc(t.badge)}</span></div>
     <div class="tw__views" role="group" aria-label="${esc(t.viewsLabel)}">
       <button type="button" data-view="realistic" aria-pressed="true">${esc(t.views.realistic)}</button>
@@ -248,7 +248,7 @@ ${twinBand(lang, s)}`);
     const b = T(lang).builder, p = T(lang).twin.pricing;
     return `<div class="fb side-open" data-fb data-wa="${esc(whatsappNumber(lang))}">
   <header class="fb__top">
-    <a class="fb__brand" href="${landingPath(lang)}" title="${esc(b.back)}"><b>3DNA</b> FactoryBuilder</a>
+    <a class="fb__brand" href="${landingPath(lang)}" title="${esc(b.back)}"><img class="x-logo" src="/img/logo-3dna.webp" alt="3DNA.ES" width="960" height="147" decoding="async"> FactoryBuilder</a>
     <nav class="fb__nav" data-nav aria-label="FactoryBuilder"></nav>
     <div class="fb__ctas">${shareBtn(lang, "builder", "fb-btn fb-share")}<button type="button" class="fb-btn fb-btn--ghost" data-cta-twin>${esc(b.ctaTwin)}</button></div>
   </header>
@@ -277,7 +277,7 @@ ${twinBand(lang, s)}`);
     const c = T(lang).configurator;
     return `<div class="pc" data-pc>
   <header class="pc__head">
-    <p class="pc__brand"><a href="${landingPath(lang)}"><b>3DNA</b> Industrial</a><span>${esc(c.brand)}</span></p>
+    <p class="pc__brand"><a href="${landingPath(lang)}"><img class="x-logo" src="/img/logo-3dna.webp" alt="3DNA.ES" width="960" height="147" decoding="async"> Industrial</a><span>${esc(c.brand)}</span></p>
     <h1 class="pc__q">${esc(c.question)}</h1>
     <div class="pc__tools">${shareBtn(lang, "configurator", "pc-share")}<button type="button" data-pc-compare aria-pressed="false">Compare</button><button type="button" data-pc-fit>Fit view</button></div>
     <div class="pc__ctl">
