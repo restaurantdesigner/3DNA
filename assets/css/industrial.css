@@ -799,3 +799,4 @@ body.twpage.tw-light{ background: #eef0f3; }
   .ind-energy__copy{ grid-template-columns: minmax(0, 1fr); grid-template-areas: "k" "t" "p" "a" "n"; padding: 24px 20px 40px; }
   .ind-energy__copy .ind-btn{ justify-self: start; margin-top: 22px; white-space: normal; }
 }
+.ind-energy__share{ top: 16px; left: 16px; right: auto; z-index: 3; }

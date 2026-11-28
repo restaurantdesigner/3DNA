@@ -92,7 +92,8 @@ ${energyFilm(lang, k.energyFilm)}`;
   function energyFilm(lang, f) {
     if (!f) return "";
     const go = plantPath(lang) + "?energy=1";
-    return `<section class="ind-energy" aria-labelledby="ind-energy-t">
+    return `<section class="ind-energy" id="energy-film" aria-labelledby="ind-energy-t">
+    ${shareAny({ title: f.title, text: f.share, url: `${landingPath(lang)}#energy-film`, img: "/images/industrial/share-energy.jpg", cls: "ind-film__share ind-energy__share", label: f.shareLabel, track: "energy_film", icon: true })}
     <a class="ind-energy__frame" href="${go}" data-track="industrial_energy_film_clicked" data-track-location="landing_film" aria-label="${esc(f.cta)}">
       <video class="ind-energy__vid" muted loop playsinline preload="none" poster="/images/industrial/energy-intro-poster.webp" data-tool-video="/images/industrial/energy-intro-720.mp4" width="1280" height="720" aria-hidden="true"></video>
       <span class="ind-energy__shade" aria-hidden="true"></span>
