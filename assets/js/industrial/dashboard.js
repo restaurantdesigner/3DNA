@@ -8,7 +8,7 @@
  * Stage: Engineering Networks layers (select all / hide all / reset), Trace Connections, Energy Flow.
  * All figures come from the factory's data module and finance model; they are illustrative.
  */
-import { createTwin, tr, nameOf } from "./engine.js?v=ind18";
+import { createTwin, tr, nameOf } from "./engine.js?v=ind19";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
@@ -249,10 +249,14 @@ export async function mountDashboard(root, F, ui, lang) {
     else if (b.matches("[data-tour-pause]")) twin.energyPause(!lastEv.paused);
     else if (b.matches("[data-tour-stop]")) { twin.energyFlow(false); syncLayers(); }
   });
-  let lastEv = null;
+  let lastEv = null, panelsBefore = null;
   twin.on("energy", (ev) => {
     lastEv = ev;
     const tour = !!(ev && twin.energyTour);
+    if (tour && !panelsBefore) {
+      panelsBefore = ["left-open", "right-open"].filter((c) => root.classList.contains(c));
+      root.classList.remove("left-open", "right-open"); twin.select(null, false); labelToggles();
+    } else if (!tour && panelsBefore) { panelsBefore.forEach((c) => root.classList.add(c)); panelsBefore = null; labelToggles(); }
     stopBtn.hidden = !ev || tour; root.classList.toggle("is-energy", !!ev); root.classList.toggle("is-tour", tour);
     tourCard.hidden = !tour; if (tour) drawTour(ev);
     if (ev && ev.step === 0) setNetsOpen(false);

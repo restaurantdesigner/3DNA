@@ -18,6 +18,7 @@
  *                                                 tag: "v" verified public figure · "a" assumption · "c" conceptual
  *   finance ..................................... CAD financial model (defaults from the data module)
  */
+import { EQUIPMENT as EN_EQ, CATALOG as EN_CAT, NETS as EN_NETS, energyLinks, REPLACES, TOUR } from "./ethanol-energy.js?v=ee1";
 import { PROJECT, VERIFIED, BENCHMARKS, ASSUMPTIONS as A, SOURCES, CAPEX_SPLIT, RESEARCHED } from "./ethanol-canada.data.js?v=ca2";
 
 const E = (id, kind, type, pos, params = {}, extra = {}) => ({ id, kind, type, pos, params, ...extra });
@@ -28,6 +29,7 @@ const NETWORKS = {
   process: { name: "Production Process", color: 0xf59e0b, style: "pipe", tier: 0, r: 0.22, desc: "Grain, mash, beer, ethanol and co-product streams between the process steps." },
   power: { name: "Electrical Power", color: 0xfacc15, style: "tray", tier: 2, desc: "Conceptual medium/low-voltage distribution: substation → motor control centre → local panels and motors, with a standby generator on the essential bus." },
   steam: { name: "Steam & Thermal Energy", color: 0xf97316, style: "insulated", tier: 1, r: 0.3, desc: "Insulated steam supply from the boiler house to cooking and distillation, with condensate return." },
+  ...EN_NETS,
   cooling: { name: "Cooling Water", color: 0x3b82f6, style: "pipe", tier: 1, r: 0.28, desc: "Cooling-water supply from the cooling-tower pump station to fermenters and condensers, and warm return." },
   water: { name: "Process Water", color: 0x14b8a6, style: "pipe", tier: 1, r: 0.2, desc: "Well water treated by reverse osmosis, stored and distributed to mashing, boiler make-up and cooling make-up." },
   air: { name: "Compressed Air", color: 0x93c5fd, style: "pipe", tier: 1, r: 0.12, desc: "Instrument and plant air for valve actuators, molecular sieve switching and dust-filter pulsing." },
@@ -37,86 +39,10 @@ const NETWORKS = {
 };
 const L = (id, net, from, to, name, extra = {}) => ({ id, net, from, to, name, ...extra });
 
-// ---------------------------------------------------------------- Energy Flow: detailed guided tour (energy only)
-// every figure is derived from the model's own inputs (ethanol-canada.data.js), so the tour, the equipment cards
-// and the investment dashboard always agree. Tags: v verified · b benchmark · a assumption · c conceptual · e estimate
-const perDay = (A.capacity.v * 1e6) / A.days.v;                       // L/day
-const elecKW = (perDay * A.power.v) / 24;                             // average electrical load
-const elecMWh = (A.capacity.v * 1e6 * A.power.v) / 1000;              // MWh/year
-const thermMW = (perDay * A.thermal.v) / 86400;                       // average thermal load (MW)
-const gasGJ = (A.capacity.v * 1e6 * A.thermal.v) / 1000;              // GJ/year
-const gasCost = gasGJ * A.gasPrice.v, powCost = elecMWh * 1000 * A.powerPrice.v;
-const n0 = (x) => Math.round(x).toLocaleString("en-US"), k$ = (x) => `C$${Math.round(x / 1000).toLocaleString("en-US")}k`;
-const allPow = ["grain", "mill", "ferm", "dist", "sieve", "tank", "co", "boiler", "cool", "tower", "air", "ro", "ww", "fire", "admin"].map((k) => `pw-${k}`);
-const ENERGY_TOUR = [
-  // 1 · electricity
-  { ch: "Electricity", nets: ["power"], links: ["pw-main"], focus: ["substation", "mcc"], title: "Utility supply and substation",
-    text: "Power arrives from the utility grid at medium voltage. Two transformers step it down to plant distribution voltage and feed the electrical room.",
-    facts: [[`≈ ${n0(elecKW)} kW average load`, "e"], [`${A.power.v} kWh per litre`, "b"], [`≈ ${n0(elecMWh)} MWh per year`, "e"]] },
-  { ch: "Electricity", nets: ["power"], links: allPow, focus: ["mcc", "cab-ferm", "cab-dist", "boiler", "cwpump"], title: "Motor control centre and feeders",
-    text: "The motor control centre holds the switchgear and motor starters. Fifteen low-voltage feeders run along the cable trays to the local panels of every department.",
-    facts: [["15 low-voltage feeders", "c"], ["Cable trays on the pipe rack", "c"]] },
-  { ch: "Electricity", nets: ["power"], links: ["pw-grain", "pw-mill", "pw-ferm", "pw-dist", "pw-sieve", "pw-co", "pw-tank"], focus: ["mill", "cab-mill", "ferm-1", "ferm-4", "beercol", "cab-co"], title: "Process drives",
-    text: "The largest motors turn the hammer mill, the fermenter agitators, the mash and beer pumps, the distillation pumps and the decanter centrifuges.",
-    facts: [["Mill, agitators, pumps, centrifuges", "c"], [`Electricity ≈ ${k$(powCost)} per year`, "e"]] },
-  { ch: "Electricity", nets: ["power"], links: ["pw-boiler", "pw-cool", "pw-tower", "pw-air", "pw-ro", "pw-ww"], focus: ["boiler", "cwpump", "cooling", "compressor", "ro"], title: "Utility loads",
-    text: "Utilities need power too: boiler fans and feed pumps, cooling-water pumps and tower fans, air compressors, the reverse-osmosis pumps and the wastewater pumps.",
-    facts: [["6 utility feeders", "c"], [`Power price C$${A.powerPrice.v}/kWh`, "a"]] },
-  { ch: "Electricity", nets: ["power"], links: ["pw-egen", "pw-fire", "pw-admin"], focus: ["egen", "mcc", "firepump", "admin"], title: "Standby generator and essential bus",
-    text: "If the grid fails, the standby diesel generator keeps the essential loads alive: controls and the control room, fire pumps and emergency lighting.",
-    facts: [["Essential loads only", "c"]] },
-  // 2 · steam & thermal energy
-  { ch: "Steam & thermal", nets: ["steam"], links: ["st-cook", "st-liq", "st-dist"], focus: ["boiler"], title: "Boiler house",
-    text: "Natural-gas boilers turn treated water into steam. Heat is the plant's largest energy input — several times the electricity per litre.",
-    facts: [[`${A.thermal.v} MJ per litre`, "a"], [`≈ ${thermMW.toFixed(1)} MW average`, "e"], [`≈ ${n0(gasGJ)} GJ gas per year`, "e"], [`≈ ${k$(gasCost)} per year`, "e"]] },
-  { ch: "Steam & thermal", nets: ["steam"], links: ["st-cook"], focus: ["boiler", "cooker", "slurry"], title: "Jet cooker — direct steam injection",
-    text: "Steam is injected straight into the mash in the continuous jet cooker. It sterilises the grain and opens up the starch; this steam condenses into the mash, so nothing returns.",
-    facts: [["Continuous jet cooker", "v"], ["Direct injection — no condensate return", "c"]] },
-  { ch: "Steam & thermal", nets: ["steam"], links: ["st-liq", "cr-liq"], focus: ["boiler", "liq-1"], title: "Liquefaction heating",
-    text: "Indirect steam keeps the liquefaction tanks at temperature while the enzymes break the starch down. The condensate goes back to the boiler.",
-    facts: [["Indirect heating, condensate returned", "c"]] },
-  { ch: "Steam & thermal", nets: ["steam"], links: ["st-dist", "cr-dist"], focus: ["boiler", "dist-structure", "beercol"], title: "Distillation reboilers",
-    text: "The reboilers on the distillation structure boil the beer; alcohol vapour rises through the beer column and the rectifier. Distillation is typically the largest steam user in a dry-mill plant.",
-    facts: [["Overhead ≈ 94 % ethanol", "v"], ["No stillage drying — a large thermal load avoided", "v"]] },
-  { ch: "Steam & thermal", nets: ["steam", "water", "waste"], links: ["cr-dist", "cr-liq", "pw-boiler", "ww-boiler"], focus: ["boiler", "wt-2", "wwpump"], title: "Condensate return and boiler water",
-    text: "Hot condensate returns to the boiler, saving fuel and treated water. Make-up water replaces the steam consumed in the cooker; a small blow-down stream removes dissolved solids.",
-    facts: [["Condensate + make-up + blow-down", "c"]] },
-  // 3 · heat rejection
-  { ch: "Heat rejection", nets: ["cooling", "water"], links: ["cw-tower", "pw-tower"], focus: ["cooling", "cwpump"], title: "Cooling tower and pump station",
-    text: "Most of the heat that enters as steam has to leave again. The cooling tower rejects it to the air by evaporation; the pump station circulates the cold water and treated water replaces what evaporates.",
-    facts: [["2 tower cells", "c"], ["Make-up from treated water", "c"]] },
-  { ch: "Heat rejection", nets: ["cooling"], links: ["cws-mash", "cwr-mash"], focus: ["cooler", "cwpump", "liq-1"], title: "Mash cooler",
-    text: "After liquefaction the hot mash is cooled to fermentation temperature before it fills the fermenters.",
-    facts: [["Cold supply → warm return", "c"]] },
-  { ch: "Heat rejection", nets: ["cooling"], links: ["cws-ferm", "cwr-ferm"], focus: ["ferm-1", "ferm-4", "cwpump"], title: "Fermenter cooling",
-    text: "Yeast releases heat while it converts sugar to ethanol. Cooling water removes that heat so the fermentation stays in the range the yeast tolerates.",
-    facts: [["4 × 283,000 L fermenters", "v"], ["48 h fermentation", "v"]] },
-  { ch: "Heat rejection", nets: ["cooling"], links: ["cws-cond", "cwr-cond", "cws-prod", "cwr-prod"], focus: ["condenser", "prodcooler", "dist-structure"], title: "Condenser and product cooler",
-    text: "The condenser turns the alcohol vapour back into liquid; the product cooler brings the 99.5 % ethanol down to storage temperature. Here the distillation heat passes into the cooling water.",
-    facts: [["99.5 % ethanol from the sieves", "v"], ["Heat → cooling tower", "c"]] },
-  // 4 · water
-  { ch: "Water", nets: ["water"], links: ["pw-well1", "pw-well2"], focus: ["well-1", "well-2", "ro"], title: "Wells and reverse osmosis",
-    text: "Two deep wells supply raw water. Industrial reverse osmosis removes the dissolved salts before the water goes to the process and the boilers.",
-    facts: [["2 wells, 300 ft deep", "v"], [`> ${n0(A.water.v * 1000)} L/day`, "v"], [`≈ ${(A.water.v * 1000 / perDay).toFixed(0)} L water per litre ethanol`, "e"]] },
-  { ch: "Water", nets: ["water"], links: ["pw-store", "pw-store2", "pw-mash", "pw-boiler", "pw-tower"], focus: ["wt-1", "wt-2", "slurry", "boiler", "cooling"], title: "Treated water distribution",
-    text: "Treated water is stored and sent to three users: mashing (the slurry tank), boiler make-up and cooling-tower make-up.",
-    facts: [["3 users: process, boiler, cooling", "c"]] },
-  { ch: "Water", nets: ["waste"], links: ["ww-ferm", "ww-boiler", "ww-ro", "ww-clar", "ww-aer"], focus: ["wwpump", "clarifier", "aeration"], title: "Wastewater",
-    text: "Process drains, boiler blow-down and RO reject collect in the wastewater pump station, then pass through the clarifier and the aeration basin.",
-    facts: [["Treatment layout is conceptual", "c"]] },
-  // 5 · compressed air
-  { ch: "Compressed air", nets: ["air"], links: ["ca-recv", "ca-dist", "ca-sieve", "ca-mill"], focus: ["compressor", "receiver", "sieve-3", "dist-structure"], title: "Compressed air",
-    text: "Compressors fill the air receiver. Instrument air drives the control valves on distillation and switches the four molecular-sieve vessels; plant air cleans the mill dust filters.",
-    facts: [["4 molecular-sieve vessels", "v"], ["Instrument + plant air", "c"]] },
-  // 6 · balance
-  { ch: "Energy balance", nets: ["power", "steam", "cooling", "water", "air"], links: null, focus: null, title: "Energy per litre of ethanol",
-    text: `Each litre takes about ${A.thermal.v} MJ of heat and ${A.power.v} kWh (${(A.power.v * 3.6).toFixed(2)} MJ) of electricity. Gas and power together cost about C$${((gasCost + powCost) / (A.capacity.v * 1e6)).toFixed(3)} per litre.`,
-    facts: [[`≈ ${(A.thermal.v + A.power.v * 3.6).toFixed(1)} MJ per litre in total`, "e"], [`Energy ≈ ${k$(gasCost + powCost)} per year`, "e"], [`${A.capacity.v.toFixed(1)} M L per year`, "v"]] }
-];
 
 export default {
   id: "ethanol",
-  energyTour: ENERGY_TOUR,
+  energyTour: TOUR,
   name: "Canadian Ethanol Production Facility",
   short: "Ethanol",
   project: PROJECT, verified: VERIFIED, benchmarks: BENCHMARKS, assumptions: A, sources: SOURCES, researched: RESEARCHED,
@@ -212,6 +138,7 @@ export default {
     E("cwpump", "cwpump", "building", [-46, 18], { w: 8, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark" }, { area: "utilities" }),
     E("compressor", "compressor", "building", [-2, 20], { w: 8, d: 6, h: 4.5, windows: false, doors: 1, wall: "wallDark" }, { area: "utilities" }),
     E("receiver", "receiver", "vessel", [5, 19], { r: 0.7, h: 3, legs: 0.8, mat: "white" }, { area: "utilities" }),
+    ...EN_EQ,
     E("ro", "ro", "building", [-70, 24], { w: 12, d: 8, h: 6, doors: 1 }, { area: "utilities" }),
     E("wt-1", "wtank", "tank", [-70, 38], { r: 3, h: 6, roof: "flat" }, { n: 1, area: "utilities" }),
     E("wt-2", "wtank", "tank", [-61, 38], { r: 3, h: 6, roof: "flat" }, { n: 2, area: "utilities" }),
@@ -317,7 +244,7 @@ export default {
 
   // ---------------------------------------------------------------- engineering connection graph (conceptual)
   networks: NETWORKS,
-  links: [
+  links: [...energyLinks(), ...[
     // electrical power: substation → MCC → loads; standby generator on the essential bus
     L("pw-main", "power", "substation", "mcc", "Main feeder (MV)", { desc: "Utility supply from the substation transformers to the motor control centre." }),
     L("pw-egen", "power", "egen", "mcc", "Standby generator feeder", { desc: "Emergency power for essential loads (controls, fire pumps, lighting)." }),
@@ -358,13 +285,14 @@ export default {
     L("ww-clar", "waste", "wwpump", "clarifier", "To clarifier", { direct: true }),
     L("ww-aer", "waste", "clarifier", "aeration", "To aeration basin", { direct: true }),
     // fire protection
-    L("fw-tank", "fire", "firetank", "firepump", "Fire-water suction", { direct: true }),
+    L("fw-suction", "fire", "firetank", "firepump", "Fire-water suction", { direct: true }),
     ...[["grain", "Hydrant · grain area"], ["ferm", "Hydrant · fermentation"], ["dist", "Hydrant · distillation"], ["tank", "Hydrant · tank farm"], ["util", "Hydrant · utilities"], ["co", "Hydrant · co-products"]]
       .map(([k, name]) => L(`fw-${k}`, "fire", "firepump", `hyd-${k}`, name, { desc: "Fire main from the fire pump house to a hydrant (conceptual)." }))
-  ],
+  ].filter((l) => !REPLACES.test(l.id))],
 
   // ---------------------------------------------------------------- equipment catalogue
   catalog: {
+    ...EN_CAT,
     bin: { name: "Grain storage bin", fn: "Stores screened feed wheat before milling (three bins in the public description).", specs: [["Feedstock", "Feed wheat, spring and winter", "v"], ["Wheat milled", "≈ 110 t/day", "v"], ["Bin size", "≈ 600 t each", "a"]] },
     receiving: { name: "Grain receiving", fn: "Truck unloading, screening of large material and weighing.", specs: [] },
     elevator: { name: "Bucket elevator", fn: "Elevates screened grain into the storage bins.", specs: [] },

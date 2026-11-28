@@ -271,6 +271,8 @@ export async function createTwin(container, F, opts = {}) {
     steam: M.insulation,
     cooling: new THREE.MeshStandardMaterial({ color: 0x1f4f8f, metalness: 0.4, roughness: 0.4 }),
     coolingReturn: new THREE.MeshStandardMaterial({ color: 0x4f86c6, metalness: 0.4, roughness: 0.4 }),
+    gas: new THREE.MeshStandardMaterial({ color: 0xd9b310, metalness: 0.45, roughness: 0.4 }),
+    condensate: new THREE.MeshStandardMaterial({ color: 0xd8c9b4, metalness: 0.2, roughness: 0.7 }),
     water: new THREE.MeshStandardMaterial({ color: 0x2f6b4f, metalness: 0.35, roughness: 0.45 }),
     air: new THREE.MeshStandardMaterial({ color: 0x8fb4d9, metalness: 0.4, roughness: 0.4 }),
     waste: new THREE.MeshStandardMaterial({ color: 0x5b4630, metalness: 0.2, roughness: 0.6 }),
@@ -428,7 +430,9 @@ export async function createTwin(container, F, opts = {}) {
   if (!showcase) for (const l of links) {
     const el = document.createElement("button"); el.type = "button";
     el.className = "twin__pipe"; el.style.setProperty("--c", "#" + new THREE.Color(l.color).getHexString());
-    el.textContent = l.name; el.addEventListener("click", () => selectLink(l.id));
+    el.textContent = l.name;
+    if (l.flow) { const b = document.createElement("b"); b.textContent = l.flow; el.appendChild(b); }
+    el.addEventListener("click", () => selectLink(l.id));
     pipeLayer.appendChild(el); l.label = el;
   }
   const showPipeLabels = () => !showcase && pipeLabelsOn;
@@ -697,7 +701,10 @@ export async function createTwin(container, F, opts = {}) {
       caption.hidden = true;
       if (fly) {
         const ends = (st.links || []).flatMap((id) => { const l = links.find((x) => x.id === id); return l ? [l.from, l.to] : []; });
-        const ids = [...new Set([...(st.focus || []), ...ends])];
+        // connection ends join the frame only when they are near the step's equipment (feeders start far away)
+        const fc = st.focus && st.focus.length ? bounds(st.focus).getCenter(new THREE.Vector3()) : null;
+        const near = (id) => { if (!fc) return true; const b = bounds([id]); return !b.isEmpty() && b.getCenter(new THREE.Vector3()).distanceTo(fc) < 70; };
+        const ids = [...new Set([...(st.focus || []), ...ends.filter(near)])];
         if (st.focus && st.focus.length) api.focusItems(ids, { pad: 1.15, lift: mobileView() ? 0.55 : 0.4 });
         else flyTo(home.target.clone().add(energy.home), home.target.clone(), 1600);
         energy.reoffset = true;
@@ -746,7 +753,7 @@ export async function createTwin(container, F, opts = {}) {
       for (const [, p] of particles) if (p.im.visible) {
         let n = 0;
         for (const sl of p.slots) {
-          const on = linkActive(sl.l);
+          const on = linkActive(sl.l) && !sl.l.idle;
           const d = on ? (sl.o + ptime * 6 * (sl.l.speed || 1) * flowFactor) % sl.l.len : 0;
           pointAt(sl.l, d, v3); mtx.makeScale(on ? p.size : 0, on ? p.size : 0, on ? p.size : 0).setPosition(v3);
           p.im.setMatrixAt(n++, mtx);
@@ -774,8 +781,8 @@ export async function createTwin(container, F, opts = {}) {
         v3.copy(l.labelPos).project(camera);
         const x = (v3.x * .5 + .5) * w, y = (-v3.y * .5 + .5) * h;
         const lw = l.label.offsetWidth || 60;
-        const near = l.labelPos.distanceTo(camera.position) < 95 && placed.length < 5;
-        const hit = !linkActive(l) || !(l === selectedLink || near) || v3.z > 1 || x < 0 || x > w || y < 0 || y > h || placed.some((q) => Math.abs(q.x - x) < (q.w + lw) / 2 + 6 && Math.abs(q.y - y) < 22);
+        const near = energy && TOUR ? l.labelPos.distanceTo(camera.position) < 260 && placed.length < 14 : l.labelPos.distanceTo(camera.position) < 95 && placed.length < 5;
+        const hit = !linkActive(l) || !(l === selectedLink || near) || v3.z > 1 || x - lw / 2 < 4 || x + lw / 2 > w - 4 || y < 0 || y > h || placed.some((q) => Math.abs(q.x - x) < (q.w + lw) / 2 + 6 && Math.abs(q.y - y) < 22);
         l.label.style.visibility = hit ? "hidden" : "visible";
         if (!hit) { l.label.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`; placed.push({ x, y, w: lw }); }
       }

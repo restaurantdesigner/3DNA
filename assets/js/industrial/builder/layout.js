@@ -11,7 +11,7 @@
  * sit south of it. Each department is packed in rows of equipment blocks with clearances; departments are
  * separated by service lanes; a perimeter road, the fence and the site size follow the packed extents.
  */
-import ref from "../factories/ethanol.js?v=ind18";
+import ref from "../factories/ethanol.js?v=ind19";
 import { DEPARTMENTS } from "./model.js?v=fb2";
 
 const SECOND_ROW = new Set(); const CLR = 4, DEPT_GAP = 12, RACK_W = 10, RACK_CLEAR = 9, ROAD = 8;

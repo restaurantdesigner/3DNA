@@ -807,7 +807,7 @@ body.twpage.tw-light{ background: #eef0f3; }
 .tw-tour{ --tc: #facc15; position: absolute; left: 16px; bottom: 16px; z-index: 6; width: min(780px, calc(100% - 32px)); padding: 14px 16px 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(12,13,16,.9); color: #fff; backdrop-filter: blur(10px); box-shadow: 0 18px 40px rgba(0,0,0,.45); font-family: "Inter", system-ui, sans-serif; animation: twTourIn .35s ease; }
 .tw-tour[hidden]{ display: none; }
 @keyframes twTourIn{ from{ opacity: 0; transform: translateY(8px); } }
-.tw-tour__chs{ display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.tw-tour__chs{ display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
 .tw-tour__chs button{ display: block; width: 100%; padding: 0; border: 0; background: none; color: rgba(255,255,255,.45); font: 500 10.5px/1.2 "Inter", system-ui, sans-serif; text-align: left; cursor: pointer; }
 .tw-tour__chs button:hover, .tw-tour__chs button.is-on{ color: #fff; }
 .tw-tour__chs i{ display: block; height: 3px; margin-bottom: 5px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
@@ -848,3 +848,12 @@ body.twpage:has(.tw.is-tour) .wa-float{ display: none; }
   .tw-tour__facts li{ flex: none; }
   .tw-tour{ max-height: none; }
 }
+
+/* Energy Flow focus mode: only the plant, the flows and the step card */
+.tw.is-tour .tw__views, .tw.is-tour .tw-price-btn, .tw.is-tour .tw__badge, .tw.is-tour .tw-nets, .tw.is-tour .tw-selcard{ display: none !important; }
+.twin__pipe b{ margin-left: 2px; padding-left: 7px; border-left: 1px solid rgba(255,255,255,.22); font-weight: 700; color: color-mix(in srgb, var(--c) 70%, #fff); }
+.twin__pipe.is-sel b{ color: #0b0c0e; border-color: rgba(0,0,0,.2); }
+.tw--light .twin__pipe b{ color: inherit; }
+.tw.is-tour .tw__body{ grid-template-columns: minmax(0, 1fr) !important; }
+.tw.is-tour .tw__stage{ grid-column: 1 / -1; grid-row: 1; }
+.tw.is-tour .tw__panel, .tw.is-tour .tw__toggle{ display: none !important; }
