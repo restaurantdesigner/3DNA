@@ -497,7 +497,15 @@
           }
         }
       ],
-      "shareLabel": "Share"
+      "shareLabel": "Share",
+      "energyFilm": {
+        "label": "Energy flow",
+        "title": "How energy moves through an ethanol plant",
+        "lead": "Power, steam, cooling and water — where each one enters the plant, which equipment uses it and where it returns. Open the live presentation to follow every network on the 3D model.",
+        "cta": "Explore the energy flow in detail",
+        "alt": "Animated film: energy flows through the ethanol plant model",
+        "note": "Conceptual visualisation of the model — not certified engineering."
+      }
     }
   }
 }

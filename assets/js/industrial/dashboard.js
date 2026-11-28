@@ -203,6 +203,11 @@ export async function mountDashboard(root, F, ui, lang) {
     v.play().catch(() => {});
   }
   netBox.querySelector("[data-energy]").addEventListener("click", () => { if (twin.energy) { twin.energyFlow(false); syncLayers(); } else energyIntro(); });
+  // ?energy=1 (from the landing's energy film): the visitor has just seen the film, so the live presentation starts directly
+  if (new URLSearchParams(location.search).get("energy") === "1") {
+    try { sessionStorage.setItem("tw-energy-intro", "1"); } catch {}
+    setTimeout(startEnergy, 900);
+  }
   // during Energy Flow: the layers panel folds away, a Stop button sits under the caption
   const stopBtn = document.createElement("button"); stopBtn.type = "button"; stopBtn.className = "tw-energy-stop"; stopBtn.hidden = true;
   stopBtn.textContent = t.networks.energyStop; stage.appendChild(stopBtn);

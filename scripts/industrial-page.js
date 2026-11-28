@@ -84,7 +84,27 @@ function createIndustrialPage(i18n, { whatsappNumber, plantPath, landingPath, bu
     </li>`).join("")}</ul>
     <p class="ind-tools__note">${esc(k.note)}</p>
   </div>
-</section>`;
+</section>
+${energyFilm(lang, k.energyFilm)}`;
+  }
+
+  // full-width energy film; a click opens the dashboard straight into the live Energy Flow presentation
+  function energyFilm(lang, f) {
+    if (!f) return "";
+    const go = plantPath(lang) + "?energy=1";
+    return `<section class="ind-energy" aria-labelledby="ind-energy-t">
+    <a class="ind-energy__frame" href="${go}" data-track="industrial_energy_film_clicked" data-track-location="landing_film" aria-label="${esc(f.cta)}">
+      <video class="ind-energy__vid" muted loop playsinline preload="none" poster="/images/industrial/energy-intro-poster.webp" data-tool-video="/images/industrial/energy-intro-720.mp4" width="1280" height="720" aria-hidden="true"></video>
+      <span class="ind-energy__shade" aria-hidden="true"></span>
+    </a>
+    <div class="ind-energy__copy">
+      <p class="ind-energy__k">${esc(f.label)}</p>
+      <h2 class="ind-energy__t" id="ind-energy-t">${esc(f.title)}</h2>
+      <p class="ind-energy__p">${esc(f.lead)}</p>
+      <a class="ind-btn ind-btn--light" href="${go}" data-track="industrial_energy_film_clicked" data-track-location="landing_cta">${esc(f.cta)} ${ARROW}</a>
+      <p class="ind-energy__n">${esc(f.note)}</p>
+    </div>
+  </section>`;
   }
 
   function bodyHtml(lang) {
