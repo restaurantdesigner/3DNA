@@ -7,9 +7,10 @@
  *   → 6 investment estimate (model.invest).
  * The 3D view, equipment library, networks, selection and views are the existing 3DNA Industrial engine.
  */
-import { createTwin } from "../engine.js?v=ind19";
-import { DISCLOSURE, DEFAULTS, FEEDSTOCKS, PRODUCTS, CURRENCIES, COUNTRIES, SCHEDULES, AUTOMATION, ENERGY, STRATEGIES, LIMITS, FIN_DEFAULTS, CATALOG, DEPARTMENTS, SOURCES, RESEARCHED, configure, invest } from "./model.js?v=fb2";
-import { generateFactory } from "./layout.js?v=fb4";
+import { createTwin } from "../engine.js?v=ind20";
+import { DISCLOSURE, DEFAULTS, FEEDSTOCKS, PRODUCTS, CURRENCIES, COUNTRIES, SCHEDULES, AUTOMATION, ENERGY, STRATEGIES, LIMITS, FIN_DEFAULTS, CATALOG, DEPARTMENTS, SOURCES, RESEARCHED, configure, invest } from "./model.js?v=fb3";
+import { generateFactory } from "./layout.js?v=fb5";
+import { LAYOUTS, layoutIcon } from "../configurator/layouts.js?v=ly1";
 import { energyModel, compareScenarios, pathLinks, MODES, MEASURES } from "./energy.js?v=en1";
 import { decorateLinks, ENG_VIEWS, FAMILY, equipmentRows, linkRows, sankeySvg, applyEnergyToInvest } from "./energy-ui.js?v=en1";
 
@@ -68,6 +69,7 @@ export async function mountBuilder(root, ui) {
       <form class="fb-form" data-form novalidate>
         <fieldset><legend>Required</legend>
         ${field("target", "Target ethanol production", `<div class="fb-row"><input type="number" name="target" inputmode="decimal" min="${lim[0]}" max="${lim[1]}" step="any" value="${input.target}" required><select name="period"><option value="year"${input.period === "year" ? " selected" : ""}>million litres / year</option><option value="day"${input.period === "day" ? " selected" : ""}>litres / day</option></select></div>`, `Supported range ${num(lim[0])}–${num(lim[1])} ${input.period === "year" ? "M L/year" : "L/day"}.`)}
+        <div class="fb-f fb-lay"><span>Facility layout</span><div class="fb-lay__grid" role="radiogroup" aria-label="Facility layout">${LAYOUTS.map((l) => `<label title="${esc(l.hint)}"><input type="radio" name="layout" value="${l.id}"${(input.layout || "linear") === l.id ? " checked" : ""}>${layoutIcon(l)}<span>${esc(l.name)}</span></label>`).join("")}</div><small>${esc((LAYOUTS.find((l) => l.id === (input.layout || "linear")) || LAYOUTS[0]).hint)}${input.layout === "radial" ? " Four rack spokes from the central junction." : ""}</small></div>
         ${field("feedstock", "Feedstock", `<select name="feedstock">${opt(FEEDSTOCKS, input.feedstock)}</select>`, esc(FEEDSTOCKS[input.feedstock].basis))}
         ${field("product", "Final product", `<select name="product">${opt(PRODUCTS, input.product)}</select>`)}
         ${field("days", "Operating days per year", `<input type="number" name="days" min="${LIMITS.days[0]}" max="${LIMITS.days[1]}" step="1" value="${input.days}">`, "Case study: 350 days (14.0 M L ÷ 40,000 L/day, public figures).")}
@@ -219,6 +221,7 @@ export async function mountBuilder(root, ui) {
   side.addEventListener("change", (e) => {
     if (e.target.matches("[data-measure]")) { measures = { ...measures, [e.target.dataset.measure]: e.target.checked }; generate({ keepNav: true, nav: "energy" }).then(() => go("energy")); return; }
     const f = e.target.closest("[data-form]");
+    if (f && e.target.name === "layout") { const L = LAYOUTS.find((l) => l.id === e.target.value); const sm = f.querySelector(".fb-lay small"); if (sm && L) sm.textContent = L.hint + (L.id === "radial" ? " Four rack spokes from the central junction." : ""); readForm(); generate({ keepNav: true }); return; }
     if (f && ["period", "currency", "feedstock"].includes(e.target.name)) {
       if (e.target.name === "period") { const t = +f.target.value || 0; input.period = e.target.value; input.target = e.target.value === "day" ? Math.round((t * 1e6) / (+f.days.value || 350)) : +(t * (+f.days.value || 350) / 1e6).toFixed(1); }
       readForm(); render();

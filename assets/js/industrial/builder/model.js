@@ -49,7 +49,7 @@ export const STRATEGIES = { balanced: { name: "Balanced (modular units)" }, stan
 export const DEFAULTS = {
   target: 14, period: "year", feedstock: "wheat", product: "fuel", days: 350,
   country: "CA", currency: "CAD", land: 0, schedule: "continuous", utilization: 85, automation: "standard",
-  grainDays: 14, productDays: 21, energy: "gas", budget: 0, strategy: "balanced", standbyPolicy: "critical", conc: 12, recovery: 98.5
+  grainDays: 14, productDays: 21, energy: "gas", budget: 0, strategy: "balanced", standbyPolicy: "critical", conc: 12, recovery: 98.5, layout: "linear"
 };
 export const LIMITS = { target: { year: [2, 250], day: [6000, 700000] }, days: [250, 360], utilization: [50, 100], grainDays: [1, 90], productDays: [2, 90], land: [0, 500], budget: [0, 2000] };
 

@@ -256,3 +256,14 @@ body.fbpage{ background: #070809; }
 .fb-kpi span .fb-tag, .fb-spec th .fb-tag{ margin-left: 4px; font-size: 8.5px; }
 .fb-tag--c{ background: rgba(125,211,252,.16); color: #7dd3fc; }
 .fb__hero.is-small{ opacity: 0; pointer-events: none; }
+
+/* facility layout picker (linear, L, T, U, H, grid, ring, radial) */
+.fb-lay__grid{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.fb-lay__grid label{ position: relative; display: grid; justify-items: center; gap: 2px; padding: 6px 4px 5px; border: 1px solid var(--fb-line); border-radius: 10px; background: rgba(255,255,255,.03); cursor: pointer; font-size: 11px; font-weight: 600; color: var(--fb-muted, #9aa3b2); }
+.fb-lay__grid label:hover{ border-color: #3b82f6; color: #fff; }
+.fb-lay__grid input{ position: absolute; opacity: 0; pointer-events: none; }
+.fb-lay__grid label:has(input:checked){ border-color: #3b82f6; background: rgba(59,130,246,.14); color: #fff; }
+.fb-lay__grid label:has(input:focus-visible){ outline: 2px solid #3b82f6; outline-offset: 2px; }
+.fb-lay__grid svg{ width: 34px; height: 28px; }
+.fb-lay__grid svg .o{ fill: none; stroke: #64748b; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.fb-lay__grid svg .i{ fill: none; stroke: #3b82f6; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }

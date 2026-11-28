@@ -572,7 +572,7 @@ function render(lang, options = { isRoot: false }, tpl = template) {
     if (key === "twin.meta.title") return escapeHtml(industrialPage.twinMeta(lang).title);
     if (key === "builder.meta.title") return escapeHtml(industrialPage.builderMeta(lang).title);
     if (key === "builder.html") return industrialPage.builderHtml(lang);
-    if (key === "builder.jsVersion") return ["engine", "equipment", "builder/app", "builder/model", "builder/layout", "builder/energy", "builder/energy-ui", "factories/ethanol", "factories/ethanol-energy", "factories/ethanol-canada.data"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
+    if (key === "builder.jsVersion") return ["engine", "equipment", "builder/app", "builder/model", "builder/layout", "builder/energy", "builder/energy-ui", "configurator/layouts", "factories/ethanol", "factories/ethanol-energy", "factories/ethanol-canada.data"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
     if (key === "share.cssVersion") return fileVersion("assets/css/share.css");
     if (key === "share.jsVersion") return fileVersion("assets/js/industrial/share.js");
     if (key === "configurator.meta.title") return escapeHtml(industrialPage.configuratorMeta(lang).title);

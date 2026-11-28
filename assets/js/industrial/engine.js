@@ -111,7 +111,9 @@ export async function createTwin(container, F, opts = {}) {
   const home = { pos: new THREE.Vector3(), target: center.clone().add(new THREE.Vector3(0, 6, 0)) };
   const frameHome = () => {
     const v = THREE.MathUtils.degToRad(camera.fov) / 2, hfov = Math.atan(Math.tan(v) * camera.aspect);
-    const dist = Math.max((span * 0.5) / Math.tan(hfov), (span * 0.34) / Math.tan(v)) * (opts.frame || (showcase ? 0.78 : 0.72)) * (camera.aspect < 1 ? 1.32 : 1);
+    // squarer sites (L, U, ring, radial plants) need more room in both directions than a long, narrow one
+    const sq = Math.max(0, Math.min(S.x[1] - S.x[0], S.z[1] - S.z[0]) / span - 0.5);
+    const dist = Math.max((span * (0.5 + sq * 0.5)) / Math.tan(hfov), (span * (0.34 + sq * 0.9)) / Math.tan(v)) * (opts.frame || (showcase ? 0.78 : 0.72)) * (camera.aspect < 1 ? 1.32 : 1);
     home.pos.copy(home.target).add(homeDir.clone().multiplyScalar(dist));
   };
   frameHome(); camera.position.copy(home.pos);
@@ -237,7 +239,51 @@ export async function createTwin(container, F, opts = {}) {
   const solid = [...items.values()].filter((r) => !r.item.decor && !["rack", "truck", "parking", "bund", "conveyor", "structure"].includes(r.item.kind));
   const onRoad = (x, z) => (F.roads || []).some((r) => Math.abs(x - r.x) < r.w / 2 + 0.5 && Math.abs(z - r.z) < r.d / 2 + 0.5);
   const inside = (x, z, pad = 0.4) => solid.find((r) => x > r.box.min.x - pad && x < r.box.max.x + pad && z > r.box.min.z - pad && z < r.box.max.z + pad);
-  const onRack = (x, z) => x > RK.x[0] - 0.5 && x < RK.x[1] + 0.5 && Math.abs(z - RK.z) < RK.w / 2 + 0.3;
+  const SEGS = Array.isArray(RK.segs) ? RK.segs.map(([a, b]) => ({ a, b, h: Math.abs(a[1] - b[1]) < 1e-6 })) : null;
+  const onSeg = (x, z, pad) => SEGS.some((sg) => sg.h
+    ? x > Math.min(sg.a[0], sg.b[0]) - pad && x < Math.max(sg.a[0], sg.b[0]) + pad && Math.abs(z - sg.a[1]) < RK.w / 2 + pad
+    : z > Math.min(sg.a[1], sg.b[1]) - pad && z < Math.max(sg.a[1], sg.b[1]) + pad && Math.abs(x - sg.a[0]) < RK.w / 2 + pad);
+  const onRack = (x, z) => SEGS ? onSeg(x, z, 0.3) : x > RK.x[0] - 0.5 && x < RK.x[1] + 0.5 && Math.abs(z - RK.z) < RK.w / 2 + 0.3;
+  const nearRackNet = (x, z) => SEGS ? onSeg(x, z, 2.5) : x > RK.x[0] - 2 && x < RK.x[1] + 2 && Math.abs(z - RK.z) < RK.w / 2 + 2.5;
+  // foot of a point on the nearest rack segment
+  function rackFoot(x, z, pref) {
+    let best = null;
+    for (let i = 0; i < SEGS.length; i++) {
+      if (pref != null && SEGS[pref] && i !== pref) continue;            // the department's own rack leg
+      const sg = SEGS[i];
+      const p = sg.h ? [THREE.MathUtils.clamp(x, Math.min(sg.a[0], sg.b[0]), Math.max(sg.a[0], sg.b[0])), sg.a[1]] : [sg.a[0], THREE.MathUtils.clamp(z, Math.min(sg.a[1], sg.b[1]), Math.max(sg.a[1], sg.b[1]))];
+      // prefer a rack the point faces squarely (its own leg) over one it only reaches past a leg end
+      const square = sg.h ? Math.abs(p[0] - x) < 1e-6 : Math.abs(p[1] - z) < 1e-6;
+      const d = Math.hypot(p[0] - x, p[1] - z) + (square ? 0 : 1000);
+      if (!best || d < best.d - 1e-6) best = { p, d, i };
+    }
+    return best;
+  }
+  // shortest way along the racks between two feet (Dijkstra over endpoints, junctions and the two feet)
+  function rackPath(fa, fb) {
+    const nodes = []; const key = (p) => p[0].toFixed(2) + "," + p[1].toFixed(2);
+    const idx = new Map(); const add = (p) => { const k = key(p); if (!idx.has(k)) { idx.set(k, nodes.length); nodes.push(p); } return idx.get(k); };
+    for (const sg of SEGS) { add(sg.a); add(sg.b); }
+    for (let i = 0; i < SEGS.length; i++) for (let j = i + 1; j < SEGS.length; j++) {
+      const A = SEGS[i], B = SEGS[j]; if (A.h === B.h) continue;
+      const H = A.h ? A : B, V = A.h ? B : A, x = V.a[0], z = H.a[1];
+      if (x >= Math.min(H.a[0], H.b[0]) - 1e-6 && x <= Math.max(H.a[0], H.b[0]) + 1e-6 && z >= Math.min(V.a[1], V.b[1]) - 1e-6 && z <= Math.max(V.a[1], V.b[1]) + 1e-6) add([x, z]);
+    }
+    const ia = add(fa.p), ib = add(fb.p);
+    const adj = nodes.map(() => []);
+    for (const sg of SEGS) {
+      const on = nodes.map((p, i) => [p, i]).filter(([p]) => sg.h ? Math.abs(p[1] - sg.a[1]) < 1e-4 && p[0] >= Math.min(sg.a[0], sg.b[0]) - 1e-4 && p[0] <= Math.max(sg.a[0], sg.b[0]) + 1e-4 : Math.abs(p[0] - sg.a[0]) < 1e-4 && p[1] >= Math.min(sg.a[1], sg.b[1]) - 1e-4 && p[1] <= Math.max(sg.a[1], sg.b[1]) + 1e-4);
+      on.sort((u, v) => sg.h ? u[0][0] - v[0][0] : u[0][1] - v[0][1]);
+      for (let k = 1; k < on.length; k++) { const [p, i] = on[k - 1], [q, j] = on[k], d = Math.hypot(p[0] - q[0], p[1] - q[1]); adj[i].push([j, d]); adj[j].push([i, d]); }
+    }
+    const dist = nodes.map(() => Infinity), prev = nodes.map(() => -1), done = nodes.map(() => false); dist[ia] = 0;
+    for (;;) { let u = -1; for (let i = 0; i < nodes.length; i++) if (!done[i] && (u < 0 || dist[i] < dist[u])) u = i; if (u < 0 || dist[u] === Infinity) break; done[u] = true; if (u === ib) break; for (const [v, w] of adj[u]) if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; } }
+    if (dist[ib] === Infinity) return [fa.p, fb.p];
+    const path = []; for (let u = ib; u >= 0; u = prev[u]) path.unshift(nodes[u]);
+    // drop collinear points
+    return path.filter((p, i) => { if (i === 0 || i === path.length - 1) return true; const a = path[i - 1], b = path[i + 1]; return !((Math.abs(a[0] - p[0]) < 1e-4 && Math.abs(b[0] - p[0]) < 1e-4) || (Math.abs(a[1] - p[1]) < 1e-4 && Math.abs(b[1] - p[1]) < 1e-4)); });
+  }
+  const laneSlot = (id, tier, style) => { const sl = slotsFor(tier, style); let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return sl[h % sl.length]; };
   const attachCount = new Map();
   const postAt = new Set();
   function attach(rec, port, toward, y) {
@@ -297,9 +343,29 @@ export async function createTwin(container, F, opts = {}) {
     const tierY = RK.tiers[net.tier || 0];
     const laneY = style === "tray" || style === "cable" ? tierY + 0.12 : tierY + r + 0.14;
     const pA = A.group.position, pB = B.group.position;
-    const useRack = !def.direct && RK.x[1] > RK.x[0];
+    const useNet = !def.direct && !!SEGS && SEGS.length > 0;
+    const useRack = !def.direct && !SEGS && RK.x[1] > RK.x[0];
     let a, b, pts, lzUsed = null;
-    if (useRack) {
+    if (useNet) {
+      const yc = laneY + (style === "tray" || style === "cable" ? 0.8 : 1.15), d = laneSlot(def.id, net.tier || 0, style);
+      const f0 = rackFoot(pA.x, pA.z, A.item.rackSeg), g0 = rackFoot(pB.x, pB.z, B.item.rackSeg);
+      a = attach(A, def.fromPort, new THREE.Vector3(f0.p[0], 0, f0.p[1]), ay);
+      b = attach(B, def.toPort, new THREE.Vector3(g0.p[0], 0, g0.p[1]), ay);
+      const fa = rackFoot(a.x, a.z, A.item.rackSeg), fb = rackFoot(b.x, b.z, B.item.rackSeg);
+      const path = rackPath(fa, fb);
+      // lane offset: +d across every segment (z on east-west racks, x on north-south racks), kept through the corners
+      const segH = (p, q) => Math.abs(p[1] - q[1]) < 1e-4;
+      const lanePts = path.map((p, i) => {
+        const near = [i > 0 ? [path[i - 1], p] : null, i < path.length - 1 ? [p, path[i + 1]] : null].filter(Boolean);
+        const hs = near.length ? near.map(([u, v]) => segH(u, v)) : [SEGS[fa.i].h];
+        if (path.length === 1) hs[0] = SEGS[fa.i].h;
+        const ox = hs.some((h) => !h) ? d : 0, oz = hs.some((h) => h) ? d : 0;
+        return new THREE.Vector3(p[0] + ox, laneY, p[1] + oz);
+      });
+      if (path.length === 1 || lanePts.length < 2) { const h = SEGS[fa.i].h; lanePts.length = 0; lanePts.push(new THREE.Vector3(fa.p[0] + (h ? 0 : d), laneY, fa.p[1] + (h ? d : 0)), new THREE.Vector3(fb.p[0] + (h ? 0 : d), laneY, fb.p[1] + (h ? d : 0))); }
+      const s0 = lanePts[0], s1 = lanePts[lanePts.length - 1];
+      pts = [a, new THREE.Vector3(a.x, yc, a.z), new THREE.Vector3(s0.x, yc, s0.z), ...lanePts, new THREE.Vector3(s1.x, yc, s1.z), new THREE.Vector3(b.x, yc, b.z), b];
+    } else if (useRack) {
       a = attach(A, def.fromPort, new THREE.Vector3(pA.x, 0, RK.z), ay);
       b = attach(B, def.toPort, new THREE.Vector3(pB.x, 0, RK.z), ay);
       const lz = lane(net.tier || 0, style, Math.min(a.x, b.x), Math.max(a.x, b.x)); lzUsed = lz;
@@ -334,7 +400,7 @@ export async function createTwin(container, F, opts = {}) {
     if (style === "tray" || style === "cable") {
       const w = style === "tray" ? 0.5 : 0.3;
       for (let i = 1; i < pts.length; i++) {
-        const p = pts[i - 1], q = pts[i], alongRack = useRack && Math.abs(p.y - laneY) < 0.01 && Math.abs(q.y - laneY) < 0.01 && Math.abs(p.z - q.z) < 0.01 && onRack(p.x, p.z) && onRack(q.x, q.z);
+        const p = pts[i - 1], q = pts[i], alongRack = (useRack || useNet) && Math.abs(p.y - laneY) < 0.01 && Math.abs(q.y - laneY) < 0.01 && (useNet || Math.abs(p.z - q.z) < 0.01) && onRack(p.x, p.z) && onRack(q.x, q.z);
         if (alongRack) continue;
         const o = new THREE.Vector3(0, -r - 0.04, 0);
         segBox(trayB, M.galv, p.clone().add(o), q.clone().add(o), w, 0.08);
@@ -358,7 +424,7 @@ export async function createTwin(container, F, opts = {}) {
       const L = p.distanceTo(q);
       for (let t = 3; t < L - 1; t += 6) {
         const m = p.clone().lerp(q, t / L);
-        const nearRack = m.x > RK.x[0] - 2 && m.x < RK.x[1] + 2 && Math.abs(m.z - RK.z) < RK.w / 2 + 2.5;
+        const nearRack = nearRackNet(m.x, m.z);
         const key = Math.round(m.x / 2.5) + ":" + Math.round(m.z / 2.5);
         if (nearRack || onRoad(m.x, m.z) || inside(m.x, m.z, 0.6) || postAt.has(key)) continue;
         postAt.add(key);

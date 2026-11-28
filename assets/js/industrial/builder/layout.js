@@ -12,9 +12,22 @@
  * separated by service lanes; a perimeter road, the fence and the site size follow the packed extents.
  */
 import ref from "../factories/ethanol.js?v=ind19";
-import { DEPARTMENTS } from "./model.js?v=fb2";
+import { DEPARTMENTS } from "./model.js?v=fb3";
 
 const SECOND_ROW = new Set(); const CLR = 4, DEPT_GAP = 12, RACK_W = 10, RACK_CLEAR = 9, ROAD = 8;
+
+// facility layouts besides the linear one: legs of pipe rack (direction of travel, starting at the origin or at the
+// end of another leg) with the departments that face each leg on its left / right, in process order outward
+const DIRS = { E: [1, 0], W: [-1, 0], S: [0, 1], N: [0, -1] };
+export const SHAPES = {
+  l: { legs: [{ dir: "S", r: ["grain", "milling", "cooking", "fermentation"], l: ["utilities"] }, { dir: "E", from: 0, r: ["distillation", "dehydration", "storage"], l: ["coproducts", "wastewater", "electrical", "admin"] }] },
+  t: { legs: [{ dir: "W", r: ["milling", "grain"], l: ["admin", "wastewater"] }, { dir: "S", r: ["cooking", "fermentation"], l: ["utilities", "distillation", "dehydration"] }, { dir: "E", l: ["storage"], r: ["coproducts", "electrical"] }] },
+  u: { legs: [{ dir: "S", r: ["grain", "milling", "cooking"], l: ["admin"] }, { dir: "E", from: 0, r: ["fermentation", "distillation"], l: ["utilities"] }, { dir: "N", from: 1, r: ["dehydration", "storage"], l: ["coproducts", "wastewater", "electrical"] }] },
+  h: { legs: [{ dir: "E", l: ["utilities"], r: ["fermentation"] }, { dir: "N", l: ["grain"], r: ["admin"] }, { dir: "S", r: ["milling", "cooking"], l: ["electrical"] }, { dir: "S", from: 0, r: ["distillation"], l: ["dehydration"] }, { dir: "N", from: 0, r: ["storage"], l: ["coproducts", "wastewater"] }] },
+  grid: { legs: [{ dir: "E", l: ["grain", "milling", "cooking", "fermentation"], r: ["utilities", "admin"] }, { dir: "S", from: 0 }, { dir: "W", from: 1, l: ["distillation", "dehydration", "storage"], r: ["coproducts", "wastewater", "electrical"] }, { dir: "N", from: 2 }], close: [[0, 2], [1, 3]], stubs: 18 },
+  ring: { legs: [{ dir: "E", l: ["grain", "milling"], r: ["utilities"] }, { dir: "S", from: 0, l: ["cooking", "fermentation"] }, { dir: "W", from: 1, l: ["distillation", "dehydration"], r: ["admin"] }, { dir: "N", from: 2, l: ["storage", "coproducts", "wastewater", "electrical"] }], close: [[0, 2], [1, 3]] },
+  radial: { legs: [{ dir: "N", l: ["grain", "milling"], r: ["utilities"] }, { dir: "E", l: ["cooking", "fermentation"], r: ["admin"] }, { dir: "S", l: ["distillation", "dehydration"], r: ["electrical"] }, { dir: "W", l: ["storage", "coproducts"], r: ["wastewater"] }] }
+};
 
 export function generateFactory(cfg) {
   const S = cfg.S, prod = cfg.product, inp = cfg.input;
@@ -167,7 +180,88 @@ export function generateFactory(cfg) {
     return usedW;
   };
   const north = ["grain", "milling", "cooking", "fermentation", "distillation", "dehydration", "storage"], south = ["admin", "utilities", "coproducts", "wastewater", "electrical"];
-  let xn = 0; for (const d of north) { const w = pack(d, xn, "n"); if (w) xn += w + DEPT_GAP; }
+  const LAYOUT = SHAPES[inp.layout] ? inp.layout : "linear";
+  let minX, width, shift, maxX, shaped = null, xn = 0, xs = 0;
+  // one face of a rack leg: departments in a row along u, facing the rack, depth along v (away from the rack);
+  // items turn with the leg so a department looks the same on every side
+  const packFace = (dept, o, u, v, s0, leg) => {
+    const list = blocks[dept].sort((a, b) => a.order - b.order);
+    if (!list.length) return 0;
+    const rot = Math.atan2(-u[1], u[0]), off = RACK_W / 2 + RACK_CLEAR;
+    let x = 0, rowD = 0;
+    for (const b of list) {
+      const al = s0 + x + (b.w + CLR) / 2, out = off + (b.d + CLR) / 2;
+      const cx = o[0] + u[0] * al + v[0] * out, cz = o[1] + u[1] * al + v[1] * out;
+      for (const p of b.parts) { const { dx, dz, ...e } = p; e.pos = [cx + u[0] * dx - v[0] * dz, cz + u[1] * dx - v[1] * dz]; e.rot = (e.rot || 0) + rot; e.rackSeg = leg; e.area = dept; items.push(e); placed[e.id] = e; }
+      x += b.w + CLR; rowD = Math.max(rowD, b.d + CLR);
+    }
+    const pt = (a, b) => [o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b];
+    const cs = [pt(s0, off), pt(s0 + x, off), pt(s0, off + rowD), pt(s0 + x, off + rowD)];
+    areaBox[dept] = { x: [Math.min(...cs.map((c) => c[0])), Math.max(...cs.map((c) => c[0]))], z: [Math.min(...cs.map((c) => c[1])), Math.max(...cs.map((c) => c[1]))] };
+    return x;
+  };
+  function placeShaped(shape) {
+    const base = items.length;
+    const legs = shape.legs.map((g) => ({ ...g, c0: RACK_W / 2 + 6, pad: RACK_W / 2 + 8, minLen: 0 }));
+    let faces = {}, deptLeg = {};
+    const overl = (a, b, m) => Math.min(a.x[1] + m - b.x[0], b.x[1] + m - a.x[0], a.z[1] + m - b.z[0], b.z[1] + m - a.z[0]);
+    for (let iter = 0; iter < 80; iter++) {
+      items.length = base; for (const k of Object.keys(placed)) delete placed[k]; for (const k of Object.keys(areaBox)) delete areaBox[k];
+      faces = {}; deptLeg = {};
+      for (let i = 0; i < legs.length; i++) {
+        const g = legs[i], u = DIRS[g.dir], o = g.from == null ? [0, 0] : legs[g.from].end;
+        g.start = o; let ext = g.c0;
+        for (const [side, list] of [["l", g.l || []], ["r", g.r || []]]) {
+          const v = side === "l" ? [u[1], -u[0]] : [-u[1], u[0]];
+          let at = g.c0;
+          for (const d of list) { const w = packFace(d, o, u, v, at, i); if (w) { faces[d] = { o, u, v, s0: at, s1: at + w }; deptLeg[d] = i; at += w + DEPT_GAP; } }
+          ext = Math.max(ext, at - DEPT_GAP);
+        }
+        g.len = Math.max(ext + g.pad, g.minLen, g.c0 + g.pad);
+        g.end = [o[0] + u[0] * g.len, o[1] + u[1] * g.len];
+      }
+      // closed shapes: opposite legs share their length
+      let changed = false;
+      for (const [a, b] of shape.close || []) { const m = Math.max(legs[a].len, legs[b].len); for (const k of [a, b]) if (legs[k].minLen < m - 0.01) { legs[k].minLen = m; changed = true; } }
+      // overlaps: department ↔ department on other legs, department ↔ rack of another leg
+      const grow = (i, j, by) => {                     // make room between leg i (earlier) and leg j (later)
+        const gj = legs[j];
+        if (gj.from === i) legs[i].pad += by;
+        else if (gj.from != null) legs[gj.from].pad += by;
+        else gj.c0 += by;
+      };
+      const ds = Object.keys(faces);
+      for (let p = 0; p < ds.length && !changed; p++) for (let q = p + 1; q < ds.length && !changed; q++) {
+        const a = ds[p], b = ds[q]; if (deptLeg[a] === deptLeg[b]) continue;
+        const ov = overl(areaBox[a], areaBox[b], DEPT_GAP * 0.6);
+        if (ov > 0) { const i = Math.min(deptLeg[a], deptLeg[b]), j = Math.max(deptLeg[a], deptLeg[b]); grow(i, j, Math.min(ov, 30) + 2); changed = true; }
+      }
+      for (const d of ds) { if (changed) break; for (let j = 0; j < legs.length && !changed; j++) {
+        if (j === deptLeg[d]) continue; const g = legs[j];
+        const rb = { x: [Math.min(g.start[0], g.end[0]) - RACK_W / 2, Math.max(g.start[0], g.end[0]) + RACK_W / 2], z: [Math.min(g.start[1], g.end[1]) - RACK_W / 2, Math.max(g.start[1], g.end[1]) + RACK_W / 2] };
+        const ov = overl(areaBox[d], rb, 3);
+        if (ov > 0) { const i = deptLeg[d]; if (g.from === i) legs[i].pad += Math.min(ov, 30) + 2; else if (legs[i].from === j) legs[j].pad += Math.min(ov, 30) + 2; else grow(Math.min(i, j), Math.max(i, j), Math.min(ov, 30) + 2); changed = true; }
+      } }
+      if (!changed) break;
+    }
+    // rack segments (grid: extended beyond the corners, like a #)
+    const st = shape.stubs || 0;
+    const segs = legs.filter((g) => g.len > 0.5).map((g) => { const u = DIRS[g.dir]; return [[g.start[0] - u[0] * st, g.start[1] - u[1] * st], [g.end[0] + u[0] * st, g.end[1] + u[1] * st]]; });
+    return { legs, faces, segs };
+  }
+  if (LAYOUT !== "linear") {
+    shaped = placeShaped(SHAPES[LAYOUT]);
+    // centre on the origin
+    const xsA = [...Object.values(areaBox).flatMap((b) => b.x), ...shaped.segs.flatMap((sg) => [sg[0][0], sg[1][0]])], zsA = [...Object.values(areaBox).flatMap((b) => b.z), ...shaped.segs.flatMap((sg) => [sg[0][1], sg[1][1]])];
+    const cx = (Math.min(...xsA) + Math.max(...xsA)) / 2, cz = (Math.min(...zsA) + Math.max(...zsA)) / 2;
+    for (const e of items) e.pos = [e.pos[0] - cx, e.pos[1] - cz];
+    for (const b of Object.values(areaBox)) { b.x = [b.x[0] - cx, b.x[1] - cx]; b.z = [b.z[0] - cz, b.z[1] - cz]; }
+    shaped.segs = shaped.segs.map(([a, b]) => [[a[0] - cx, a[1] - cz], [b[0] - cx, b[1] - cz]]);
+    for (const fc of Object.values(shaped.faces)) fc.o = [fc.o[0] - cx, fc.o[1] - cz];
+    for (const g of shaped.legs) { g.start = [g.start[0] - cx, g.start[1] - cz]; g.end = [g.end[0] - cx, g.end[1] - cz]; }
+    minX = Math.min(...xsA) - cx; maxX = Math.max(...xsA) - cx; width = maxX - minX; shift = 0;
+  } else {
+  for (const d of north) { const w = pack(d, xn, "n"); if (w) xn += w + DEPT_GAP; }
   // south row: utilities sit opposite the process core (cooking → distillation) so steam, cooling and water runs stay short
   const rowW = (d) => blocks[d].reduce((a, b) => a + b.w + CLR, 0);
   const core = ["cooking", "fermentation", "distillation"].filter((d) => areaBox[d]);
@@ -176,16 +270,17 @@ export function generateFactory(cfg) {
   const room = Math.max(0, coreC - rowW("utilities") / 2 - DEPT_GAP), others = south.filter((d) => d !== "utilities" && blocks[d].length).sort((a, b) => rowW(b) - rowW(a));
   const left = []; let used = 0; for (const d of others) if (used + rowW(d) + DEPT_GAP <= room) { left.push(d); used += rowW(d) + DEPT_GAP; }
   const southOrder = [...south.filter((d) => left.includes(d)), "utilities", ...south.filter((d) => d !== "utilities" && !left.includes(d))];
-  let xs = coreC - rowW("utilities") / 2 - used; const xs0 = xs;
+  xs = coreC - rowW("utilities") / 2 - used; const xs0 = xs;
   for (const d of southOrder) { const w = pack(d, xs, "s"); if (w) xs += w + DEPT_GAP; }
-  const minX = Math.min(0, xs0), maxX = Math.max(xn, xs) - DEPT_GAP, width = maxX - minX;
+  minX = Math.min(0, xs0); maxX = Math.max(xn, xs) - DEPT_GAP; width = maxX - minX;
   // centre on x = 0
-  const shift = -(minX + width / 2);
+  shift = -(minX + width / 2);
   for (const e of items) e.pos = [e.pos[0] + shift, e.pos[1]];
   for (const b of Object.values(areaBox)) b.x = [b.x[0] + shift, b.x[1] + shift];
+  }
 
   // ---------------------------------------------------------------- site, roads, rack, fence
-  const zs = Object.values(areaBox).flatMap((b) => b.z), X0 = minX + shift - 6, X1 = minX + shift + width + 6, Z0 = Math.min(...zs) - 4, Z1 = Math.max(...zs) + 4;
+  const zs = [...Object.values(areaBox).flatMap((b) => b.z), ...(shaped ? shaped.segs.flatMap((sg) => [sg[0][1], sg[1][1]]) : [])], X0 = minX + shift - 6, X1 = minX + shift + width + 6, Z0 = Math.min(...zs) - 4, Z1 = Math.max(...zs) + 4;
   const rx0 = X0 - ROAD / 2 - 4, rx1 = X1 + ROAD / 2 + 4, rz0 = Z0 - ROAD / 2 - 4, rz1 = Z1 + ROAD / 2 + 4;
   const site = { x: [rx0 - ROAD / 2 - 6, rx1 + ROAD / 2 + 6], z: [rz0 - ROAD / 2 - 6, rz1 + ROAD / 2 + 6] };
   const fence = { x: [site.x[0] - 2, site.x[1] + 2], z: [site.z[0] - 2, site.z[1] + 2] };
@@ -194,21 +289,30 @@ export function generateFactory(cfg) {
     { x: rx0, z: (rz0 + rz1) / 2, w: ROAD, d: rz1 - rz0, lines: false }, { x: rx1, z: (rz0 + rz1) / 2, w: ROAD, d: rz1 - rz0, lines: false }
   ];
   const procX = north.filter((d) => areaBox[d]).flatMap((d) => areaBox[d].x), utilX = south.filter((d) => areaBox[d]).flatMap((d) => areaBox[d].x);
-  const rack = { x: [Math.min(...procX, ...utilX) + 2, Math.max(...procX, ...utilX) - 2], z: 0, w: RACK_W, tiers: [6, 8.2, 10.4], bay: 7 };
-  items.push({ id: "RCK-01", kind: "rack", type: "pipeRack", pos: [(rack.x[0] + rack.x[1]) / 2, 0], params: { len: rack.x[1] - rack.x[0], w: RACK_W, tiers: rack.tiers, bay: 7 }, area: "utilities" });
+  let rack;
+  if (shaped) {
+    rack = { segs: shaped.segs, w: RACK_W, tiers: [6, 8.2, 10.4], bay: 7, x: [minX, maxX] };
+    shaped.segs.forEach(([a, b], i) => { const len = Math.hypot(b[0] - a[0], b[1] - a[1]); items.push({ id: `RCK-${String(i + 1).padStart(2, "0")}`, kind: "rack", type: "pipeRack", pos: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], rot: Math.abs(a[1] - b[1]) > 0.01 ? Math.PI / 2 : 0, params: { len, w: RACK_W, tiers: rack.tiers, bay: 7 }, area: "utilities" }); });
+  } else {
+    rack = { x: [Math.min(...procX, ...utilX) + 2, Math.max(...procX, ...utilX) - 2], z: 0, w: RACK_W, tiers: [6, 8.2, 10.4], bay: 7 };
+    items.push({ id: "RCK-01", kind: "rack", type: "pipeRack", pos: [(rack.x[0] + rack.x[1]) / 2, 0], params: { len: rack.x[1] - rack.x[0], w: RACK_W, tiers: rack.tiers, bay: 7 }, area: "utilities" });
+  }
   // bund around the tank farm
   const tanks = items.filter((e) => e.tankFarm);
   if (tanks.length) { const r = tanks[0].params.r + 3, xs2 = tanks.map((t) => t.pos[0]), zs2 = tanks.map((t) => t.pos[1]); items.push({ id: "BND-01", kind: "bund", type: "bund", pos: [(Math.min(...xs2) + Math.max(...xs2)) / 2, (Math.min(...zs2) + Math.max(...zs2)) / 2], params: { w: Math.max(...xs2) - Math.min(...xs2) + 2 * r, d: Math.max(...zs2) - Math.min(...zs2) + 2 * r, h: 1.2 }, area: "storage" }); }
   // local control panels and hydrants: one per department, at the rack side of the department
   const cabinets = [], hydrants = [];
   for (const [d, b] of Object.entries(areaBox)) {
-    const side = DEPARTMENTS[d].side, zEdge = side === "n" ? -(RACK_W / 2 + 3) : RACK_W / 2 + 3;
-    const cab = { id: `CAB-${d.slice(0, 3).toUpperCase()}`, kind: "cabinet", type: "cabinet", pos: [b.x[0] + 3, zEdge], params: {}, area: d }; items.push(cab); cabinets.push(cab); placed[cab.id] = cab;
-    const hyd = { id: `HYD-${d.slice(0, 3).toUpperCase()}`, kind: "hydrant", type: "hydrant", pos: [b.x[1] - 3, zEdge], params: {}, area: d }; items.push(hyd); hydrants.push(hyd); placed[hyd.id] = hyd;
+    let pc, ph;
+    if (shaped && shaped.faces[d]) { const fc = shaped.faces[d], at = (a) => [fc.o[0] + fc.u[0] * a + fc.v[0] * (RACK_W / 2 + 3), fc.o[1] + fc.u[1] * a + fc.v[1] * (RACK_W / 2 + 3)]; pc = at(fc.s0 + 3); ph = at(fc.s1 - 3); }
+    else { const side = DEPARTMENTS[d].side, zEdge = side === "n" ? -(RACK_W / 2 + 3) : RACK_W / 2 + 3; pc = [b.x[0] + 3, zEdge]; ph = [b.x[1] - 3, zEdge]; }
+    const cab = { id: `CAB-${d.slice(0, 3).toUpperCase()}`, kind: "cabinet", type: "cabinet", pos: pc, params: {}, area: d }; items.push(cab); cabinets.push(cab); placed[cab.id] = cab;
+    const hyd = { id: `HYD-${d.slice(0, 3).toUpperCase()}`, kind: "hydrant", type: "hydrant", pos: ph, params: {}, area: d }; items.push(hyd); hydrants.push(hyd); placed[hyd.id] = hyd;
   }
   // decor: lamps along the main walkway, trees on the verges, vehicles on the perimeter road
   const lampN = Math.max(3, Math.floor(width / 40));
-  for (let i = 0; i <= lampN; i++) items.push({ id: `LMP-${i}`, kind: "lamp", type: "lamp", pos: [minX + shift + (width * i) / lampN, RACK_W / 2 + 4.6], params: { h: 8 }, decor: true, area: "admin", rot: Math.PI / 2 });
+  if (shaped) { let n = 0; for (const g of shaped.legs) { const u = DIRS[g.dir], v = [-u[1], u[0]], k = Math.max(1, Math.floor(g.len / 40)); for (let i = 0; i <= k; i++) { const a = (g.len * i) / k; items.push({ id: `LMP-${n++}`, kind: "lamp", type: "lamp", pos: [g.start[0] + u[0] * a + v[0] * (RACK_W / 2 + 4.6), g.start[1] + u[1] * a + v[1] * (RACK_W / 2 + 4.6)], params: { h: 8 }, decor: true, area: "admin", rot: Math.atan2(-u[1], u[0]) + Math.PI / 2 }); } } }
+  else for (let i = 0; i <= lampN; i++) items.push({ id: `LMP-${i}`, kind: "lamp", type: "lamp", pos: [minX + shift + (width * i) / lampN, RACK_W / 2 + 4.6], params: { h: 8 }, decor: true, area: "admin", rot: Math.PI / 2 });
   const treeN = Math.floor((rx1 - rx0) / 14);
   for (let i = 0; i <= treeN; i++) { items.push({ id: `TRS-${i}`, kind: "tree", type: "tree", pos: [rx0 + 7 + i * 14, rz1 + ROAD / 2 + 3], params: { s: 0.85, seed: i }, decor: true, area: "admin" }); items.push({ id: `TRN-${i}`, kind: "tree", type: "tree", pos: [rx0 + 7 + i * 14, rz0 - ROAD / 2 - 3], params: { s: 0.8, seed: i + 50 }, decor: true, area: "admin" }); }
   const ld = placed["LDG-01"], rc = placed["RCV-01"];
@@ -340,10 +444,10 @@ export function generateFactory(cfg) {
   const F = {
     id: "factory-builder", name: "3DNA FactoryBuilder — conceptual ethanol facility", short: "FactoryBuilder",
     site, fence, rack, roads, areas, equipment: items, streams, connections: conns, networks: NETS, links, catalog, vehicles,
-    paths: [{ pts: [[X0, RACK_W / 2 + 3.5], [X1, RACK_W / 2 + 3.5]] }],
+    paths: shaped ? shaped.legs.map((g) => { const u = DIRS[g.dir], v = [-u[1], u[0]], o = RACK_W / 2 + 3.5; return { pts: [[g.start[0] + v[0] * o, g.start[1] + v[1] * o], [g.end[0] + v[0] * o, g.end[1] + v[1] * o]] }; }) : [{ pts: [[X0, RACK_W / 2 + 3.5], [X1, RACK_W / 2 + 3.5]] }],
     lawns: [[(rx0 + rx1) / 2, rz1 + ROAD / 2 + 3, rx1 - rx0, 3.5], [(rx0 + rx1) / 2, rz0 - ROAD / 2 - 3, rx1 - rx0, 3.5]],
-    paving: [{ kind: "slab", x: (Math.min(...procX) + Math.max(...procX)) / 2, z: (Math.min(...north.filter((d) => areaBox[d]).flatMap((d) => areaBox[d].z)) - RACK_W / 2) / 2, w: Math.max(...procX) - Math.min(...procX) + 6, d: Math.abs(Math.min(...north.filter((d) => areaBox[d]).flatMap((d) => areaBox[d].z))) - RACK_W / 2 + 4 }],
-    zoneLines: ["milling", "cooking", "fermentation", "distillation", "dehydration"].filter((d) => areaBox[d])
+    paving: shaped ? [] : [{ kind: "slab", x: (Math.min(...procX) + Math.max(...procX)) / 2, z: (Math.min(...north.filter((d) => areaBox[d]).flatMap((d) => areaBox[d].z)) - RACK_W / 2) / 2, w: Math.max(...procX) - Math.min(...procX) + 6, d: Math.abs(Math.min(...north.filter((d) => areaBox[d]).flatMap((d) => areaBox[d].z))) - RACK_W / 2 + 4 }],
+    zoneLines: shaped ? [] : ["milling", "cooking", "fermentation", "distillation", "dehydration"].filter((d) => areaBox[d])
   };
 
   // ---------------------------------------------------------------- checks and statistics
@@ -366,6 +470,6 @@ export function generateFactory(cfg) {
   const buildingKinds = ["receiving", "cleaner", "mill", "boiler", "cwpump", "compressor", "ro", "wwpump", "mcc", "firepump", "gate"];
   const buildingArea = items.filter((e) => buildingKinds.includes(e.kind)).reduce((a, e) => a + (e.params.w || 6) * (e.params.d || e.params.w || 6), 0)
     + items.filter((e) => e.kind === "admin" || e.kind === "lab").reduce((a, e) => a + e.params.w * e.params.d * (e.params.floors || 1), 0);
-  const stats = { siteArea, siteW: site.x[1] - site.x[0], siteD: site.z[1] - site.z[0], buildingArea, rackLength: rack.x[1] - rack.x[0], equipmentCount: items.filter((e) => !e.decor && !["truck", "graintruck"].includes(e.kind)).length, departments: areas.length, connections: conns.length, links: links.length };
+  const stats = { siteArea, siteW: site.x[1] - site.x[0], siteD: site.z[1] - site.z[0], buildingArea, rackLength: shaped ? shaped.segs.reduce((a, [p, q]) => a + Math.hypot(q[0] - p[0], q[1] - p[1]), 0) : rack.x[1] - rack.x[0], layout: LAYOUT, equipmentCount: items.filter((e) => !e.decor && !["truck", "graintruck"].includes(e.kind)).length, departments: areas.length, connections: conns.length, links: links.length };
   return { F, inventory: inv, stats, checks };
 }
