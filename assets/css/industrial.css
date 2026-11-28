@@ -996,3 +996,10 @@ body.twpage:has(.tw.is-tour) .wa-float{ display: none; }
 .tw--light .rg-card{ background: rgba(0,0,0,.03); } .tw--light .rg-dh small, .tw--light .rg-det li > span, .tw--light .rg-head > span{ color: #6b7280; }
 .tw--light .rg-acts button, .tw--light .rg-ic, .tw--light .rg-nets button{ color: #374151; border-color: rgba(0,0,0,.15); }
 @media (max-width: 900px){ .tw.left-open .tw-selcard{ display: none !important; } }
+
+/* tool cards: pictures edge to edge across the page width (proportional height), square corners, 1.5 px apart */
+.ind-tools .ind-tools__grid{ width: 100vw; max-width: none; margin-left: calc(50% - 50vw); gap: 1.5px; }
+.ind-tools .ind-tool__img{ border-radius: 0; box-shadow: none; }
+.ind-tools .ind-tool > :not(.ind-tool__img){ padding-inline: clamp(16px, 2vw, 32px); }
+@media (max-width: 1000px){ .ind-tools .ind-tools__grid{ gap: 1.5px 0; } .ind-tools .ind-tool{ padding-bottom: 28px; } }
+.ind-tools .ind-tool > .ind-tool__l{ padding-left: calc(clamp(16px, 2vw, 32px) + 18px); }
