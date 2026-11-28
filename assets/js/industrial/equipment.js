@@ -156,6 +156,116 @@ export function createBuilder(M) {
   return b;
 }
 
+// ------------------------------------------------------------------ building interiors (seen in cutaway)
+// Drawn inside the walls with interior-only materials, so the engine can ghost the shell (walls, roof, trim) of a
+// revealed building and leave its equipment solid. Every part shown has an engineering role in the building.
+function pumpSet(b, x, z, { pump = "paintBlue", motor = "paintGreen", s = 1, ry = 0, tag = "pump" } = {}) {
+  const M = b.M, c = Math.cos(ry), sn = Math.sin(ry), P = (dx, dz) => [x + dx * c + dz * sn, z - dx * sn + dz * c];
+  const [bx, bz] = P(0, 0);
+  b.box(M.galv, 2.6 * s, 0.18, 0.9 * s, bx, 0.49, bz, ry);                                  // baseplate
+  const [px, pz] = P(-0.75 * s, 0);
+  b.add(M[pump], new THREE.CylinderGeometry(0.42 * s, 0.42 * s, 0.38 * s, 20), b.T(px, 0.58 + 0.45 * s, pz, ry, 0, Math.PI / 2));   // volute
+  b.cyl(M[pump], 0.13 * s, 0.6 * s, px, 1.0 + 0.6 * s, pz, 12);                             // discharge nozzle
+  const [mx, mz] = P(0.55 * s, 0);
+  b.add(M[motor], new THREE.CylinderGeometry(0.34 * s, 0.34 * s, 1.1 * s, 20), b.T(mx, 0.58 + 0.38 * s, mz, ry, 0, Math.PI / 2));    // motor
+  const [fx, fz] = P(1.15 * s, 0);
+  const fan = b.spinner(M.steel, [new THREE.CylinderGeometry(0.3 * s, 0.3 * s, 0.12 * s, 6)], fx, 0.58 + 0.38 * s, fz, { speed: 14, tag });
+  fan.rotation.z = Math.PI / 2; fan.rotation.y = ry;                                         // cooling fan on the motor shaft
+}
+const INTERIORS = {
+  // fire-tube steam boilers with burners, steam outlets, feedwater line and burner control panel
+  boiler(b, w, d, h) {
+    const M = b.M, n = Math.max(1, Math.min(4, Math.floor((w - 1) / 4.2))), sp = (w - 1.6) / n;
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + 0.8 + sp * (i + 0.5), r = Math.min(1.3, sp * 0.36), L = d - 3.2;
+      b.add(M.cabRed, new THREE.CylinderGeometry(r, r, L, 28), b.T(x, 0.4 + r + 0.5, 0.3, 0, Math.PI / 2));               // shell
+      b.add(M.insulation, new THREE.CylinderGeometry(r * 1.02, r * 1.02, 0.25, 28), b.T(x, 0.4 + r + 0.5, 0.3 - L / 2 + 0.6, 0, Math.PI / 2));
+      for (const zz of [-L / 3, L / 3]) b.box(M.galv, r * 1.6, 0.5, 0.4, x, 0.65, 0.3 + zz);                                  // saddles
+      b.box(M.machine, r * 1.4, r * 1.3, 1.1, x, 0.4 + r + 0.5, 0.3 + L / 2 + 0.55);                                         // burner
+      b.spinner(M.fan, rotor(r * 0.45, 6), x, 0.4 + r + 0.5, 0.3 + L / 2 + 1.15, { speed: 9, tag: "burner" }).rotation.x = Math.PI / 2;
+      b.cyl(M.insulation, 0.2, h - (r * 2 + 0.9), x, 0.4 + 2 * r + 0.9 + (h - (r * 2 + 0.9)) / 2, 0.3 - L * 0.2, 12);        // steam outlet
+      b.cyl(M.white, 0.16, 0.08, x + r * 0.7, 0.4 + 2 * r + 0.4, 0.3 + L * 0.3, 16);                                          // gauge
+    }
+    b.rod(M.paintGreen, 0.09, [-w / 2 + 0.6, 0.8, -d / 2 + 0.7], [w / 2 - 0.6, 0.8, -d / 2 + 0.7], 10);                        // feedwater header
+    b.box(M.cabinet, 1.6, 2.0, 0.5, w / 2 - 1.3, 1.4, d / 2 - 0.6);                                                            // burner management panel
+  },
+  // cooling-water pumps (duty / standby) between suction and discharge headers
+  cwpump(b, w, d) {
+    const M = b.M, n = Math.max(2, Math.min(4, Math.floor(w / 2.6)));
+    for (let i = 0; i < n; i++) pumpSet(b, -w / 2 + 1.4 + (i * (w - 2.8)) / Math.max(1, n - 1), 0.2, { ry: Math.PI / 2, s: 0.85, tag: "cwp" });
+    b.rod(M.paintBlue, 0.22, [-w / 2 + 0.4, 0.95, -d / 2 + 0.8], [w / 2 - 0.4, 0.95, -d / 2 + 0.8], 14);                       // suction header
+    b.rod(M.paintBlue, 0.2, [-w / 2 + 0.4, 2.4, d / 2 - 0.8], [w / 2 - 0.4, 2.4, d / 2 - 0.8], 14);                            // discharge header
+    for (let i = 0; i < n; i++) { const x = -w / 2 + 1.4 + (i * (w - 2.8)) / Math.max(1, n - 1); b.rod(M.paintBlue, 0.1, [x, 1.8, 0.2], [x, 2.4, d / 2 - 0.8], 8); b.box(M.cabRed, 0.3, 0.3, 0.3, x, 2.1, (0.2 + d / 2 - 0.8) / 2); }   // risers + check valves
+  },
+  // screw compressors in acoustic enclosures, refrigerant dryer, filters
+  compressor(b, w, d) {
+    const M = b.M, n = w > 7 ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + 1.6 + i * 2.8;
+      b.box(M.paintBlue, 2.2, 1.7, 1.5, x, 0.4 + 0.85, -0.6);
+      b.box(M.machine, 2.0, 0.15, 1.3, x, 0.4 + 1.78, -0.6);
+      b.spinner(M.fan, rotor(0.45, 7), x + 0.5, 0.4 + 1.9, -0.6, { speed: 10, tag: "compressor" });
+    }
+    b.box(M.white, 1.1, 1.5, 0.9, w / 2 - 1.2, 0.4 + 0.75, -0.8);                                                               // refrigerant dryer
+    for (const k of [0, 1]) b.cyl(M.stainless, 0.14, 0.7, w / 2 - 2.2 + k * 0.4, 1.6, 1.2, 12);                                 // filters
+    b.rod(M.galv, 0.07, [-w / 2 + 0.6, 2.6, 1.2], [w / 2 - 0.6, 2.6, 1.2], 8);                                                  // air header
+  },
+  // reverse osmosis: pressure-vessel racks, high-pressure pumps, cartridge filters, permeate / concentrate manifolds
+  ro(b, w, d) {
+    const M = b.M, trains = d >= 7 ? 2 : 1, L = w * 0.62;
+    for (let t = 0; t < trains; t++) {
+      const z = trains === 1 ? 0 : (t ? 1.7 : -1.7);
+      b.box(M.galv, L + 0.4, 0.12, 1.2, -w * 0.08, 0.5, z);
+      for (let r = 0; r < 3; r++) for (const dz of [-0.32, 0.32]) b.add(M.white, new THREE.CylinderGeometry(0.2, 0.2, L, 16), b.T(-w * 0.08, 0.9 + r * 0.55, z + dz, 0, 0, Math.PI / 2));
+      for (const xx of [-w * 0.08 - L / 2 - 0.1, -w * 0.08 + L / 2 + 0.1]) b.box(M.galv, 0.1, 2.2, 1.2, xx, 1.5, z);
+      pumpSet(b, w / 2 - 1.7, z, { s: 0.7, tag: "ro" });
+    }
+    for (let k = 0; k < 3; k++) b.cyl(M.stainless, 0.22, 1.3, -w / 2 + 0.6, 1.05, -1.2 + k * 1.2, 16);                         // cartridge filters
+    b.rod(M.paintBlue, 0.07, [-w / 2 + 0.6, 2.7, -d / 2 + 0.6], [w / 2 - 0.6, 2.7, -d / 2 + 0.6], 8);                           // permeate
+    b.rod(M.orange, 0.06, [-w / 2 + 0.6, 2.95, d / 2 - 0.6], [w / 2 - 0.6, 2.95, d / 2 - 0.6], 8);                              // concentrate (reject)
+  },
+  // switchgear line-up, motor control centre, LV distribution, cable tray
+  mcc(b, w, d) {
+    const M = b.M, n = Math.max(4, Math.floor((w - 1) / 0.85));
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + 0.7 + i * ((w - 1.4) / n) + 0.4;
+      b.box(M.cabinet, 0.8, 2.2, 0.7, x, 0.4 + 1.1, -d / 2 + 0.75);                                                              // MV switchgear / MCC sections
+      b.box(i % 3 ? M.yellow : M.orange, 0.08, 0.08, 0.02, x - 0.2, 0.4 + 1.8, -d / 2 + 1.11);                                   // indicator lamps
+      b.box(M.stainless, 0.5, 0.06, 0.02, x, 0.4 + 1.2, -d / 2 + 1.11);
+    }
+    for (let i = 0; i < Math.max(2, Math.floor(n / 2)); i++) b.box(M.cabinet, 0.8, 2.0, 0.6, -w / 2 + 1 + i * 0.85, 0.4 + 1.0, d / 2 - 0.7);   // LV distribution boards
+    b.box(M.transformer, 1.2, 1.4, 0.9, w / 2 - 1.0, 0.4 + 0.7, d / 2 - 0.8);                                                   // auxiliary transformer
+    b.box(M.galv, w - 1, 0.08, 0.45, 0, 3.4, 0);                                                                                 // cable tray
+  },
+  // wet well with submersible pumps, discharge pipes and check valves
+  wwpump(b, w, d) {
+    const M = b.M;
+    b.box(M.water, w - 1.4, 0.06, d - 1.6, 0, 0.46, 0);
+    for (const x of [-w / 4, w / 4]) { b.cyl(M.paintBlue, 0.35, 0.9, x, 0.9, 0, 16); b.rod(M.galv, 0.08, [x, 1.35, 0], [x, 2.8, 0], 8); b.box(M.cabRed, 0.25, 0.25, 0.3, x, 2.4, 0); }
+    b.rod(M.galv, 0.1, [-w / 4, 2.8, 0], [w / 2 - 0.4, 2.8, 0], 8);
+  },
+  // diesel and electric fire pumps, jockey pump, fire-main header
+  firepump(b, w, d) {
+    const M = b.M;
+    b.box(M.cabRed, 2.0, 1.2, 1.0, -w / 2 + 1.6, 0.4 + 0.6, -0.4); b.box(M.machine, 0.6, 0.5, 0.8, -w / 2 + 2.7, 0.4 + 0.9, -0.4);   // diesel driver
+    pumpSet(b, w / 2 - 1.8, -0.4, { pump: "fireRed", motor: "paintGreen", s: 0.8, tag: "fire" });
+    pumpSet(b, 0, d / 2 - 0.9, { pump: "fireRed", motor: "paintGreen", s: 0.45, tag: "jockey" });
+    b.rod(M.fireRed, 0.16, [-w / 2 + 0.5, 2.6, 1.1], [w / 2 - 0.5, 2.6, 1.1], 12);
+  },
+  // hammer mills with drive motors, feed hopper and dust collection
+  mill(b, w, d, h) {
+    const M = b.M, n = w > 11 ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + w / (n + 1) * (i + 1);
+      b.box(M.paintGreen, 1.8, 1.6, 1.5, x, 0.4 + 0.8, 0);
+      b.cone(M.steel, 0.9, 1.4, x, 0.4 + 1.6 + 0.7, 0, 20, true);
+      b.add(M.paintBlue, new THREE.CylinderGeometry(0.45, 0.45, 1.3, 20), b.T(x + 1.5, 0.4 + 0.6, 0, 0, 0, Math.PI / 2));
+      b.spinner(M.steel, [new THREE.CylinderGeometry(0.35, 0.35, 0.1, 6)], x + 2.2, 0.4 + 0.6, 0, { speed: 16, tag: "mill" }).rotation.z = Math.PI / 2;
+    }
+    b.cyl(M.white, 0.7, h * 0.6, w / 2 - 1.2, 0.4 + h * 0.3, -d / 2 + 1.2, 20);                                                    // dust filter
+  }
+};
+
 // ------------------------------------------------------------------ shared parts
 // caged ladder from y0 to y1 at (x, z), facing outward along angle a (radians) from a vessel centre
 function ladder(b, x, z, y0, y1, a = 0, cage = true) {
@@ -447,8 +557,9 @@ const G = {
     return { height: 1.6, radius: len / 2, ports: { in: [-len / 2, 1.0, 0], out: [len / 2, 1.0, 0] } };
   },
   // industrial building: panel walls, ribbon windows, roller doors, low-pitch roof, roof units
-  building(b, { w = 30, d = 18, h = 10, wall = "wallPanel", windows = true, doors = 1, glass = false, lit = true } = {}) {
+  building(b, { w = 30, d = 18, h = 10, wall = "wallPanel", windows = true, doors = 1, glass = false, lit = true, interior = null } = {}) {
     const M = b.M, W = M[wall] || M.wallPanel;
+    if (interior && INTERIORS[interior]) INTERIORS[interior](b, w, d, h);         // revealed in cutaway
     b.box(M.concrete, w + 1, 0.4, d + 1, 0, 0.2, 0);
     b.box(W, w, h, d, 0, 0.4 + h / 2, 0);
     // roof with a slight ridge and parapet

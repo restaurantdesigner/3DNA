@@ -18,7 +18,7 @@
  *                                                 tag: "v" verified public figure · "a" assumption · "c" conceptual
  *   finance ..................................... CAD financial model (defaults from the data module)
  */
-import { EQUIPMENT as EN_EQ, CATALOG as EN_CAT, NETS as EN_NETS, energyLinks, REPLACES, TOUR } from "./ethanol-energy.js?v=ee1";
+import { EQUIPMENT as EN_EQ, CATALOG as EN_CAT, NETS as EN_NETS, energyLinks, REPLACES, TOUR, SCHEMAS, SCENARIOS, scenarioTotals, HOW, BREAKDOWN } from "./ethanol-energy.js?v=ee3";
 import { PROJECT, VERIFIED, BENCHMARKS, ASSUMPTIONS as A, SOURCES, CAPEX_SPLIT, RESEARCHED } from "./ethanol-canada.data.js?v=ca2";
 
 const E = (id, kind, type, pos, params = {}, extra = {}) => ({ id, kind, type, pos, params, ...extra });
@@ -43,6 +43,8 @@ const L = (id, net, from, to, name, extra = {}) => ({ id, net, from, to, name, .
 export default {
   id: "ethanol",
   energyTour: TOUR,
+  energySchemas: SCHEMAS,
+  energyExtra: { scenarios: SCENARIOS, totals: scenarioTotals, how: HOW, breakdown: BREAKDOWN },
   name: "Canadian Ethanol Production Facility",
   short: "Ethanol",
   project: PROJECT, verified: VERIFIED, benchmarks: BENCHMARKS, assumptions: A, sources: SOURCES, researched: RESEARCHED,
@@ -91,7 +93,7 @@ export default {
     E("conveyor-bins", "conveyor", "conveyor", [-94, -52], { len: 36, y0: 22, y1: 22 }, { rot: Math.PI, area: "grain" }),
     E("conveyor-mill", "conveyor", "conveyor", [-98, -48], { len: 24, y0: 3, y1: 11 }, { rot: -Math.PI / 4, area: "grain" }),
     // 2 · milling
-    E("mill", "mill", "building", [-74, -28], { w: 12, d: 10, h: 10, doors: 1 }, { area: "milling" }),
+    E("mill", "mill", "building", [-74, -28], { w: 12, d: 10, h: 10, doors: 1, interior: "mill" }, { area: "milling" }),
     E("cyclone", "cyclone", "vessel", [-82, -40], { r: 0.9, h: 4, legs: 3, mat: "steel" }, { area: "milling" }),
     // 3 · cooking and liquefaction
     E("slurry", "slurry", "tank", [-58, -26], { r: 2, h: 4.5, roof: "flat" }, { area: "cooking" }),
@@ -132,28 +134,28 @@ export default {
     E("conveyor-wdg", "conveyor", "conveyor", [15, 24], { len: 19, y0: 2.5, y1: 4 }, { rot: -0.25, area: "coproducts" }),
     E("feedlot", "feedlot", "terminal", [158, 26], {}, { area: "coproducts" }),
     // 9 · utilities
-    E("boiler", "boiler", "building", [-20, 28], { w: 14, d: 10, h: 9, doors: 1 }, { area: "utilities" }),
+    E("boiler", "boiler", "building", [-20, 28], { w: 14, d: 10, h: 9, doors: 1, interior: "boiler" }, { area: "utilities" }),
     E("stack", "stack", "stack", [-8, 36], { r: 0.9, h: 22 }, { area: "utilities" }),
     E("cooling", "cooling", "coolingTower", [-46, 32], { cells: 2, cw: 8, d: 9, h: 8 }, { area: "utilities" }),
-    E("cwpump", "cwpump", "building", [-46, 18], { w: 8, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark" }, { area: "utilities" }),
-    E("compressor", "compressor", "building", [-2, 20], { w: 8, d: 6, h: 4.5, windows: false, doors: 1, wall: "wallDark" }, { area: "utilities" }),
+    E("cwpump", "cwpump", "building", [-46, 18], { w: 8, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark", interior: "cwpump" }, { area: "utilities" }),
+    E("compressor", "compressor", "building", [-2, 20], { w: 8, d: 6, h: 4.5, windows: false, doors: 1, wall: "wallDark", interior: "compressor" }, { area: "utilities" }),
     E("receiver", "receiver", "vessel", [5, 19], { r: 0.7, h: 3, legs: 0.8, mat: "white" }, { area: "utilities" }),
     ...EN_EQ,
-    E("ro", "ro", "building", [-70, 24], { w: 12, d: 8, h: 6, doors: 1 }, { area: "utilities" }),
+    E("ro", "ro", "building", [-70, 24], { w: 12, d: 8, h: 6, doors: 1, interior: "ro" }, { area: "utilities" }),
     E("wt-1", "wtank", "tank", [-70, 38], { r: 3, h: 6, roof: "flat" }, { n: 1, area: "utilities" }),
     E("wt-2", "wtank", "tank", [-61, 38], { r: 3, h: 6, roof: "flat" }, { n: 2, area: "utilities" }),
     E("well-1", "well", "wellhead", [-88, 20], {}, { n: 1, area: "utilities" }),
     E("well-2", "well", "wellhead", [-88, 30], {}, { n: 2, area: "utilities" }),
     // 10 · wastewater (conceptual)
-    E("wwpump", "wwpump", "building", [62, 20], { w: 6, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark" }, { area: "wastewater" }),
+    E("wwpump", "wwpump", "building", [62, 20], { w: 6, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark", interior: "wwpump" }, { area: "wastewater" }),
     E("clarifier", "clarifier", "clarifier", [76, 33], { r: 7 }, { area: "wastewater" }),
     E("aeration", "aeration", "basin", [96, 32], { w: 14, d: 9, h: 3 }, { area: "wastewater" }),
     // 11 · electrical and fire (conceptual)
     E("substation", "substation", "substation", [138, 40], { w: 22, d: 16, units: 2 }, { area: "electrical" }),
-    E("mcc", "mcc", "building", [128, 20], { w: 10, d: 6, h: 5, windows: false, doors: 1, wall: "wallDark" }, { area: "electrical" }),
+    E("mcc", "mcc", "building", [128, 20], { w: 10, d: 6, h: 5, windows: false, doors: 1, wall: "wallDark", interior: "mcc" }, { area: "electrical" }),
     E("egen", "egen", "egen", [138, 26], {}, { area: "electrical" }),
     E("firetank", "firetank", "tank", [113, 42], { r: 5, h: 9, roof: "cone", band: "fireRed" }, { area: "electrical" }),
-    E("firepump", "firepump", "building", [112, 24], { w: 7, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark" }, { area: "electrical" }),
+    E("firepump", "firepump", "building", [112, 24], { w: 7, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark", interior: "firepump" }, { area: "electrical" }),
     E("monitor", "monitor", "monitor", [156, 46], { h: 10 }, { area: "electrical" }),
     // local control panels (conceptual)
     ...[["cab-grain", -100, -40], ["cab-mill", -66, -16], ["cab-ferm", -14, -13], ["cab-dist", 20, -16], ["cab-sieve", 40, -30], ["cab-tank", 50, -11], ["cab-co", 20, 15]].map(([id, x, z]) => E(id, "cabinet", "cabinet", [x, z], {}, { area: "electrical" })),

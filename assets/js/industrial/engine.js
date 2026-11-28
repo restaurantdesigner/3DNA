@@ -17,7 +17,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { createRenderer, setupLighting, mergeGeometries } from "/assets/js/shared-3d/archviz.js?v=ind1";
-import { createMaterials, createTextures, buildEquipment, createBuilder } from "./equipment.js?v=ind12";
+import { createMaterials, createTextures, buildEquipment, createBuilder } from "./equipment.js?v=ind13";
 
 export const tr = (v, lang) => (v && typeof v === "object" && !Array.isArray(v) ? (v[lang] || v.en || v.es || "") : v);
 // display name of an equipment item: its kind's catalogue name + number
@@ -216,6 +216,7 @@ export async function createTwin(container, F, opts = {}) {
     const worldPorts = {};
     for (const [k, p] of Object.entries(info.ports || {})) worldPorts[k] = new THREE.Vector3(...p).applyMatrix4(group.matrixWorld);
     items.set(it.id, { item: it, group, info, meshes });
+    if (it.scenario) group.visible = false;                         // shown only while its optimization scenario is on
     for (const m of group.userData.movers || []) movers.push(m);
     items.get(it.id).worldPorts = worldPorts;
   }
@@ -590,7 +591,24 @@ export async function createTwin(container, F, opts = {}) {
     legend.hidden = view !== "thermal";
   }
   const anyActive = () => activeNets.size > 0 || traceSet.size > 0 || !!selectedLink;
-  const linkActive = (l) => (selectedLink === l) || (traceSet.size ? traceSet.has(l.id) : activeNets.has(l.net) && (!streamFocus || l.net !== "process" || l.stream === streamFocus));
+  let scenarios = new Set();
+  const scenOK = (o) => !o.scenario || scenarios.has(o.scenario);
+  const linkActive = (l) => scenOK(l) && ((selectedLink === l) || (traceSet.size ? traceSet.has(l.id) : activeNets.has(l.net) && (!streamFocus || l.net !== "process" || l.stream === streamFocus)));
+  // cutaway: a revealed building keeps its floor and interior; walls fade to a ghost and the roof lifts away
+  const SHELL = new Set([M.wallPanel, M.wallDark, M.roof, M.darkSteel, M.glass, M.windowLit, M.paintGrey, M.grille, M.officeWall].filter(Boolean));
+  const revealed = new Map();                    // id → { fade 0..1, target 0 | 1 }
+  const shellGhost = (rec, base) => {
+    rec.ghosts = rec.ghosts || new Map();
+    if (!rec.ghosts.has(base)) { const g = base.clone(); g.transparent = true; g.depthWrite = false; rec.ghosts.set(base, g); }
+    return rec.ghosts.get(base);
+  };
+  const shellOpacity = (rec, fade) => { for (const [base, g] of rec.ghosts || []) g.opacity = base === M.roof ? Math.max(0, 1 - fade * 1.6) : 1 - fade * 0.88; };
+  function reveal(ids = [], only = true) {
+    const want = new Set((ids || []).filter((id) => items.has(id) && items.get(id).item.type === "building"));
+    if (only) for (const [id, r] of revealed) if (!want.has(id)) r.target = 0;
+    for (const id of want) { const r = revealed.get(id) || { fade: 0, target: 1 }; r.target = 1; revealed.set(id, r); }
+    applyView(); needs = true;
+  }
   function applyView() {
     const act = anyActive(), connected = new Set();
     if (act) for (const l of links) if (linkActive(l)) { connected.add(l.from); connected.add(l.to); }
@@ -609,6 +627,12 @@ export async function createTwin(container, F, opts = {}) {
           if (!highlightCache.has(key)) { const h = mat.clone(); if (h.emissive) { h.emissive = new THREE.Color(0x2f8cff); h.emissiveIntensity = view === "realistic" ? 0.45 : 1; } else h.color = new THREE.Color(0x52b4ff); h.opacity = Math.max(h.opacity || 1, 0.85); highlightCache.set(key, h); }
           mat = highlightCache.get(key);
         }
+        const rv = revealed.get(id);
+        if (rv && rv.fade + rv.target > 0 && SHELL.has(base) && rec.item.type === "building") {
+          const g = shellGhost(rec, base); shellOpacity(rec, rv.fade); mat = g;
+          m.material = mat; m.castShadow = false; m.visible = !(base === M.roof && rv.fade > 0.6); continue;
+        }
+        m.visible = true;
         m.material = mat;
         m.castShadow = REAL() && !act && base !== M.glass && base !== M.grating;
       }
@@ -620,7 +644,8 @@ export async function createTwin(container, F, opts = {}) {
       if (view === "thermal") { const tt = LINK_TEMP(l); l.mesh.material = tt == null ? dimLink : thermalMat(tt); l.mesh.visible = true; }
       else if (view === "blueprint") { l.mesh.material = bpPipe; l.mesh.visible = true; }
       else if (!REAL()) { l.mesh.material = l.net === "process" || view === "xray" ? glowMat(l.color) : dimLink; l.mesh.visible = !(streamFocus && l.net === "process" && l.stream !== streamFocus); }
-      else { l.mesh.material = act ? (on ? glowMat(l.color) : dimLink) : l.paint; l.mesh.visible = l.visible; }
+      else { l.mesh.material = act ? (on ? glowMat(l.color) : dimLink) : l.paint; l.mesh.visible = l.visible && scenOK(l); }
+      if (!scenOK(l)) l.mesh.visible = false;
       if (l.label) l.label.classList.toggle("is-sel", selectedLink === l);
     }
     const dimStatic = act || !REAL();
@@ -648,6 +673,32 @@ export async function createTwin(container, F, opts = {}) {
   let tween = null;
   function flyTo(pos, target, ms = 1100) {
     tween = { t0: performance.now(), ms, p0: camera.position.clone(), t0v: controls.target.clone(), p1: pos, t1: target };
+    needs = true;
+  }
+  // every link upstream (towards the sources) and downstream (towards the users) of an item, within the given networks
+  function pathOf(id, nets) {
+    const ok = (l) => scenOK(l) && (!nets || nets.includes(l.net));
+    const walk = (start, dir) => { const seen = new Set(), out = new Set(), q = [start];
+      while (q.length) { const n = q.shift(); if (seen.has(n)) continue; seen.add(n);
+        for (const l of links) if (ok(l) && (dir > 0 ? l.from === n : l.to === n)) { out.add(l.id); q.push(dir > 0 ? l.to : l.from); } }
+      return out; };
+    const up = walk(id, -1), down = walk(id, 1);
+    return { up: [...up], down: [...down], all: [...new Set([...up, ...down])] };
+  }
+  const areaItems = (area) => [...items.values()].filter((r) => r.item.area === area && !r.item.decor && r.group.visible && !["lamp", "tree", "truck", "graintruck", "worker", "sign", "skip"].includes(r.item.kind)).map((r) => r.item.id);
+  function focusArea(area, o = {}) {
+    const ids = areaItems(area); if (!ids.length) return [];
+    api.focusItems(ids, { pad: o.pad || 1.05, lift: o.lift || 0 });
+    reveal(ids, true);
+    return ids;
+  }
+  // cinematic: the camera travels along a connection from its source to its user
+  let follow = null;
+  function followLink(id, ms = 5200) {
+    const l = links.find((x) => x.id === id); if (!l) return;
+    const off = homeDir.clone().setLength(Math.max(60, Math.min(110, l.len * 0.55)));
+    off.y = Math.max(off.y, off.length() * 0.62);
+    follow = { l, t0: performance.now() + 50, ms: reducedMotion ? 1 : ms, off };
     needs = true;
   }
   function bounds(ids) {
@@ -765,13 +816,19 @@ export async function createTwin(container, F, opts = {}) {
     traceSet = new Set(st.links || []); applyView(); needs = true;
     if (TOUR) {
       caption.hidden = true;
+      reveal(st.reveal || [], true);
+      follow = null; energy.pendingFollow = null;
+      if (fly && st.follow) {
+        const l = links.find((x) => x.id === st.follow);
+        if (l) { const p0 = l.pts[0], dir = homeDir.clone().setLength(Math.max(40, Math.min(70, l.len * 0.4))); flyTo(p0.clone().add(dir), p0.clone(), 1400); energy.pendingFollow = { id: st.follow, ms: st.followMs || 6000 }; energy.reoffset = true; fly = false; }
+      }
       if (fly) {
         const ends = (st.links || []).flatMap((id) => { const l = links.find((x) => x.id === id); return l ? [l.from, l.to] : []; });
         // connection ends join the frame only when they are near the step's equipment (feeders start far away)
         const fc = st.focus && st.focus.length ? bounds(st.focus).getCenter(new THREE.Vector3()) : null;
         const near = (id) => { if (!fc) return true; const b = bounds([id]); return !b.isEmpty() && b.getCenter(new THREE.Vector3()).distanceTo(fc) < 70; };
-        const ids = [...new Set([...(st.focus || []), ...ends.filter(near)])];
-        if (st.focus && st.focus.length) api.focusItems(ids, { pad: 1.15, lift: mobileView() ? 0.55 : 0.4 });
+        const ids = st.reveal && st.reveal.length ? st.focus : [...new Set([...(st.focus || []), ...ends.filter(near)])];
+        if (st.focus && st.focus.length) api.focusItems(ids, { pad: st.reveal && st.reveal.length ? 1.9 : 1.15, lift: mobileView() ? 0.55 : 0.4 });
         else flyTo(home.target.clone().add(energy.home), home.target.clone(), 1600);
         energy.reoffset = true;
       }
@@ -791,7 +848,7 @@ export async function createTwin(container, F, opts = {}) {
       energy = { step: 0, since: 0, sway: !reducedMotion, offset, home: offset.clone(), t0: performance.now() + 1400, paused: false, reoffset: false };
       controls.autoRotate = false; showEnergy(!!TOUR);
     }
-    else if (!on && energy) { energy = null; caption.hidden = true; traceSet = new Set(); controls.autoRotate = energyPrev.rot; setNetworks(energyPrev.nets); emit("energy", null); }
+    else if (!on && energy) { energy = null; follow = null; reveal([], true); caption.hidden = true; traceSet = new Set(); controls.autoRotate = energyPrev.rot; setNetworks(energyPrev.nets); emit("energy", null); }
   }
   controls.addEventListener("start", () => { if (energy) energy.sway = false; });   // the visitor takes the camera
   let fixedDt = null;                                   // set by renderFrame(): deterministic frame stepping (video capture)
@@ -828,8 +885,24 @@ export async function createTwin(container, F, opts = {}) {
       }
     }
     // gentle camera sway around the overview (instead of a full orbit, which loses the ends of the long site)
+    if (revealed.size) {
+      let ch = false;
+      for (const [id, r] of revealed) {
+        const nf = r.target > r.fade ? Math.min(1, r.fade + dt * 1.8) : Math.max(0, r.fade - dt * 2.2);
+        if (nf !== r.fade) { r.fade = nf; shellOpacity(items.get(id), nf); for (const m of items.get(id).meshes) if (baseMat(m) === M.roof) m.visible = nf < 0.6; moving = true; }
+        if (r.fade === 0 && r.target === 0) { revealed.delete(id); ch = true; }
+      }
+      if (ch) applyView();
+    }
+    if (follow && !tween) {
+      const k = Math.min(1, Math.max(0, (performance.now() - follow.t0) / follow.ms)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      pointAt(follow.l, e * follow.l.len, v3); const tgt = v3.clone(); tgt.y = Math.max(2, tgt.y - 2);
+      controls.target.copy(tgt); camera.position.copy(tgt).add(follow.off); moving = true;
+      if (k >= 1) { follow = null; if (energy) { energy.reoffset = true; } }
+    }
+    if (energy && energy.pendingFollow && !tween) { const pf = energy.pendingFollow; energy.pendingFollow = null; followLink(pf.id, pf.ms); }
     if (energy && energy.reoffset && !tween) { energy.offset = camera.position.clone().sub(controls.target); energy.t0 = performance.now(); energy.reoffset = false; }
-    if (energy && energy.sway && !tween && performance.now() > energy.t0) {
+    if (energy && energy.sway && !tween && !follow && performance.now() > energy.t0) {
       const a = Math.sin(((performance.now() - energy.t0) / 1000) * 0.3) * 0.35;
       camera.position.copy(controls.target).add(energy.offset.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a)); moving = true;
     }
@@ -868,6 +941,9 @@ export async function createTwin(container, F, opts = {}) {
     get theme() { return theme; },
     links, networks: NET, validation,
     setNetworks, setTrace, selectLink, energyFlow, energyGo, energyPause,
+    reveal, pathOf, focusArea, areaItems, followLink,
+    setScenarios(list) { scenarios = new Set(list || []); for (const r of items.values()) if (r.item.scenario) r.group.visible = scenarios.has(r.item.scenario); applyView(); needs = true; },
+    get scenarios() { return [...scenarios]; },
     get energySteps() { return STEPS.length; }, get energyTour() { return !!TOUR; },
     // video capture: stop the real-time loop and render exactly one frame of dt seconds
     stopLoop: () => renderer.setAnimationLoop(null),

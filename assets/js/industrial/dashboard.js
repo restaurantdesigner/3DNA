@@ -8,7 +8,8 @@
  * Stage: Engineering Networks layers (select all / hide all / reset), Trace Connections, Energy Flow.
  * All figures come from the factory's data module and finance model; they are illustrative.
  */
-import { createTwin, tr, nameOf } from "./engine.js?v=ind20";
+import { createTwin, tr, nameOf } from "./engine.js?v=ind21";
+import { schemaSvg, mountExplore } from "./energy-explore.js?v=ex1";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
@@ -165,6 +166,7 @@ export async function mountDashboard(root, F, ui, lang) {
       <div class="tw-nets__btns"><button type="button" data-net-all>${esc(t.networks.all)}</button><button type="button" data-net-none>${esc(t.networks.none)}</button><button type="button" data-net-reset>${esc(t.networks.reset)}</button></div>
       <label class="tw-nets__trace"><input type="checkbox" data-trace><span>${esc(t.networks.trace)}</span></label>
       <button type="button" class="tw-nets__energy" data-energy aria-pressed="false">${esc(t.networks.energy)}</button>
+      ${F.energyTour ? `<button type="button" class="tw-nets__energy tw-nets__explore" data-explore>Explore energy systems</button>` : ""}
       <p class="tw-nets__note">${esc(t.networks.note)}</p>
     </div>`;
   const setNetsOpen = (open) => { const h = netBox.querySelector(".tw-nets__head"); h.setAttribute("aria-expanded", String(open)); netBox.querySelector(".tw-nets__body").hidden = !open; root.classList.toggle("nets-open", open); };
@@ -233,11 +235,13 @@ export async function mountDashboard(root, F, ui, lang) {
         <h3 class="tw-tour__t">${esc(st.title)}</h3>
         <p class="tw-tour__p">${esc(st.text)}</p>
         ${st.facts && st.facts.length ? `<ul class="tw-tour__facts">${st.facts.map(([v, k]) => `<li>${esc(v)} ${tagE(k)}</li>`).join("")}</ul>` : ""}
+        ${F.energySchemas && F.energySchemas[st.ch] ? schemaSvg(F.energySchemas[st.ch], st.hl || [0, 0], col, tagE) : ""}
       </div>
       <div class="tw-tour__ctl">
         <button type="button" data-tour-prev aria-label="Previous step">${ico("prev")}</button>
         <button type="button" data-tour-pause aria-label="${ev.paused ? "Play" : "Pause"}" aria-pressed="${ev.paused}">${ico(ev.paused ? "play" : "pause")}</button>
         <button type="button" data-tour-next aria-label="Next step">${ico("next")}</button>
+        <button type="button" class="tw-tour__xp" data-tour-explore>Explore freely</button>
         <button type="button" class="tw-tour__stop" data-tour-stop>${esc(t.networks.energyStop)}</button>
       </div>`;
   }
@@ -248,22 +252,36 @@ export async function mountDashboard(root, F, ui, lang) {
     else if (b.matches("[data-tour-next]")) twin.energyGo(lastEv.step + 1);
     else if (b.matches("[data-tour-pause]")) twin.energyPause(!lastEv.paused);
     else if (b.matches("[data-tour-stop]")) { twin.energyFlow(false); syncLayers(); }
+    else if (b.matches("[data-tour-explore]")) startExplore();
   });
   let lastEv = null, panelsBefore = null;
+  const focusMode = (on) => {
+    if (on && !panelsBefore) { panelsBefore = ["left-open", "right-open"].filter((c) => root.classList.contains(c)); root.classList.remove("left-open", "right-open"); labelToggles(); }
+    else if (!on && panelsBefore) { panelsBefore.forEach((c) => root.classList.add(c)); panelsBefore = null; labelToggles(); }
+    root.classList.toggle("is-tour", !!on);
+  };
+  // manual exploration (three levels: facility → department → equipment)
+  const explore = F.energyTour ? mountExplore({ root, stage, twin, F, esc, hex, tag: (k) => tagE(k), nameOf: (it) => nameOf(F, it, lang), onExit: (next) => { focusMode(false); syncLayers(); if (next === "tour") { focusMode(true); twin.energyFlow(true); syncLayers(); } } }) : null;
+  function startExplore() {
+    if (!explore) return;
+    if (twin.energy) twin.energyFlow(false);
+    setNetsOpen(false); focusMode(true); twin.select(null, false); explore.open(); syncLayers();
+  }
+  twin.on("select", (it) => { if (explore && explore.isOpen) explore.onSelect(it); });
+  netBox.querySelector("[data-explore]")?.addEventListener("click", startExplore);
   twin.on("energy", (ev) => {
     lastEv = ev;
     const tour = !!(ev && twin.energyTour);
-    if (tour && !panelsBefore) {
-      panelsBefore = ["left-open", "right-open"].filter((c) => root.classList.contains(c));
-      root.classList.remove("left-open", "right-open"); twin.select(null, false); labelToggles();
-    } else if (!tour && panelsBefore) { panelsBefore.forEach((c) => root.classList.add(c)); panelsBefore = null; labelToggles(); }
-    stopBtn.hidden = !ev || tour; root.classList.toggle("is-energy", !!ev); root.classList.toggle("is-tour", tour);
+    if (tour && explore && explore.isOpen) explore.close();
+    if (tour) { focusMode(true); twin.select(null, false); } else if (!(explore && explore.isOpen)) focusMode(false);
+    stopBtn.hidden = !ev || tour; root.classList.toggle("is-energy", !!ev);
     tourCard.hidden = !tour; if (tour) drawTour(ev);
     if (ev && ev.step === 0) setNetsOpen(false);
     syncLayers();
   });
   // keyboard: ← → step, space pauses, Esc stops (only while the tour runs and focus is not in a field)
   addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && explore && explore.isOpen) { explore.close(); focusMode(false); syncLayers(); return; }
     if (!lastEv || !twin.energy || e.target.closest("input, textarea, select")) return;
     if (e.key === "ArrowRight") { twin.energyGo(lastEv.step + 1); e.preventDefault(); }
     else if (e.key === "ArrowLeft") { twin.energyGo(lastEv.step - 1); e.preventDefault(); }

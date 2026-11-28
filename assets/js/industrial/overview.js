@@ -40,7 +40,7 @@ if (poster && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const root = document.querySelector("[data-ind-fin]");
 if (root) {
   const o = JSON.parse(root.querySelector("[data-fin-i18n]").textContent);
-  const { default: factory } = await import("./factories/ethanol.js?v=ind19");
+  const { default: factory } = await import("./factories/ethanol.js?v=ind21");
   const F = factory.finance;
   const defs = Object.fromEntries(F.inputs.map((i) => [i.id, i.def]));
   const inp = (id) => F.inputs.find((i) => i.id === id);

@@ -47,10 +47,11 @@ const coolTot = coolKW.cond + coolKW.mash + coolKW.prod + fermKW;
 const evap = (coolTot / 2400) * 3.6, towerMU = evap * EA.cycles / (EA.cycles - 1);
 const wellM3h = A.water.v / 24, perm = wellM3h * EA.roRecovery, reject = wellM3h - perm;
 const procW = perm - towerMU - makeup;
+const co2Th = (perDay * 0.789 * 0.957) / 24 / 1000;                // t/h CO₂ from fermentation
 
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2), n0 = (x) => Math.round(x).toLocaleString("en-US");
 const th = (x) => `${f1(x)} t/h`, kw = (x) => (x >= 1000 ? `${f2(x / 1000)} MW` : `${n0(x)} kW`), m3 = (x) => `${x >= 10 ? n0(x) : f1(x)} m³/h`;
-export const FLOWS = { perDay, heatMW, steamTh, st, condRet, feedTh, makeup, gasM3h, elecKW, fermKW, coolKW, coolTot, cwM3h, evap, towerMU, wellM3h, perm, reject, procW };
+export const FLOWS = { co2Th, perDay, heatMW, steamTh, st, condRet, feedTh, makeup, gasM3h, elecKW, fermKW, coolKW, coolTot, cwM3h, evap, towerMU, wellM3h, perm, reject, procW };
 
 // ---------------------------------------------------------------- equipment
 const E = (id, kind, type, pos, params = {}, extra = {}) => ({ id, kind, type, pos, params, ...extra });
@@ -77,7 +78,12 @@ export const EQUIPMENT = [
   E("reb-rect", "reboiler", "exchanger", [19.5, -31], { r: 0.6, len: 4 }, { n: 2, area: "distillation" }),
   E("sieve-vap", "vaporiser", "exchanger", [24, -28.5], { r: 0.55, len: 3.6 }, { area: "dehydration" }),
   // one plate cooler per fermenter, in the aisle between the two rows
-  ...[-34, -22, -30, -18].map((x, i) => E(`fhx-${i + 1}`, "fermcooler", "plateHx", [x, -30], { w: 0.9, l: 1.8, h: 2.1, color: "paintBlue" }, { n: i + 1, area: "fermentation" }))
+  ...[-37, -34.5, -25, -22.5].map((x, i) => E(`fhx-${i + 1}`, "fermcooler", "plateHx", [x, -15.5], { w: 0.9, l: 1.8, h: 2.1, color: "paintBlue" }, { n: i + 1, area: "fermentation" })),
+  // optimization scenarios (visible only while the scenario is on)
+  E("hrx", "hrx", "plateHx", [18, -8], { w: 1.1, l: 2.2, h: 2.4, color: "paintGreen" }, { area: "distillation", scenario: "hr" }),
+  E("hrp", "hrpump", "pump", [15.5, -8], { color: "paintGreen" }, { area: "distillation", scenario: "hr" }),
+  E("fv", "flashvessel", "vessel", [-26, 37.5], { r: 0.6, h: 2.4, legs: 0.5, mat: "insulation" }, { area: "utilities", scenario: "cd" }),
+  E("chp", "chp", "egen", [6, 40], {}, { area: "utilities", scenario: "chp" })
 ];
 
 export const CATALOG = {
@@ -91,6 +97,10 @@ export const CATALOG = {
   steamvalve: { name: "Steam control valve", fn: "Regulates the steam to one consumer from its temperature or flow controller.", specs: [["Actuator", "Pneumatic (instrument air)", "c"]] },
   reboiler: { name: "Reboiler", fn: "Steam-heated exchanger that boils the liquid at the bottom of a distillation column.", specs: [] },
   vaporiser: { name: "Sieve feed vaporiser", fn: "Vaporises and superheats the rectified alcohol before it enters the molecular sieve.", specs: [] },
+  hrx: { name: "Heat-recovery exchanger", fn: "Optimization scenario: moves condenser heat into the mash water.", specs: [["Heat recovered", `≈ ${kw((steamTh * 0.18 * EA.dhSteam / 3.6) * 1000)}`, "a"]] },
+  hrpump: { name: "Recovery loop pump", fn: "Optimization scenario: circulates the heat-recovery loop.", specs: [] },
+  flashvessel: { name: "Flash vessel", fn: "Optimization scenario: recovers flash steam from the hot condensate.", specs: [] },
+  chp: { name: "CHP gas engine", fn: "Optimization scenario: gas engine generator sized to the average electrical load.", specs: [["Electrical output", kw(elecKW), "a"], ["Electrical efficiency", "38 %", "a"], ["Heat efficiency", "45 %", "a"]] },
   fermcooler: { name: "Fermenter plate cooler", fn: "External plate exchanger: beer is circulated through it and cooling water removes the heat of fermentation.", specs: [["Heat removed", `≈ ${kw(coolKW.ferm)}`, "e"]] }
 };
 
@@ -99,6 +109,8 @@ const L = (id, net, from, to, name, extra = {}) => ({ id, net, from, to, name, .
 const w = (x, max) => 0.5 + 1.8 * Math.min(1, x / max);          // particle density from the share of the main flow
 export const NETS = {
   gas: { name: "Natural Gas", color: 0xfde047, style: "pipe", tier: 1, r: 0.16, desc: "Pipeline gas through the pressure-reduction and metering skid to the boiler burners." },
+  recovery: { name: "Heat Recovery", color: 0x22c55e, style: "pipe", tier: 1, r: 0.2, desc: "Optimization scenarios: recovered heat from the condenser and the CHP engine (shown when a scenario is on)." },
+  co2: { name: "CO₂", color: 0x94a3b8, style: "pipe", tier: 1, r: 0.18, desc: "Fermentation off-gas from each fermenter to the CO₂ scrubber." },
   condensate: { name: "Condensate & Feedwater", color: 0xfdba74, style: "insulated", tier: 1, r: 0.18, desc: "Condensate from the indirect steam users to the receiver, return pumps and deaerator, then feedwater to the boilers." }
 };
 export function energyLinks() {
@@ -148,7 +160,7 @@ export function energyLinks() {
       .map(([k, to, name]) => P(`pw-${k}`, "mcc", to, `Feeder · ${name}`, pk[k], { desc: `Low-voltage feeder from the motor control centre: ${name.toLowerCase()}.` })),
     P("pm-mill", "cab-mill", "mill", "Motor · hammer mill", pk.mill, { direct: true }),
     P("pm-elev", "cab-grain", "elevator", "Motor · bucket elevator", pk.grain * 0.6),
-    ...[1, 2, 3, 4].map((i) => P(`pm-ag${i}`, "cab-ferm", `ferm-${i}`, `Motor · agitator ${i}`, 8)),
+    ...[1, 2, 3, 4].map((i) => P(`pm-ag${i}`, "cab-ferm", `ferm-${i}`, `Motor · agitator ${i}`, 8, { direct: i <= 2 })),
     P("pm-p1", "cab-ferm", "pump-1", "Motor · beer transfer pump", pk.ferm - 32),
     P("pm-p2", "cab-dist", "pump-2", "Motor · distillation pumps", pk.dist),
     P("pm-p3", "cab-tank", "pump-3", "Motor · loading pump", pk.tank),
@@ -183,69 +195,204 @@ export function energyLinks() {
     L("ww-ro", "waste", "ro", "wwpump", "RO reject", { flow: m3(reject) }),
     L("ww-tower", "waste", "cooling", "wwpump", "Cooling-tower blow-down", { flow: m3(towerMU - evap) }),
     L("ww-clar", "waste", "wwpump", "clarifier", "To clarifier", { direct: true }),
-    L("ww-aer", "waste", "clarifier", "aeration", "To aeration basin", { direct: true })
+    L("ww-aer", "waste", "clarifier", "aeration", "To aeration basin", { direct: true }),
+    // fermentation CO₂
+    ...[1, 2, 3, 4].map((i) => L(`co2-f${i}`, "co2", `ferm-${i}`, "scrubber", `CO₂ · fermenter ${i}`, { flow: th(co2Th / 4), direct: true, desc: "Fermentation off-gas to the scrubber, where water captures the alcohol it carries." })),
+    // scenario: heat recovery (closed loop condenser → exchanger → mash water, loop pump back)
+    L("hr-1", "recovery", "condenser", "hrx", "Recovery loop · condenser heat", { scenario: "hr", flow: kw(hrMW * 1000), weight: 1.8 }),
+    L("hr-2", "recovery", "hrx", "slurry", "Preheated water to mashing", { scenario: "hr", flow: `${m3(procW)} · ${kw(hrMW * 1000)}` }),
+    L("hr-3", "recovery", "hrx", "hrp", "Recovery loop return", { scenario: "hr", kind: "return", direct: true, flow: "loop" }),
+    L("hr-4", "recovery", "hrp", "condenser", "Recovery loop to condenser", { scenario: "hr", kind: "return", flow: "loop" }),
+    // scenario: flash steam recovery
+    L("cd-fl1", "condensate", "cdt", "fv", "Condensate to flash vessel", { scenario: "cd", direct: true, flow: th(condRet) }),
+    L("cd-fl2", "steam", "fv", "dea", "Flash steam to deaerator", { scenario: "cd", direct: true, flow: kw(0.02 * heatMW * 1000 * EA.boilerEff) }),
+    // scenario: water recirculation
+    L("wr-1", "water", "scrubber", "slurry", "Scrubber water to mashing", { scenario: "wr", flow: m3(wellM3h * 0.15) }),
+    L("wr-2", "water", "cdt", "cooling", "Polished condensate to tower make-up", { scenario: "wr", flow: m3(wellM3h * 0.15) }),
+    // scenario: combined heat and power
+    L("chp-gas", "gas", "gms", "chp", "Gas to CHP engine", { scenario: "chp", direct: true, flow: kw(elecKW / 0.38) }),
+    L("chp-pw", "power", "chp", "mcc", "CHP generator to electrical room", { scenario: "chp", flow: kw(elecKW) }),
+    L("chp-ht", "recovery", "chp", "dea", "Engine heat to boiler feedwater", { scenario: "chp", flow: kw(elecKW / 0.38 * 0.45) })
   ];
 }
 // ids of the overview links this module replaces
 export const REPLACES = /^(pw-|st-|cr-|cw|ca-|ww-|wt-)/;
 
-// ---------------------------------------------------------------- Energy Flow: guided tour (energy only)
-// tags: v verified · b benchmark · a assumption · c conceptual · e estimate (calculated from the model)
+// ---------------------------------------------------------------- optimization scenarios (shown on the 3D networks)
+// Same assumptions as the FactoryBuilder energy model (builder/energy.js MEASURES), applied to this plant.
+const HOURS = A.days.v * 24, gasCostMW = HOURS * 3.6 * A.gasPrice.v, powCostKW = HOURS * A.powerPrice.v;
+const steamHeatMW = (t) => (t * EA.dhSteam) / 3.6;
+const hrSteam = steamTh * 0.18, hrMW = steamHeatMW(hrSteam);
+const chpKW = elecKW, chpGas = chpKW / 0.38, chpHeat = chpGas * 0.45;
+export const SCENARIOS = [
+  { id: "hr", name: "Heat recovery", what: "Condenser heat preheats the mash water through a recovery exchanger and loop pump.",
+    capex: 450000 * hrMW, basis: "Assumption: recovered condenser heat at ≈ 75 °C cuts process steam ≈ 18 %; C$450k per MW recovered.",
+    d: { fuelKW: -(hrMW / EA.boilerEff) * 1000, steam: -hrSteam, coolKW: -hrMW * 1000 } },
+  { id: "cd", name: "Condensate & flash steam", what: "A flash vessel recovers flash steam from the hot condensate into the deaerator.",
+    capex: 180000, basis: "Assumption: flash vessel, insulated return and controls; ≈ 2 % of boiler fuel saved.",
+    d: { fuelKW: -0.02 * heatMW * 1000, waterM3: -0.15 } },
+  { id: "wr", name: "Water recirculation", what: "Scrubber water returns to mashing; polished condensate tops up the cooling tower.",
+    capex: 9000 * wellM3h * 0.3, basis: "Assumption: −30 % well water; C$9k per m³/h of fresh water saved.",
+    d: { waterM3: -wellM3h * 0.3 } },
+  { id: "chp", name: "Combined heat and power", what: "A gas engine sized to the average electrical load; its jacket and exhaust heat preheat the boiler feedwater.",
+    capex: 1400 * chpKW, basis: "Assumption: 38 % electrical, 45 % heat efficiency; C$1,400 per kWe; C$12/MWh maintenance.",
+    d: { fuelKW: chpGas - chpHeat / EA.boilerEff, gridKW: -chpKW, maint: (12 * chpKW * HOURS) / 1000 } }
+];
+export const BASE = { fuelKW: heatMW * 1000, gridKW: elecKW, steam: steamTh, coolKW: coolTot, waterM3: wellM3h, gasCostMW, powCostKW, hours: HOURS };
+export function scenarioTotals(on) {
+  const t = { ...BASE, capex: 0, maint: 0 };
+  for (const s of SCENARIOS) if (on.includes(s.id)) { for (const [k, v] of Object.entries(s.d)) t[k] = (t[k] || 0) + v; t.capex += s.capex; }
+  t.cost = (t.fuelKW / 1000) * gasCostMW + t.gridKW * powCostKW + t.maint;
+  return t;
+}
+
+// ---------------------------------------------------------------- how each energy system works (equipment inspection)
+export const HOW = {
+  substation: "Two step-down transformers take the utility's medium voltage to the plant distribution voltage; breakers isolate each transformer.",
+  mcc: "Medium-voltage switchgear feeds the motor control centre: one starter or variable-speed drive per motor, with overload protection, grouped by department.",
+  egen: "A diesel generator starts automatically on grid loss and carries the essential bus: controls, fire pumps and emergency lighting.",
+  cabinet: "A local control panel: I/O, motor starters and the department's field wiring, linked to the control room.",
+  gasskid: "Pipeline gas passes a filter, pressure-reducing valves and a meter before the boiler burners; a slam-shut valve isolates it on fault.",
+  boiler: "Fire-tube boilers: the burner fires into the furnace tube, hot gases pass through the tube bundle and boil the water around it; saturated steam leaves from the top.",
+  steammeter: "Measures the steam leaving the boiler house — the basis for steam accounting per consumer.",
+  header: "A steam manifold: one inlet from the boilers, one branch per consumer, drains and a pressure gauge.",
+  steamvalve: "The consumer's temperature controller positions this pneumatic valve, so each user takes only the steam it needs.",
+  cooker: "Live steam is injected into the mash; it condenses instantly, heating the mash to cooking temperature in seconds.",
+  liq: "Steam heats the jacket or coil of the tank; the enzymes break the starch down while it holds temperature.",
+  reboiler: "Steam condenses on one side of the tube bundle and boils the column bottoms on the other; the vapour rises through the column trays.",
+  vaporiser: "Condensing steam vaporises and superheats the alcohol so it enters the molecular sieve as a vapour.",
+  cdtank: "Collects hot condensate from every indirect steam user; vents flash steam and feeds the return pumps.",
+  cdpump: "Pumps condensate to the deaerator; the standby pump starts if the duty pump fails.",
+  deaerator: "Steam heats the feedwater close to boiling, stripping dissolved oxygen and CO₂ that would corrode the boilers.",
+  bfpump: "Multistage pumps raise the feedwater above boiler pressure; level control in the boiler sets the flow.",
+  cooling: "Warm water is sprayed over fill while fans draw air through it; a small part evaporates and cools the rest.",
+  cwpump: "Duty / standby centrifugal pumps draw from the tower basin and push cold water through the supply main to every heat source.",
+  condenser: "Cooling water flows through the tubes; alcohol vapour from the column top condenses on the outside and drains as reflux and product.",
+  cooler: "Hot mash on one side, cooling water on the other: the mash leaves at fermentation temperature.",
+  fermcooler: "Beer is pumped from the fermenter through the plate pack and back; cooling water removes the heat released by the yeast.",
+  prodcooler: "Cools the hot anhydrous ethanol from the sieves before it goes to the shift tanks.",
+  fermenter: "Yeast turns sugar into ethanol and CO₂ and releases heat; the external cooler holds the temperature.",
+  scrubber: "Fermentation CO₂ rises through water sprays that capture the alcohol it carries; the water returns to the process.",
+  well: "A submersible pump lifts raw groundwater to the treatment plant.",
+  ro: "High-pressure pumps push water through spiral membranes in pressure vessels: clean permeate passes, dissolved salts leave in the reject.",
+  wtank: "Buffer storage for treated water between the RO plant and its users.",
+  compressor: "Oil-injected screw compressors fill the receiver; a refrigerant dryer removes moisture so valve actuators stay dry.",
+  receiver: "Stores compressed air and damps pressure swings so the compressors run in long cycles.",
+  wwpump: "Submersible pumps lift the collected drains, blow-down and RO reject to the treatment line.",
+  hrx: "A plate exchanger moves condenser heat into the mash water instead of rejecting it at the cooling tower.",
+  hrpump: "Circulates the recovery loop water between the condenser and the recovery exchanger.",
+  flashvessel: "Hot condensate drops in pressure and part of it flashes to low-pressure steam, which is sent to the deaerator.",
+  chp: "A gas engine drives a generator; its jacket water and exhaust heat are recovered into the boiler feedwater."
+};
+
+// ---------------------------------------------------------------- Energy Flow: guided engineering journey
+// The camera follows each flow from its source through the distribution to the users and back; buildings open
+// (cutaway) as the journey reaches them. Tags: v verified · b benchmark · a assumption · c conceptual · e estimate.
 const powIds = ["grain", "mill", "ferm", "dist", "sieve", "tank", "co", "boiler", "cool", "tower", "air", "ro", "ww", "fire", "admin"].map((k) => `pw-${k}`);
 const steamIds = ["st-main", "st-hdr", "st-cv-cook", "st-cook", "st-cv-liq1", "st-liq1", "st-cv-liq2", "st-liq2", "st-cv-reb1", "st-reb1", "st-cv-reb2", "st-reb2", "st-cv-vap", "st-vap", "st-dea"];
-const cdIds = ["cd-liq1", "cd-liq2", "cd-reb1", "cd-reb2", "cd-vap", "cd-pa", "cd-pb", "cd-dea", "fw-pa", "fw-pb", "fw-boiler"];
 const cwAll = ["cw-tower", ...["cond", "mash", "prod", "f1", "f2", "f3", "f4"].flatMap((k) => [`cws-${k}`, `cwr-${k}`])];
 const pct = (x) => `${Math.round(x * 100)} %`;
 export const TOUR = [
-  { ch: "Electricity", nets: ["power"], links: ["pw-main", "pw-egen"], focus: ["substation", "mcc", "egen"], title: "Substation → motor control centre",
-    text: "Grid supply is stepped down by two transformers and fed to the motor control centre; the standby generator sits on the essential bus.",
+  // electricity
+  { ch: "Electricity", nets: ["power"], links: ["pw-main", "pw-egen"], follow: "pw-main", title: "Grid → substation → electrical room",
+    text: "Utility power is stepped down by two transformers and travels on the cable tray to the electrical room.",
     facts: [[`${kw(elecKW)} average`, "e"], [`${A.power.v} kWh/L`, "b"], [`${n0(elecKW * 24 * A.days.v / 1000)} MWh/year`, "e"]] },
-  { ch: "Electricity", nets: ["power"], links: powIds, focus: ["mcc"], title: "15 low-voltage feeders",
-    text: "Each feeder runs on the cable tray to a department panel. Biggest: hammer mill, centrifuges, fermentation, boiler house and cooling pumps.",
-    facts: [[`Mill ${kw(EA.power.mill)}`, "a"], [`Centrifuges ${kw(EA.power.co)}`, "a"], [`Fermentation ${kw(EA.power.ferm)}`, "a"], [`Boiler house ${kw(EA.power.boiler)}`, "a"]] },
-  { ch: "Electricity", nets: ["power"], links: ["pw-mill", "pm-mill", "pw-grain", "pm-elev", "pw-ferm", ...[1, 2, 3, 4].map((i) => `pm-ag${i}`), "pm-p1"], focus: ["mill", "elevator", "ferm-1", "ferm-4", "cab-ferm"], title: "Motors · milling and fermentation",
-    text: "Panel to motor: the hammer-mill drive, the bucket elevator, one agitator on every fermenter and the beer transfer pump.",
+  { ch: "Electricity", nets: ["power"], links: ["pw-main", ...powIds], focus: ["mcc"], reveal: ["mcc"], title: "Inside the electrical room",
+    text: "Switchgear and the motor control centre: one starter or drive per motor, grouped into 15 department feeders.",
+    facts: [["15 feeders", "c"], [`Mill ${kw(EA.power.mill)}`, "a"], [`Centrifuges ${kw(EA.power.co)}`, "a"]] },
+  { ch: "Electricity", nets: ["power"], links: ["pw-mill", "pm-mill", "pw-grain", "pm-elev", "pw-ferm", ...[1, 2, 3, 4].map((i) => `pm-ag${i}`), "pm-p1"], focus: ["mill", "ferm-1", "ferm-4", "cab-ferm"], reveal: ["mill"], title: "Feeders → panels → motors",
+    text: "Inside the mill building the hammer-mill motors; at fermentation one agitator per tank and the beer transfer pump.",
     facts: [["4 agitators × 8 kW", "a"], [`Mill motor ${kw(EA.power.mill)}`, "a"]] },
-  { ch: "Electricity", nets: ["power"], links: ["pw-dist", "pm-p2", "pw-co", "pm-cf", "pw-tank", "pm-p3", "pw-boiler", "pm-bfp", "pm-cdp", "pw-ro", "pm-w1", "pm-w2"], focus: ["pump-2", "centrifuge", "boiler", "bfp-a", "well-1", "ro"], title: "Motors · distillation, co-products and utilities",
-    text: "Distillation pumps, decanter centrifuges, the boiler feed and condensate pumps, and the two well pumps.",
-    facts: [[`Centrifuges ${kw(EA.power.co)}`, "a"], ["Feed pump 15 kW", "a"], ["Well pumps 2 × 3 kW", "a"]] },
-  { ch: "Gas & steam", nets: ["gas", "steam"], links: ["ng-boiler", "st-main", "st-hdr"], focus: ["gms", "boiler", "fms", "sth"], title: "Gas skid → boilers → steam header",
-    text: "Pipeline gas is reduced, filtered and metered, then burned in the boilers. Saturated steam passes the flow meter into the distribution header.",
-    facts: [[`Gas ${n0(gasM3h)} m³/h`, "e"], [`Fuel ${kw(heatMW * 1000)}`, "e"], [`Boiler efficiency ${pct(EA.boilerEff)}`, "a"], [`Steam ${th(steamTh)} at ${EA.steamBar} bar(g)`, "e"]] },
-  { ch: "Gas & steam", nets: ["steam"], links: steamIds.slice(1), focus: ["sth", "cv-cook", "cv-liq1", "cv-reb1", "cv-reb2", "cv-vap", "dea"], title: "Header → 7 control valves",
-    text: "The header splits the steam into one branch per consumer, each with a pneumatic control valve driven by the consumer's temperature loop.",
-    facts: [[`Beer reboiler ${pct(EA.split.rebBeer)}`, "a"], [`Jet cooker ${pct(EA.split.cook)}`, "a"], [`Rectifier ${pct(EA.split.rebRect)}`, "a"], [`Vaporiser ${pct(EA.split.vap)}`, "a"], [`Liquefaction ${pct(EA.split.liq1 + EA.split.liq2)}`, "a"], [`Deaerator ${pct(EA.split.dea)}`, "a"]] },
-  { ch: "Gas & steam", nets: ["steam"], links: ["st-cv-cook", "st-cook", "st-cv-liq1", "st-liq1", "st-cv-liq2", "st-liq2"], focus: ["cv-cook", "cooker", "liq-1", "liq-2", "cv-liq2"], title: "Cooking: direct injection and liquefaction",
-    text: "The jet cooker takes live steam straight into the mash — it condenses into the product. The liquefaction tanks are heated indirectly and return their condensate.",
-    facts: [[`Cooker ${th(st.cook)} · ${kw(kWof(st.cook))}`, "e"], [`Liquefaction 2 × ${th(st.liq1)}`, "e"], ["Continuous jet cooker", "v"]] },
-  { ch: "Gas & steam", nets: ["steam"], links: ["st-cv-reb1", "st-reb1", "st-cv-reb2", "st-reb2", "st-cv-vap", "st-vap"], focus: ["reb-beer", "reb-rect", "sieve-vap", "beercol", "rectifier"], title: "Distillation: reboilers and sieve vaporiser",
-    text: "The largest steam users: the beer-column reboiler boils the beer, the rectifier reboiler concentrates the vapour to ≈ 94 %, the vaporiser feeds the sieves.",
-    facts: [[`Beer reboiler ${th(st.rebBeer)} · ${kw(kWof(st.rebBeer))}`, "e"], [`Rectifier ${kw(kWof(st.rebRect))}`, "e"], [`Vaporiser ${kw(kWof(st.vap))}`, "e"], ["No stillage drying", "v"]] },
-  { ch: "Condensate", nets: ["condensate"], links: ["cd-liq1", "cd-liq2", "cd-reb1", "cd-reb2", "cd-vap", "cd-pa", "cd-pb"], focus: ["cdt", "reb-beer", "liq-1", "sieve-vap"], title: "Condensate return",
-    text: "Every indirect user sends its hot condensate back to the receiver: water and heat the boiler does not have to replace.",
-    facts: [[`Return ${th(condRet)}`, "e"], [`${pct(condRet / steamTh)} of the steam`, "e"], ["Cooker steam is not recoverable", "c"]] },
-  { ch: "Condensate", nets: ["condensate", "water", "steam"], links: ["cd-dea", "wt-boiler", "st-dea", "fw-pa", "fw-pb", "fw-boiler", "pm-bfp"], focus: ["cdp-a", "dea", "bfp-a", "bfp-b", "boiler"], title: "Deaerator and boiler feed",
-    text: "Condensate and RO make-up water meet in the deaerator, where pegging steam strips the oxygen. Duty / standby feed pumps push it back into the boilers.",
+  // gas and steam
+  { ch: "Gas & steam", nets: ["gas"], links: ["ng-boiler"], follow: "ng-boiler", reveal: ["boiler"], title: "Gas skid → boiler burners",
+    text: "Pipeline gas is filtered, reduced and metered, then fired in the boiler burners.",
+    facts: [[`Gas ${n0(gasM3h)} m³/h`, "e"], [`Fuel ${kw(heatMW * 1000)}`, "e"], [`${A.thermal.v} MJ/L`, "a"]] },
+  { ch: "Gas & steam", nets: ["gas", "steam", "condensate"], links: ["ng-boiler", "st-main", "fw-boiler"], focus: ["boiler"], reveal: ["boiler"], title: "Inside the boiler house",
+    text: "Fire-tube boilers: the burner fires through the furnace tube and the hot gases boil the water around the tubes; saturated steam leaves from the top.",
+    facts: [[`Steam ${th(steamTh)}`, "e"], [`${EA.steamBar} bar(g)`, "a"], [`Efficiency ${pct(EA.boilerEff)}`, "a"]] },
+  { ch: "Gas & steam", nets: ["steam"], links: ["st-main", "st-hdr"], follow: "st-main", title: "Main steam → meter → header",
+    text: "The main steam line passes the flow meter into the distribution header, which splits it per consumer.",
+    facts: [[`${th(steamTh)} · ${kw(steamHeatMW(steamTh) * 1000)}`, "e"]] },
+  { ch: "Gas & steam", nets: ["steam"], links: steamIds.slice(1), focus: ["sth", "cv-cook", "cv-liq1", "cv-reb1", "cv-reb2", "cv-vap", "dea"], title: "Header → seven control valves",
+    text: "Each branch has a pneumatic control valve driven by its consumer's temperature loop.",
+    facts: [[`Beer reboiler ${pct(EA.split.rebBeer)}`, "a"], [`Jet cooker ${pct(EA.split.cook)}`, "a"], [`Rectifier ${pct(EA.split.rebRect)}`, "a"], [`Vaporiser ${pct(EA.split.vap)}`, "a"]] },
+  { ch: "Gas & steam", nets: ["steam"], links: ["st-cv-cook", "st-cook", "st-cv-liq1", "st-liq1", "st-cv-liq2", "st-liq2"], follow: "st-cv-cook", followMs: 7000, title: "Steam to cooking",
+    text: "Live steam is injected into the mash in the jet cooker; the liquefaction tanks are heated indirectly.",
+    facts: [[`Cooker ${th(st.cook)}`, "e"], [`Liquefaction 2 × ${th(st.liq1)}`, "e"], ["Continuous jet cooker", "v"]] },
+  { ch: "Gas & steam", nets: ["steam"], links: ["st-cv-reb1", "st-reb1", "st-cv-reb2", "st-reb2", "st-cv-vap", "st-vap"], follow: "st-cv-reb1", followMs: 7000, title: "Steam to distillation",
+    text: "The largest users: the beer-column reboiler, the rectifier reboiler and the sieve vaporiser.",
+    facts: [[`Beer reboiler ${th(st.rebBeer)} · ${kw(kWof(st.rebBeer))}`, "e"], [`Rectifier ${kw(kWof(st.rebRect))}`, "e"], ["No stillage drying", "v"]] },
+  // condensate return
+  { ch: "Condensate", nets: ["condensate"], links: ["cd-liq1", "cd-liq2", "cd-reb1", "cd-reb2", "cd-vap", "cd-pa", "cd-pb"], follow: "cd-reb1", followMs: 7000, title: "Condensate back to the receiver",
+    text: "Every indirect user returns its hot condensate: water and heat the boiler does not have to replace.",
+    facts: [[`Return ${th(condRet)}`, "e"], [`${pct(condRet / steamTh)} of the steam`, "e"]] },
+  { ch: "Condensate", nets: ["condensate", "water", "steam"], links: ["cd-dea", "wt-boiler", "st-dea", "fw-pa", "fw-pb", "fw-boiler"], focus: ["cdp-a", "dea", "bfp-a", "boiler"], reveal: ["boiler"], title: "Deaerator → feed pumps → boilers",
+    text: "Condensate and make-up water meet in the deaerator; duty / standby feed pumps close the loop back into the boilers.",
     facts: [[`Feedwater ${th(feedTh)}`, "e"], [`Make-up ${m3(makeup)}`, "e"], [`Blow-down ${pct(EA.blowdown)}`, "a"]] },
-  { ch: "Cooling", nets: ["cooling"], links: ["cw-tower", "cws-cond", "cwr-cond"], focus: ["cooling", "cwpump", "condenser"], title: "Tower → pumps → condenser",
-    text: "The condenser takes the biggest share of the cooling water: the reboiler heat leaves the plant here, through the tower.",
-    facts: [[`Circulation ${m3(cwM3h(coolTot))}`, "e"], [`Condenser ${kw(coolKW.cond)} · ${m3(cwM3h(coolKW.cond))}`, "a"], [`ΔT ${EA.cwDT} K`, "a"]] },
-  { ch: "Cooling", nets: ["cooling"], links: ["cws-mash", "cwr-mash", ...[1, 2, 3, 4].flatMap((i) => [`cws-f${i}`, `cwr-f${i}`])], focus: ["cooler", "fhx-1", "fhx-2", "fhx-3", "fhx-4", "cwpump"], title: "Mash cooler and 4 fermenter coolers",
-    text: "Cooked mash is cooled to fermentation temperature; during fermentation the beer circulates through a plate cooler on each fermenter.",
-    facts: [[`Mash cooler ${kw(coolKW.mash)}`, "a"], [`Fermentation ${kw(fermKW)}`, "e"], [`${kw(coolKW.ferm)} per fermenter`, "e"], ["4 × 283,000 L", "v"]] },
-  { ch: "Cooling", nets: ["cooling", "water", "waste"], links: [...cwAll, "wt-tower", "ww-tower"], focus: ["cooling", "cwpump", "wt-2", "wwpump"], title: "Heat rejection and tower make-up",
-    text: "All warm returns go back to the tower, which rejects the heat by evaporation. Make-up water replaces evaporation and blow-down.",
-    facts: [[`Heat rejected ${kw(coolTot)}`, "e"], [`Evaporation ${m3(evap)}`, "e"], [`Make-up ${m3(towerMU)}`, "e"], [`${EA.cycles} cycles of concentration`, "a"]] },
-  { ch: "Water", nets: ["water", "waste"], links: ["pw-well1", "pw-well2", "pw-store", "ww-ro"], focus: ["well-1", "well-2", "ro", "wt-1"], title: "Wells → reverse osmosis",
-    text: "Two deep wells feed the reverse-osmosis unit; the permeate goes to storage, the reject to wastewater.",
-    facts: [[`> ${n0(A.water.v * 1000)} L/day`, "v"], [`Wells ${m3(wellM3h)}`, "e"], [`Permeate ${m3(perm)}`, "e"], [`Recovery ${pct(EA.roRecovery)}`, "a"]] },
-  { ch: "Water", nets: ["water"], links: ["pw-store2", "pw-mash", "wt-boiler", "wt-tower"], focus: ["wt-1", "wt-2", "slurry", "dea", "cooling"], title: "Treated water to three users",
+  // fermentation temperature control and cooling water
+  { ch: "Cooling", nets: ["cooling"], links: ["cw-tower", "cws-cond", "cwr-cond"], focus: ["cooling", "cwpump"], reveal: ["cwpump"], title: "Cooling tower and pump house",
+    text: "Inside the pump house: duty / standby pumps between the suction and discharge headers send cold water to every heat source.",
+    facts: [[`Circulation ${m3(cwM3h(coolTot))}`, "e"], [`ΔT ${EA.cwDT} K`, "a"]] },
+  { ch: "Cooling", nets: ["cooling"], links: ["cws-cond", "cwr-cond", "cws-prod", "cwr-prod"], follow: "cws-cond", followMs: 6500, title: "Cold water to the condenser",
+    text: "The condenser takes the biggest share: the reboiler heat leaves the plant here, through the cooling water.",
+    facts: [[`Condenser ${kw(coolKW.cond)} · ${m3(cwM3h(coolKW.cond))}`, "a"]] },
+  { ch: "Cooling", nets: ["cooling", "co2"], links: ["cws-mash", "cwr-mash", ...[1, 2, 3, 4].flatMap((i) => [`cws-f${i}`, `cwr-f${i}`]), ...[1, 2, 3, 4].map((i) => `co2-f${i}`)], focus: ["fhx-1", "fhx-2", "fhx-3", "fhx-4", "cooler"], title: "Fermentation temperature control",
+    text: "Beer circulates through a plate cooler on each fermenter; the CO₂ released goes to the scrubber.",
+    facts: [[`Fermentation ${kw(fermKW)}`, "e"], [`${kw(coolKW.ferm)} per fermenter`, "e"], ["4 × 283,000 L", "v"], [`CO₂ ${th(co2Th)}`, "e"]] },
+  { ch: "Cooling", nets: ["cooling", "water", "waste"], links: [...cwAll, "wt-tower", "ww-tower"], focus: ["cooling", "cwpump", "wt-2"], title: "Warm return and tower make-up",
+    text: "All warm returns go back to the tower, which rejects the heat by evaporation; treated water replaces evaporation and blow-down.",
+    facts: [[`Heat rejected ${kw(coolTot)}`, "e"], [`Evaporation ${m3(evap)}`, "e"], [`Make-up ${m3(towerMU)}`, "e"]] },
+  // water
+  { ch: "Water", nets: ["water", "waste"], links: ["pw-well1", "pw-well2", "pw-store", "ww-ro"], focus: ["well-1", "well-2", "ro"], reveal: ["ro"], title: "Wells → reverse osmosis",
+    text: "Inside the RO plant: cartridge filters, high-pressure pumps and membrane pressure vessels; permeate to storage, reject to wastewater.",
+    facts: [[`> ${n0(A.water.v * 1000)} L/day`, "v"], [`Permeate ${m3(perm)}`, "e"], [`Recovery ${pct(EA.roRecovery)}`, "a"]] },
+  { ch: "Water", nets: ["water"], links: ["pw-store2", "pw-mash", "wt-boiler", "wt-tower"], follow: "pw-mash", followMs: 6500, title: "Treated water to its users",
     text: "Mashing, boiler make-up through the deaerator, and cooling-tower make-up.",
     facts: [[`Mashing ${m3(procW)}`, "e"], [`Boiler ${m3(makeup)}`, "e"], [`Tower ${m3(towerMU)}`, "e"]] },
-  { ch: "Compressed air", nets: ["air"], links: ["ca-recv", "ca-dist", "ca-sieve", "ca-cook", "ca-mill", "pw-air"], focus: ["compressor", "receiver", "sieve-3", "dist-structure"], title: "Compressors → receiver → users",
-    text: "Instrument air drives the steam control valves and the sieve switching valves; plant air pulses the mill dust filters.",
-    facts: [[`${EA.airNm3h} Nm³/h at 7 bar(g)`, "a"], [`Compressors ${kw(EA.power.air)}`, "a"], ["4 sieve vessels", "v"]] },
+  // compressed air
+  { ch: "Compressed air", nets: ["air"], links: ["ca-recv", "ca-dist", "ca-sieve", "ca-cook", "ca-mill", "pw-air"], focus: ["compressor", "receiver"], reveal: ["compressor"], title: "Compressors → receiver → valves",
+    text: "Inside the compressor house: screw compressors and a refrigerant dryer; instrument air drives the steam and sieve valves.",
+    facts: [[`${EA.airNm3h} Nm³/h at 7 bar(g)`, "a"], [`${kw(EA.power.air)}`, "a"]] },
+  // balance
   { ch: "Balance", nets: ["gas", "steam", "condensate", "power", "cooling", "water", "air"], links: null, focus: null, title: "Energy per litre",
-    text: `Heat ${A.thermal.v} MJ/L in gas, ${A.power.v} kWh/L (${(A.power.v * 3.6).toFixed(2)} MJ) electricity; about ${pct(coolTot / (heatMW * 1000))} of the fuel heat leaves through the cooling tower.`,
-    facts: [[`${(A.thermal.v + A.power.v * 3.6).toFixed(1)} MJ/L total`, "e"], [`Fuel ${kw(heatMW * 1000)}`, "e"], [`Electricity ${kw(elecKW)}`, "e"], [`Tower ${kw(coolTot)}`, "e"]] }
+    text: `Heat ${A.thermal.v} MJ/L in gas and ${A.power.v} kWh/L (${(A.power.v * 3.6).toFixed(2)} MJ) electricity; about ${pct(coolTot / (heatMW * 1000))} of the fuel heat leaves through the cooling tower — the target of heat recovery.`,
+    facts: [[`${(A.thermal.v + A.power.v * 3.6).toFixed(1)} MJ/L`, "e"], [`Fuel ${kw(heatMW * 1000)}`, "e"], [`Electricity ${kw(elecKW)}`, "e"], [`Tower ${kw(coolTot)}`, "e"]] }
 ];
+
+// ---------------------------------------------------------------- micro-diagrams for the tour card (one per chapter)
+// a clean horizontal schematic: source → distribution → users → return / balance; the active step lights its nodes
+export const SCHEMAS = {
+  "Electricity": { nodes: ["Substation", "Electrical room", "Feeders", "Department panels", "Motors & loads"],
+    figs: [[`${kw(elecKW)} average`, "e"], [`${n0(elecKW * 24 * A.days.v / 1000)} MWh/yr`, "e"], ["15 feeders", "c"]] },
+  "Gas & steam": { nodes: ["Gas skid", "Boiler house", "Steam header", "Control valves", "Process users", "Condensate"], loop: true,
+    figs: [[`Fuel ${kw(heatMW * 1000)}`, "e"], [`Steam ${th(steamTh)}`, "e"], [`${EA.steamBar} bar(g)`, "a"]] },
+  "Condensate": { nodes: ["Steam users", "Receiver", "Return pumps", "Deaerator", "Feed pumps", "Boilers"], loop: true,
+    figs: [[`Return ${th(condRet)}`, "e"], [`${pct(condRet / steamTh)} recovered`, "e"], [`Make-up ${m3(makeup)}`, "e"]] },
+  "Cooling": { nodes: ["Cooling tower", "Pump house", "Supply main", "Heat sources", "Warm return"], loop: true,
+    figs: [[`${m3(cwM3h(coolTot))}`, "e"], [`${kw(coolTot)} rejected`, "e"], [`ΔT ${EA.cwDT} K`, "a"]] },
+  "Water": { nodes: ["Wells", "Reverse osmosis", "Storage", "Process users", "Wastewater"],
+    figs: [[`Wells ${m3(wellM3h)}`, "e"], [`Permeate ${m3(perm)}`, "e"], [`Reject ${m3(reject)}`, "e"]] },
+  "Compressed air": { nodes: ["Compressors", "Dryer", "Receiver", "Air header", "Valves & instruments"],
+    figs: [[`${EA.airNm3h} Nm³/h`, "a"], ["7 bar(g)", "a"], [`${kw(EA.power.air)}`, "a"]] },
+  "Balance": { nodes: ["Gas + power in", "Boilers & motors", "Steam · cooling · air", "Ethanol out", "Heat to tower"],
+    figs: [[`${(A.thermal.v + A.power.v * 3.6).toFixed(1)} MJ/L`, "e"], [`${pct(coolTot / (heatMW * 1000))} of fuel heat to tower`, "e"]] }
+};
+// which schematic nodes each tour step shows (by step title)
+const HL = {
+  "Grid → substation → electrical room": [0, 1], "Inside the electrical room": [1, 2], "Feeders → panels → motors": [2, 4],
+  "Gas skid → boiler burners": [0, 1], "Inside the boiler house": [1, 1], "Main steam → meter → header": [1, 2], "Header → seven control valves": [2, 3],
+  "Steam to cooking": [3, 4], "Steam to distillation": [3, 4],
+  "Condensate back to the receiver": [0, 2], "Deaerator → feed pumps → boilers": [2, 5],
+  "Cooling tower and pump house": [0, 1], "Cold water to the condenser": [2, 3], "Fermentation temperature control": [3, 3], "Warm return and tower make-up": [4, 4],
+  "Wells → reverse osmosis": [0, 1], "Treated water to its users": [2, 3],
+  "Compressors → receiver → users": [0, 4], "Energy per litre": [0, 4]
+};
+for (const st of TOUR) st.hl = HL[st.title] || [0, 0];
+
+// ---------------------------------------------------------------- where the energy goes (explore panel)
+// heat: fuel → boiler losses + steam to each consumer (splits are the assumptions in EA); power: feeder loads (EA.power)
+const sk = (t) => steamHeatMW(t) * 1000;
+export const BREAKDOWN = {
+  heat: [["Boiler losses", heatMW * 1000 * (1 - EA.boilerEff), "#64748b"], ["Distillation", sk(st.rebBeer + st.rebRect), "#3b82f6"], ["Jet cooker", sk(st.cook), "#f97316"], ["Liquefaction", sk(st.liq1 + st.liq2), "#fb923c"], ["Sieve vaporiser", sk(st.vap), "#22d3ee"], ["Deaerator", sk(st.dea), "#fdba74"]],
+  power: [["Hammer mill", EA.power.mill, "#f59e0b"], ["Fermentation", EA.power.ferm, "#a855f7"], ["Centrifuges", EA.power.co, "#a16207"], ["Boiler house", EA.power.boiler, "#f97316"], ["Cooling pumps + fans", EA.power.cool + EA.power.tower, "#3b82f6"], ["Distillation", EA.power.dist, "#60a5fa"], ["Other", EA.power.grain + EA.power.sieve + EA.power.tank + EA.power.air + EA.power.ro + EA.power.ww + EA.power.admin, "#94a3b8"]]
+};

@@ -11,7 +11,7 @@
  * sit south of it. Each department is packed in rows of equipment blocks with clearances; departments are
  * separated by service lanes; a perimeter road, the fence and the site size follow the packed extents.
  */
-import ref from "../factories/ethanol.js?v=ind19";
+import ref from "../factories/ethanol.js?v=ind21";
 import { DEPARTMENTS } from "./model.js?v=fb3";
 
 const SECOND_ROW = new Set(); const CLR = 4, DEPT_GAP = 12, RACK_W = 10, RACK_CLEAR = 9, ROAD = 8;
@@ -49,7 +49,7 @@ export function generateFactory(cfg) {
   { const s = st("cleaning"); ids(s).forEach((id, i) => { one("grain", E(id, "cleaner", "building", { w: 6, d: 5, h: 5, windows: false, doors: 1, wall: "wallDark" }, { n: i + 1 }), 6, 5, 1); invRow(id, s, `Grain cleaner ${i + 1}`, "grain", s.unitCap, s.unit, s.unitCost, s.install, id, { dims: "6 × 5 × 5 m" }); }); }
   { const s = st("receiving"); ids(s).forEach((id, i) => { const w = 16 + 4 * s.sizeIndex; one("grain", E(id, "receiving", "building", { w, d: 8, h: 7, doors: 2, wall: "wallDark" }, { n: i + 1 }), w, 8, 2); invRow(id, s, `Truck intake pit ${i + 1}`, "grain", s.unitCap, s.unit, s.unitCost, s.install, id, { dims: `${w} × 8 × 7 m` }); }); }
   // ---------------------------------------------------------------- milling
-  { const s = st("milling"); ids(s).forEach((id, i) => { const w = 10 + 3 * s.sizeIndex; one("milling", E(id, "mill", "building", { w, d: 9, h: 10, doors: 1 }, { n: i + 1 }), w, 9); invRow(id, s, `Hammer mill line ${i + 1}`, "milling", s.unitCap, s.unit, s.unitCost, s.install, id, { dims: `${w} × 9 × 10 m` }); }); }
+  { const s = st("milling"); ids(s).forEach((id, i) => { const w = 10 + 3 * s.sizeIndex; one("milling", E(id, "mill", "building", { w, d: 9, h: 10, doors: 1, interior: "mill" }, { n: i + 1 }), w, 9); invRow(id, s, `Hammer mill line ${i + 1}`, "milling", s.unitCap, s.unit, s.unitCost, s.install, id, { dims: `${w} × 9 × 10 m` }); }); }
   // ---------------------------------------------------------------- cooking
   { const s = st("mash"); ids(s).forEach((id, i) => { const r = 2 * scale(s.unitCap, 40); one("cooking", E(id, "slurry", "tank", { r, h: 4.5, roof: "flat" }, { n: i + 1 }), 2 * r + 2, 2 * r + 2, 0); invRow(id, s, `Slurry system ${i + 1}`, "cooking", s.unitCap, s.unit, s.unitCost, s.install, id); }); }
   { const s = st("liq"), k = scale(s.unitCap, 83); ids(s).forEach((id, i) => { const r = 2.2 * k; one("cooking", E(id, "liq", "tank", { r, h: 5.5 * k, roof: "dome" }, { n: i + 1 }), 2 * r + 2, 2 * r + 2, 1); invRow(id, s, `Liquefaction tank ${i + 1}`, "cooking", s.unitCap, s.unit, s.unitCost, s.install, id, { dims: `Ø ${(2 * r).toFixed(1)} × ${(5.5 * k).toFixed(1)} m` }); }); }
@@ -95,30 +95,30 @@ export function generateFactory(cfg) {
   one("coproducts", E("TST-01", "tstank", "tank", { r: 2.6, h: 5, roof: "dome" }), 7, 7, 1);
   { const s = st("wdg"); ids(s).forEach((id, i) => { const w = s.unitCap > 300 ? 26 : 18; one("coproducts", E(id, "wdg", "bunker", { w, d: 10, h: 3 }, { n: i + 1 }), w, 10, 2); invRow(id, s, `WDG bunker ${i + 1}`, "coproducts", s.unitCap, s.unit, s.unitCost, s.install, id, { dims: `${w} × 10 m` }); }); }
   // ---------------------------------------------------------------- utilities
-  { const s = st("steam"); ids(s).forEach((id, i) => { const w = 7 + 2 * s.sizeIndex; one("utilities", E(id, "boiler", "building", { w, d: 10, h: 9, doors: 1 }, { n: i + 1 }), w, 10, 0); invRow(id, s, `Steam boiler ${i + 1} (${cfg.energy.name.toLowerCase()})`, "utilities", s.unitCap, s.unit, s.unitCost, s.install, id, { standby: i >= s.n, dims: `${w} × 10 × 9 m house` }); });
+  { const s = st("steam"); ids(s).forEach((id, i) => { const w = 7 + 2 * s.sizeIndex; one("utilities", E(id, "boiler", "building", { w, d: 10, h: 9, doors: 1, interior: "boiler" }, { n: i + 1 }), w, 10, 0); invRow(id, s, `Steam boiler ${i + 1} (${cfg.energy.name.toLowerCase()})`, "utilities", s.unitCap, s.unit, s.unitCost, s.install, id, { standby: i >= s.n, dims: `${w} × 10 × 9 m house` }); });
     one("utilities", E("STK-01", "stack", "stack", { r: 0.9, h: 22 }), 3, 3, 0); }
   { const s = st("cooling"), per = 4, towers = Math.ceil(s.units / per);
     for (let t = 0; t < towers; t++) { const cells = Math.min(per, s.units - t * per), cw = 8 * Math.sqrt(s.unitCap / 1.5); one("utilities", E(`CWT-T${t + 1}`, "cooling", "coolingTower", { cells, cw, d: 9 * Math.sqrt(s.unitCap / 1.5), h: 8 }, { n: t + 1 }), cells * cw + 2, 9 * Math.sqrt(s.unitCap / 1.5) + 2, 1); }
     ids(s).forEach((id, i) => invRow(id, s, `Cooling-tower cell ${i + 1}`, "utilities", s.unitCap, s.unit, s.unitCost, s.install, `CWT-T${Math.floor(i / per) + 1}`, { standby: i >= s.n })); }
-  one("utilities", E("CWP-01", "cwpump", "building", { w: 8, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark" }), 8, 5, 1);
-  one("utilities", E("CMP-01", "compressor", "building", { w: 8, d: 6, h: 4.5, windows: false, doors: 1, wall: "wallDark" }), 8, 6, 1);
-  { const s = st("water"); ids(s).forEach((id, i) => { one("utilities", E(id, "ro", "building", { w: 12, d: 8, h: 6, doors: 1 }, { n: i + 1 }), 12, 8, 2); invRow(id, s, `Reverse-osmosis train ${i + 1}`, "utilities", s.unitCap, s.unit, s.unitCost, s.install, id); }); }
+  one("utilities", E("CWP-01", "cwpump", "building", { w: 8, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark", interior: "cwpump" }), 8, 5, 1);
+  one("utilities", E("CMP-01", "compressor", "building", { w: 8, d: 6, h: 4.5, windows: false, doors: 1, wall: "wallDark", interior: "compressor" }), 8, 6, 1);
+  { const s = st("water"); ids(s).forEach((id, i) => { one("utilities", E(id, "ro", "building", { w: 12, d: 8, h: 6, doors: 1, interior: "ro" }, { n: i + 1 }), 12, 8, 2); invRow(id, s, `Reverse-osmosis train ${i + 1}`, "utilities", s.unitCap, s.unit, s.unitCost, s.install, id); }); }
   one("utilities", E("WTK-01", "wtank", "tank", { r: 3, h: 6, roof: "flat" }, { n: 1 }), 7, 7, 2);
   one("utilities", E("WTK-02", "wtank", "tank", { r: 3, h: 6, roof: "flat" }, { n: 2 }), 7, 7, 2);
   { const s = st("wells"); ids(s).forEach((id, i) => { one("utilities", E(id, "well", "wellhead", {}, { n: i + 1 }), 4, 4, 3); invRow(id, s, `Deep well ${i + 1}`, "utilities", s.unitCap, s.unit, s.unitCost, s.install, id); }); }
   if (inp.energy === "biomass") one("utilities", E("FUY-01", "fuelyard", "bunker", { w: 30, d: 14, h: 4 }), 30, 14, 3);
   // ---------------------------------------------------------------- wastewater
-  one("wastewater", E("WWP-01", "wwpump", "building", { w: 6, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark" }), 6, 5, 0);
+  one("wastewater", E("WWP-01", "wwpump", "building", { w: 6, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark", interior: "wwpump" }), 6, 5, 0);
   { const s = st("ww"), k = Math.sqrt(s.unitCap / 15);
     ids(s).forEach((id, i) => { const r = 7 * k; blockOf("wastewater", 2 * r + 18 * k, 2 * r + 2, [{ ...E(id, "clarifier", "clarifier", { r }, { n: i + 1 }), dx: -9 * k, dz: 0 }, { ...E(`${id}-B`, "aeration", "basin", { w: 14 * k, d: 9 * k, h: 3 }, { n: i + 1 }), dx: r + 1, dz: 0 }], 1);
       invRow(id, s, `Wastewater line ${i + 1} — clarifier`, "wastewater", s.unitCap, s.unit, s.unitCost * 0.5, s.install, id); invRow(`${id}-B`, s, `Wastewater line ${i + 1} — aeration basin`, "wastewater", s.unitCap, s.unit, s.unitCost * 0.5, s.install, `${id}-B`); }); }
   // ---------------------------------------------------------------- electrical and fire
   { const s = st("power"); one("electrical", E("SUB-01", "substation", "substation", { w: 14 + 5 * s.units, d: 16, units: s.units }), 14 + 5 * s.units + 2, 18, 0);
     ids(s).forEach((id, i) => invRow(id, s, `Power transformer ${i + 1}`, "electrical", s.unitCap, s.unit, s.unitCost, s.install, "SUB-01", { standby: i >= s.n })); }
-  one("electrical", E("MCC-01", "mcc", "building", { w: 10, d: 6, h: 5, windows: false, doors: 1, wall: "wallDark" }), 10, 6, 1);
+  one("electrical", E("MCC-01", "mcc", "building", { w: 10, d: 6, h: 5, windows: false, doors: 1, wall: "wallDark", interior: "mcc" }), 10, 6, 1);
   one("electrical", E("GEN-01", "egen", "egen", {}), 6, 4, 1);
   one("electrical", E("FWT-01", "firetank", "tank", { r: 5, h: 9, roof: "cone", band: "fireRed" }), 12, 12, 2);
-  one("electrical", E("FWP-01", "firepump", "building", { w: 7, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark" }), 7, 5, 2);
+  one("electrical", E("FWP-01", "firepump", "building", { w: 7, d: 5, h: 4, windows: false, doors: 1, wall: "wallDark", interior: "firepump" }), 7, 5, 2);
   // ---------------------------------------------------------------- administration
   one("admin", E("ADM-01", "admin", "office", { w: 26, d: 13, floors: 3, sign: { title: "3DNA FACTORYBUILDER", sub: "CONCEPTUAL ETHANOL FACILITY" } }), 26, 13, 0);
   one("admin", E("LAB-01", "lab", "office", { w: 13, d: 9, floors: 2 }), 13, 9, 0);

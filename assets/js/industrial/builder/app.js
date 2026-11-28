@@ -7,10 +7,11 @@
  *   → 6 investment estimate (model.invest).
  * The 3D view, equipment library, networks, selection and views are the existing 3DNA Industrial engine.
  */
-import { createTwin } from "../engine.js?v=ind20";
+import { createTwin } from "../engine.js?v=ind21";
 import { DISCLOSURE, DEFAULTS, FEEDSTOCKS, PRODUCTS, CURRENCIES, COUNTRIES, SCHEDULES, AUTOMATION, ENERGY, STRATEGIES, LIMITS, FIN_DEFAULTS, CATALOG, DEPARTMENTS, SOURCES, RESEARCHED, configure, invest } from "./model.js?v=fb3";
 import { generateFactory } from "./layout.js?v=fb5";
 import { LAYOUTS, layoutIcon } from "../configurator/layouts.js?v=ly1";
+const revealOnSelect = (twin) => twin.on("select", (it) => twin.reveal && twin.reveal(it && it.type === "building" ? [it.id] : [], true));
 import { energyModel, compareScenarios, pathLinks, MODES, MEASURES } from "./energy.js?v=en1";
 import { decorateLinks, ENG_VIEWS, FAMILY, equipmentRows, linkRows, sankeySvg, applyEnergyToInvest } from "./energy-ui.js?v=en1";
 
@@ -287,7 +288,7 @@ export async function mountBuilder(root, ui) {
         const tw = await createTwin(canvasBox, g.F, { lang: "en", mode: "dashboard", thermalLabel: "Operating temperature (illustrative)" });
         return tw;
       });
-      twin = nt; layers.clear();
+      twin = nt; layers.clear(); revealOnSelect(twin);
       const iv = await stage(5, () => applyEnergyToInvest(invest(cfg, g.stats), g.em, true));
       const engineChecks = [...(twin.validation.orphans || []).map((id) => ({ level: "error", msg: `Connection ${id} could not be attached (missing equipment or port).` })), ...(twin.validation.crossings && twin.validation.crossings.length ? [{ level: "warn", msg: `${twin.validation.crossings.length} conceptual pipe routes pass over or through equipment envelopes (e.g. ${twin.validation.crossings.slice(0, 3).join(", ")}) — routing needs engineering review.` }] : [])];
       state = { cfg, F: g.F, inventory: g.inventory, stats: g.stats, checks: g.checks, engineChecks, inv: iv, timings, g, em: energyModel(cfg, g, { mode: energyMode, measures }), cmp: compareScenarios(cfg, g, Object.keys(measures).some((x) => measures[x]) ? measures : { heatRecovery: true, condensate: true, water: true, chp: true }) };
