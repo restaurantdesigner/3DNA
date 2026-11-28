@@ -8,7 +8,7 @@
  * Stage: Engineering Networks layers (select all / hide all / reset), Trace Connections, Energy Flow.
  * All figures come from the factory's data module and finance model; they are illustrative.
  */
-import { createTwin, tr, nameOf } from "./engine.js?v=ind17";
+import { createTwin, tr, nameOf } from "./engine.js?v=ind18";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
@@ -212,10 +212,59 @@ export async function mountDashboard(root, F, ui, lang) {
   const stopBtn = document.createElement("button"); stopBtn.type = "button"; stopBtn.className = "tw-energy-stop"; stopBtn.hidden = true;
   stopBtn.textContent = t.networks.energyStop; stage.appendChild(stopBtn);
   stopBtn.addEventListener("click", () => { twin.energyFlow(false); syncLayers(); });
+  // detailed tour: a card with chapters, the step's explanation, tagged figures and back / pause / next / stop
+  const tourCard = document.createElement("div"); tourCard.className = "tw-tour"; tourCard.hidden = true;
+  tourCard.setAttribute("aria-live", "polite"); stage.appendChild(tourCard);
+  const TOUR = F.energyTour || [];
+  const chapters = [...new Set(TOUR.map((x) => x.ch))].map((ch) => ({ ch, idx: TOUR.map((x, i) => (x.ch === ch ? i : -1)).filter((i) => i >= 0) }));
+  const tagE = (k) => k === "e" ? `<em class="tw-tag tw-tag--e">Estimate</em>` : tagOf2(k);
+  const tagOf2 = (k) => k ? `<em class="tw-tag tw-tag--${k}">${esc(t.tags[k] || k)}</em>` : "";
+  const ICON = { prev: '<path d="M15 6l-6 6 6 6"/>', next: '<path d="M9 6l6 6-6 6"/>', pause: '<path d="M9 6v12M15 6v12"/>', play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>' };
+  const ico = (k) => `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+  function drawTour(ev) {
+    const st = ev.st, col = hex((NET[st.nets[0]] || {}).color || 0xfacc15);
+    tourCard.style.setProperty("--tc", col);
+    tourCard.innerHTML = `<ol class="tw-tour__chs">${chapters.map((c) => {
+        const on = c.idx.includes(ev.step), done = c.idx[c.idx.length - 1] < ev.step;
+        const fill = on ? ((c.idx.indexOf(ev.step) + 1) / c.idx.length) * 100 : done ? 100 : 0;
+        return `<li><button type="button" data-tour-go="${c.idx[0]}" class="${on ? "is-on" : ""}" aria-current="${on ? "step" : "false"}"><i><b style="width:${fill}%"></b></i><span>${esc(c.ch)}</span></button></li>`; }).join("")}</ol>
+      <div class="tw-tour__body">
+        <p class="tw-tour__k"><span class="tw-tour__n">${ev.step + 1} / ${ev.total}</span>${esc(st.ch)}</p>
+        <h3 class="tw-tour__t">${esc(st.title)}</h3>
+        <p class="tw-tour__p">${esc(st.text)}</p>
+        ${st.facts && st.facts.length ? `<ul class="tw-tour__facts">${st.facts.map(([v, k]) => `<li>${esc(v)} ${tagE(k)}</li>`).join("")}</ul>` : ""}
+      </div>
+      <div class="tw-tour__ctl">
+        <button type="button" data-tour-prev aria-label="Previous step">${ico("prev")}</button>
+        <button type="button" data-tour-pause aria-label="${ev.paused ? "Play" : "Pause"}" aria-pressed="${ev.paused}">${ico(ev.paused ? "play" : "pause")}</button>
+        <button type="button" data-tour-next aria-label="Next step">${ico("next")}</button>
+        <button type="button" class="tw-tour__stop" data-tour-stop>${esc(t.networks.energyStop)}</button>
+      </div>`;
+  }
+  tourCard.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.matches("[data-tour-go]")) twin.energyGo(+b.dataset.tourGo);
+    else if (b.matches("[data-tour-prev]")) twin.energyGo(lastEv.step - 1);
+    else if (b.matches("[data-tour-next]")) twin.energyGo(lastEv.step + 1);
+    else if (b.matches("[data-tour-pause]")) twin.energyPause(!lastEv.paused);
+    else if (b.matches("[data-tour-stop]")) { twin.energyFlow(false); syncLayers(); }
+  });
+  let lastEv = null;
   twin.on("energy", (ev) => {
-    stopBtn.hidden = !ev; root.classList.toggle("is-energy", !!ev);
+    lastEv = ev;
+    const tour = !!(ev && twin.energyTour);
+    stopBtn.hidden = !ev || tour; root.classList.toggle("is-energy", !!ev); root.classList.toggle("is-tour", tour);
+    tourCard.hidden = !tour; if (tour) drawTour(ev);
     if (ev && ev.step === 0) setNetsOpen(false);
     syncLayers();
+  });
+  // keyboard: ← → step, space pauses, Esc stops (only while the tour runs and focus is not in a field)
+  addEventListener("keydown", (e) => {
+    if (!lastEv || !twin.energy || e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowRight") { twin.energyGo(lastEv.step + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { twin.energyGo(lastEv.step - 1); e.preventDefault(); }
+    else if (e.key === " " && !e.target.closest("button")) { twin.energyPause(!lastEv.paused); e.preventDefault(); }
+    else if (e.key === "Escape") { twin.energyFlow(false); syncLayers(); }
   });
 
   // ---------------------------------------------------------------- selected equipment / connection

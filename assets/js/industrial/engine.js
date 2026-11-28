@@ -682,16 +682,31 @@ export async function createTwin(container, F, opts = {}) {
     { nets: ["power"], text: "Electrical power · substation → motor control centre → motors and panels" },
     { nets: ["steam"], text: "Steam & thermal energy · boiler house → jet cooker and distillation, condensate back" },
     { nets: ["cooling"], text: "Cooling water · cooling tower → fermenters and condensers, warm return" },
-    { nets: ["water", "waste"], text: "Water · wells → reverse osmosis → process; wastewater → treatment" },
-    { nets: ["process"], text: "Production process · wheat → mash → beer → 99.5 % ethanol → tankers and feedlot" }
+    { nets: ["water", "waste"], text: "Water · wells → reverse osmosis → process; wastewater → treatment" }
   ];
+  // a factory can ship a detailed guided tour: { ch, title, text, nets, links, focus, facts }; the host page draws the card
+  const mobileView = () => container.clientWidth < 700;
+  const TOUR = Array.isArray(F.energyTour) && F.energyTour.length ? F.energyTour : null;
+  const STEPS = TOUR || ENERGY, STEP_MS = TOUR ? 12000 : 6500;
   let energy = null, energyPrev = null;
-  function showEnergy() {
-    const st = ENERGY[energy.step]; energy.since = performance.now();
-    activeNets.clear(); st.nets.forEach((n) => activeNets.add(n)); selectedLink = null; applyView();
-    caption.hidden = false; caption.innerHTML = `<b>${energy.step + 1} / ${ENERGY.length}</b> ${st.text}`;
-    emit("energy", { step: energy.step, nets: st.nets });
+  function showEnergy(fly = true) {
+    const st = STEPS[energy.step]; energy.since = performance.now();
+    activeNets.clear(); st.nets.forEach((n) => activeNets.add(n)); selectedLink = null;
+    traceSet = new Set(st.links || []); applyView(); needs = true;
+    if (TOUR) {
+      caption.hidden = true;
+      if (fly) {
+        const ends = (st.links || []).flatMap((id) => { const l = links.find((x) => x.id === id); return l ? [l.from, l.to] : []; });
+        const ids = [...new Set([...(st.focus || []), ...ends])];
+        if (st.focus && st.focus.length) api.focusItems(ids, { pad: 1.15, lift: mobileView() ? 0.55 : 0.4 });
+        else flyTo(home.target.clone().add(energy.home), home.target.clone(), 1600);
+        energy.reoffset = true;
+      }
+    } else { caption.hidden = false; caption.innerHTML = `<b>${energy.step + 1} / ${ENERGY.length}</b> ${st.text}`; }
+    emit("energy", { step: energy.step, total: STEPS.length, nets: st.nets, st, paused: energy.paused });
   }
+  function energyGo(i) { if (!energy) return; energy.step = ((i % STEPS.length) + STEPS.length) % STEPS.length; showEnergy(); }
+  function energyPause(p) { if (!energy) return; energy.paused = !!p; energy.since = performance.now(); emit("energy", { step: energy.step, total: STEPS.length, nets: STEPS[energy.step].nets, st: STEPS[energy.step], paused: energy.paused }); }
   function energyFlow(on) {
     if (on && !energy) {
       energyPrev = { nets: [...activeNets], rot: controls.autoRotate };
@@ -700,10 +715,10 @@ export async function createTwin(container, F, opts = {}) {
       frameHome();                                                          // the whole facility in view
       const offset = home.pos.clone().sub(home.target).multiplyScalar(1.25);
       flyTo(home.target.clone().add(offset), home.target.clone(), 1400);
-      energy = { step: 0, since: 0, sway: !reducedMotion, offset, t0: performance.now() + 1400 };
-      controls.autoRotate = false; showEnergy();
+      energy = { step: 0, since: 0, sway: !reducedMotion, offset, home: offset.clone(), t0: performance.now() + 1400, paused: false, reoffset: false };
+      controls.autoRotate = false; showEnergy(!!TOUR);
     }
-    else if (!on && energy) { energy = null; caption.hidden = true; controls.autoRotate = energyPrev.rot; setNetworks(energyPrev.nets); emit("energy", null); }
+    else if (!on && energy) { energy = null; caption.hidden = true; traceSet = new Set(); controls.autoRotate = energyPrev.rot; setNetworks(energyPrev.nets); emit("energy", null); }
   }
   controls.addEventListener("start", () => { if (energy) energy.sway = false; });   // the visitor takes the camera
   let fixedDt = null;                                   // set by renderFrame(): deterministic frame stepping (video capture)
@@ -740,11 +755,12 @@ export async function createTwin(container, F, opts = {}) {
       }
     }
     // gentle camera sway around the overview (instead of a full orbit, which loses the ends of the long site)
+    if (energy && energy.reoffset && !tween) { energy.offset = camera.position.clone().sub(controls.target); energy.t0 = performance.now(); energy.reoffset = false; }
     if (energy && energy.sway && !tween && performance.now() > energy.t0) {
       const a = Math.sin(((performance.now() - energy.t0) / 1000) * 0.3) * 0.35;
       camera.position.copy(controls.target).add(energy.offset.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a)); moving = true;
     }
-    if (energy && performance.now() - energy.since > 6500) { energy.step = (energy.step + 1) % ENERGY.length; showEnergy(); }   // 6.5 s per step (wall clock)
+    if (energy && !energy.paused && performance.now() - energy.since > STEP_MS) energyGo(energy.step + 1);   // wall clock per step
     // level of detail: small fittings only near the camera
     fittings.visible = camera.position.distanceTo(controls.target) < span * 0.9;
     const animated = !REAL() || (showcase && controls.autoRotate) || !!energy || (motion && (vehicles.length || anyActive()));
@@ -778,7 +794,8 @@ export async function createTwin(container, F, opts = {}) {
     setTheme(t) { theme = t === "light" ? "light" : "dark"; container.classList.toggle("is-light", theme === "light"); applyAtmosphere(); needs = true; },
     get theme() { return theme; },
     links, networks: NET, validation,
-    setNetworks, setTrace, selectLink, energyFlow,
+    setNetworks, setTrace, selectLink, energyFlow, energyGo, energyPause,
+    get energySteps() { return STEPS.length; }, get energyTour() { return !!TOUR; },
     // video capture: stop the real-time loop and render exactly one frame of dt seconds
     stopLoop: () => renderer.setAnimationLoop(null),
     renderFrame: (dt) => { fixedDt = dt; needs = true; loopFn(); fixedDt = null; },
@@ -788,7 +805,7 @@ export async function createTwin(container, F, opts = {}) {
     setFlow: () => {},
     // optional (FactoryBuilder energy views): highlight an explicit set of links, scale all flow animation
     // frame a set of equipment (e.g. everything a network connects)
-    focusItems(ids) { const box = bounds(ids); if (box.isEmpty()) return; const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()); const r = Math.max(size.x, size.z, size.y * 1.2) * 0.5 + 8; const dist = (r / Math.sin((camera.fov * Math.PI / 180) / 2)) * 1.0; const dir = camera.position.clone().sub(controls.target).normalize(); dir.y = Math.max(0.45, Math.min(0.7, dir.y)); dir.normalize(); flyTo(c.clone().add(dir.multiplyScalar(dist)), c.clone().setY(Math.min(size.y * 0.4, 10))); },
+    focusItems(ids, o = {}) { const box = bounds(ids); if (box.isEmpty()) return; const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()); const r = (Math.max(size.x, size.z, size.y * 1.2) * 0.5 + 8) * (o.pad || 1); const dist = (r / Math.sin((camera.fov * Math.PI / 180) / 2)) * 1.0; const dir = camera.position.clone().sub(controls.target).normalize(); dir.y = Math.max(0.45, Math.min(0.7, dir.y)); dir.normalize(); const tgt = c.clone().setY(Math.min(size.y * 0.4, 10)); if (o.lift) { const g = new THREE.Vector3(dir.x, 0, dir.z).normalize().multiplyScalar(r * o.lift); tgt.add(g); } flyTo(tgt.clone().add(dir.multiplyScalar(dist)), tgt, o.ms || 1600); },
     setTraceLinks(ids) { traceOn = false; traceSet = new Set(ids || []); applyView(); needs = true; },
     setFlowFactor(f) { flowFactor = Math.max(0, +f || 0); needs = true; },
     setPipeLabels: (on) => { pipeLabelsOn = !!on; needs = true; },
