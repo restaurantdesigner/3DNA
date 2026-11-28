@@ -526,5 +526,1589 @@
         "shareLabel": "Share this video"
       }
     }
+  },
+  "es": {
+    "slug": "industrial",
+    "nav": "Industrial",
+    "meta": {
+      "title": "3DNA Industrial · Gemelos digitales de plantas industriales | 3DNA",
+      "description": "Gemelos digitales 3D interactivos de instalaciones industriales: visualización de procesos, redes de ingeniería e inteligencia de inversión. Caso práctico: etanol canadiense.",
+      "ogTitle": "3DNA Industrial · Explore la industria antes de construirla",
+      "ogImageAlt": "Gemelo digital 3D de una planta canadiense de producción de etanol, desarrollado por 3DNA Industrial"
+    },
+    "hero": {
+      "label": "3DNA Industrial · Gemelo digital",
+      "title": [
+        "Explore la industria",
+        "antes de construirla."
+      ],
+      "sub": "Entornos industriales 3D interactivos, visualización de procesos de producción e inteligencia de inversión.",
+      "cta": "Explorar la Fábrica interactiva",
+      "cta2": "Solicitar un gemelo digital",
+      "hint": "Modelo 3D interactivo · arrastre para girar",
+      "loading": "Cargando el modelo 3D…",
+      "cta3": "Diseñe su propia fábrica",
+      "cta4": "Configurador de planta"
+    },
+    "service": {
+      "label": "Gemelos digitales industriales",
+      "title": "Una planta que puede recorrer antes de que exista",
+      "lead": "3DNA Digital Twin es nuestra tecnología para presentar plantas industriales en 3D interactivo: la implantación completa, cada equipo, el flujo de proceso y el modelo económico en una sola herramienta que funciona en el navegador.",
+      "items": [
+        [
+          "Modelo 3D completo",
+          "Una planta de etanol totalmente interactiva, con sus equipos, su flujo de proceso y sus datos financieros."
+        ],
+        [
+          "Proceso y producción",
+          "Recepción de grano, conversión, destilación y tratamiento de coproductos, con parámetros de operación ajustables."
+        ],
+        [
+          "Simulación económica y financiera",
+          "Análisis de inversión, rentabilidad y escenarios en tiempo real a partir de las principales variables de mercado."
+        ],
+        [
+          "Inteligencia de inversión",
+          "Una visión clara y basada en datos de la rentabilidad, el margen, la recuperación y el valor a largo plazo para inversores y promotores."
+        ]
+      ],
+      "overview": {
+        "title": "Resumen de la inversión",
+        "kpis": {
+          "capex": "Inversión de capital",
+          "revenue": "Ingresos anuales",
+          "opex": "Coste operativo",
+          "ebitda": "EBITDA anual",
+          "margin": "Margen EBITDA",
+          "costPerL": "Coste operativo por litro",
+          "revEth": "Ingresos por etanol",
+          "revDg": "Ingresos por coproductos",
+          "ebitdaToCapex": "EBITDA / inversión"
+        },
+        "chartTitle": "Rentabilidad acumulada",
+        "chartYears": "10 años",
+        "year": "Año",
+        "initial": "Inversión inicial",
+        "payback": "Recuperación",
+        "years": "años",
+        "cumulative": "EBITDA acumulado",
+        "profit": "Beneficio anual (EBITDA)",
+        "operatingMargin": "Margen operativo",
+        "cum10": "EBITDA acumulado a 10 años",
+        "note": "Escenario de inversión ilustrativo calculado por el modelo del caso práctico; no son resultados de una planta real.",
+        "cta": "Abrir el panel de inversión",
+        "backdropAlt": "Render 3D del caso práctico de la planta canadiense de producción de etanol",
+        "scenarioLabel": "Escenario de inversión",
+        "scenarios": {
+          "conservative": "Crecimiento conservador",
+          "base": "Caso base",
+          "optimized": "Rendimiento optimizado"
+        },
+        "sliders": {
+          "ethanolPrice": "Precio del etanol",
+          "wheatPrice": "Precio del trigo forrajero"
+        },
+        "adjusted": "ajustado",
+        "reset": "Restablecer",
+        "noPayback": "sin recuperación en 10 años"
+      }
+    },
+    "process": {
+      "label": "Visualización del proceso",
+      "title": "Del grano al producto, paso a paso",
+      "lead": "En el caso práctico del etanol canadiense, el proceso recorre doce áreas: desde la recepción del trigo hasta el etanol al 99,5 %, los granos húmedos de destilería para el cebadero contiguo y los servicios auxiliares que los sostienen.",
+      "steps": [
+        "Recepción y almacenamiento de grano",
+        "Molienda",
+        "Cocción y licuefacción",
+        "Fermentación",
+        "Destilación",
+        "Deshidratación (tamiz molecular)",
+        "Almacenamiento y expedición",
+        "Coproductos: WDG y vinaza ligera",
+        "Servicios: vapor, agua y aire",
+        "Tratamiento de aguas residuales",
+        "Electricidad y protección contra incendios",
+        "Administración y control"
+      ],
+      "video": {
+        "title": "Recorrido aéreo por la planta",
+        "meta": "48 s · sin sonido",
+        "caption": "La planta de etanol, área por área: administración, recepción de grano, fermentación, destilación, almacenamiento y servicios. Generado a partir del gemelo digital de 3DNA; las cifras mostradas son públicas.",
+        "label": "Reproducir el recorrido por la planta canadiense de producción de etanol (48 segundos)",
+        "share": {
+          "title": "Recorrido · 3DNA Industrial",
+          "text": "48 segundos por una planta conceptual canadiense de producción de etanol, área por área, generados a partir del gemelo digital de 3DNA.",
+          "label": "Compartir este vídeo"
+        }
+      },
+      "desc": [
+        "Los camiones descargan el trigo en la tolva de recepción; una cinta y un elevador de cangilones lo suben a los silos.",
+        "Los molinos de martillos trituran el grano hasta convertirlo en harina; un filtro recoge el polvo.",
+        "Harina, agua y enzima se mezclan, se calientan con vapor directo en el cocedor por inyección de vapor y se mantienen calientes mientras se descompone el almidón.",
+        "La levadura convierte los azúcares en etanol y CO₂; un enfriador externo mantiene la temperatura dentro del rango.",
+        "El calor del vapor hace hervir la cerveza; el vapor alcohólico asciende plato a plato, el líquido desciende y el vapor se condensa.",
+        "Los lechos de zeolita retiran el agua restante; los recipientes trabajan en parejas, adsorbiendo y regenerándose por turnos.",
+        "El etanol se bombea desde el tanque de almacenamiento, a través del brazo de carga, hasta la cisterna.",
+        "Las centrífugas decantadoras separan la vinaza en torta húmeda para el cebadero y vinaza ligera.",
+        "Las calderas generan vapor, las bombas hacen circular el agua de refrigeración por la torre y los compresores suministran aire de instrumentación.",
+        "Los drenajes se bombean al clarificador, donde sedimentan los sólidos, y después se airean antes del vertido.",
+        "La energía va desde la subestación, a través del centro de control de motores, hasta los motores; el agua contra incendios, desde el tanque, a través de las bombas, hasta los hidrantes.",
+        "Los operadores siguen la planta desde la sala de control; los cuadros y los instrumentos de campo informan a través de la red."
+      ],
+      "enlarge": "Ampliar",
+      "cardsNote": "Animaciones conceptuales generadas con la biblioteca de equipos de 3DNA: principios de funcionamiento, no diseños de fabricante."
+    },
+    "equipment": {
+      "label": "Exploración de equipos",
+      "title": "Cada equipo, con su función y sus conexiones",
+      "lead": "Seleccione un fermentador, una columna o un tanque y el gemelo digital lo resalta, acerca la cámara y muestra su papel en el proceso, sus especificaciones y los equipos con los que se conecta."
+    },
+    "finance": {
+      "label": "Inversión y costes",
+      "title": "Escenarios de inversión en tiempo real",
+      "lead": "La calculadora vincula la planta con su economía en dólares canadienses: producción, rendimiento, precios del trigo, del etanol y de los granos de destilería, gas natural, electricidad, personal e inversión unitaria. Cada cambio actualiza el CAPEX, el OPEX, el EBITDA, el margen, el coste por litro y la recuperación.",
+      "note": "Los valores técnicos y financieros de la demostración son ilustrativos. En un proyecto real se calibran con los datos del cliente y de su ingeniería."
+    },
+    "audiences": {
+      "label": "Para quién es",
+      "title": "Una herramienta para todos los actores del proyecto",
+      "items": [
+        [
+          "Inversores industriales",
+          "Comprenda la planta, el proceso y la economía del proyecto antes de comprometer la inversión, y compare escenarios de forma visual."
+        ],
+        [
+          "Fabricantes de equipos",
+          "Presente su maquinaria dentro de una planta completa, en contexto y con sus conexiones, para ferias, ofertas y formación comercial."
+        ],
+        [
+          "Empresas de ingeniería",
+          "Comunique la implantación y el proceso a clientes y financiadores con un modelo interactivo, más claro que los planos y las presentaciones estáticas."
+        ]
+      ]
+    },
+    "showcase": {
+      "label": "Caso práctico",
+      "location": "Lanigan, Saskatchewan · Canadá",
+      "title": "Planta canadiense de producción de etanol",
+      "text": "Explore una planta canadiense de producción de etanol a partir de grano en un entorno 3D interactivo que combina visualización de procesos industriales, información de equipos y modelización financiera.",
+      "tag": "Demostración independiente",
+      "cta": "Abrir la planta interactiva",
+      "imageAlt": "Render de presentación de la planta 3D de producción de etanol sobre fondo oscuro",
+      "facts": [
+        [
+          "14 M L",
+          "de etanol al año (cifra pública)"
+        ],
+        [
+          "4 × 283.000 L",
+          "fermentadores (cifra pública)"
+        ],
+        [
+          "{capex}",
+          "inversión de capital ilustrativa"
+        ],
+        [
+          "9",
+          "redes de ingeniería"
+        ]
+      ],
+      "disclosure": "Inspirado en información pública sobre la producción de etanol en Canadá. La implantación 3D y los escenarios financieros son ilustrativos. No implica ninguna vinculación con la planta de referencia."
+    },
+    "cta": {
+      "label": "Siguiente paso",
+      "title": "Solicite un gemelo digital de su planta",
+      "text": "Cuéntenos qué planta, línea o equipo quiere presentar. Le propondremos el alcance del gemelo digital, los datos necesarios y el calendario.",
+      "button": "Solicitar un gemelo digital",
+      "whatsapp": "Escríbanos por WhatsApp",
+      "whatsappText": "Hola, me interesa un gemelo digital industrial de 3DNA."
+    },
+    "twin": {
+      "back": "3DNA Industrial",
+      "home3dna": "Volver a 3DNA",
+      "badge": "Demostración independiente",
+      "views": {
+        "realistic": "Realista",
+        "process": "Proceso",
+        "xray": "Rayos X",
+        "thermal": "Térmica",
+        "blueprint": "Plano",
+        "night": "Noche"
+      },
+      "viewsLabel": "Modo de vista",
+      "homeView": "Vista general",
+      "fullscreen": "Pantalla completa",
+      "panels": {
+        "left": "Proyecto",
+        "right": "Análisis"
+      },
+      "tabs": {
+        "equipment": "Equipos",
+        "process": "Proceso",
+        "detail": "Elemento",
+        "invest": "Inversión",
+        "prod": "Producción",
+        "project": "Proyecto",
+        "sources": "Fuentes"
+      },
+      "search": "Buscar equipo…",
+      "streams": "Corrientes de proceso",
+      "streamsHint": "Haga clic en una corriente para seguirla por la planta.",
+      "detailEmpty": "Seleccione un equipo o una conexión de red para ver su función, sus datos y sus conexiones.",
+      "connections": "Redes conectadas",
+      "illustrative": "Las especificaciones marcadas como Verificado proceden de fuentes públicas; el resto es conceptual o una hipótesis.",
+      "groups": {
+        "plant": "Producción y eficiencia",
+        "market": "Materia prima y precios de venta",
+        "invest": "Inversión y costes operativos"
+      },
+      "reset": "Restablecer valores",
+      "kpi": {
+        "capex": "Inversión de capital",
+        "revenue": "Ingresos anuales",
+        "ethanolRev": "Etanol",
+        "dgRev": "WDG",
+        "opex": "Coste operativo anual",
+        "ebitda": "EBITDA",
+        "margin": "Margen EBITDA",
+        "payback": "Recuperación simple",
+        "costPerL": "Coste de producción por litro",
+        "netCost": "Neto del crédito por coproductos"
+      },
+      "capexTitle": "CAPEX por área",
+      "opexTitle": "OPEX por partida",
+      "opex": {
+        "feed": "Grano",
+        "energy": "Energía",
+        "chem": "Enzimas y productos químicos",
+        "fixed": "Costes fijos"
+      },
+      "prodTitle": "Producción",
+      "monthlyTitle": "Producción mensual de etanol (parada programada en julio)",
+      "prod": {
+        "ethanol": "Etanol",
+        "grain": "Trigo forrajero",
+        "wdg": "Granos húmedos de destilería",
+        "co2": "CO₂ de fermentación",
+        "water": "Agua",
+        "gas": "Gas natural",
+        "power": "Electricidad"
+      },
+      "strip": {
+        "capacity": "Producción",
+        "ethanol": "Etanol",
+        "grain": "Trigo",
+        "capex": "CAPEX",
+        "margin": "Margen EBITDA"
+      },
+      "years": "años",
+      "noPayback": "sin recuperación",
+      "dayShort": "día",
+      "yearShort": "año",
+      "months": [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre"
+      ],
+      "financeNote": "Escenarios ilustrativos en CAD elaborados con referencias públicas fechadas e hipótesis de 3DNA; no son datos financieros de la planta de referencia ni un estudio de viabilidad.",
+      "loading": "Generando la planta en 3D…",
+      "webglError": "Su navegador no puede mostrar el modelo 3D (WebGL no disponible).",
+      "metaTitle": "Planta canadiense de etanol · Gemelo digital | 3DNA Industrial",
+      "metaDescription": "Gemelo digital 3D interactivo de una planta canadiense de etanol a partir de grano en Lanigan, Saskatchewan: proceso, redes de ingeniería y modelo de inversión en CAD.",
+      "ogTitle": "Planta canadiense de producción de etanol · 3DNA Digital Twin",
+      "ogImageAlt": "Gemelo digital 3D de una planta canadiense de producción de etanol",
+      "pricing": {
+        "button": "Precio del proyecto: desde 2.500 €",
+        "buttonShort": "Precios",
+        "title": "Precios y paquetes",
+        "intro": "Elija el alcance que mejor se adapte a su proyecto. Cada gemelo digital se desarrolla para su planta y su proceso.",
+        "recommended": "Recomendado",
+        "cta": "Solicitar una propuesta",
+        "close": "Cerrar",
+        "disclaimer": "Costes de desarrollo estimados. El precio final depende de la complejidad y los requisitos del proyecto. IVA no incluido.",
+        "whatsapp": "Hola, 3DNA: me gustaría solicitar una propuesta de gemelo digital industrial. Paquete seleccionado: {name} ({range}).",
+        "packages": [
+          {
+            "id": "essential",
+            "name": "Esencial",
+            "range": "2.500 €–5.000 €",
+            "text": "Planta 3D interactiva, exploración de equipos y visualización básica del proceso."
+          },
+          {
+            "id": "professional",
+            "name": "Profesional",
+            "range": "5.000 €–10.000 €",
+            "text": "Gemelo digital industrial detallado, procesos animados, costes de equipos y análisis financiero.",
+            "recommended": true
+          },
+          {
+            "id": "enterprise",
+            "name": "Empresa",
+            "range": "10.000 €–25.000 €+",
+            "text": "Plataforma industrial completa, simulaciones avanzadas, funciones a medida e integración de datos."
+          }
+        ]
+      },
+      "hidePanel": "Ocultar",
+      "flow": "Flujo en directo",
+      "location": "Lanigan, SK",
+      "scenarios": "Escenarios",
+      "project": {
+        "country": "País",
+        "province": "Provincia",
+        "location": "Ubicación",
+        "industry": "Sector",
+        "technology": "Tecnología",
+        "status": "Estado del proyecto",
+        "developer": "Desarrollado por",
+        "reference": "Planta de referencia",
+        "keyFacts": "Cifras públicas utilizadas en el modelo",
+        "openSources": "Fuentes de datos e hipótesis →",
+        "researched": "Fecha de investigación y referencia:"
+      },
+      "sources": {
+        "intro": "Cada cifra de este gemelo digital está etiquetada según su origen. Los datos verificados son declaraciones públicas sobre la planta de referencia; las referencias son datos de mercado públicos y fechados; las hipótesis son estimaciones de 3DNA.",
+        "verified": "Información pública verificada",
+        "benchmarks": "Referencias públicas fechadas",
+        "assumptions": "Hipótesis ilustrativas",
+        "networks": "Redes de ingeniería",
+        "list": "Fuentes",
+        "accessed": "consultado"
+      },
+      "tags": {
+        "v": "Verificado",
+        "b": "Referencia",
+        "a": "Hipótesis",
+        "c": "Conceptual"
+      },
+      "networks": {
+        "title": "Redes de ingeniería",
+        "all": "Seleccionar todo",
+        "none": "Ocultar todo",
+        "reset": "Restablecer",
+        "trace": "Trazar las conexiones del equipo seleccionado",
+        "energy": "Flujo de energía",
+        "note": "Redes conceptuales para presentación; no es infraestructura verificada de la planta de referencia.",
+        "energyStop": "Detener el flujo de energía"
+      },
+      "link": {
+        "from": "Desde",
+        "to": "Hasta",
+        "direction": "Flujo",
+        "forward": "Origen → destino",
+        "supply": "Impulsión",
+        "ret": "Retorno",
+        "length": "Longitud del trazado",
+        "conceptual": "Conexión conceptual, trazado ilustrativo; no es infraestructura verificada.",
+        "processNote": "Etapa de proceso basada en descripciones públicas; el trazado de la tubería es conceptual."
+      },
+      "close": "Cerrar",
+      "thermalLegend": "Temperatura de operación (ilustrativa)",
+      "inv": {
+        "drivers": "Variables del escenario",
+        "ebitda": "EBITDA anual",
+        "perYear": "por año de operación",
+        "margin": "Margen EBITDA",
+        "payback": "Recuperación simple",
+        "ratio": "EBITDA / inversión",
+        "ratioSub": "rentabilidad anual sobre el capital",
+        "capex": "Inversión de capital",
+        "revenue": "Ingresos anuales",
+        "opex": "Costes operativos anuales",
+        "profitPerL": "Beneficio operativo por litro",
+        "breakEvenPrice": "Precio de equilibrio del etanol",
+        "vs": "con venta a",
+        "cum": "EBITDA acumulado a 10 años",
+        "cumSub": "antes de impuestos, financiación y reinversión",
+        "net": "Posición neta a los 10 años",
+        "netSub": "EBITDA acumulado menos inversión",
+        "costPerL": "Coste de producción por litro",
+        "chartTitle": "Rendimiento de la inversión a 10 años",
+        "chartHint": "Pase el cursor o toque un año para ver la posición acumulada.",
+        "initial": "Inversión inicial",
+        "year": "Año",
+        "cumPos": "posición acumulada",
+        "breakEven": "Punto de equilibrio",
+        "mix": "Composición de ingresos",
+        "ethanol": "Etanol",
+        "coproducts": "Coproductos (WDG)"
+      },
+      "details": "Detalles",
+      "themeLight": "Modo claro",
+      "themeDark": "Modo oscuro"
+    },
+    "builder": {
+      "metaTitle": "3DNA FactoryBuilder · Generador de plantas de etanol | 3DNA",
+      "metaDescription": "Defina una capacidad de producción, genere una planta de etanol conceptual en 3D y explore sus equipos, sus redes y la inversión orientativa.",
+      "ogTitle": "3DNA FactoryBuilder · De los objetivos de producción a una realidad industrial",
+      "ogImageAlt": "Planta de etanol conceptual generada en 3D con 3DNA FactoryBuilder",
+      "name": "3DNA FactoryBuilder",
+      "tagline": "Generador paramétrico de plantas industriales y simulador de inversión",
+      "headline": "De los objetivos de producción a una realidad industrial.",
+      "sub": "Defina su capacidad de producción. Genere su planta. Explore su inversión.",
+      "ctaMain": "Convierta este concepto en su proyecto",
+      "ctaTwin": "Solicitar un gemelo digital profesional",
+      "back": "3DNA Industrial",
+      "noscript": "FactoryBuilder necesita JavaScript y WebGL para generar la fábrica en 3D."
+    },
+    "configurator": {
+      "metaTitle": "3DNA Configurador de planta · Escala de una planta de etanol | 3DNA",
+      "metaDescription": "Elija una producción anual de etanol y vea crecer la planta: silos, fermentadores, columnas y tanques como unidades 3D independientes. Estimación conceptual.",
+      "ogTitle": "3DNA Configurador de planta · Vea cómo crece una planta de etanol con su capacidad",
+      "ogImageAlt": "Planta de etanol 3D isométrica y minimalista configurada según su capacidad",
+      "brand": "Configurador de planta",
+      "question": "¿Cuántos litros de etanol le gustaría producir al año?",
+      "about": {
+        "title": "Qué muestra el Configurador de planta",
+        "text": [
+          "Elija una producción anual de etanol y la planta se reconstruye ante sus ojos. Cada silo de grano, fermentador, columna de destilación, unidad de tamiz molecular, tanque de almacenamiento y unidad de servicios aparece como un objeto independiente, a una misma escala física, agrupado en zonas de producción que siguen el proceso: almacenamiento de grano, molienda, preparación del mosto, fermentación, destilación, deshidratación, coproductos, almacenamiento de etanol y servicios.",
+          "Las cantidades proceden del motor de configuración de 3DNA FactoryBuilder, que convierte el objetivo anual en caudales horarios y diarios y dimensiona cada etapa de producción. Haga clic en cualquier unidad para ver su capacidad, la cantidad necesaria y su grado de utilización, o active Comparar para situar dos capacidades una junto a otra.",
+          "Las configuraciones generadas son estimaciones de ingeniería conceptuales para visualización y requieren una validación profesional de ingeniería independiente."
+        ],
+        "links": "Más herramientas: la Fábrica interactiva detallada y FactoryBuilder."
+      }
+    },
+    "tools": {
+      "label": "Herramientas interactivas",
+      "title": "Tres formas de explorar una planta industrial",
+      "lead": "Desde un gemelo digital detallado de una planta a escala real hasta una vista de la escala de producción con un solo control deslizante: todas las herramientas funcionan en el navegador, sin instalación.",
+      "whatIs": "Qué es",
+      "shows": "Qué muestra",
+      "note": "Todas las configuraciones, implantaciones y cifras son conceptuales e ilustrativas; no constituyen ingeniería certificada.",
+      "items": [
+        {
+          "id": "twin",
+          "name": "Fábrica interactiva",
+          "kicker": "Gemelo digital detallado",
+          "alt": "Gemelo digital 3D de la planta canadiense de producción de etanol",
+          "cta": "Explorar la fábrica",
+          "is": "Un gemelo digital 3D, detallado e interactivo, de una planta canadiense de producción de etanol de 14 millones de litros al año, inspirado en información pública.",
+          "shows": [
+            "Cada equipo con su propia ficha técnica",
+            "El proceso de producción y diez redes de ingeniería: electricidad, gas, vapor, condensado, refrigeración, agua, aire, aguas residuales, control e incendios",
+            "Un Flujo de energía a pantalla completa: cada red energética hasta el equipo, con valores de caudal en cada línea",
+            "Un panel de inversión: CAPEX, EBITDA, margen, recuperación y escenarios",
+            "Vistas realista, de rayos X, térmica, de plano y nocturna"
+          ],
+          "share": {
+            "title": "Fábrica interactiva · 3DNA Industrial",
+            "text": "Explore una planta canadiense de producción de etanol en 3D interactivo: equipos, flujos de proceso, redes de ingeniería y un panel de inversión, directamente en el navegador."
+          }
+        },
+        {
+          "id": "builder",
+          "name": "FactoryBuilder",
+          "kicker": "Generador paramétrico de fábricas",
+          "alt": "Fábrica de etanol conceptual generada en 3D con FactoryBuilder",
+          "cta": "Diseñe su propia fábrica",
+          "is": "Un generador paramétrico: introduzca un objetivo de producción y la herramienta diseña en 3D una planta de etanol conceptual completa, con sus equipos, su implantación y su inversión.",
+          "shows": [
+            "Equipos dimensionados y contabilizados para cada etapa de producción, con unidades de reserva",
+            "Una implantación 3D generada con rack de tuberías, viales y conexiones de ingeniería",
+            "Análisis de capacidad: capacidad configurada, cuello de botella, superficie ocupada y comprobaciones",
+            "CAPEX, OPEX, EBITDA y recuperación orientativos; tres escenarios comparados; lista de equipos en CSV"
+          ],
+          "share": {
+            "title": "3DNA FactoryBuilder",
+            "text": "Fije un objetivo de producción y vea cómo se genera en 3D una fábrica de etanol completa: equipos, implantación e inversión orientativa."
+          }
+        },
+        {
+          "id": "configurator",
+          "name": "Configurador de planta",
+          "kicker": "La escala de producción de un vistazo",
+          "alt": "Vista 3D isométrica y minimalista de una planta de etanol configurada para 50 millones de litros al año",
+          "cta": "Abrir el configurador",
+          "is": "La forma más sencilla de entender la escala de producción: una pregunta, un control deslizante y un espacio 3D limpio, sin necesidad de conocimientos de ingeniería.",
+          "shows": [
+            "Cuántos silos, fermentadores, columnas y tanques necesita una planta, de 5 a 100 millones de litros al año",
+            "Cada unidad como objeto independiente, que aparece o desaparece al mover el control",
+            "El número de unidades sobre cada zona de producción",
+            "Dos capacidades una junto a otra en el modo de comparación"
+          ],
+          "share": {
+            "title": "3DNA Configurador de planta",
+            "text": "¿Qué tamaño tiene una planta de etanol? Mueva un control de 5 a 100 millones de litros al año y vea multiplicarse los silos, los fermentadores y los tanques."
+          }
+        }
+      ],
+      "shareLabel": "Compartir",
+      "energyFilm": {
+        "label": "Flujo de energía",
+        "title": "Cómo circula la energía en una planta de etanol",
+        "lead": "Electricidad, vapor, refrigeración y agua: por dónde entra cada una en la planta, qué equipos la utilizan y por dónde retorna. Abra la presentación en directo para seguir cada red sobre el modelo 3D.",
+        "cta": "Explorar el flujo de energía en detalle",
+        "alt": "Película animada: los flujos de energía recorren el modelo de la planta de etanol",
+        "note": "Visualización conceptual del modelo; no constituye ingeniería certificada.",
+        "share": "Cómo circulan la electricidad, el vapor, la refrigeración y el agua en una planta de etanol: una película 3D de 3DNA Industrial.",
+        "shareLabel": "Compartir este vídeo"
+      }
+    }
+  },
+  "ru": {
+    "slug": "industrial",
+    "nav": "Промышленность",
+    "meta": {
+      "title": "3DNA Industrial · Цифровые двойники промышленных предприятий | 3DNA",
+      "description": "Интерактивные 3D-двойники промышленных объектов: визуализация процессов, инженерные сети и инвестиционная аналитика. Кейс: канадский этанол.",
+      "ogTitle": "3DNA Industrial · Исследуйте производство до того, как его построить",
+      "ogImageAlt": "3D-двойник канадского завода по производству этанола, созданный 3DNA Industrial"
+    },
+    "hero": {
+      "label": "3DNA Industrial · Цифровой двойник",
+      "title": [
+        "Исследуйте производство",
+        "ещё до его строительства."
+      ],
+      "sub": "Интерактивные 3D-модели промышленных объектов, визуализация производственных процессов и инвестиционная аналитика.",
+      "cta": "Открыть «Интерактивный завод»",
+      "cta2": "Заказать цифровой двойник",
+      "hint": "Интерактивная 3D-модель · тяните, чтобы вращать",
+      "loading": "Загрузка 3D-модели…",
+      "cta3": "Постройте свой завод",
+      "cta4": "Конфигуратор завода"
+    },
+    "service": {
+      "label": "Промышленные цифровые двойники",
+      "title": "По заводу можно пройтись ещё до того, как он построен",
+      "lead": "3DNA Digital Twin — наша технология представления промышленных предприятий в интерактивном 3D: полная компоновка, каждая единица оборудования, технологический поток и экономическая модель в одном инструменте, который работает прямо в браузере.",
+      "items": [
+        [
+          "Полная 3D-модель",
+          "Полностью интерактивный этанольный завод с оборудованием, технологическим потоком и финансовыми данными."
+        ],
+        [
+          "Процесс и производство",
+          "Приёмка зерна, переработка, дистилляция и обработка побочных продуктов с настраиваемыми режимами работы."
+        ],
+        [
+          "Экономическое и финансовое моделирование",
+          "Инвестиционный анализ, рентабельность и сценарное моделирование в реальном времени на основе ключевых рыночных факторов."
+        ],
+        [
+          "Инвестиционная аналитика",
+          "Наглядная картина доходности, маржи, окупаемости и долгосрочной ценности на основе данных — для инвесторов и девелоперов проектов."
+        ]
+      ],
+      "overview": {
+        "title": "Обзор инвестиций",
+        "kpis": {
+          "capex": "Капитальные вложения",
+          "revenue": "Годовая выручка",
+          "opex": "Операционные затраты",
+          "ebitda": "Годовая EBITDA",
+          "margin": "Маржа EBITDA",
+          "costPerL": "Операционные затраты на литр",
+          "revEth": "Выручка от этанола",
+          "revDg": "Выручка от побочных продуктов",
+          "ebitdaToCapex": "EBITDA / инвестиции"
+        },
+        "chartTitle": "Накопленная доходность",
+        "chartYears": "10 лет",
+        "year": "Год",
+        "initial": "Начальные инвестиции",
+        "payback": "Окупаемость",
+        "years": "лет",
+        "cumulative": "Накопленная EBITDA",
+        "profit": "Годовая прибыль (EBITDA)",
+        "operatingMargin": "Операционная маржа",
+        "cum10": "Накопленная EBITDA за 10 лет",
+        "note": "Иллюстративный инвестиционный сценарий, рассчитанный моделью кейса, — не результаты реального предприятия.",
+        "cta": "Открыть инвестиционную панель",
+        "backdropAlt": "3D-визуализация канадского этанольного завода из кейса",
+        "scenarioLabel": "Инвестиционный сценарий",
+        "scenarios": {
+          "conservative": "Консервативный рост",
+          "base": "Базовый сценарий",
+          "optimized": "Оптимизированная работа"
+        },
+        "sliders": {
+          "ethanolPrice": "Цена этанола",
+          "wheatPrice": "Цена фуражной пшеницы"
+        },
+        "adjusted": "изменено",
+        "reset": "Сбросить",
+        "noPayback": "не окупается за 10 лет"
+      }
+    },
+    "process": {
+      "label": "Визуализация процесса",
+      "title": "От зерна до продукта — шаг за шагом",
+      "lead": "В кейсе канадского этанольного завода процесс проходит через двенадцать участков: от приёмки пшеницы до этанола 99,5 %, влажной барды для соседней откормочной площадки и обеспечивающих их инженерных систем.",
+      "steps": [
+        "Приёмка и хранение зерна",
+        "Помол",
+        "Варка и разжижение",
+        "Брожение (ферментация)",
+        "Дистилляция (брагоректификация)",
+        "Обезвоживание (молекулярное сито)",
+        "Хранение и отгрузка",
+        "Побочные продукты: WDG и фугат",
+        "Инженерные системы: пар, вода и воздух",
+        "Очистка сточных вод",
+        "Электроснабжение и пожарная защита",
+        "Управление и контроль"
+      ],
+      "video": {
+        "title": "Облёт предприятия",
+        "meta": "48 с · без звука",
+        "caption": "Этанольный завод участок за участком — административный корпус, приёмка зерна, брожение, дистилляция, хранение и инженерные системы. Визуализация из цифрового двойника 3DNA; показанные цифры — публичные.",
+        "label": "Воспроизвести облёт канадского этанольного завода (48 секунд)",
+        "share": {
+          "title": "Облёт · 3DNA Industrial",
+          "text": "48 секунд по концептуальному канадскому этанольному заводу, участок за участком, — визуализация из цифрового двойника 3DNA.",
+          "label": "Поделиться видео"
+        }
+      },
+      "desc": [
+        "Грузовики выгружают пшеницу в приёмную яму; ленточный конвейер и нория поднимают её в силосы.",
+        "Молотковые дробилки измельчают зерно в муку; пыль улавливается фильтром.",
+        "Муку смешивают с водой и ферментом, нагревают острым паром в струйном варочном аппарате и выдерживают горячей, пока крахмал расщепляется.",
+        "Дрожжи превращают сахара в этанол и CO₂; выносной охладитель поддерживает нужную температуру.",
+        "Пар нагревает бражку до кипения; спиртовые пары поднимаются с тарелки на тарелку, жидкость стекает вниз, а пары конденсируются.",
+        "Цеолитовые слои удаляют остаток воды; пары аппаратов поочерёдно работают на адсорбцию и регенерацию.",
+        "Этанол перекачивается из резервуара через наливной стояк в автоцистерну.",
+        "Декантерные центрифуги разделяют барду на влажный кек для откормочной площадки и фугат.",
+        "Котлы вырабатывают пар, насосы гонят оборотную воду через градирню, компрессоры подают воздух КИП.",
+        "Стоки перекачиваются в осветлитель, где оседают взвеси, затем аэрируются перед сбросом.",
+        "Электроэнергия идёт от подстанции через щит управления двигателями к электродвигателям; противопожарная вода — из резервуара через пожарные насосы к гидрантам.",
+        "Операторы следят за заводом из диспетчерской; щиты и полевые приборы передают данные по сети."
+      ],
+      "enlarge": "Увеличить",
+      "cardsNote": "Концептуальные анимации из библиотеки оборудования 3DNA — принципы работы, а не конструкции производителей."
+    },
+    "equipment": {
+      "label": "Изучение оборудования",
+      "title": "Каждая единица оборудования — с функцией и связями",
+      "lead": "Выберите ферментер, колонну или резервуар — цифровой двойник подсветит его, приблизит камеру и покажет его роль в процессе, характеристики и связанное с ним оборудование."
+    },
+    "finance": {
+      "label": "Инвестиции и затраты",
+      "title": "Инвестиционные сценарии в реальном времени",
+      "lead": "Калькулятор связывает завод с его экономикой в канадских долларах: объём производства, выход, цены на пшеницу, этанол и барду, природный газ, электроэнергию, персонал и удельные инвестиции. Любое изменение пересчитывает CAPEX, OPEX, EBITDA, маржу, себестоимость литра и окупаемость.",
+      "note": "Технические и финансовые показатели в демонстрации иллюстративны. В реальном проекте они калибруются по данным заказчика и его инжиниринговой компании."
+    },
+    "audiences": {
+      "label": "Для кого",
+      "title": "Один инструмент для всех участников проекта",
+      "items": [
+        [
+          "Промышленные инвесторы",
+          "Разберитесь в заводе, процессе и экономике проекта до принятия инвестиционного решения и сравните сценарии наглядно."
+        ],
+        [
+          "Производители оборудования",
+          "Покажите свои машины в составе целого завода, в контексте и со всеми связями — для выставок, коммерческих предложений и обучения продажам."
+        ],
+        [
+          "Инжиниринговые компании",
+          "Донесите компоновку и процесс до заказчиков и финансирующих сторон с помощью интерактивной модели — нагляднее чертежей и статичных презентаций."
+        ]
+      ]
+    },
+    "showcase": {
+      "label": "Кейс",
+      "location": "Ланиган, Саскачеван · Канада",
+      "title": "Канадский завод по производству этанола",
+      "text": "Изучите канадский завод по производству этанола из зерна в интерактивной 3D-среде, объединяющей визуализацию промышленного процесса, данные по оборудованию и финансовое моделирование.",
+      "tag": "Независимая демонстрация",
+      "cta": "Открыть интерактивный завод",
+      "imageAlt": "Презентационная визуализация 3D-модели этанольного завода на тёмном фоне",
+      "facts": [
+        [
+          "14 млн л",
+          "этанола в год (публичные данные)"
+        ],
+        [
+          "4 × 283 000 л",
+          "ферментеры (публичные данные)"
+        ],
+        [
+          "{capex}",
+          "иллюстративные капвложения"
+        ],
+        [
+          "9",
+          "инженерных сетей"
+        ]
+      ],
+      "disclosure": "Создано на основе общедоступной информации о канадском производстве этанола. 3D-компоновка и финансовые сценарии иллюстративны. Связь с эталонным предприятием не подразумевается."
+    },
+    "cta": {
+      "label": "Следующий шаг",
+      "title": "Закажите цифровой двойник вашего завода",
+      "text": "Расскажите, какой завод, линию или оборудование вы хотите представить. Мы предложим состав цифрового двойника, необходимые данные и сроки.",
+      "button": "Заказать цифровой двойник",
+      "whatsapp": "Написать нам в WhatsApp",
+      "whatsappText": "Здравствуйте! Меня интересует промышленный цифровой двойник 3DNA."
+    },
+    "twin": {
+      "back": "3DNA Industrial",
+      "home3dna": "Назад на 3DNA",
+      "badge": "Независимая демонстрация",
+      "views": {
+        "realistic": "Реалистичный",
+        "process": "Процесс",
+        "xray": "Рентген",
+        "thermal": "Тепловой",
+        "blueprint": "Чертёж",
+        "night": "Ночь"
+      },
+      "viewsLabel": "Режим просмотра",
+      "homeView": "Общий вид",
+      "fullscreen": "Во весь экран",
+      "panels": {
+        "left": "Проект",
+        "right": "Анализ"
+      },
+      "tabs": {
+        "equipment": "Оборудование",
+        "process": "Процесс",
+        "detail": "Объект",
+        "invest": "Инвестиции",
+        "prod": "Производство",
+        "project": "Проект",
+        "sources": "Источники"
+      },
+      "search": "Поиск оборудования…",
+      "streams": "Технологические потоки",
+      "streamsHint": "Нажмите на поток, чтобы проследить его по заводу.",
+      "detailEmpty": "Выберите единицу оборудования или сетевое соединение, чтобы увидеть его функцию, данные и связи.",
+      "connections": "Подключённые сети",
+      "illustrative": "Характеристики с отметкой «Подтверждено» взяты из публичных источников; всё остальное — концепция или допущение.",
+      "groups": {
+        "plant": "Производство и эффективность",
+        "market": "Цены на сырьё и продукцию",
+        "invest": "Инвестиции и операционные затраты"
+      },
+      "reset": "Сбросить значения",
+      "kpi": {
+        "capex": "Капитальные вложения",
+        "revenue": "Годовая выручка",
+        "ethanolRev": "Этанол",
+        "dgRev": "WDG",
+        "opex": "Годовые операционные затраты",
+        "ebitda": "EBITDA",
+        "margin": "Маржа EBITDA",
+        "payback": "Простая окупаемость",
+        "costPerL": "Себестоимость литра",
+        "netCost": "За вычетом выручки от побочных продуктов"
+      },
+      "capexTitle": "CAPEX по участкам",
+      "opexTitle": "OPEX по статьям",
+      "opex": {
+        "feed": "Зерно",
+        "energy": "Энергия",
+        "chem": "Ферменты и химикаты",
+        "fixed": "Постоянные затраты"
+      },
+      "prodTitle": "Производство",
+      "monthlyTitle": "Ежемесячное производство этанола (плановый останов в июле)",
+      "prod": {
+        "ethanol": "Этанол",
+        "grain": "Фуражная пшеница",
+        "wdg": "Влажная барда",
+        "co2": "CO₂ брожения",
+        "water": "Вода",
+        "gas": "Природный газ",
+        "power": "Электроэнергия"
+      },
+      "strip": {
+        "capacity": "Производство",
+        "ethanol": "Этанол",
+        "grain": "Пшеница",
+        "capex": "CAPEX",
+        "margin": "Маржа EBITDA"
+      },
+      "years": "лет",
+      "noPayback": "не окупается",
+      "dayShort": "сут",
+      "yearShort": "год",
+      "months": [
+        "Январь",
+        "Февраль",
+        "Март",
+        "Апрель",
+        "Май",
+        "Июнь",
+        "Июль",
+        "Август",
+        "Сентябрь",
+        "Октябрь",
+        "Ноябрь",
+        "Декабрь"
+      ],
+      "financeNote": "Иллюстративные сценарии в канадских долларах на основе датированных публичных ориентиров и допущений 3DNA — не финансовые данные эталонного предприятия и не ТЭО.",
+      "loading": "Строим 3D-модель завода…",
+      "webglError": "Ваш браузер не может отобразить 3D-модель (WebGL недоступен).",
+      "metaTitle": "Канадский этаноловый завод · Цифровой двойник | 3DNA Industrial",
+      "metaDescription": "Интерактивный 3D-двойник канадского зернового этанольного завода в Ланигане, Саскачеван: процесс, инженерные сети и инвестиционная модель в канадских долларах.",
+      "ogTitle": "Канадский завод по производству этанола · 3DNA Digital Twin",
+      "ogImageAlt": "3D-двойник канадского завода по производству этанола",
+      "pricing": {
+        "button": "Стоимость проекта — от €2 500",
+        "buttonShort": "Цены",
+        "title": "Цены и пакеты",
+        "intro": "Выберите объём работ под ваш проект. Каждый цифровой двойник создаётся под ваш завод и ваш процесс.",
+        "recommended": "Рекомендуем",
+        "cta": "Запросить предложение",
+        "close": "Закрыть",
+        "disclaimer": "Ориентировочная стоимость разработки. Итоговая цена зависит от сложности и требований проекта. Без НДС.",
+        "whatsapp": "Здравствуйте, 3DNA! Хочу запросить предложение на промышленный цифровой двойник. Выбранный пакет: {name} ({range}).",
+        "packages": [
+          {
+            "id": "essential",
+            "name": "Базовый",
+            "range": "€2 500–€5 000",
+            "text": "Интерактивный 3D-объект, изучение оборудования и базовая визуализация процесса."
+          },
+          {
+            "id": "professional",
+            "name": "Профессиональный",
+            "range": "€5 000–€10 000",
+            "text": "Детальный промышленный цифровой двойник, анимированные процессы, стоимость оборудования и финансовая аналитика.",
+            "recommended": true
+          },
+          {
+            "id": "enterprise",
+            "name": "Корпоративный",
+            "range": "€10 000–€25 000+",
+            "text": "Полноценная промышленная платформа, расширенное моделирование, индивидуальные функции и интеграция данных."
+          }
+        ]
+      },
+      "hidePanel": "Скрыть",
+      "flow": "Живой поток",
+      "location": "Ланиган, SK",
+      "scenarios": "Сценарии",
+      "project": {
+        "country": "Страна",
+        "province": "Провинция",
+        "location": "Местоположение",
+        "industry": "Отрасль",
+        "technology": "Технология",
+        "status": "Статус проекта",
+        "developer": "Разработчик",
+        "reference": "Эталонное предприятие",
+        "keyFacts": "Публичные данные, использованные в модели",
+        "openSources": "Источники данных и допущения →",
+        "researched": "Дата исследования и сверки:"
+      },
+      "sources": {
+        "intro": "Каждая цифра в этом цифровом двойнике помечена по происхождению. Подтверждённые факты — публичные сведения об эталонном предприятии; отраслевые ориентиры — датированные публичные рыночные данные; допущения — оценки 3DNA.",
+        "verified": "Подтверждённая публичная информация",
+        "benchmarks": "Датированные отраслевые ориентиры",
+        "assumptions": "Иллюстративные допущения",
+        "networks": "Инженерные сети",
+        "list": "Источники",
+        "accessed": "дата обращения"
+      },
+      "tags": {
+        "v": "Подтверждено",
+        "b": "Отраслевой ориентир",
+        "a": "Допущение",
+        "c": "Концепция"
+      },
+      "networks": {
+        "title": "Инженерные сети",
+        "all": "Выбрать все",
+        "none": "Скрыть все",
+        "reset": "Сбросить",
+        "trace": "Показать связи выбранного оборудования",
+        "energy": "Энергопотоки",
+        "note": "Концептуальные сети для презентации — не подтверждённая инфраструктура эталонного предприятия.",
+        "energyStop": "Остановить энергопотоки"
+      },
+      "link": {
+        "from": "Откуда",
+        "to": "Куда",
+        "direction": "Поток",
+        "forward": "Источник → потребитель",
+        "supply": "Подача",
+        "ret": "Возврат",
+        "length": "Длина трассы",
+        "conceptual": "Концептуальное соединение, иллюстративная трасса — не подтверждённая инфраструктура.",
+        "processNote": "Стадия процесса по публичным описаниям; трасса трубопровода концептуальна."
+      },
+      "close": "Закрыть",
+      "thermalLegend": "Рабочая температура (иллюстративно)",
+      "inv": {
+        "drivers": "Факторы сценария",
+        "ebitda": "Годовая EBITDA",
+        "perYear": "за год работы",
+        "margin": "Маржа EBITDA",
+        "payback": "Простая окупаемость",
+        "ratio": "EBITDA / инвестиции",
+        "ratioSub": "годовая доходность капитала",
+        "capex": "Капитальные вложения",
+        "revenue": "Годовая выручка",
+        "opex": "Годовые операционные затраты",
+        "profitPerL": "Операционная прибыль на литр",
+        "breakEvenPrice": "Цена безубыточности этанола",
+        "vs": "при цене продажи",
+        "cum": "Накопленная EBITDA за 10 лет",
+        "cumSub": "до налогов, финансирования и реинвестиций",
+        "net": "Чистая позиция через 10 лет",
+        "netSub": "накопленная EBITDA за вычетом инвестиций",
+        "costPerL": "Себестоимость литра",
+        "chartTitle": "Инвестиционные показатели за 10 лет",
+        "chartHint": "Наведите курсор или нажмите на год, чтобы увидеть накопленную позицию.",
+        "initial": "Начальные инвестиции",
+        "year": "Год",
+        "cumPos": "накопленная позиция",
+        "breakEven": "Безубыточность",
+        "mix": "Структура выручки",
+        "ethanol": "Этанол",
+        "coproducts": "Побочные продукты (WDG)"
+      },
+      "details": "Подробнее",
+      "themeLight": "Светлая тема",
+      "themeDark": "Тёмная тема"
+    },
+    "builder": {
+      "metaTitle": "3DNA FactoryBuilder · Генератор этанольных заводов | 3DNA",
+      "metaDescription": "Задайте производственную мощность, сгенерируйте концептуальный этанольный завод в 3D и изучите его оборудование, сети и ориентировочные инвестиции.",
+      "ogTitle": "3DNA FactoryBuilder · От производственных целей к промышленной реальности",
+      "ogImageAlt": "Концептуальный этанольный завод, сгенерированный в 3D с помощью 3DNA FactoryBuilder",
+      "name": "3DNA FactoryBuilder",
+      "tagline": "Параметрический генератор промышленных заводов и инвестиционный симулятор",
+      "headline": "От производственных целей к промышленной реальности.",
+      "sub": "Задайте мощность. Сгенерируйте завод. Изучите инвестиции.",
+      "ctaMain": "Превратить концепцию в ваш проект",
+      "ctaTwin": "Заказать профессиональный цифровой двойник",
+      "back": "3DNA Industrial",
+      "noscript": "Для генерации 3D-завода FactoryBuilder требуются JavaScript и WebGL."
+    },
+    "configurator": {
+      "metaTitle": "3DNA Конфигуратор завода · Масштаб этанольного завода | 3DNA",
+      "metaDescription": "Выберите годовой объём производства этанола и посмотрите, как растёт завод: силосы, ферментеры, колонны и резервуары — отдельными 3D-объектами. Концептуальная оценка.",
+      "ogTitle": "3DNA Конфигуратор завода · Как этанольный завод растёт вместе с мощностью",
+      "ogImageAlt": "Минималистичная изометрическая 3D-модель этанольного завода, сконфигурированная по мощности",
+      "brand": "Конфигуратор завода",
+      "question": "Сколько литров этанола в год вы хотели бы производить?",
+      "about": {
+        "title": "Что показывает «Конфигуратор завода»",
+        "text": [
+          "Выберите годовой объём производства этанола — и завод перестраивается у вас на глазах. Каждый зерновой силос, ферментер, дистилляционная колонна, установка молекулярного сита, резервуар и блок инженерных систем отображается отдельным объектом в едином физическом масштабе и сгруппирован по производственным зонам в порядке процесса: хранение зерна, помол, приготовление затора, брожение, дистилляция, обезвоживание, побочные продукты, хранение этанола и инженерные системы.",
+          "Количества рассчитывает конфигурационный движок 3DNA FactoryBuilder: он переводит годовую цель в часовые и суточные потоки и подбирает размеры каждой стадии производства. Нажмите на любой блок, чтобы увидеть его мощность, требуемое количество и загрузку, или включите режим «Сравнить», чтобы поставить две мощности рядом.",
+          "Сгенерированные конфигурации — концептуальные инженерные оценки для визуализации; они требуют независимой профессиональной инженерной проверки."
+        ],
+        "links": "Другие инструменты: детальный «Интерактивный завод» и FactoryBuilder."
+      }
+    },
+    "tools": {
+      "label": "Интерактивные инструменты",
+      "title": "Три способа изучить промышленный завод",
+      "lead": "От детального цифрового двойника полномасштабного предприятия до наглядного масштаба производства с одним ползунком — каждый инструмент работает в браузере без установки.",
+      "whatIs": "Что это",
+      "shows": "Что показывает",
+      "note": "Все конфигурации, компоновки и цифры концептуальны и иллюстративны — это не сертифицированный инжиниринг.",
+      "items": [
+        {
+          "id": "twin",
+          "name": "Интерактивный завод",
+          "kicker": "Детальный цифровой двойник",
+          "alt": "3D-двойник канадского завода по производству этанола",
+          "cta": "Изучить завод",
+          "is": "Детальный интерактивный 3D-двойник канадского этанольного завода мощностью 14 млн литров в год, созданный на основе публичной информации.",
+          "shows": [
+            "Каждая единица оборудования с собственным техническим паспортом",
+            "Производственный процесс и десять инженерных сетей — электроснабжение, газ, пар, конденсат, охлаждение, вода, воздух, стоки, управление и пожаротушение",
+            "Полноэкранные энергопотоки: каждая энергетическая сеть вплоть до оборудования, со значениями потоков на каждой линии",
+            "Инвестиционная панель: CAPEX, EBITDA, маржа, окупаемость и сценарии",
+            "Режимы: реалистичный, рентген, тепловой, чертёж и ночь"
+          ],
+          "share": {
+            "title": "Интерактивный завод · 3DNA Industrial",
+            "text": "Исследуйте канадский этанольный завод в интерактивном 3D — оборудование, технологические потоки, инженерные сети и инвестиционная панель прямо в браузере."
+          }
+        },
+        {
+          "id": "builder",
+          "name": "FactoryBuilder",
+          "kicker": "Параметрический генератор заводов",
+          "alt": "Концептуальный этанольный завод, сгенерированный в 3D с помощью FactoryBuilder",
+          "cta": "Постройте свой завод",
+          "is": "Параметрический генератор: задайте производственную цель, и инструмент спроектирует полный концептуальный этанольный завод в 3D — с оборудованием, компоновкой и инвестициями.",
+          "shows": [
+            "Оборудование, подобранное по размеру и количеству для каждой стадии, с резервными единицами",
+            "Сгенерированная 3D-компоновка с эстакадой, дорогами и инженерными связями",
+            "Анализ мощности: расчётная мощность, узкое место, занимаемая площадь и проверки",
+            "Ориентировочные CAPEX, OPEX, EBITDA и окупаемость; три сценария рядом; перечень оборудования в CSV"
+          ],
+          "share": {
+            "title": "3DNA FactoryBuilder",
+            "text": "Задайте производственную цель и смотрите, как в 3D генерируется целый этанольный завод — оборудование, компоновка и ориентировочные инвестиции."
+          }
+        },
+        {
+          "id": "configurator",
+          "name": "Конфигуратор завода",
+          "kicker": "Масштаб производства с первого взгляда",
+          "alt": "Минималистичный изометрический 3D-вид этанольного завода мощностью 50 млн литров в год",
+          "cta": "Открыть конфигуратор",
+          "is": "Самый простой способ понять масштаб производства: один вопрос, один ползунок и чистое 3D-пространство — инженерные знания не нужны.",
+          "shows": [
+            "Сколько силосов, ферментеров, колонн и резервуаров нужно заводу мощностью от 5 до 100 млн литров в год",
+            "Каждый блок — отдельный объект, который добавляется или исчезает при движении ползунка",
+            "Количество блоков над каждой производственной зоной",
+            "Две мощности рядом в режиме сравнения"
+          ],
+          "share": {
+            "title": "3DNA Конфигуратор завода",
+            "text": "Насколько велик этанольный завод? Передвиньте ползунок от 5 до 100 млн литров в год — и силосы, ферментеры и резервуары начнут множиться."
+          }
+        }
+      ],
+      "shareLabel": "Поделиться",
+      "energyFilm": {
+        "label": "Энергопотоки",
+        "title": "Как энергия движется по этанольному заводу",
+        "lead": "Электроэнергия, пар, охлаждение и вода — где каждый поток входит на завод, какое оборудование его потребляет и куда он возвращается. Откройте интерактивную презентацию, чтобы проследить каждую сеть на 3D-модели.",
+        "cta": "Подробнее об энергопотоках",
+        "alt": "Анимационный фильм: энергопотоки на модели этанольного завода",
+        "note": "Концептуальная визуализация модели — не сертифицированный инжиниринг.",
+        "share": "Как электроэнергия, пар, охлаждение и вода движутся по этанольному заводу — 3D-фильм от 3DNA Industrial.",
+        "shareLabel": "Поделиться видео"
+      }
+    }
+  },
+  "uk": {
+    "slug": "industrial",
+    "nav": "Промисловість",
+    "meta": {
+      "title": "3DNA Industrial · Цифрові двійники промислових підприємств | 3DNA",
+      "description": "Інтерактивні 3D-цифрові двійники промислових об’єктів: візуалізація процесів, інженерні мережі та інвестиційна аналітика. Кейс: канадський етанол.",
+      "ogTitle": "3DNA Industrial · Досліджуйте виробництво ще до його будівництва",
+      "ogImageAlt": "3D-цифровий двійник канадського заводу з виробництва етанолу, створений 3DNA Industrial"
+    },
+    "hero": {
+      "label": "3DNA Industrial · Цифровий двійник",
+      "title": [
+        "Досліджуйте виробництво",
+        "ще до його будівництва."
+      ],
+      "sub": "Інтерактивні 3D-моделі промислових об’єктів, візуалізація виробничих процесів та інвестиційна аналітика.",
+      "cta": "Відкрити «Інтерактивний завод»",
+      "cta2": "Замовити цифровий двійник",
+      "hint": "Інтерактивна 3D-модель · потягніть, щоб обертати",
+      "loading": "Завантаження 3D-моделі…",
+      "cta3": "Створіть власний завод",
+      "cta4": "Конфігуратор заводу"
+    },
+    "service": {
+      "label": "Промислові цифрові двійники",
+      "title": "Завод, яким можна пройтися ще до його появи",
+      "lead": "3DNA Digital Twin — наша технологія інтерактивної 3D-презентації промислових підприємств: повне планування, кожна одиниця обладнання, технологічний процес та економічна модель в одному інструменті, що працює просто в браузері.",
+      "items": [
+        [
+          "Повна 3D-модель",
+          "Повністю інтерактивний етаноловий завод з обладнанням, технологічним потоком і фінансовими даними."
+        ],
+        [
+          "Процес і виробництво",
+          "Приймання зерна, перероблення, дистиляція та обробка побічних продуктів із налаштовуваними режимами роботи."
+        ],
+        [
+          "Економічне та фінансове моделювання",
+          "Інвестиційний аналіз, прибутковість і моделювання сценаріїв у реальному часі на основі ключових ринкових чинників."
+        ],
+        [
+          "Інвестиційна аналітика",
+          "Чітка картина дохідності, маржі, окупності та довгострокової вартості на основі даних — для інвесторів і девелоперів проєктів."
+        ]
+      ],
+      "overview": {
+        "title": "Огляд інвестицій",
+        "kpis": {
+          "capex": "Капітальні інвестиції",
+          "revenue": "Річна виручка",
+          "opex": "Операційні витрати",
+          "ebitda": "Річна EBITDA",
+          "margin": "Маржа EBITDA",
+          "costPerL": "Операційні витрати на літр",
+          "revEth": "Виручка від етанолу",
+          "revDg": "Виручка від побічних продуктів",
+          "ebitdaToCapex": "EBITDA / інвестиції"
+        },
+        "chartTitle": "Накопичена дохідність",
+        "chartYears": "10 років",
+        "year": "Рік",
+        "initial": "Початкові інвестиції",
+        "payback": "Окупність",
+        "years": "років",
+        "cumulative": "Накопичена EBITDA",
+        "profit": "Річний прибуток (EBITDA)",
+        "operatingMargin": "Операційна маржа",
+        "cum10": "Накопичена EBITDA за 10 років",
+        "note": "Ілюстративний інвестиційний сценарій, розрахований моделлю кейсу, — не результати реального підприємства.",
+        "cta": "Відкрити інвестиційну панель",
+        "backdropAlt": "3D-рендер канадського заводу з виробництва етанолу з кейсу",
+        "scenarioLabel": "Інвестиційний сценарій",
+        "scenarios": {
+          "conservative": "Помірне зростання",
+          "base": "Базовий сценарій",
+          "optimized": "Оптимізована робота"
+        },
+        "sliders": {
+          "ethanolPrice": "Ціна етанолу",
+          "wheatPrice": "Ціна фуражної пшениці"
+        },
+        "adjusted": "змінено",
+        "reset": "Скинути",
+        "noPayback": "не окупається за 10 років"
+      }
+    },
+    "process": {
+      "label": "Візуалізація процесу",
+      "title": "Від зерна до продукту, крок за кроком",
+      "lead": "У кейсі канадського етанолового заводу процес проходить дванадцятьма зонами — від приймання пшениці до етанолу 99,5 %, вологої барди для сусіднього відгодівельного майданчика та допоміжних систем, що їх забезпечують.",
+      "steps": [
+        "Приймання та зберігання зерна",
+        "Подрібнення",
+        "Варіння та розрідження",
+        "Бродіння (ферментація)",
+        "Дистиляція (брагоректифікація)",
+        "Зневоднення (молекулярне сито)",
+        "Зберігання та відвантаження",
+        "Побічні продукти: WDG і фугат",
+        "Допоміжні системи: пара, вода та повітря",
+        "Очищення стічних вод",
+        "Електропостачання та протипожежний захист",
+        "Адміністрування та керування"
+      ],
+      "video": {
+        "title": "Проліт над заводом",
+        "meta": "48 с · без звуку",
+        "caption": "Етаноловий завод зона за зоною — адміністрація, приймання зерна, бродіння, дистиляція, зберігання та допоміжні системи. Відрендерено з цифрового двійника 3DNA; показані цифри є публічними.",
+        "label": "Відтворити проліт над канадським заводом з виробництва етанолу (48 секунд)",
+        "share": {
+          "title": "Проліт · 3DNA Industrial",
+          "text": "48 секунд — концептуальний канадський завод з виробництва етанолу зона за зоною, відрендерений з цифрового двійника 3DNA.",
+          "label": "Поділитися відео"
+        }
+      },
+      "desc": [
+        "Вантажівки вивантажують пшеницю в приймальний бункер; стрічковий транспортер і ковшовий елеватор подають її в силоси.",
+        "Молоткові дробарки розбивають зерно на борошно; пил уловлює фільтр.",
+        "Борошно, воду й фермент змішують, нагрівають гострою парою в струминному варильному апараті й витримують гарячим, доки крохмаль розщеплюється.",
+        "Дріжджі перетворюють цукри на етанол і CO₂; винесений охолоджувач підтримує потрібну температуру.",
+        "Пара нагріває бражку до кипіння; спиртова пара піднімається з тарілки на тарілку, рідина стікає вниз, а пару конденсують.",
+        "Цеолітові шари видаляють залишки води; пари апаратів по черзі адсорбують і регенеруються.",
+        "Етанол перекачують з резервуара через наливний стояк в автоцистерну.",
+        "Декантерні центрифуги розділяють барду на вологий кек для відгодівельного майданчика та фугат.",
+        "Котли виробляють пару, насоси подають охолоджувальну воду через градирню, компресори постачають повітря КВП.",
+        "Стоки перекачують у відстійник, де осідають тверді частки, а потім аерують перед скиданням.",
+        "Живлення йде від підстанції через щит керування двигунами до електродвигунів; протипожежна вода — з резервуара через пожежні насоси до гідрантів.",
+        "Оператори стежать за заводом із диспетчерської; щити та польові прилади передають дані мережею."
+      ],
+      "enlarge": "Збільшити",
+      "cardsNote": "Концептуальні анімації з бібліотеки обладнання 3DNA — принципи роботи, а не конструкції виробників."
+    },
+    "equipment": {
+      "label": "Дослідження обладнання",
+      "title": "Кожна одиниця обладнання — з функцією та зв’язками",
+      "lead": "Оберіть бродильний чан, колону чи резервуар — цифровий двійник підсвітить його, наблизить камеру й покаже його роль у процесі, характеристики та пов’язане обладнання."
+    },
+    "finance": {
+      "label": "Інвестиції та витрати",
+      "title": "Інвестиційні сценарії в реальному часі",
+      "lead": "Калькулятор пов’язує завод з його економікою в канадських доларах: обсяг виробництва, вихід, ціни на пшеницю, етанол і барду, природний газ, електроенергію, персонал і питомі інвестиції. Кожна зміна оновлює CAPEX, OPEX, EBITDA, маржу, собівартість літра та окупність.",
+      "note": "Технічні та фінансові значення в демонстрації є ілюстративними. У реальному проєкті їх калібрують за даними клієнта та його інжинірингової компанії."
+    },
+    "audiences": {
+      "label": "Для кого",
+      "title": "Один інструмент для всіх учасників проєкту",
+      "items": [
+        [
+          "Промислові інвестори",
+          "Зрозумійте завод, процес і економіку проєкту ще до ухвалення інвестиційного рішення та порівнюйте сценарії наочно."
+        ],
+        [
+          "Виробники обладнання",
+          "Представляйте своє обладнання в контексті цілого заводу, з усіма зв’язками — для виставок, комерційних пропозицій і навчання продажників."
+        ],
+        [
+          "Інжинірингові компанії",
+          "Пояснюйте планування та процес клієнтам і фінансистам за допомогою інтерактивної моделі — зрозуміліше за креслення й статичні презентації."
+        ]
+      ]
+    },
+    "showcase": {
+      "label": "Кейс",
+      "location": "Ланіган, Саскачеван · Канада",
+      "title": "Канадський завод з виробництва етанолу",
+      "text": "Досліджуйте канадський завод з виробництва етанолу із зерна в інтерактивному 3D-середовищі, що поєднує візуалізацію промислового процесу, дані про обладнання та фінансове моделювання.",
+      "tag": "Незалежна демонстрація",
+      "cta": "Відкрити інтерактивний завод",
+      "imageAlt": "Презентаційний рендер 3D-моделі етанолового заводу на темному тлі",
+      "facts": [
+        [
+          "14 млн л",
+          "етанолу на рік (публічні дані)"
+        ],
+        [
+          "4 × 283 000 л",
+          "бродильні чани (публічні дані)"
+        ],
+        [
+          "{capex}",
+          "ілюстративні капітальні інвестиції"
+        ],
+        [
+          "9",
+          "інженерних мереж"
+        ]
+      ],
+      "disclosure": "Створено на основі загальнодоступної інформації про виробництво етанолу в Канаді. 3D-планування та фінансові сценарії є ілюстративними. Жодного зв’язку з референтним підприємством не передбачається."
+    },
+    "cta": {
+      "label": "Наступний крок",
+      "title": "Замовте цифровий двійник свого заводу",
+      "text": "Розкажіть, який завод, лінію чи обладнання ви хочете представити. Ми запропонуємо обсяг цифрового двійника, перелік потрібних даних і графік робіт.",
+      "button": "Замовити цифровий двійник",
+      "whatsapp": "Напишіть нам у WhatsApp",
+      "whatsappText": "Вітаю! Мене цікавить промисловий цифровий двійник від 3DNA."
+    },
+    "twin": {
+      "back": "3DNA Industrial",
+      "home3dna": "Назад до 3DNA",
+      "badge": "Незалежна демонстрація",
+      "views": {
+        "realistic": "Реалістичний",
+        "process": "Процес",
+        "xray": "Рентген",
+        "thermal": "Тепловий",
+        "blueprint": "Креслення",
+        "night": "Нічний"
+      },
+      "viewsLabel": "Режим перегляду",
+      "homeView": "Загальний вигляд",
+      "fullscreen": "На весь екран",
+      "panels": {
+        "left": "Проєкт",
+        "right": "Аналіз"
+      },
+      "tabs": {
+        "equipment": "Обладнання",
+        "process": "Процес",
+        "detail": "Об’єкт",
+        "invest": "Інвестиції",
+        "prod": "Виробництво",
+        "project": "Проєкт",
+        "sources": "Джерела"
+      },
+      "search": "Пошук обладнання…",
+      "streams": "Технологічні потоки",
+      "streamsHint": "Натисніть на потік, щоб простежити його заводом.",
+      "detailEmpty": "Оберіть одиницю обладнання або мережеве з’єднання, щоб побачити його функцію, дані та зв’язки.",
+      "connections": "Під’єднані мережі",
+      "illustrative": "Характеристики з позначкою «Підтверджено» взято з публічних джерел; решта — концепція або припущення.",
+      "groups": {
+        "plant": "Виробництво та ефективність",
+        "market": "Ціни на сировину та продукцію",
+        "invest": "Інвестиції та операційні витрати"
+      },
+      "reset": "Скинути значення",
+      "kpi": {
+        "capex": "Капітальні інвестиції",
+        "revenue": "Річна виручка",
+        "ethanolRev": "Етанол",
+        "dgRev": "WDG",
+        "opex": "Річні операційні витрати",
+        "ebitda": "EBITDA",
+        "margin": "Маржа EBITDA",
+        "payback": "Проста окупність",
+        "costPerL": "Собівартість літра",
+        "netCost": "За вирахуванням доходу від побічних продуктів"
+      },
+      "capexTitle": "CAPEX за зонами",
+      "opexTitle": "OPEX за статтями",
+      "opex": {
+        "feed": "Зерно",
+        "energy": "Енергія",
+        "chem": "Ферменти та хімікати",
+        "fixed": "Постійні витрати"
+      },
+      "prodTitle": "Виробництво",
+      "monthlyTitle": "Місячне виробництво етанолу (планова зупинка в липні)",
+      "prod": {
+        "ethanol": "Етанол",
+        "grain": "Фуражна пшениця",
+        "wdg": "Волога барда",
+        "co2": "CO₂ бродіння",
+        "water": "Вода",
+        "gas": "Природний газ",
+        "power": "Електроенергія"
+      },
+      "strip": {
+        "capacity": "Виробництво",
+        "ethanol": "Етанол",
+        "grain": "Пшениця",
+        "capex": "CAPEX",
+        "margin": "Маржа EBITDA"
+      },
+      "years": "років",
+      "noPayback": "не окупається",
+      "dayShort": "добу",
+      "yearShort": "рік",
+      "months": [
+        "Січень",
+        "Лютий",
+        "Березень",
+        "Квітень",
+        "Травень",
+        "Червень",
+        "Липень",
+        "Серпень",
+        "Вересень",
+        "Жовтень",
+        "Листопад",
+        "Грудень"
+      ],
+      "financeNote": "Ілюстративні сценарії в CAD, побудовані на датованих публічних галузевих орієнтирах і припущеннях 3DNA, — не фінансові дані референтного підприємства й не ТЕО.",
+      "loading": "Генеруємо 3D-модель заводу…",
+      "webglError": "Ваш браузер не може показати 3D-модель (WebGL недоступний).",
+      "metaTitle": "Канадський етаноловий завод · Цифровий двійник | 3DNA Industrial",
+      "metaDescription": "Інтерактивний 3D-цифровий двійник канадського заводу з виробництва етанолу із зерна в Ланігані, Саскачеван: процес, інженерні мережі та інвестиційна модель у CAD.",
+      "ogTitle": "Канадський завод з виробництва етанолу · 3DNA Digital Twin",
+      "ogImageAlt": "3D-цифровий двійник канадського заводу з виробництва етанолу",
+      "pricing": {
+        "button": "Вартість проєкту — від €2 500",
+        "buttonShort": "Ціни",
+        "title": "Ціни та пакети",
+        "intro": "Оберіть обсяг, що відповідає вашому проєкту. Кожен цифровий двійник створюється під ваш завод і ваш процес.",
+        "recommended": "Рекомендовано",
+        "cta": "Запросити пропозицію",
+        "close": "Закрити",
+        "disclaimer": "Орієнтовна вартість розробки. Остаточна ціна залежить від складності та вимог проєкту. Без ПДВ.",
+        "whatsapp": "Вітаю, 3DNA! Хочу отримати пропозицію щодо промислового цифрового двійника. Обраний пакет: {name} ({range}).",
+        "packages": [
+          {
+            "id": "essential",
+            "name": "Базовий",
+            "range": "€2 500–€5 000",
+            "text": "Інтерактивна 3D-модель об’єкта, дослідження обладнання та базова візуалізація процесу."
+          },
+          {
+            "id": "professional",
+            "name": "Професійний",
+            "range": "€5 000–€10 000",
+            "text": "Детальний промисловий цифровий двійник, анімовані процеси, вартість обладнання та фінансова аналітика.",
+            "recommended": true
+          },
+          {
+            "id": "enterprise",
+            "name": "Корпоративний",
+            "range": "€10 000–€25 000+",
+            "text": "Повноцінна промислова платформа, розширене моделювання, індивідуальний функціонал та інтеграція даних."
+          }
+        ]
+      },
+      "hidePanel": "Сховати",
+      "flow": "Живий потік",
+      "location": "Ланіган, Саскачеван",
+      "scenarios": "Сценарії",
+      "project": {
+        "country": "Країна",
+        "province": "Провінція",
+        "location": "Розташування",
+        "industry": "Галузь",
+        "technology": "Технологія",
+        "status": "Статус проєкту",
+        "developer": "Розробник",
+        "reference": "Референтне підприємство",
+        "keyFacts": "Публічні дані, використані в моделі",
+        "openSources": "Джерела даних і припущення →",
+        "researched": "Дата дослідження та довідкових даних:"
+      },
+      "sources": {
+        "intro": "Кожна цифра в цьому цифровому двійнику позначена за походженням. Підтверджені факти — це публічні заяви про референтне підприємство; галузеві орієнтири — датовані публічні ринкові дані; припущення — оцінки 3DNA.",
+        "verified": "Підтверджена публічна інформація",
+        "benchmarks": "Датовані публічні галузеві орієнтири",
+        "assumptions": "Ілюстративні припущення",
+        "networks": "Інженерні мережі",
+        "list": "Джерела",
+        "accessed": "переглянуто"
+      },
+      "tags": {
+        "v": "Підтверджено",
+        "b": "Галузевий орієнтир",
+        "a": "Припущення",
+        "c": "Концепція"
+      },
+      "networks": {
+        "title": "Інженерні мережі",
+        "all": "Вибрати всі",
+        "none": "Сховати всі",
+        "reset": "Скинути",
+        "trace": "Простежити зв’язки вибраного обладнання",
+        "energy": "Енергетичні потоки",
+        "note": "Концептуальні мережі для презентації — не підтверджена інфраструктура референтного підприємства.",
+        "energyStop": "Зупинити енергетичні потоки"
+      },
+      "link": {
+        "from": "Звідки",
+        "to": "Куди",
+        "direction": "Потік",
+        "forward": "Джерело → споживач",
+        "supply": "Подача",
+        "ret": "Зворотна лінія",
+        "length": "Довжина траси",
+        "conceptual": "Концептуальне з’єднання, ілюстративна траса — не підтверджена інфраструктура.",
+        "processNote": "Технологічний етап за публічними описами; траса трубопроводу концептуальна."
+      },
+      "close": "Закрити",
+      "thermalLegend": "Робоча температура (ілюстративно)",
+      "inv": {
+        "drivers": "Чинники сценарію",
+        "ebitda": "Річна EBITDA",
+        "perYear": "за рік роботи",
+        "margin": "Маржа EBITDA",
+        "payback": "Проста окупність",
+        "ratio": "EBITDA / інвестиції",
+        "ratioSub": "річна дохідність капіталу",
+        "capex": "Капітальні інвестиції",
+        "revenue": "Річна виручка",
+        "opex": "Річні операційні витрати",
+        "profitPerL": "Операційний прибуток на літр",
+        "breakEvenPrice": "Беззбиткова ціна етанолу",
+        "vs": "за ціни продажу",
+        "cum": "Накопичена EBITDA за 10 років",
+        "cumSub": "до податків, фінансування та реінвестицій",
+        "net": "Чиста позиція через 10 років",
+        "netSub": "накопичена EBITDA мінус інвестиції",
+        "costPerL": "Собівартість літра",
+        "chartTitle": "Інвестиційні показники за 10 років",
+        "chartHint": "Наведіть курсор або торкніться року, щоб побачити накопичену позицію.",
+        "initial": "Початкові інвестиції",
+        "year": "Рік",
+        "cumPos": "накопичена позиція",
+        "breakEven": "Беззбитковість",
+        "mix": "Структура виручки",
+        "ethanol": "Етанол",
+        "coproducts": "Побічні продукти (WDG)"
+      },
+      "details": "Докладніше",
+      "themeLight": "Світла тема",
+      "themeDark": "Темна тема"
+    },
+    "builder": {
+      "metaTitle": "3DNA FactoryBuilder · Генератор етанолових заводів | 3DNA",
+      "metaDescription": "Задайте виробничу потужність, згенеруйте концептуальний етаноловий завод у 3D і дослідіть його обладнання, мережі та орієнтовні інвестиції.",
+      "ogTitle": "3DNA FactoryBuilder · Від виробничих цілей до промислової реальності",
+      "ogImageAlt": "Концептуальний етаноловий завод, згенерований у 3D за допомогою 3DNA FactoryBuilder",
+      "name": "3DNA FactoryBuilder",
+      "tagline": "Параметричний генератор промислових заводів та інвестиційний симулятор",
+      "headline": "Від виробничих цілей до промислової реальності.",
+      "sub": "Визначте виробничу потужність. Згенеруйте завод. Дослідіть інвестиції.",
+      "ctaMain": "Перетворіть цю концепцію на свій проєкт",
+      "ctaTwin": "Замовити професійний цифровий двійник",
+      "back": "3DNA Industrial",
+      "noscript": "Для генерації 3D-заводу FactoryBuilder потрібні JavaScript і WebGL."
+    },
+    "configurator": {
+      "metaTitle": "3DNA Конфігуратор заводу · Масштаб етанолового заводу | 3DNA",
+      "metaDescription": "Оберіть річний обсяг виробництва етанолу й побачте, як росте завод: силоси, бродильні чани, колони та резервуари як окремі 3D-об’єкти. Концептуальна оцінка.",
+      "ogTitle": "3DNA Конфігуратор заводу · Як етаноловий завод росте разом із потужністю",
+      "ogImageAlt": "Мінімалістична ізометрична 3D-модель етанолового заводу, налаштована за потужністю",
+      "brand": "Конфігуратор заводу",
+      "question": "Скільки літрів етанолу ви хотіли б виробляти щороку?",
+      "about": {
+        "title": "Що показує «Конфігуратор заводу»",
+        "text": [
+          "Оберіть річний обсяг виробництва етанолу — і завод перебудується просто у вас на очах. Кожен зерновий силос, бродильний чан, дистиляційна колона, установка молекулярного сита, резервуар і допоміжний вузол відображаються окремим об’єктом в єдиному фізичному масштабі й згруповані у виробничі зони за ходом процесу: зберігання зерна, подрібнення, приготування затору, бродіння, дистиляція, зневоднення, побічні продукти, зберігання етанолу та допоміжні системи.",
+          "Кількості розраховує конфігураційний рушій 3DNA FactoryBuilder: він перетворює річну ціль на погодинні й добові потоки та визначає параметри кожного виробничого етапу. Натисніть на будь-який вузол, щоб побачити його потужність, потрібну кількість і завантаження, або увімкніть «Порівняти», щоб розмістити дві потужності поруч.",
+          "Згенеровані конфігурації — це концептуальні інженерні оцінки для візуалізації; вони потребують незалежної професійної інженерної перевірки."
+        ],
+        "links": "Інші інструменти: детальний «Інтерактивний завод» і FactoryBuilder."
+      }
+    },
+    "tools": {
+      "label": "Інтерактивні інструменти",
+      "title": "Три способи дослідити промисловий завод",
+      "lead": "Від детального цифрового двійника заводу реального масштабу до огляду виробничих масштабів одним повзунком — кожен інструмент працює в браузері без встановлення.",
+      "whatIs": "Що це",
+      "shows": "Що показує",
+      "note": "Усі конфігурації, планування та цифри є концептуальними й ілюстративними — це не сертифікований інжиніринг.",
+      "items": [
+        {
+          "id": "twin",
+          "name": "Інтерактивний завод",
+          "kicker": "Детальний цифровий двійник",
+          "alt": "3D-цифровий двійник канадського заводу з виробництва етанолу",
+          "cta": "Дослідити завод",
+          "is": "Детальний інтерактивний 3D-цифровий двійник канадського заводу з виробництва етанолу потужністю 14 мільйонів літрів на рік, створений на основі публічної інформації.",
+          "shows": [
+            "Кожна одиниця обладнання з власним паспортом",
+            "Виробничий процес і десять інженерних мереж — електропостачання, газ, пара, конденсат, охолодження, вода, повітря, стоки, керування та пожежогасіння",
+            "Повноекранні «Енергетичні потоки»: кожна енергомережа аж до обладнання, зі значеннями потоків на кожній лінії",
+            "Інвестиційна панель: CAPEX, EBITDA, маржа, окупність і сценарії",
+            "Реалістичний, рентгенівський, тепловий, креслярський і нічний режими"
+          ],
+          "share": {
+            "title": "Інтерактивний завод · 3DNA Industrial",
+            "text": "Досліджуйте канадський завод з виробництва етанолу в інтерактивному 3D — обладнання, технологічні потоки, інженерні мережі та інвестиційна панель просто у вашому браузері."
+          }
+        },
+        {
+          "id": "builder",
+          "name": "FactoryBuilder",
+          "kicker": "Параметричний генератор заводів",
+          "alt": "Концептуальний етаноловий завод, згенерований у 3D за допомогою FactoryBuilder",
+          "cta": "Створіть власний завод",
+          "is": "Параметричний генератор: введіть виробничу ціль, і інструмент спроєктує повний концептуальний етаноловий завод у 3D — з обладнанням, плануванням та інвестиціями.",
+          "shows": [
+            "Обладнання, підібране за розмірами й кількістю для кожного виробничого етапу, з резервними одиницями",
+            "Згенероване 3D-планування з естакадою трубопроводів, дорогами та інженерними з’єднаннями",
+            "Аналіз потужності: налаштована потужність, вузьке місце, площа забудови та перевірки",
+            "Орієнтовні CAPEX, OPEX, EBITDA та окупність; три сценарії поруч; перелік обладнання у CSV"
+          ],
+          "share": {
+            "title": "3DNA FactoryBuilder",
+            "text": "Задайте виробничу ціль і спостерігайте, як у 3D генерується повний етаноловий завод — обладнання, планування та орієнтовні інвестиції."
+          }
+        },
+        {
+          "id": "configurator",
+          "name": "Конфігуратор заводу",
+          "kicker": "Виробничий масштаб з першого погляду",
+          "alt": "Мінімалістичний ізометричний 3D-вигляд етанолового заводу, налаштованого на 50 мільйонів літрів на рік",
+          "cta": "Відкрити конфігуратор",
+          "is": "Найпростіший спосіб зрозуміти виробничий масштаб: одне запитання, один повзунок і чистий 3D-простір — жодних інженерних знань не потрібно.",
+          "shows": [
+            "Скільки силосів, бродильних чанів, колон і резервуарів потрібно заводу — від 5 до 100 мільйонів літрів на рік",
+            "Кожен вузол — окремий об’єкт, що додається чи зникає під час руху повзунка",
+            "Кількість вузлів над кожною виробничою зоною",
+            "Дві потужності поруч у режимі порівняння"
+          ],
+          "share": {
+            "title": "3DNA Конфігуратор заводу",
+            "text": "Який завеликий етаноловий завод? Пересуньте один повзунок від 5 до 100 мільйонів літрів на рік і подивіться, як множаться силоси, бродильні чани й резервуари."
+          }
+        }
+      ],
+      "shareLabel": "Поділитися",
+      "energyFilm": {
+        "label": "Енергетичні потоки",
+        "title": "Як енергія рухається етаноловим заводом",
+        "lead": "Електроенергія, пара, охолодження й вода — де кожен потік входить на завод, яке обладнання його споживає і куди він повертається. Відкрийте живу презентацію, щоб простежити кожну мережу на 3D-моделі.",
+        "cta": "Детально дослідити енергетичні потоки",
+        "alt": "Анімаційний фільм: енергетичні потоки в моделі етанолового заводу",
+        "note": "Концептуальна візуалізація моделі — не сертифікований інжиніринг.",
+        "share": "Як електроенергія, пара, охолодження й вода рухаються етаноловим заводом — 3D-фільм від 3DNA Industrial.",
+        "shareLabel": "Поділитися відео"
+      }
+    }
   }
 }

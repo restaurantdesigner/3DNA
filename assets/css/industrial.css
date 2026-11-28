@@ -1062,3 +1062,8 @@ body.twpage:has(.tw.is-tour) .wa-float{ display: none; }
 .ind-pv__note{ margin: 22px 0 0; font-size: 12px; color: #6b7280; }
 .ind-pv__v:fullscreen{ object-fit: contain; background: #f2f3f5; }
 @media (max-width: 700px){ .ind-pv__grid{ grid-template-columns: minmax(0, 1fr); gap: 26px; } }
+/* longer headlines (es / ru / uk) on phones: keep the hero under the header */
+@media (max-width: 600px){
+  html:is([lang="ru"], [lang="uk"], [lang="es"]) .apage .ind-hero__title{ font-size: 34px; line-height: 1.04; }
+  html:is([lang="ru"], [lang="uk"], [lang="es"]) .ind-hero__label{ margin-bottom: 12px; font-size: 10.5px; letter-spacing: .2em; }
+}

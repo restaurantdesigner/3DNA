@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Built by scripts/build-i18n.js from templates/industrial.html + assets/i18n/industrial.json
+       + scripts/industrial-page.js. 3D: assets/js/industrial/ (loaded only here and on the plant pages). -->
+  <title>3DNA Industrial · Gemelos digitales de plantas industriales | 3DNA</title>
+  <meta name="description" content="Gemelos digitales 3D interactivos de instalaciones industriales: visualización de procesos, redes de ingeniería e inteligencia de inversión. Caso práctico: etanol canadiense.">
+  <link rel="canonical" href="https://3dna.es/es/industrial/">
+  <link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/">
+  <link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/">
+  <link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/">
+  <link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/">
+  <link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="3DNA">
+  <meta property="og:title" content="3DNA Industrial · Explore la industria antes de construirla">
+  <meta property="og:description" content="Gemelos digitales 3D interactivos de instalaciones industriales: visualización de procesos, redes de ingeniería e inteligencia de inversión. Caso práctico: etanol canadiense.">
+  <meta property="og:url" content="https://3dna.es/es/industrial/">
+  <meta property="og:image" content="https://3dna.es/images/industrial/og-industrial-en.jpg">
+  <meta property="og:image:secure_url" content="https://3dna.es/images/industrial/og-industrial-en.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gemelo digital 3D de una planta canadiense de producción de etanol, desarrollado por 3DNA Industrial">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3DNA Industrial · Explore la industria antes de construirla">
+  <meta name="twitter:description" content="Gemelos digitales 3D interactivos de instalaciones industriales: visualización de procesos, redes de ingeniería e inteligencia de inversión. Caso práctico: etanol canadiense.">
+  <meta name="twitter:image" content="https://3dna.es/images/industrial/og-industrial-en.jpg">
+  <meta name="twitter:image:alt" content="Gemelo digital 3D de una planta canadiense de producción de etanol, desarrollado por 3DNA Industrial">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://3dna.es/#organization","name":"3DNA","url":"https://3dna.es/","logo":{"@type":"ImageObject","url":"https://3dna.es/img/logo-3dna.png","width":1932,"height":295},"description":"Estudio de diseño de interiores comerciales para restaurantes, espacios fitness, entornos sanitarios y oficinas.","email":"andrei@3dna.es","address":{"@type":"PostalAddress","addressLocality":"Salobreña","addressRegion":"Granada","addressCountry":"ES"},"founder":{"@id":"https://3dna.es/#founder"},"knowsLanguage":["en","es","ru","uk"]},{"@type":"WebSite","@id":"https://3dna.es/#website","url":"https://3dna.es/","name":"3DNA","inLanguage":["en","es","ru","uk"],"publisher":{"@id":"https://3dna.es/#organization"}},{"@type":"WebPage","@id":"https://3dna.es/es/industrial/#webpage","url":"https://3dna.es/es/industrial/","name":"3DNA Industrial · Gemelos digitales de plantas industriales | 3DNA","description":"Gemelos digitales 3D interactivos de instalaciones industriales: visualización de procesos, redes de ingeniería e inteligencia de inversión. Caso práctico: etanol canadiense.","inLanguage":"es","isPartOf":{"@id":"https://3dna.es/#website"},"about":{"@id":"https://3dna.es/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://3dna.es/images/industrial/og-industrial-en.jpg"},"breadcrumb":{"@id":"https://3dna.es/es/industrial/#breadcrumb"}},{"@type":"Person","@id":"https://3dna.es/#founder","name":"Andrei Yafimenka","url":"https://3dna.es/es/nosotros/","worksFor":{"@id":"https://3dna.es/#organization"}},{"@type":"BreadcrumbList","@id":"https://3dna.es/es/industrial/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://3dna.es/es/"},{"@type":"ListItem","position":2,"name":"3DNA Industrial · Gemelos digitales de plantas industriales","item":"https://3dna.es/es/industrial/"}]}]}</script>
+  <script>window.I18N = {"lang":"es","languages":["en","es","ru","uk"],"whatsappHref":"https://wa.me/34722878642?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto%20de%20dise%C3%B1o%20de%20interiores%20comerciales."};</script>
+  <script src="/assets/js/i18n-detect.js?v=51ee2bed" defer></script>
+  <link rel="stylesheet" href="/assets/fonts/site.css?v=20261010a">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261124d">
+  <link rel="stylesheet" href="/assets/css/industrial.css?v=18bfe03c">
+  <link rel="stylesheet" href="/assets/css/share.css?v=229e0fe6">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+
+<body>
+<!-- 3dna:header -->
+  <!-- ===== SHARED HEADER (templates/layout/header.html) =====
+       The only header on the site. Written into every page by
+       scripts/build-i18n.js between the 3dna:header markers; edit it here,
+       never in a page. assets/js/main.js only wires up behaviour (solid on
+       pages without a video hero, mobile menu, language choice). -->
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div id="site-header">
+<header class="topbar topbar--overlay" id="topbar">
+  <div class="container topbar-inner">
+    <a class="brand brand--logo" href="/es/#hero" aria-label="Inicio de 3DNA">
+      <div class="brand-title"><img src="/img/logo-3dna.webp" alt="3DNA" width="960" height="147" decoding="async"></div>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Principal">
+      <a href="/es/#sector-restaurants" class="nav-dd-trigger" aria-haspopup="true">Proyectos<span class="nav-dd-caret" aria-hidden="true"></span></a>
+      <div class="nav-dd-menu" aria-label="Proyectos">
+        <div class="nav-dd-panel">
+          <a href="/es/restaurantes/" data-track="nav_projects_clicked" data-track-location="restaurants">Restaurantes</a>
+          <a href="/gimnasios-3d.html" data-track="nav_projects_clicked" data-track-location="fitness">Gimnasios</a>
+          <a href="/es/#sector-healthcare" data-track="nav_projects_clicked" data-track-location="healthcare">Salud</a>
+          <a href="/es/marketing-digital/" data-track="nav_projects_clicked" data-track-location="marketing">Marketing</a>
+          <a href="/es/industrial/" data-track="nav_projects_clicked" data-track-location="industrial">Industrial</a>
+        </div>
+      </div>
+      <a href="/inmobiliaria/" data-track="nav_real_estate_clicked" data-track-location="header">Inmobiliaria</a>
+      <a href="/es/#process">Proceso</a>
+      <a href="/es/nosotros/">Nosotros</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <nav class="lang-switch lang-switch--bar" aria-label="Idioma">
+        <a href="/en/industrial/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/es/industrial/" hreflang="es" lang="es" data-lang="es" aria-label="Español" aria-current="page">ES</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/ru/industrial/" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русский">RU</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/uk/industrial/" hreflang="uk" lang="uk" data-lang="uk" aria-label="Українська">UK</a>
+      </nav>
+      <button class="topbar-cta open-panel" type="button" data-track="start_project_clicked" data-track-location="header">Iniciar un proyecto <span aria-hidden="true">&rarr;</span></button>
+
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="burger-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- progressive blur / fade under the fixed bar (CSS only: "SCROLL VEIL" in main.css) -->
+<div class="scroll-veil" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- Sidebar menu: logo · 5 links · language · one WhatsApp action -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-head">
+      <a class="mobile-menu-brand m-link" href="/es/#hero" aria-label="Inicio de 3DNA"><img src="/img/logo-3dna.webp" alt="3DNA" width="960" height="147" decoding="async"></a>
+      <button class="mobile-close" id="mobileClose" type="button" aria-label="Cerrar menú">&times;</button>
+    </div>
+
+    <nav class="mobile-menu-nav" aria-label="Menú">
+      <a href="/es/#hero" class="m-link">Inicio</a>
+      <a href="/es/#sector-restaurants" class="m-link">Proyectos</a>
+      <div class="m-sublinks">
+        <a href="/es/restaurantes/" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_restaurants">Restaurantes</a>
+        <a href="/gimnasios-3d.html" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_fitness">Gimnasios</a>
+        <a href="/es/#sector-healthcare" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_healthcare">Salud</a>
+        <a href="/es/marketing-digital/" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_marketing">Marketing</a>
+        <a href="/es/industrial/" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_industrial">Industrial</a>
+      </div>
+      <a href="/inmobiliaria/" class="m-link" data-track="nav_real_estate_clicked" data-track-location="menu">Inmobiliaria</a>
+      <a href="/es/#process" class="m-link">Proceso</a>
+      <a href="/es/nosotros/" class="m-link">Nosotros</a>
+      <a href="#site-footer" class="m-link">Contacto</a>
+    </nav>
+
+    <div class="mobile-menu-foot">
+      <nav class="lang-switch lang-switch--menu" aria-label="Idioma">
+        <a href="/en/industrial/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/es/industrial/" hreflang="es" lang="es" data-lang="es" aria-label="Español" aria-current="page">ES</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/ru/industrial/" hreflang="ru" lang="ru" data-lang="ru" aria-label="Русский">RU</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/uk/industrial/" hreflang="uk" lang="uk" data-lang="uk" aria-label="Українська">UK</a>
+      </nav>
+      <a class="m-whatsapp" href="https://wa.me/34722878642?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto%20de%20dise%C3%B1o%20de%20interiores%20comerciales." target="_blank" rel="noopener noreferrer"
+        data-track="whatsapp_clicked" data-track-location="menu">WhatsApp <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-menu-backdrop" id="mobileBackdrop"></div>
+  </div>
+<!-- /3dna:header -->
+
+<main id="main" tabindex="-1" class="apage indpage">
+
+  <section class="sector-hero ind-hero" aria-labelledby="ind-title">
+    <div class="ind-hero__stage" data-ind-hero data-lang="es" aria-label="Modelo 3D interactivo · arrastre para girar"><p class="ind-hero__loading" data-loading>Cargando el modelo 3D…</p></div>
+    <div class="ind-hero__shade" aria-hidden="true"></div>
+    <div class="ind-hero__copy">
+      <p class="ind-hero__label">3DNA Industrial · Gemelo digital</p>
+      <h1 class="ind-hero__title" id="ind-title"><span>Explore la industria</span> <em>antes de construirla.</em></h1>
+      <p class="ind-hero__sub">Entornos industriales 3D interactivos, visualización de procesos de producción e inteligencia de inversión.</p>
+      <p class="ind-hero__ctas"><a class="ind-btn ind-btn--light" href="/es/industrial/ethanol/" data-track="industrial_factory_clicked" data-track-location="hero">Explorar la Fábrica interactiva <span aria-hidden="true">&rarr;</span></a><button type="button" class="ind-btn ind-btn--ghost open-panel" data-track="start_project_clicked" data-track-location="industrial_hero">Solicitar un gemelo digital</button></p>
+      <p class="ind-hero__build"><a class="ind-btn ind-btn--build" href="/es/industrial/factory-builder/" data-track="factory_builder_clicked" data-track-location="hero">Diseñe su propia fábrica <span aria-hidden="true">&rarr;</span></a><a class="ind-btn ind-btn--ghost" href="/es/industrial/plant-configurator/" data-track="plant_configurator_clicked" data-track-location="hero">Configurador de planta</a></p>
+      <p class="ind-hero__hint">Modelo 3D interactivo · arrastre para girar</p>
+    </div>
+  </section>
+
+<section class="ab-sec ind-tools" id="tools" aria-labelledby="ind-tools-t">
+  <div class="ab-wrap">
+    <div class="ab-narrow" data-reveal><p class="ab-label">Herramientas interactivas</p><h2 class="ab-h2" id="ind-tools-t">Tres formas de explorar una planta industrial</h2><p class="ab-p">Desde un gemelo digital detallado de una planta a escala real hasta una vista de la escala de producción con un solo control deslizante: todas las herramientas funcionan en el navegador, sin instalación.</p></div>
+    <ul class="ind-tools__grid"><li class="ind-tool" data-reveal>
+      <a class="ind-tool__img" href="/es/industrial/ethanol/" data-track="industrial_tool_clicked" data-track-location="twin" tabindex="-1" aria-hidden="true"><video class="ind-tool__vid" muted loop playsinline preload="none" poster="/images/industrial/tool-twin-960.webp" data-tool-video="/images/industrial/tool-twin.mp4" width="960" height="540" aria-label="Gemelo digital 3D de la planta canadiense de producción de etanol"></video><img src="/images/industrial/tool-twin-960.webp" width="960" height="540" alt="Gemelo digital 3D de la planta canadiense de producción de etanol" loading="lazy" decoding="async"></a>
+      <p class="ind-tool__k">Gemelo digital detallado</p>
+      <h3 class="ind-tool__t"><a href="/es/industrial/ethanol/">Fábrica interactiva</a></h3>
+      <p class="ind-tool__h">Qué es</p><p class="ind-tool__p">Un gemelo digital 3D, detallado e interactivo, de una planta canadiense de producción de etanol de 14 millones de litros al año, inspirado en información pública.</p>
+      <p class="ind-tool__h">Qué muestra</p><ul class="ind-tool__l"><li>Cada equipo con su propia ficha técnica</li><li>El proceso de producción y diez redes de ingeniería: electricidad, gas, vapor, condensado, refrigeración, agua, aire, aguas residuales, control e incendios</li><li>Un Flujo de energía a pantalla completa: cada red energética hasta el equipo, con valores de caudal en cada línea</li><li>Un panel de inversión: CAPEX, EBITDA, margen, recuperación y escenarios</li><li>Vistas realista, de rayos X, térmica, de plano y nocturna</li></ul>
+      <div class="ind-tool__acts"><a class="ind-btn ind-btn--dark" href="/es/industrial/ethanol/" data-track="industrial_tool_clicked" data-track-location="twin_cta">Explorar la fábrica <span aria-hidden="true">&rarr;</span></a><button type="button" class="shr-btn" data-share data-share-title="Fábrica interactiva · 3DNA Industrial" data-share-text="Explore una planta canadiense de producción de etanol en 3D interactivo: equipos, flujos de proceso, redes de ingeniería y un panel de inversión, directamente en el navegador." data-share-url="/es/industrial/ethanol/" data-share-img="/images/industrial/share-twin.jpg" data-track="industrial_share_clicked" data-track-location="twin" aria-label="Compartir: Fábrica interactiva" title="Compartir: Fábrica interactiva"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+    </li><li class="ind-tool" data-reveal>
+      <a class="ind-tool__img" href="/es/industrial/factory-builder/" data-track="industrial_tool_clicked" data-track-location="builder" tabindex="-1" aria-hidden="true"><video class="ind-tool__vid" muted loop playsinline preload="none" poster="/images/industrial/tool-builder-960.webp" data-tool-video="/images/industrial/tool-builder.mp4" width="960" height="540" aria-label="Fábrica de etanol conceptual generada en 3D con FactoryBuilder"></video><img src="/images/industrial/tool-builder-960.webp" width="960" height="540" alt="Fábrica de etanol conceptual generada en 3D con FactoryBuilder" loading="lazy" decoding="async"></a>
+      <p class="ind-tool__k">Generador paramétrico de fábricas</p>
+      <h3 class="ind-tool__t"><a href="/es/industrial/factory-builder/">FactoryBuilder</a></h3>
+      <p class="ind-tool__h">Qué es</p><p class="ind-tool__p">Un generador paramétrico: introduzca un objetivo de producción y la herramienta diseña en 3D una planta de etanol conceptual completa, con sus equipos, su implantación y su inversión.</p>
+      <p class="ind-tool__h">Qué muestra</p><ul class="ind-tool__l"><li>Equipos dimensionados y contabilizados para cada etapa de producción, con unidades de reserva</li><li>Una implantación 3D generada con rack de tuberías, viales y conexiones de ingeniería</li><li>Análisis de capacidad: capacidad configurada, cuello de botella, superficie ocupada y comprobaciones</li><li>CAPEX, OPEX, EBITDA y recuperación orientativos; tres escenarios comparados; lista de equipos en CSV</li></ul>
+      <div class="ind-tool__acts"><a class="ind-btn ind-btn--dark" href="/es/industrial/factory-builder/" data-track="industrial_tool_clicked" data-track-location="builder_cta">Diseñe su propia fábrica <span aria-hidden="true">&rarr;</span></a><button type="button" class="shr-btn" data-share data-share-title="3DNA FactoryBuilder" data-share-text="Fije un objetivo de producción y vea cómo se genera en 3D una fábrica de etanol completa: equipos, implantación e inversión orientativa." data-share-url="/es/industrial/factory-builder/" data-share-img="/images/industrial/share-builder.jpg" data-track="industrial_share_clicked" data-track-location="builder" aria-label="Compartir: FactoryBuilder" title="Compartir: FactoryBuilder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+    </li><li class="ind-tool" data-reveal>
+      <a class="ind-tool__img" href="/es/industrial/plant-configurator/" data-track="industrial_tool_clicked" data-track-location="configurator" tabindex="-1" aria-hidden="true"><video class="ind-tool__vid" muted loop playsinline preload="none" poster="/images/industrial/tool-configurator-960.webp" data-tool-video="/images/industrial/tool-configurator.mp4" width="960" height="540" aria-label="Vista 3D isométrica y minimalista de una planta de etanol configurada para 50 millones de litros al año"></video><img src="/images/industrial/tool-configurator-960.webp" width="960" height="540" alt="Vista 3D isométrica y minimalista de una planta de etanol configurada para 50 millones de litros al año" loading="lazy" decoding="async"></a>
+      <p class="ind-tool__k">La escala de producción de un vistazo</p>
+      <h3 class="ind-tool__t"><a href="/es/industrial/plant-configurator/">Configurador de planta</a></h3>
+      <p class="ind-tool__h">Qué es</p><p class="ind-tool__p">La forma más sencilla de entender la escala de producción: una pregunta, un control deslizante y un espacio 3D limpio, sin necesidad de conocimientos de ingeniería.</p>
+      <p class="ind-tool__h">Qué muestra</p><ul class="ind-tool__l"><li>Cuántos silos, fermentadores, columnas y tanques necesita una planta, de 5 a 100 millones de litros al año</li><li>Cada unidad como objeto independiente, que aparece o desaparece al mover el control</li><li>El número de unidades sobre cada zona de producción</li><li>Dos capacidades una junto a otra en el modo de comparación</li></ul>
+      <div class="ind-tool__acts"><a class="ind-btn ind-btn--dark" href="/es/industrial/plant-configurator/" data-track="industrial_tool_clicked" data-track-location="configurator_cta">Abrir el configurador <span aria-hidden="true">&rarr;</span></a><button type="button" class="shr-btn" data-share data-share-title="3DNA Configurador de planta" data-share-text="¿Qué tamaño tiene una planta de etanol? Mueva un control de 5 a 100 millones de litros al año y vea multiplicarse los silos, los fermentadores y los tanques." data-share-url="/es/industrial/plant-configurator/" data-share-img="/images/industrial/share-configurator.jpg" data-track="industrial_share_clicked" data-track-location="configurator" aria-label="Compartir: Configurador de planta" title="Compartir: Configurador de planta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+    </li></ul>
+    <p class="ind-tools__note">Todas las configuraciones, implantaciones y cifras son conceptuales e ilustrativas; no constituyen ingeniería certificada.</p>
+  </div>
+</section>
+<section class="ind-energy" id="energy-film" aria-labelledby="ind-energy-t">
+    <button type="button" class="ind-film__share ind-energy__share" data-share data-share-title="Cómo circula la energía en una planta de etanol" data-share-text="Cómo circulan la electricidad, el vapor, la refrigeración y el agua en una planta de etanol: una película 3D de 3DNA Industrial." data-share-url="/es/industrial/#energy-film" data-share-img="/images/industrial/share-energy.jpg" data-track="industrial_share_clicked" data-track-location="energy_film" aria-label="Compartir este vídeo" title="Compartir este vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <a class="ind-energy__frame" href="/es/industrial/ethanol/?energy=1" data-track="industrial_energy_film_clicked" data-track-location="landing_film" aria-label="Explorar el flujo de energía en detalle">
+      <video class="ind-energy__vid" muted loop playsinline preload="none" poster="/images/industrial/energy-film-poster.webp" data-tool-video="/images/industrial/energy-film-720.mp4" width="1280" height="720" aria-hidden="true"></video>
+      <span class="ind-energy__shade" aria-hidden="true"></span>
+    </a>
+    <div class="ind-energy__copy">
+      <p class="ind-energy__k">Flujo de energía</p>
+      <h2 class="ind-energy__t" id="ind-energy-t">Cómo circula la energía en una planta de etanol</h2>
+      <p class="ind-energy__p">Electricidad, vapor, refrigeración y agua: por dónde entra cada una en la planta, qué equipos la utilizan y por dónde retorna. Abra la presentación en directo para seguir cada red sobre el modelo 3D.</p>
+      <a class="ind-btn ind-btn--light" href="/es/industrial/ethanol/?energy=1" data-track="industrial_energy_film_clicked" data-track-location="landing_cta">Explorar el flujo de energía en detalle <span aria-hidden="true">&rarr;</span></a>
+      <p class="ind-energy__n">Visualización conceptual del modelo; no constituye ingeniería certificada.</p>
+    </div>
+  </section>
+
+<section class="ab-sec ind-service" aria-labelledby="ind-service-t">
+  <div class="ab-wrap">
+    <div class="ab-narrow" data-reveal><p class="ab-label"><span class="ab-num">02</span> Gemelos digitales industriales</p>
+      <h2 class="ab-h2" id="ind-service-t">Una planta que puede recorrer antes de que exista</h2><p class="ab-p ab-p--strong">3DNA Digital Twin es nuestra tecnología para presentar plantas industriales en 3D interactivo: la implantación completa, cada equipo, el flujo de proceso y el modelo económico en una sola herramienta que funciona en el navegador.</p></div>
+  </div>
+</section>
+<section class="ind-twin" aria-label="Resumen de la inversión">
+  <img class="ind-twin__bg" data-twin-poster src="/images/industrial/twin-backdrop-1920.webp" srcset="/images/industrial/twin-backdrop-960.webp 960w, /images/industrial/twin-backdrop-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Render 3D del caso práctico de la planta canadiense de producción de etanol" loading="lazy" decoding="async">
+  <div class="ind-twin__shade" aria-hidden="true"></div>
+  <div class="ind-twin__in">
+    <ol class="ind-twin__cards"><li data-reveal><span class="ind-twin__n">01</span><h3>Modelo 3D completo</h3><p>Una planta de etanol totalmente interactiva, con sus equipos, su flujo de proceso y sus datos financieros.</p></li><li data-reveal><span class="ind-twin__n">02</span><h3>Proceso y producción</h3><p>Recepción de grano, conversión, destilación y tratamiento de coproductos, con parámetros de operación ajustables.</p></li><li data-reveal><span class="ind-twin__n">03</span><h3>Simulación económica y financiera</h3><p>Análisis de inversión, rentabilidad y escenarios en tiempo real a partir de las principales variables de mercado.</p></li><li data-reveal><span class="ind-twin__n">04</span><h3>Inteligencia de inversión</h3><p>Una visión clara y basada en datos de la rentabilidad, el margen, la recuperación y el valor a largo plazo para inversores y promotores.</p></li></ol>
+    <div class="ind-twin__gap" aria-hidden="true"></div>
+    <div class="ind-twin__wrap" data-ind-fin data-reveal>
+      <script type="application/json" data-fin-i18n>{"title":"Resumen de la inversión","kpis":{"capex":"Inversión de capital","revenue":"Ingresos anuales","opex":"Coste operativo","ebitda":"EBITDA anual","margin":"Margen EBITDA","costPerL":"Coste operativo por litro","revEth":"Ingresos por etanol","revDg":"Ingresos por coproductos","ebitdaToCapex":"EBITDA / inversión"},"chartTitle":"Rentabilidad acumulada","chartYears":"10 años","year":"Año","initial":"Inversión inicial","payback":"Recuperación","years":"años","cumulative":"EBITDA acumulado","profit":"Beneficio anual (EBITDA)","operatingMargin":"Margen operativo","cum10":"EBITDA acumulado a 10 años","note":"Escenario de inversión ilustrativo calculado por el modelo del caso práctico; no son resultados de una planta real.","cta":"Abrir el panel de inversión","backdropAlt":"Render 3D del caso práctico de la planta canadiense de producción de etanol","scenarioLabel":"Escenario de inversión","scenarios":{"conservative":"Crecimiento conservador","base":"Caso base","optimized":"Rendimiento optimizado"},"sliders":{"ethanolPrice":"Precio del etanol","wheatPrice":"Precio del trigo forrajero"},"adjusted":"ajustado","reset":"Restablecer","noPayback":"sin recuperación en 10 años"}</script>
+      <div class="ind-twin__ctl" data-fin-ctl hidden></div>
+      <div class="ind-twin__fin">
+        <div class="ind-twin__panel">
+          <p class="ind-twin__h"><b data-fin-name>Caso base</b> · Resumen de la inversión</p>
+          <dl class="ind-twin__kpis" data-fin-kpis><div><dt>Inversión de capital</dt><dd>C$26.3 M</dd></div><div><dt>Ingresos anuales</dt><dd>C$16.0 M</dd></div><div><dt>Coste operativo</dt><dd>C$11.6 M</dd></div><div><dt>EBITDA anual</dt><dd class="is-good">C$4.4 M</dd></div><div><dt>Margen EBITDA</dt><dd class="is-good">27.5 %</dd></div><div><dt>Coste operativo por litro</dt><dd>C$0.83/L</dd></div><div><dt>Ingresos por etanol</dt><dd>C$11.9 M</dd></div><div><dt>Ingresos por coproductos</dt><dd>C$4.1 M</dd></div><div><dt>EBITDA / inversión</dt><dd class="is-good">16.7 %</dd></div></dl>
+        </div>
+        <div class="ind-twin__panel">
+          <p class="ind-twin__h"><b>Rentabilidad acumulada</b> (10 años)</p>
+          <div data-fin-chart><svg class="ind-twin__chart" viewBox="0 0 360 240" role="img" aria-label="Rentabilidad acumulada (10 años): Inversión inicial −C$26.3 M, Recuperación 6.0 años, EBITDA acumulado C$44.0 M">
+      <defs><linearGradient id="indTwinG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22c55e" stop-opacity=".55"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></linearGradient><clipPath id="indTwinPos"><rect x="0" y="0" width="360" height="94.8"/></clipPath></defs>
+      <g class="ax"><line x1="54" x2="344" y1="210.0" y2="210.0" class=""/><text x="46" y="214.0" text-anchor="end">−C$30 M</text><line x1="54" x2="344" y1="171.6" y2="171.6" class=""/><text x="46" y="175.6" text-anchor="end">−C$20 M</text><line x1="54" x2="344" y1="133.2" y2="133.2" class=""/><text x="46" y="137.2" text-anchor="end">−C$10 M</text><line x1="54" x2="344" y1="94.8" y2="94.8" class="z"/><text x="46" y="98.8" text-anchor="end">C$0 M</text><line x1="54" x2="344" y1="56.4" y2="56.4" class=""/><text x="46" y="60.4" text-anchor="end">C$10 M</text><line x1="54" x2="344" y1="18.0" y2="18.0" class=""/><text x="46" y="22.0" text-anchor="end">C$20 M</text><text x="54.0" y="232" text-anchor="middle">0</text><text x="83.0" y="232" text-anchor="middle">1</text><text x="112.0" y="232" text-anchor="middle">2</text><text x="141.0" y="232" text-anchor="middle">3</text><text x="170.0" y="232" text-anchor="middle">4</text><text x="199.0" y="232" text-anchor="middle">5</text><text x="228.0" y="232" text-anchor="middle">6</text><text x="257.0" y="232" text-anchor="middle">7</text><text x="286.0" y="232" text-anchor="middle">8</text><text x="315.0" y="232" text-anchor="middle">9</text><text x="344.0" y="232" text-anchor="middle">10</text></g>
+      <path d="M54.0,94.8 L54.0,195.9 L83.0,179.0 L112.0,162.1 L141.0,145.2 L170.0,128.3 L199.0,111.4 L228.0,94.6 L257.0,77.7 L286.0,60.8 L315.0,43.9 L344.0,27.0 L344.0,94.8 Z" fill="url(#indTwinG)" clip-path="url(#indTwinPos)"/>
+      <polyline points="54.0,195.9 83.0,179.0 112.0,162.1 141.0,145.2 170.0,128.3 199.0,111.4 228.0,94.6 257.0,77.7 286.0,60.8 315.0,43.9 344.0,27.0" class="ln"/><circle cx="54.0" cy="195.9" r="3.2" class="neg"/><circle cx="83.0" cy="179.0" r="3.2" class="neg"/><circle cx="112.0" cy="162.1" r="3.2" class="neg"/><circle cx="141.0" cy="145.2" r="3.2" class="neg"/><circle cx="170.0" cy="128.3" r="3.2" class="neg"/><circle cx="199.0" cy="111.4" r="3.2" class="neg"/><circle cx="228.0" cy="94.6" r="3.2" class=""/><circle cx="257.0" cy="77.7" r="3.2" class=""/><circle cx="286.0" cy="60.8" r="3.2" class=""/><circle cx="315.0" cy="43.9" r="3.2" class=""/><circle cx="344.0" cy="27.0" r="3.2" class=""/>
+      <circle cx="227.6" cy="94.8" r="6" class="pb"/><g class="tag" transform="translate(227.6,138.8)"><rect x="-44" y="-30" width="88" height="34" rx="6"/><text y="-17" text-anchor="middle">Recuperación</text><text y="-2" text-anchor="middle" class="b">6.0 años</text></g>
+      <g class="tag neg" transform="translate(120.0,185.9)"><rect x="-58" y="-30" width="116" height="34" rx="6"/><text y="-17" text-anchor="middle">Inversión inicial</text><text y="-2" text-anchor="middle" class="b">C$26.3 M</text></g>
+      <g class="tag" transform="translate(282.0,34.0)"><rect x="-60" y="-30" width="120" height="34" rx="6"/><text y="-17" text-anchor="middle">EBITDA acumulado</text><text y="-2" text-anchor="middle" class="b">C$44.0 M</text></g>
+      <g class="hov" hidden><line class="hov__l" y1="18" y2="210"/><circle class="hov__d" r="5.5"/><g class="hov__t"><rect x="-56" y="-38" width="112" height="32" rx="6"/><text class="hov__y" y="-25" text-anchor="middle"></text><text class="hov__v b" y="-11" text-anchor="middle"></text></g></g>
+    </svg></div>
+        </div>
+        <div class="ind-twin__panel ind-twin__pay" data-fin-pay><div class="ind-twin__ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" class="bg"/><circle cx="80" cy="80" r="70" class="fg" stroke-dasharray="176.6 439.8"/></svg><p><small>Recuperación</small><b>6.0</b><small>años</small></p></div>
+        <dl class="ind-twin__side"><div><dt>Beneficio anual (EBITDA)</dt><dd class="is-good">C$4.4 M</dd></div><div><dt>Margen operativo</dt><dd class="is-good">27.5 %</dd></div><div><dt>EBITDA acumulado a 10 años</dt><dd class="is-good">C$44.0 M</dd></div></dl></div>
+      </div>
+    </div>
+    <p class="ind-twin__foot"><span>Escenario de inversión ilustrativo calculado por el modelo del caso práctico; no son resultados de una planta real.</span><a class="ind-btn ind-btn--light" href="/es/industrial/ethanol/" data-track="industrial_factory_clicked" data-track-location="investment_overview">Abrir el panel de inversión <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</section>
+
+<section class="ab-sec ind-process" aria-labelledby="ind-process-t">
+  <div class="ab-wrap ab-grid">
+    <div class="ab-side ab-sticky" data-reveal><p class="ab-label"><span class="ab-num">03</span> Visualización del proceso</p>
+      <h2 class="ab-h2" id="ind-process-t">Del grano al producto, paso a paso</h2><p class="ab-p">En el caso práctico del etanol canadiense, el proceso recorre doce áreas: desde la recepción del trigo hasta el etanol al 99,5 %, los granos húmedos de destilería para el cebadero contiguo y los servicios auxiliares que los sostienen.</p></div>
+    <div class="ind-pv">
+      <ol class="ind-pv__grid"><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/01-grain.webp" data-pv-webm="/images/industrial/process/01-grain.webm" data-pv-mp4="/images/industrial/process/01-grain.mp4" width="960" height="540" aria-label="Recepción y almacenamiento de grano — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Recepción y almacenamiento de grano" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">01</span>Recepción y almacenamiento de grano</p>
+        <p class="ind-pv__d">Los camiones descargan el trigo en la tolva de recepción; una cinta y un elevador de cangilones lo suben a los silos.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/02-milling.webp" data-pv-webm="/images/industrial/process/02-milling.webm" data-pv-mp4="/images/industrial/process/02-milling.mp4" width="960" height="540" aria-label="Molienda — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Molienda" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">02</span>Molienda</p>
+        <p class="ind-pv__d">Los molinos de martillos trituran el grano hasta convertirlo en harina; un filtro recoge el polvo.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/03-cooking.webp" data-pv-webm="/images/industrial/process/03-cooking.webm" data-pv-mp4="/images/industrial/process/03-cooking.mp4" width="960" height="540" aria-label="Cocción y licuefacción — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Cocción y licuefacción" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">03</span>Cocción y licuefacción</p>
+        <p class="ind-pv__d">Harina, agua y enzima se mezclan, se calientan con vapor directo en el cocedor por inyección de vapor y se mantienen calientes mientras se descompone el almidón.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/04-fermentation.webp" data-pv-webm="/images/industrial/process/04-fermentation.webm" data-pv-mp4="/images/industrial/process/04-fermentation.mp4" width="960" height="540" aria-label="Fermentación — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Fermentación" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">04</span>Fermentación</p>
+        <p class="ind-pv__d">La levadura convierte los azúcares en etanol y CO₂; un enfriador externo mantiene la temperatura dentro del rango.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/05-distillation.webp" data-pv-webm="/images/industrial/process/05-distillation.webm" data-pv-mp4="/images/industrial/process/05-distillation.mp4" width="960" height="540" aria-label="Destilación — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Destilación" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">05</span>Destilación</p>
+        <p class="ind-pv__d">El calor del vapor hace hervir la cerveza; el vapor alcohólico asciende plato a plato, el líquido desciende y el vapor se condensa.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/06-sieve.webp" data-pv-webm="/images/industrial/process/06-sieve.webm" data-pv-mp4="/images/industrial/process/06-sieve.mp4" width="960" height="540" aria-label="Deshidratación (tamiz molecular) — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Deshidratación (tamiz molecular)" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">06</span>Deshidratación (tamiz molecular)</p>
+        <p class="ind-pv__d">Los lechos de zeolita retiran el agua restante; los recipientes trabajan en parejas, adsorbiendo y regenerándose por turnos.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/07-storage.webp" data-pv-webm="/images/industrial/process/07-storage.webm" data-pv-mp4="/images/industrial/process/07-storage.mp4" width="960" height="540" aria-label="Almacenamiento y expedición — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Almacenamiento y expedición" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">07</span>Almacenamiento y expedición</p>
+        <p class="ind-pv__d">El etanol se bombea desde el tanque de almacenamiento, a través del brazo de carga, hasta la cisterna.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/08-coproducts.webp" data-pv-webm="/images/industrial/process/08-coproducts.webm" data-pv-mp4="/images/industrial/process/08-coproducts.mp4" width="960" height="540" aria-label="Coproductos: WDG y vinaza ligera — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Coproductos: WDG y vinaza ligera" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">08</span>Coproductos: WDG y vinaza ligera</p>
+        <p class="ind-pv__d">Las centrífugas decantadoras separan la vinaza en torta húmeda para el cebadero y vinaza ligera.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/09-utilities.webp" data-pv-webm="/images/industrial/process/09-utilities.webm" data-pv-mp4="/images/industrial/process/09-utilities.mp4" width="960" height="540" aria-label="Servicios: vapor, agua y aire — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Servicios: vapor, agua y aire" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">09</span>Servicios: vapor, agua y aire</p>
+        <p class="ind-pv__d">Las calderas generan vapor, las bombas hacen circular el agua de refrigeración por la torre y los compresores suministran aire de instrumentación.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/10-wastewater.webp" data-pv-webm="/images/industrial/process/10-wastewater.webm" data-pv-mp4="/images/industrial/process/10-wastewater.mp4" width="960" height="540" aria-label="Tratamiento de aguas residuales — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Tratamiento de aguas residuales" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">10</span>Tratamiento de aguas residuales</p>
+        <p class="ind-pv__d">Los drenajes se bombean al clarificador, donde sedimentan los sólidos, y después se airean antes del vertido.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/11-electrical.webp" data-pv-webm="/images/industrial/process/11-electrical.webm" data-pv-mp4="/images/industrial/process/11-electrical.mp4" width="960" height="540" aria-label="Electricidad y protección contra incendios — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Electricidad y protección contra incendios" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">11</span>Electricidad y protección contra incendios</p>
+        <p class="ind-pv__d">La energía va desde la subestación, a través del centro de control de motores, hasta los motores; el agua contra incendios, desde el tanque, a través de las bombas, hasta los hidrantes.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/12-control.webp" data-pv-webm="/images/industrial/process/12-control.webm" data-pv-mp4="/images/industrial/process/12-control.mp4" width="960" height="540" aria-label="Administración y control — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Ampliar: Administración y control" title="Ampliar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">12</span>Administración y control</p>
+        <p class="ind-pv__d">Los operadores siguen la planta desde la sala de control; los cuadros y los instrumentos de campo informan a través de la red.</p>
+      </li></ol>
+      <p class="ind-pv__note">Animaciones conceptuales generadas con la biblioteca de equipos de 3DNA: principios de funcionamiento, no diseños de fabricante.</p>
+    </div>
+  </div>
+  <figure class="ab-wrap ind-film" id="film" data-reveal>
+    <div class="ind-film__frame"><button type="button" class="ind-film__share" data-share data-share-title="Recorrido · 3DNA Industrial" data-share-text="48 segundos por una planta conceptual canadiense de producción de etanol, área por área, generados a partir del gemelo digital de 3DNA." data-share-url="/es/industrial/#film" data-share-img="/images/industrial/share-film.jpg" data-track="industrial_share_clicked" data-track-location="film" aria-label="Compartir este vídeo" title="Compartir este vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      <video class="ind-film__v" controls playsinline preload="none" poster="/images/industrial/flythrough-tour-poster.webp" width="1280" height="720" aria-label="Reproducir el recorrido por la planta canadiense de producción de etanol (48 segundos)">
+        <source src="/images/industrial/flythrough-tour-720.mp4" type="video/mp4">
+      </video>
+    </div>
+    <figcaption class="ind-film__cap"><b>Recorrido aéreo por la planta</b> <span>48 s · sin sonido</span><br>La planta de etanol, área por área: administración, recepción de grano, fermentación, destilación, almacenamiento y servicios. Generado a partir del gemelo digital de 3DNA; las cifras mostradas son públicas.</figcaption>
+  </figure>
+</section>
+
+<section class="ab-sec ind-duo" aria-labelledby="ind-equipment-t">
+  <div class="ab-wrap ind-duo__grid">
+    <div data-reveal><p class="ab-label"><span class="ab-num">04</span> Exploración de equipos</p>
+      <h2 class="ab-h2" id="ind-equipment-t">Cada equipo, con su función y sus conexiones</h2><p class="ab-p">Seleccione un fermentador, una columna o un tanque y el gemelo digital lo resalta, acerca la cámara y muestra su papel en el proceso, sus especificaciones y los equipos con los que se conecta.</p></div>
+    <div data-reveal><p class="ab-label"><span class="ab-num">05</span> Inversión y costes</p>
+      <h2 class="ab-h2" id="ind-finance-t">Escenarios de inversión en tiempo real</h2><p class="ab-p">La calculadora vincula la planta con su economía en dólares canadienses: producción, rendimiento, precios del trigo, del etanol y de los granos de destilería, gas natural, electricidad, personal e inversión unitaria. Cada cambio actualiza el CAPEX, el OPEX, el EBITDA, el margen, el coste por litro y la recuperación.</p></div>
+  </div>
+</section>
+
+<section class="ab-sec ind-aud" aria-labelledby="ind-aud-t">
+  <div class="ab-wrap">
+    <div class="ab-narrow" data-reveal><p class="ab-label"><span class="ab-num">06</span> Para quién es</p>
+      <h2 class="ab-h2" id="ind-aud-t">Una herramienta para todos los actores del proyecto</h2></div>
+    <ul class="ind-aud__grid"><li data-reveal><h3>Inversores industriales</h3><p>Comprenda la planta, el proceso y la economía del proyecto antes de comprometer la inversión, y compare escenarios de forma visual.</p></li><li data-reveal><h3>Fabricantes de equipos</h3><p>Presente su maquinaria dentro de una planta completa, en contexto y con sus conexiones, para ferias, ofertas y formación comercial.</p></li><li data-reveal><h3>Empresas de ingeniería</h3><p>Comunique la implantación y el proceso a clientes y financiadores con un modelo interactivo, más claro que los planos y las presentaciones estáticas.</p></li></ul>
+  </div>
+</section>
+
+<section class="ind-showfs" id="demo" aria-labelledby="ind-show-t">
+  <img class="ind-showfs__img" src="/images/industrial/case-render-1672.webp" srcset="/images/industrial/case-render-900.webp 900w, /images/industrial/case-render-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="Render de presentación de la planta 3D de producción de etanol sobre fondo oscuro" loading="lazy" decoding="async">
+  <div class="ind-showfs__shade" aria-hidden="true"></div>
+  <div class="ind-showfs__in">
+    <p class="ind-showfs__label" data-reveal><span class="ab-num">07</span> Caso práctico</p>
+    <div class="ind-showfs__copy" data-reveal>
+      <p class="ind-showfs__loc"><svg class="tw-flag" viewBox="0 0 24 12" width="22" height="11" role="img" aria-label="Canada"><rect width="24" height="12" fill="#fff"/><rect width="6" height="12" fill="#d52b1e"/><rect x="18" width="6" height="12" fill="#d52b1e"/><path d="M12 2.2l.75 1.45 .9-.4-.35 2.1 1.15-1.05.25.75 1.2-.2-.45 1.35.55.3-2.2 1.75.25.85-1.85-.25V10h-.5V8.85l-1.85.25.25-.85-2.2-1.75.55-.3-.45-1.35 1.2.2.25-.75 1.15 1.05-.35-2.1.9.4z" fill="#d52b1e"/></svg><span>Lanigan, Saskatchewan · Canadá</span></p>
+      <h2 class="ind-showfs__title" id="ind-show-t">Planta canadiense de producción de etanol</h2>
+      <p class="ind-showfs__text">Explore una planta canadiense de producción de etanol a partir de grano en un entorno 3D interactivo que combina visualización de procesos industriales, información de equipos y modelización financiera.</p>
+      <ul class="ind-showfs__facts"><li><b>14 M L</b><span>de etanol al año (cifra pública)</span></li><li><b>4 × 283.000 L</b><span>fermentadores (cifra pública)</span></li><li><b>C$26.3 M</b><span>inversión de capital ilustrativa</span></li><li><b>9</b><span>redes de ingeniería</span></li></ul>
+      <p class="ind-showfs__ctas"><a class="ind-btn ind-btn--light" href="/es/industrial/ethanol/" data-track="industrial_factory_clicked" data-track-location="showcase">Abrir la planta interactiva <span aria-hidden="true">&rarr;</span></a><button type="button" class="shr-btn ind-showfs__share" data-share data-share-title="Fábrica interactiva · 3DNA Industrial" data-share-text="Explore una planta canadiense de producción de etanol en 3D interactivo: equipos, flujos de proceso, redes de ingeniería y un panel de inversión, directamente en el navegador." data-share-url="/es/industrial/ethanol/" data-share-img="/images/industrial/share-twin.jpg" data-track="industrial_share_clicked" data-track-location="twin" aria-label="Compartir: Fábrica interactiva" title="Compartir: Fábrica interactiva"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></p>
+      <p class="ind-showfs__disc">Inspirado en información pública sobre la producción de etanol en Canadá. La implantación 3D y los escenarios financieros son ilustrativos. No implica ninguna vinculación con la planta de referencia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ab-sec ab-personal ind-cta" aria-labelledby="ind-cta-t">
+  <div class="ab-wrap">
+    <div class="ab-narrow" data-reveal><p class="ab-label"><span class="ab-num">08</span> Siguiente paso</p>
+      <h2 class="ab-h2" id="ind-cta-t">Solicite un gemelo digital de su planta</h2><p class="ab-p">Cuéntenos qué planta, línea o equipo quiere presentar. Le propondremos el alcance del gemelo digital, los datos necesarios y el calendario.</p>
+      <div class="ab-cta"><button type="button" class="ab-cta__btn open-panel" data-track="start_project_clicked" data-track-location="industrial_cta">Solicitar un gemelo digital <span aria-hidden="true">&rarr;</span></button><a class="ab-cta__wa" href="https://wa.me/34722878642?text=Hola%2C%20me%20interesa%20un%20gemelo%20digital%20industrial%20de%203DNA." target="_blank" rel="noopener noreferrer" data-track="whatsapp_clicked" data-track-location="industrial_cta">Escríbanos por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 3dna:footer -->
+  <!-- ===== SHARED FOOTER (templates/layout/footer.html) =====
+       The only footer on the site, plus the shared "Start a project" panel.
+       Written into every page by scripts/build-i18n.js between the
+       3dna:footer markers; edit it here, never in a page. -->
+<footer class="site-footer" id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="/es/#hero" aria-label="Inicio de 3DNA">
+          <img src="/img/logo-3dna.webp" alt="3DNA" class="footer-logo" width="960" height="147" loading="lazy" decoding="async">
+        </a>
+        <p class="footer-tagline">Visual Marketing &amp; Experiencias Inmersivas 3D</p>
+      </div>
+
+      <div class="footer-cols">
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Servicios</h2>
+          <ul>
+            <li><a href="/es/restaurantes/">Restaurantes, bares y cafeterías</a></li>
+            <li><a href="/gimnasios-3d.html">Gimnasios y centros deportivos</a></li>
+            <li><a href="/es/marketing-digital/">Marketing digital</a></li>
+            <li><a href="/es/#servicios">Diseño 3D</a></li>
+            <li><a href="/ecosistemas-digitales.html">Webs y Landing Pages</a></li>
+            <li><a href="/ecosistemas-digitales.html">Embudos de venta</a></li>
+            <li><a href="/ecosistemas-digitales.html">IA aplicada</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Legal</h2>
+          <ul>
+            <li><a href="/oferta-publica.html">Oferta Pública</a></li>
+            <li><a href="/politica-cookies.html">Política de Cookies</a></li>
+            <li><a href="/aviso-legal.html">Aviso Legal</a></li>
+            <li><a href="/politica-privacidad.html">Política de Privacidad</a></li>
+            <li><button type="button" class="footer-cookie-link" data-cookie-settings>Configurar cookies</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Contacto</h2>
+          <ul>
+            <li><a href="mailto:andrei@3dna.es?subject=Consulta%20desde%203dna.es&amp;body=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20vuestros%20servicios.">Email: andrei@3dna.es</a></li>
+            <li><a href="https://wa.me/34722878642?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto%20de%20dise%C3%B1o%20de%20interiores%20comerciales." target="_blank" rel="noopener noreferrer" data-track="whatsapp_clicked" data-track-location="footer">WhatsApp</a></li>
+            <li><span>Salobreña, Granada</span></li>
+            <li><a href="/es/">3dna.es</a></li>
+            <li class="footer-cta-row"><button type="button" class="open-panel footer-cta-btn" data-track="start_project_clicked" data-track-location="footer">Solicitar propuesta</button></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 3DNA · Todos los derechos reservados</span>
+      <span>Diseño &amp; Desarrollo: 3DNA Studio</span>
+    </div>
+  </div>
+</footer>
+
+<!-- "Start a project" side panel (localized partial, loaded on demand) -->
+<div id="panel-backdrop"></div>
+<div id="form-panel-root"></div>
+<script>
+(function () {
+  const mount = document.getElementById('form-panel-root');
+  if (!mount) return;
+  fetch('/assets/partials/form-panel.html?v=20261011a', { cache: 'no-store' })
+    .then((response) => {
+      if (!response.ok) throw new Error('Failed to load form panel partial.');
+      return response.text();
+    })
+    .then((html) => {
+      mount.innerHTML = html;
+      window.__formPanelLoaded = true;
+      document.dispatchEvent(new Event('form-panel:ready'));
+    })
+    .catch((error) => { console.error(error); });
+})();
+</script>
+
+<!-- Cookie consent (shared; behaviour in assets/js/main.js "COOKIE CONSENT").
+     Hidden until main.js finds no stored choice. Only Google Analytics is
+     optional on this site; it loads only after Analytics consent. -->
+<aside class="cconsent" id="cookie-consent" aria-label="Aviso de cookies" hidden>
+  <svg class="cconsent__mark" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ccg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9dcc6" stop-opacity=".95"/><stop offset="1" stop-color="#b9a88f" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="ccg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#d9d2c7" stop-opacity=".35"/></linearGradient>
+    </defs>
+    <circle cx="26" cy="30" r="17" fill="url(#ccg1)"/>
+    <path d="M38 12l14 5.5v10c0 9-5.8 15.8-14 19-8.2-3.2-14-10-14-19v-10z" fill="url(#ccg2)" stroke="rgba(22,21,19,.22)" stroke-width="1"/>
+    <path d="M32.5 28.5l4 4 7.5-8" fill="none" stroke="#161513" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="48" r="5" fill="#161513" fill-opacity=".08"/>
+  </svg>
+  <div class="cconsent__copy">
+    <h2 class="cconsent__title">Tu privacidad, tus preferencias.</h2>
+    <p class="cconsent__text">Utilizamos cookies esenciales para que el sitio funcione y, con tu permiso, cookies adicionales para analizar el uso de la web y mejorar la experiencia.</p>
+    <p class="cconsent__links"><a href="/politica-cookies.html">Política de Cookies</a><span aria-hidden="true">·</span><a href="/politica-privacidad.html">Política de Privacidad</a></p>
+  </div>
+  <div class="cconsent__actions">
+    <button type="button" class="cconsent__btn cconsent__btn--primary" data-consent="accept">Aceptar todas</button>
+    <button type="button" class="cconsent__btn" data-consent="reject">Rechazar opcionales</button>
+    <button type="button" class="cconsent__btn cconsent__btn--text" data-consent="choose" aria-haspopup="dialog" aria-controls="cookie-prefs">Elegir cookies</button>
+  </div>
+</aside>
+<script>
+/* Cookie banner bootstrap (plain ES5, runs as soon as the banner is parsed).
+   Shows the banner to visitors without a saved choice even if assets/js/main.js
+   cannot run on their browser (older mobile Safari, in-app browsers, a script
+   error); main.js takes over when it loads (window.__cookieConsentReady).
+   Keep KEY / VERSION in sync with "4. COOKIE CONSENT" in main.js. */
+(function () {
+  var KEY = '3dna_cookie_consent', VERSION = 1;
+  var banner = document.getElementById('cookie-consent');
+  if (!banner) return;
+  var decided = false;
+  try {
+    var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+    decided = !!(c && c.version === VERSION) || !!localStorage.getItem('cookiesDecision');
+  } catch (e) { decided = false; }
+  if (decided) return;
+  banner.hidden = false;
+  banner.className += ' is-visible';
+  // Fallback only if main.js never wired the buttons: Accept / Reject still save a choice.
+  window.addEventListener('load', function () {
+    if (window.__cookieConsentReady) return;
+    banner.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== banner && !(t.getAttribute && t.getAttribute('data-consent'))) t = t.parentNode;
+      var action = t && t.getAttribute ? t.getAttribute('data-consent') : null;
+      if (action !== 'accept' && action !== 'reject') return;
+      var payload = { version: VERSION, essential: true, analytics: action === 'accept', marketing: false, timestamp: new Date().toISOString(), source: 'fallback-' + action };
+      try { localStorage.setItem(KEY, JSON.stringify(payload)); } catch (err) {}
+      document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify(payload)) + '; path=/; max-age=31536000; SameSite=Lax';
+      banner.hidden = true;
+    });
+  });
+})();
+</script>
+
+<div class="cprefs" id="cookie-prefs" role="dialog" aria-modal="true" aria-labelledby="cookie-prefs-title" hidden>
+  <div class="cprefs__backdrop" data-consent="close"></div>
+  <div class="cprefs__panel">
+    <button type="button" class="cprefs__close" data-consent="close" aria-label="Cerrar">&times;</button>
+    <h2 class="cprefs__title" id="cookie-prefs-title">Preferencias de cookies</h2>
+    <p class="cprefs__intro">Elige qué cookies opcionales permites. Puedes cambiarlo en cualquier momento desde «Configurar cookies» en el pie de página.</p>
+    <div class="cprefs__row">
+      <div class="cprefs__label">
+        <h3 class="cprefs__name">Esenciales</h3>
+        <p class="cprefs__desc">Necesarias para que el sitio funcione, por ejemplo para recordar tu idioma y esta elección.</p>
+      </div>
+      <span class="cprefs__always">Siempre activas</span>
+    </div>
+    <div class="cprefs__row">
+      <div class="cprefs__label">
+        <h3 class="cprefs__name" id="cookie-analytics-label">Analítica</h3>
+        <p class="cprefs__desc" id="cookie-analytics-desc">Nos ayudan a entender cómo se usa la web (Google Analytics).</p>
+      </div>
+      <button type="button" class="cprefs__switch" role="switch" aria-checked="false" data-consent-toggle="analytics"
+        aria-labelledby="cookie-analytics-label" aria-describedby="cookie-analytics-desc"><span class="cprefs__knob" aria-hidden="true"></span></button>
+    </div>
+    <div class="cprefs__actions">
+      <button type="button" class="cconsent__btn" data-consent="save">Guardar preferencias</button>
+      <button type="button" class="cconsent__btn cconsent__btn--primary" data-consent="accept">Aceptar todas</button>
+    </div>
+  </div>
+</div>
+<!-- /3dna:footer -->
+<script src="/assets/js/main.js?v=20261122a"></script>
+<!-- hero: the plant in 3D, turning slowly (same engine and factory as the dashboard) -->
+<script type="module" src="/assets/js/industrial/showcase.js?v=54a06d3383"></script>
+<script type="module" src="/assets/js/industrial/overview.js?v=54a06d3383"></script>
+
+<!-- 3DNA AI assistant (ishare.ai / Pickaxe): the same deployment as the homepage. -->
+<div id="deployment-db155617-f1fa-45ba-aa43-27eb97edb751"></div>
+<script type="module" src="/assets/js/industrial/share.js?v=1715f891"></script>
+</body>
+</html>

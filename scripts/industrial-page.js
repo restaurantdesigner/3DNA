@@ -108,6 +108,13 @@ ${energyFilm(lang, k.energyFilm)}`;
   </section>`;
   }
 
+  const UI = {
+    en: { closePanel: "Close panel", togglePanel: "Show or hide the panel", eqDetails: "Equipment details", pricesNote: "These are 3DNA digital twin development prices — not factory construction costs.", compare: "Compare", fit: "Fit view", layout: "Facility layout", hint: "Drag to rotate · scroll or pinch to zoom · click equipment for details", disc: "Conceptual engineering estimate · quantities from the 3DNA FactoryBuilder engine" },
+    es: { closePanel: "Cerrar panel", togglePanel: "Mostrar u ocultar el panel", eqDetails: "Detalles del equipo", pricesNote: "Son precios de desarrollo del gemelo digital 3DNA, no costes de construcción de la planta.", compare: "Comparar", fit: "Encuadrar", layout: "Distribución de la planta", hint: "Arrastre para girar · rueda o pellizco para acercar · haga clic en un equipo para ver detalles", disc: "Estimación de ingeniería conceptual · cantidades del motor 3DNA FactoryBuilder" },
+    ru: { closePanel: "Закрыть панель", togglePanel: "Показать или скрыть панель", eqDetails: "Данные оборудования", pricesNote: "Это цены на разработку цифрового двойника 3DNA, а не стоимость строительства завода.", compare: "Сравнить", fit: "Показать всё", layout: "Компоновка завода", hint: "Перетащите для вращения · колесо или щипок для масштаба · нажмите на оборудование для подробностей", disc: "Концептуальная инженерная оценка · количество оборудования рассчитано движком 3DNA FactoryBuilder" },
+    uk: { closePanel: "Закрити панель", togglePanel: "Показати або сховати панель", eqDetails: "Дані обладнання", pricesNote: "Це ціни на розробку цифрового двійника 3DNA, а не вартість будівництва заводу.", compare: "Порівняти", fit: "Показати все", layout: "Компонування заводу", hint: "Перетягніть для обертання · коліщатко або щипок для масштабу · натисніть на обладнання для подробиць", disc: "Концептуальна інженерна оцінка · кількість обладнання розраховано рушієм 3DNA FactoryBuilder" }
+  };
+  const ui = (lang) => UI[lang] || UI.en;
   const PROCESS_FILMS = ["grain", "milling", "cooking", "fermentation", "distillation", "sieve", "storage", "coproducts", "utilities", "wastewater", "electrical", "control"];
   function bodyHtml(lang) {
     const t = T(lang), out = [toolsHtml(lang)];
@@ -261,20 +268,20 @@ ${twinBand(lang, s)}`);
     <div class="fb__ctas">${shareBtn(lang, "builder", "fb-btn fb-share")}<button type="button" class="fb-btn fb-btn--ghost" data-cta-twin>${esc(b.ctaTwin)}</button></div>
   </header>
   <div class="fb__body">
-    <aside class="fb__side" data-side aria-label="FactoryBuilder panel"><button type="button" class="fb-x fb__sidex" data-side-close aria-label="Close panel">×</button><div data-panel></div></aside>
+    <aside class="fb__side" data-side aria-label="FactoryBuilder panel"><button type="button" class="fb-x fb__sidex" data-side-close aria-label="${esc(ui(lang).closePanel)}">×</button><div data-panel></div></aside>
     <section class="fb__stage" aria-label="Generated factory in 3D">
       <div class="fb__canvas" data-canvas></div>
       <div class="fb__hero" data-hero><p class="fb__tag">${esc(b.tagline)}</p><h1>${esc(b.name)}</h1><p class="fb__head">${esc(b.headline)}</p><p class="fb__sub">${esc(b.sub)}</p></div>
-      <button type="button" class="fb__toggle" data-side-toggle aria-label="Show or hide the panel"><span></span></button>
+      <button type="button" class="fb__toggle" data-side-toggle aria-label="${esc(ui(lang).togglePanel)}"><span></span></button>
       <div class="fb__strip" data-strip></div>
       <div class="fb__prog" data-progress hidden aria-live="polite"></div>
       <noscript><p class="fb__noscript">${esc(b.noscript)}</p></noscript>
     </section>
-    <aside class="fb__detail" data-detail aria-label="Equipment details"></aside>
+    <aside class="fb__detail" data-detail aria-label="${esc(ui(lang).eqDetails)}"></aside>
   </div>
   <div class="fb-modal" data-pricing-modal hidden><div class="fb-modal__bg" data-pricing-close></div><div class="fb-modal__box" role="dialog" aria-modal="true" aria-labelledby="fb-pricing-t">
     <button type="button" class="fb-x" data-pricing-close aria-label="${esc(p.close)}">×</button>
-    <h2 id="fb-pricing-t">${esc(b.ctaTwin)}</h2><p>${esc(p.intro)} These are 3DNA digital twin development prices — not factory construction costs.</p>
+    <h2 id="fb-pricing-t">${esc(b.ctaTwin)}</h2><p>${esc(p.intro)} ${esc(ui(lang).pricesNote)}</p>
     <div class="fb-pkgs" data-pkgs></div><p class="fb-small">${esc(p.disclaimer)}</p>
     <button type="button" class="fb-btn fb-btn--main" data-pricing-send>${esc(p.cta)} · WhatsApp</button></div></div>
   <script type="application/json" data-fb-ui>${jsonForScript({ pricing: p })}</script>
@@ -287,18 +294,18 @@ ${twinBand(lang, s)}`);
   <header class="pc__head">
     <p class="pc__brand"><a href="${landingPath(lang)}"><img class="x-logo" src="/img/logo-3dna.webp" alt="3DNA.ES" width="960" height="147" decoding="async"> Industrial</a><span>${esc(c.brand)}</span></p>
     <h1 class="pc__q">${esc(c.question)}</h1>
-    <div class="pc__tools">${shareBtn(lang, "configurator", "pc-share")}<button type="button" data-pc-compare aria-pressed="false">Compare</button><button type="button" data-pc-fit>Fit view</button></div>
+    <div class="pc__tools">${shareBtn(lang, "configurator", "pc-share")}<button type="button" data-pc-compare aria-pressed="false">${esc(ui(lang).compare)}</button><button type="button" data-pc-fit>${esc(ui(lang).fit)}</button></div>
     <div class="pc__ctl">
       <div class="pc__row"><span class="pc__tagab">A</span><label class="pc__val"><span data-pc-value></span><small>per year</small></label><div class="pc__track"><input class="pc__slider" type="range" min="0" max="1000" step="1" data-pc-slider aria-label="Annual ethanol production (plant A)"><div class="pc__presets" data-pc-presets></div></div></div>
-      <div class="pc__lay"><p class="pc__layk">Facility layout <small data-pc-layout-hint></small></p><div class="pc__layouts" data-pc-layouts role="group" aria-label="Facility layout"></div></div>
+      <div class="pc__lay"><p class="pc__layk">${esc(ui(lang).layout)} <small data-pc-layout-hint></small></p><div class="pc__layouts" data-pc-layouts role="group" aria-label="${esc(ui(lang).layout)}"></div></div>
       <div class="pc__row pc__row--b" data-pc-row-b><span class="pc__tagab">B</span><label class="pc__val"><span data-pc-value-b></span><small>per year</small></label><div class="pc__track"><input class="pc__slider" type="range" min="0" max="1000" step="1" data-pc-slider-b aria-label="Annual ethanol production (plant B)"><div class="pc__presets" data-pc-presets-b></div></div></div>
     </div>
   </header>
   <section class="pc__stage" data-pc-stage aria-label="Configured plant in 3D">
     <div class="pc__labels" data-pc-labels></div>
-    <p class="pc__hint">Drag to rotate · scroll or pinch to zoom · click equipment for details</p>
+    <p class="pc__hint">${esc(ui(lang).hint)}</p>
     <div class="pc__summary" data-pc-summary></div>
-    <p class="pc__disc">Conceptual engineering estimate · quantities from the 3DNA FactoryBuilder engine<span data-pc-disc hidden></span></p>
+    <p class="pc__disc">${esc(ui(lang).disc)}<span data-pc-disc hidden></span></p>
     <aside class="pc__info" data-pc-info aria-live="polite"></aside>
     <noscript><p>The Plant Configurator needs JavaScript and WebGL.</p></noscript>
   </section>

@@ -92,8 +92,8 @@ const industrialBuilderTemplate = read("templates/industrial-builder.html");
 const industrialConfiguratorTemplate = read("templates/industrial-configurator.html");
 // 3DNA Industrial division (ES / EN): landing + plant dashboards (assets/i18n/industrial.json)
 const industrialI18n = JSON.parse(read("assets/i18n/industrial.json"));
-const INDUSTRIAL_LANGS = ["en"]; // English only; other languages link to the English pages
-const INDUSTRIAL_PLANTS = { ethanol: { en: "ethanol" } };
+const INDUSTRIAL_LANGS = ["en", "es", "ru", "uk"];
+const INDUSTRIAL_PLANTS = { ethanol: { en: "ethanol", es: "ethanol", ru: "ethanol", uk: "ethanol" } };
 const projectTemplate = read("templates/project.html");
 const realEstateTemplate = read("templates/real-estate.html");
 const propertyTemplate = read("templates/property.html");
@@ -237,7 +237,7 @@ const PAGES = {
     urlPath: (lang) => (lang === "es" ? `${realEstateSectionPath(lang)}${slug}/` : null),
     meta: (lang) => realEstate.detailMeta(lang, slug)
   }])),
-  // 3DNA Industrial: /en/industrial/ only (Spanish, Russian and Ukrainian visitors get the English page)
+  // 3DNA Industrial: /<lang>/industrial/ in English, Spanish, Russian and Ukrainian
   industrial: {
     template: () => industrialTemplate,
     subPath: () => "industrial/",
