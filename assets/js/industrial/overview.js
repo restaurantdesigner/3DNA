@@ -6,6 +6,24 @@
     vids.forEach((v) => io.observe(v));
   }
 }
+// process animations (section 03): fetched only when a card comes near the screen, playing only while visible,
+// H.264 MP4 (WebM VP9 where MP4 is not supported); reduced motion keeps the poster until the visitor enlarges a card
+{
+  const vids = document.querySelectorAll(".ind-pv__v");
+  const mp4 = !!document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"');   // H.264 first (universal), VP9 WebM as fallback
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const src = (v) => (mp4 ? v.dataset.pvMp4 : v.dataset.pvWebm);
+  if (vids.length && "IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver((es) => { for (const e of es) { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = src(v); v.play().catch(() => {}); } else if (!v.paused) v.pause(); } }, { rootMargin: "150px 0px", threshold: 0.2 });
+    vids.forEach((v) => io.observe(v));
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pv-zoom]"); if (!b) return;
+    const v = b.parentElement.querySelector("video"); if (!v.src) v.src = src(v);
+    v.play().catch(() => {});
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
+}
 /*
  * 3DNA Industrial landing — interactive investment overview ([data-ind-fin]).
  * The page ships the Base Case pre-rendered (works without JavaScript). Here the visitor can switch the

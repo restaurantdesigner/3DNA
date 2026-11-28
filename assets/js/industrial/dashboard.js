@@ -476,8 +476,8 @@ export async function mountDashboard(root, F, ui, lang) {
     pm.querySelectorAll(".tw-pkg").forEach((l) => l.classList.toggle("is-on", l.querySelector("input").checked));
   };
   const openPricing = () => { pm.hidden = false; document.documentElement.classList.add("tw-modal-open"); syncCta(); pm.querySelector("input:checked").focus(); };
-  const closePricing = () => { pm.hidden = true; document.documentElement.classList.remove("tw-modal-open"); pBtn.focus(); };
-  pBtn.addEventListener("click", openPricing);
+  const closePricing = () => { pm.hidden = true; document.documentElement.classList.remove("tw-modal-open"); (pBtn || cta)?.focus(); };
+  pBtn?.addEventListener("click", openPricing);
   pm.addEventListener("change", syncCta);
   pm.addEventListener("click", (e) => { if (e.target.closest("[data-pricing-close]")) closePricing(); });
   pm.addEventListener("keydown", (e) => {

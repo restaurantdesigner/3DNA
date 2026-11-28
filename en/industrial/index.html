@@ -34,7 +34,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/main.css?v=20261124d">
-  <link rel="stylesheet" href="/assets/css/industrial.css?v=42e95eae">
+  <link rel="stylesheet" href="/assets/css/industrial.css?v=1eeee598">
   <link rel="stylesheet" href="/assets/css/share.css?v=229e0fe6">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -171,7 +171,7 @@
 <section class="ind-energy" id="energy-film" aria-labelledby="ind-energy-t">
     <button type="button" class="ind-film__share ind-energy__share" data-share data-share-title="How energy moves through an ethanol plant" data-share-text="How electricity, steam, cooling and water move through an ethanol plant — a 3D film by 3DNA Industrial." data-share-url="/en/industrial/#energy-film" data-share-img="/images/industrial/share-energy.jpg" data-track="industrial_share_clicked" data-track-location="energy_film" aria-label="Share this video" title="Share this video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
     <a class="ind-energy__frame" href="/en/industrial/ethanol/?energy=1" data-track="industrial_energy_film_clicked" data-track-location="landing_film" aria-label="Explore the energy flow in detail">
-      <video class="ind-energy__vid" muted loop playsinline preload="none" poster="/images/industrial/energy-intro-poster.webp" data-tool-video="/images/industrial/energy-intro-720.mp4" width="1280" height="720" aria-hidden="true"></video>
+      <video class="ind-energy__vid" muted loop playsinline preload="none" poster="/images/industrial/energy-film-poster.webp" data-tool-video="/images/industrial/energy-film-720.mp4" width="1280" height="720" aria-hidden="true"></video>
       <span class="ind-energy__shade" aria-hidden="true"></span>
     </a>
     <div class="ind-energy__copy">
@@ -228,7 +228,70 @@
   <div class="ab-wrap ab-grid">
     <div class="ab-side ab-sticky" data-reveal><p class="ab-label"><span class="ab-num">03</span> Process visualisation</p>
       <h2 class="ab-h2" id="ind-process-t">From grain to product, step by step</h2><p class="ab-p">In the Canadian ethanol case study, the process runs through twelve areas, from wheat receiving to 99.5 % ethanol, wet distillers grain for the adjacent feedlot and the utilities that support them.</p></div>
-    <ol class="ab-list" data-reveal><li><span class="ab-list__n">01</span><span>Grain receiving and storage</span></li><li><span class="ab-list__n">02</span><span>Milling</span></li><li><span class="ab-list__n">03</span><span>Cooking and liquefaction</span></li><li><span class="ab-list__n">04</span><span>Fermentation</span></li><li><span class="ab-list__n">05</span><span>Distillation</span></li><li><span class="ab-list__n">06</span><span>Dehydration (molecular sieve)</span></li><li><span class="ab-list__n">07</span><span>Storage and dispatch</span></li><li><span class="ab-list__n">08</span><span>Co-products: WDG and thin stillage</span></li><li><span class="ab-list__n">09</span><span>Utilities: steam, water and air</span></li><li><span class="ab-list__n">10</span><span>Wastewater treatment</span></li><li><span class="ab-list__n">11</span><span>Electrical and fire protection</span></li><li><span class="ab-list__n">12</span><span>Administration and control</span></li></ol>
+    <div class="ind-pv">
+      <ol class="ind-pv__grid"><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/01-grain.webp" data-pv-webm="/images/industrial/process/01-grain.webm" data-pv-mp4="/images/industrial/process/01-grain.mp4" width="960" height="540" aria-label="Grain receiving and storage — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Grain receiving and storage" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">01</span>Grain receiving and storage</p>
+        <p class="ind-pv__d">Trucks unload wheat into the intake pit; a belt and a bucket elevator lift it into the storage bins.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/02-milling.webp" data-pv-webm="/images/industrial/process/02-milling.webm" data-pv-mp4="/images/industrial/process/02-milling.mp4" width="960" height="540" aria-label="Milling — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Milling" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">02</span>Milling</p>
+        <p class="ind-pv__d">Hammer mills shatter the kernels into meal; the dust is collected by a filter.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/03-cooking.webp" data-pv-webm="/images/industrial/process/03-cooking.webm" data-pv-mp4="/images/industrial/process/03-cooking.mp4" width="960" height="540" aria-label="Cooking and liquefaction — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Cooking and liquefaction" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">03</span>Cooking and liquefaction</p>
+        <p class="ind-pv__d">Meal, water and enzyme are mixed, heated by live steam in the jet cooker and held hot while the starch breaks down.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/04-fermentation.webp" data-pv-webm="/images/industrial/process/04-fermentation.webm" data-pv-mp4="/images/industrial/process/04-fermentation.mp4" width="960" height="540" aria-label="Fermentation — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Fermentation" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">04</span>Fermentation</p>
+        <p class="ind-pv__d">Yeast turns the sugars into ethanol and CO₂; an external cooler keeps the temperature in range.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/05-distillation.webp" data-pv-webm="/images/industrial/process/05-distillation.webm" data-pv-mp4="/images/industrial/process/05-distillation.mp4" width="960" height="540" aria-label="Distillation — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Distillation" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">05</span>Distillation</p>
+        <p class="ind-pv__d">Steam heat boils the beer; alcohol vapour rises tray by tray, liquid flows down, and the vapour is condensed.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/06-sieve.webp" data-pv-webm="/images/industrial/process/06-sieve.webm" data-pv-mp4="/images/industrial/process/06-sieve.mp4" width="960" height="540" aria-label="Dehydration (molecular sieve) — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Dehydration (molecular sieve)" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">06</span>Dehydration (molecular sieve)</p>
+        <p class="ind-pv__d">Zeolite beds remove the last water; pairs of vessels adsorb and regenerate in turn.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/07-storage.webp" data-pv-webm="/images/industrial/process/07-storage.webm" data-pv-mp4="/images/industrial/process/07-storage.mp4" width="960" height="540" aria-label="Storage and dispatch — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Storage and dispatch" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">07</span>Storage and dispatch</p>
+        <p class="ind-pv__d">Ethanol is pumped from the storage tank through the loading arm into the road tanker.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/08-coproducts.webp" data-pv-webm="/images/industrial/process/08-coproducts.webm" data-pv-mp4="/images/industrial/process/08-coproducts.mp4" width="960" height="540" aria-label="Co-products: WDG and thin stillage — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Co-products: WDG and thin stillage" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">08</span>Co-products: WDG and thin stillage</p>
+        <p class="ind-pv__d">Decanter centrifuges split the stillage into wet cake for the feedlot and thin stillage.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/09-utilities.webp" data-pv-webm="/images/industrial/process/09-utilities.webm" data-pv-mp4="/images/industrial/process/09-utilities.mp4" width="960" height="540" aria-label="Utilities: steam, water and air — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Utilities: steam, water and air" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">09</span>Utilities: steam, water and air</p>
+        <p class="ind-pv__d">Boilers raise steam, pumps circulate cooling water through the tower, compressors supply instrument air.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/10-wastewater.webp" data-pv-webm="/images/industrial/process/10-wastewater.webm" data-pv-mp4="/images/industrial/process/10-wastewater.mp4" width="960" height="540" aria-label="Wastewater treatment — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Wastewater treatment" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">10</span>Wastewater treatment</p>
+        <p class="ind-pv__d">Drains are pumped to the clarifier, where solids settle, then aerated before discharge.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/11-electrical.webp" data-pv-webm="/images/industrial/process/11-electrical.webm" data-pv-mp4="/images/industrial/process/11-electrical.mp4" width="960" height="540" aria-label="Electrical and fire protection — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Electrical and fire protection" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">11</span>Electrical and fire protection</p>
+        <p class="ind-pv__d">Power runs from the substation through the motor control centre to the motors; fire water from the tank through the fire pumps to the hydrants.</p>
+      </li><li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/12-control.webp" data-pv-webm="/images/industrial/process/12-control.webm" data-pv-mp4="/images/industrial/process/12-control.mp4" width="960" height="540" aria-label="Administration and control — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="Enlarge: Administration and control" title="Enlarge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">12</span>Administration and control</p>
+        <p class="ind-pv__d">Operators follow the plant from the control room; panels and field instruments report over the network.</p>
+      </li></ol>
+      <p class="ind-pv__note">Conceptual animations rendered from the 3DNA equipment library — operating principles, not manufacturer designs.</p>
+    </div>
   </div>
   <figure class="ab-wrap ind-film" id="film" data-reveal>
     <div class="ind-film__frame"><button type="button" class="ind-film__share" data-share data-share-title="Fly-through · 3DNA Industrial" data-share-text="A 48-second look at a conceptual Canadian ethanol production facility, area by area — rendered from the 3DNA digital twin." data-share-url="/en/industrial/#film" data-share-img="/images/industrial/share-film.jpg" data-track="industrial_share_clicked" data-track-location="film" aria-label="Share this video" title="Share this video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>

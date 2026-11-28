@@ -95,7 +95,7 @@ ${energyFilm(lang, k.energyFilm)}`;
     return `<section class="ind-energy" id="energy-film" aria-labelledby="ind-energy-t">
     ${shareAny({ title: f.title, text: f.share, url: `${landingPath(lang)}#energy-film`, img: "/images/industrial/share-energy.jpg", cls: "ind-film__share ind-energy__share", label: f.shareLabel, track: "energy_film", icon: true })}
     <a class="ind-energy__frame" href="${go}" data-track="industrial_energy_film_clicked" data-track-location="landing_film" aria-label="${esc(f.cta)}">
-      <video class="ind-energy__vid" muted loop playsinline preload="none" poster="/images/industrial/energy-intro-poster.webp" data-tool-video="/images/industrial/energy-intro-720.mp4" width="1280" height="720" aria-hidden="true"></video>
+      <video class="ind-energy__vid" muted loop playsinline preload="none" poster="/images/industrial/energy-film-poster.webp" data-tool-video="/images/industrial/energy-film-720.mp4" width="1280" height="720" aria-hidden="true"></video>
       <span class="ind-energy__shade" aria-hidden="true"></span>
     </a>
     <div class="ind-energy__copy">
@@ -108,6 +108,7 @@ ${energyFilm(lang, k.energyFilm)}`;
   </section>`;
   }
 
+  const PROCESS_FILMS = ["grain", "milling", "cooking", "fermentation", "distillation", "sieve", "storage", "coproducts", "utilities", "wastewater", "electrical", "control"];
   function bodyHtml(lang) {
     const t = T(lang), out = [toolsHtml(lang)];
     const head = (n, label, title, id) => `<p class="ab-label"><span class="ab-num">${n}</span> ${esc(label)}</p>\n      <h2 class="ab-h2" id="${id}">${esc(title)}</h2>`;
@@ -122,7 +123,15 @@ ${twinBand(lang, s)}`);
     out.push(`<section class="ab-sec ind-process" aria-labelledby="ind-process-t">
   <div class="ab-wrap ab-grid">
     <div class="ab-side ab-sticky" data-reveal>${head("03", p.label, p.title, "ind-process-t")}<p class="ab-p">${esc(p.lead)}</p></div>
-    <ol class="ab-list" data-reveal>${p.steps.map((x, i) => `<li><span class="ab-list__n">${String(i + 1).padStart(2, "0")}</span><span>${esc(x)}</span></li>`).join("")}</ol>
+    <div class="ind-pv">
+      <ol class="ind-pv__grid">${p.steps.map((x, i) => { const n = String(i + 1).padStart(2, "0"), k = PROCESS_FILMS[i]; return `<li class="ind-pv__card" data-reveal>
+        <div class="ind-pv__media"><video class="ind-pv__v" muted loop playsinline preload="none" poster="/images/industrial/process/${n}-${k}.webp" data-pv-webm="/images/industrial/process/${n}-${k}.webm" data-pv-mp4="/images/industrial/process/${n}-${k}.mp4" width="960" height="540" aria-label="${esc(x)} — animation"></video>
+          <button type="button" class="ind-pv__zoom" data-pv-zoom aria-label="${esc(p.enlarge)}: ${esc(x)}" title="${esc(p.enlarge)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <p class="ind-pv__t"><span class="ind-pv__n">${n}</span>${esc(x)}</p>
+        <p class="ind-pv__d">${esc((p.desc || [])[i] || "")}</p>
+      </li>`; }).join("")}</ol>
+      <p class="ind-pv__note">${esc(p.cardsNote || "")}</p>
+    </div>
   </div>
   <figure class="ab-wrap ind-film" id="film" data-reveal>
     <div class="ind-film__frame">${shareAny({ title: p.video.share.title, text: p.video.share.text, url: `${landingPath(lang)}#film`, img: "/images/industrial/share-film.jpg", cls: "ind-film__share", label: p.video.share.label, track: "film", icon: true })}
@@ -191,7 +200,6 @@ ${twinBand(lang, s)}`);
       <button type="button" data-view="night" aria-pressed="false">${esc(t.views.night)}</button>
     </div>
     <div class="tw__tools">
-      <button type="button" class="tw-price-btn" data-pricing aria-haspopup="dialog"><span class="tw-price-btn__l">${esc(t.pricing.button)}</span><span class="tw-price-btn__s">${esc(t.pricing.buttonShort)}</span></button>
       <button type="button" class="tw__icon" data-theme-toggle aria-pressed="false" title="${esc(t.themeLight)}" aria-label="${esc(t.themeLight)}"><svg class="tw__sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="tw__moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
       <button type="button" class="tw__icon" data-home title="${esc(t.homeView)}" aria-label="${esc(t.homeView)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
       <button type="button" class="tw__icon" data-fullscreen aria-pressed="false" title="${esc(t.fullscreen)}" aria-label="${esc(t.fullscreen)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>

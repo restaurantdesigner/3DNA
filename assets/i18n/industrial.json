@@ -113,7 +113,23 @@
           "text": "A 48-second look at a conceptual Canadian ethanol production facility, area by area — rendered from the 3DNA digital twin.",
           "label": "Share this video"
         }
-      }
+      },
+      "desc": [
+        "Trucks unload wheat into the intake pit; a belt and a bucket elevator lift it into the storage bins.",
+        "Hammer mills shatter the kernels into meal; the dust is collected by a filter.",
+        "Meal, water and enzyme are mixed, heated by live steam in the jet cooker and held hot while the starch breaks down.",
+        "Yeast turns the sugars into ethanol and CO₂; an external cooler keeps the temperature in range.",
+        "Steam heat boils the beer; alcohol vapour rises tray by tray, liquid flows down, and the vapour is condensed.",
+        "Zeolite beds remove the last water; pairs of vessels adsorb and regenerate in turn.",
+        "Ethanol is pumped from the storage tank through the loading arm into the road tanker.",
+        "Decanter centrifuges split the stillage into wet cake for the feedlot and thin stillage.",
+        "Boilers raise steam, pumps circulate cooling water through the tower, compressors supply instrument air.",
+        "Drains are pumped to the clarifier, where solids settle, then aerated before discharge.",
+        "Power runs from the substation through the motor control centre to the motors; fire water from the tank through the fire pumps to the hydrants.",
+        "Operators follow the plant from the control room; panels and field instruments report over the network."
+      ],
+      "enlarge": "Enlarge",
+      "cardsNote": "Conceptual animations rendered from the 3DNA equipment library — operating principles, not manufacturer designs."
     },
     "equipment": {
       "label": "Equipment exploration",
