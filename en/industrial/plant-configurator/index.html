@@ -35,8 +35,8 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/main.css?v=20261124d">
-  <link rel="stylesheet" href="/assets/css/plant-configurator.css?v=6358ab71">
-  <link rel="stylesheet" href="/assets/css/share.css?v=aa4565e3">
+  <link rel="stylesheet" href="/assets/css/plant-configurator.css?v=1c0d89f0">
+  <link rel="stylesheet" href="/assets/css/share.css?v=e94d65be">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 
@@ -44,9 +44,9 @@
 <main id="main" tabindex="-1">
 <div class="pc" data-pc>
   <header class="pc__head">
-    <p class="pc__brand"><a href="/en/industrial/"><b>3DNA</b> Industrial</a><span>Plant Configurator</span></p>
+    <div class="pc__brand"><a href="/en/industrial/"><b>3DNA</b> Industrial</a><span>Plant Configurator</span><nav class="cfg-mode" aria-label="Configurator mode"><a href="/en/industrial/plant-configurator/" data-mode-link="quick" aria-current="page">Quick scale</a><a href="/en/industrial/factory-builder/" data-mode-link="detail">Detailed design</a></nav></div>
     <h1 class="pc__q">How many litres of ethanol would you like to produce annually?</h1>
-    <div class="pc__tools"><button type="button" class="pc-share" data-share data-share-title="3DNA Plant Configurator" data-share-text="How big is an ethanol plant? Move one slider from 5 to 100 million litres a year and see the silos, fermenters and tanks multiply." data-share-url="/en/industrial/plant-configurator/" data-share-img="/images/industrial/share-configurator.jpg" data-track="industrial_share_clicked" data-track-location="configurator" aria-label="Share: Plant Configurator" title="Share: Plant Configurator"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><button type="button" data-pc-compare aria-pressed="false">Compare</button><button type="button" data-pc-fit>Fit view</button></div>
+    <div class="pc__tools"><button type="button" class="pc-share" data-share data-share-title="3DNA Plant Configurator" data-share-text="How big is an ethanol plant? Move one slider from 5 to 100 million litres a year, then open the detailed design: equipment, layout, energy and investment in 3D." data-share-url="/en/industrial/plant-configurator/" data-share-img="/images/industrial/share-configurator.jpg" data-track="industrial_share_clicked" data-track-location="configurator" aria-label="Share: Plant Configurator" title="Share: Plant Configurator"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><a class="pc-design" href="/en/industrial/factory-builder/" data-mode-link="detail" data-track="plant_configurator_detail" data-track-location="quick_header">Design this plant in detail →</a><button type="button" data-pc-compare aria-pressed="false">Compare</button><button type="button" data-pc-fit>Fit view</button></div>
     <div class="pc__ctl">
       <div class="pc__row"><span class="pc__tagab">A</span><label class="pc__val"><span data-pc-value></span><small>per year</small></label><div class="pc__track"><input class="pc__slider" type="range" min="0" max="1000" step="1" data-pc-slider aria-label="Annual ethanol production (plant A)"><div class="pc__presets" data-pc-presets></div></div></div>
       <div class="pc__row pc__row--b" data-pc-row-b><span class="pc__tagab">B</span><label class="pc__val"><span data-pc-value-b></span><small>per year</small></label><div class="pc__track"><input class="pc__slider" type="range" min="0" max="1000" step="1" data-pc-slider-b aria-label="Annual ethanol production (plant B)"><div class="pc__presets" data-pc-presets-b></div></div></div>
@@ -61,7 +61,7 @@
     <noscript><p>The Plant Configurator needs JavaScript and WebGL.</p></noscript>
   </section>
 </div>
-<section class="pc-about" aria-labelledby="pc-about-t"><div class="pc-about__in"><h2 id="pc-about-t">What the Plant Configurator shows</h2><p>Choose an annual ethanol output and the plant is rebuilt in front of you. Each grain silo, fermenter, distillation column, molecular-sieve unit, storage tank and utility unit appears as a separate object, at one consistent physical scale, grouped in production zones that follow the process: grain storage, milling, mash preparation, fermentation, distillation, dehydration, co-products, ethanol storage and utilities.</p><p>The quantities come from the 3DNA FactoryBuilder configuration engine, which converts the annual target into hourly and daily flows and sizes every production stage. Click any unit to see its capacity, the required quantity and its utilization, or switch on Compare to place two capacities side by side.</p><p>Generated configurations are conceptual engineering estimates for visualization — they require independent professional engineering validation.</p><p class="pc-about__links"><a href="/en/industrial/ethanol/">Interactive Factory →</a> <a href="/en/industrial/factory-builder/">FactoryBuilder →</a></p></div></section>
+<section class="pc-about" aria-labelledby="pc-about-t"><div class="pc-about__in"><h2 id="pc-about-t">What the Plant Configurator shows</h2><p>Choose an annual ethanol output and the plant is rebuilt in front of you. Each grain silo, fermenter, distillation column, molecular-sieve unit, storage tank and utility unit appears as a separate object, at one consistent physical scale, grouped in production zones that follow the process: grain storage, milling, mash preparation, fermentation, distillation, dehydration, co-products, ethanol storage and utilities.</p><p>The quantities come from the 3DNA FactoryBuilder configuration engine, which converts the annual target into hourly and daily flows and sizes every production stage. Click any unit to see its capacity, the required quantity and its utilization, or switch on Compare to place two capacities side by side.</p><p>Generated configurations are conceptual engineering estimates for visualization — they require independent professional engineering validation.</p><p class="pc-about__links"><a href="/en/industrial/ethanol/">Interactive Factory →</a> <a href="/en/industrial/factory-builder/">Plant Configurator · Detailed design →</a></p></div></section>
 </main>
 
 <!-- 3dna:footer -->
@@ -239,7 +239,7 @@
 <script src="/assets/js/main.js?v=20261122a"></script>
 <script type="module">
   const root = document.querySelector("[data-pc]");
-  const { mountPlantConfigurator } = await import("/assets/js/industrial/configurator/app.js?v=ae6bd8de73");
+  const { mountPlantConfigurator } = await import("/assets/js/industrial/configurator/app.js?v=b237396673");
   window.__pc = mountPlantConfigurator(root);
 </script>
 <script type="module" src="/assets/js/industrial/share.js?v=1715f891"></script>

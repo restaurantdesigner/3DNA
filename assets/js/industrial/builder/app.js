@@ -27,7 +27,9 @@ export async function mountBuilder(root, ui) {
   const side = $("[data-side]"), canvasBox = $("[data-canvas]"), detail = $("[data-detail]"), prog = $("[data-progress]");
   const mobile = () => matchMedia("(max-width: 900px)").matches;
   let energyMode = "normal", measures = {}, engView = "full";
-  let input = { ...DEFAULTS }, finOver = {}, rates = Object.fromEntries(Object.entries(CURRENCIES).map(([k, c]) => [k, c.rate]));
+  // arriving from Quick scale: ?ml= sets the production target (M L/year)
+  const mlIn = +new URLSearchParams(location.search).get("ml");
+  let input = { ...DEFAULTS, ...(mlIn >= 1 && mlIn <= 200 ? { target: mlIn, period: "year" } : {}) }, finOver = {}, rates = Object.fromEntries(Object.entries(CURRENCIES).map(([k, c]) => [k, c.rate]));
   let state = null, twin = null, nav = "configure", busy = false, layers = new Set();
   let scenarios = [null, null, null]; try { scenarios = JSON.parse(localStorage.getItem(STORE) || "null") || scenarios; } catch {}
 
@@ -415,5 +417,8 @@ export async function mountBuilder(root, ui) {
   render();
   await generate({ nav: mobile() ? "generate" : "configure" });
   if (mobile()) root.classList.remove("side-open");
+  // the Quick-scale link carries the current annual production
+  const syncMode = () => { const a = document.querySelector('[data-mode-link="quick"]'); if (!a || !state) return; const ml = state.cfg.flows.Ly / 1e6; const u = new URL(a.href, location.href); u.searchParams.set("ml", String(+ml.toFixed(1))); a.href = u.pathname + u.search; };
+  syncMode(); setInterval(syncMode, 1500);
   return { get state() { return state; }, generate, get twin() { return twin; }, setInput: (o) => { input = { ...input, ...o }; render(); } };
 }

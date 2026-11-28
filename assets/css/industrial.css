@@ -857,3 +857,4 @@ body.twpage:has(.tw.is-tour) .wa-float{ display: none; }
 .tw.is-tour .tw__body{ grid-template-columns: minmax(0, 1fr) !important; }
 .tw.is-tour .tw__stage{ grid-column: 1 / -1; grid-row: 1; }
 .tw.is-tour .tw__panel, .tw.is-tour .tw__toggle{ display: none !important; }
+@media (max-width: 600px){ .ind-hero__build--one{ grid-template-columns: minmax(0, 1fr); } }

@@ -149,3 +149,7 @@ body.pcpage{ background: #fbfbfc; }
 .pc .pc-share:hover{ background: rgba(15,23,42,.06); }
 .pc .pc-share svg{ width: 18px; height: 18px; }
 @media (max-width: 900px){ .pc .pc-share{ width: 30px; } }
+.pc .pc-design{ display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; background: #0b0f16; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.pc .pc-design:hover{ background: #22c55e; color: #04130a; }
+.pc__brand span{ white-space: nowrap; }
+@media (max-width: 900px){ .pc .pc-design{ display: none; } }

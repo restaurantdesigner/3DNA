@@ -199,7 +199,8 @@ export function mountPlantConfigurator(root) {
   }
 
   // ---------------------------------------------------------------- state and UI
-  let compare = false, A = 12.5, B = 50, plants = [];
+  const mlIn = +new URLSearchParams(location.search).get("ml");
+  let compare = false, A = mlIn >= 5 && mlIn <= 100 ? mlIn : 12.5, B = 50, plants = [];
   function plan() {
     const pa = planPlant(A, "A"); pa.prefix = "A";
     plants = [pa];
@@ -219,6 +220,7 @@ export function mountPlantConfigurator(root) {
     Object.assign(sun.shadow.camera, { left: -S, right: S, top: S, bottom: -S, near: 1, far: S * 4 }); sun.shadow.camera.updateProjectionMatrix();
     if (!userZoomed) frameAll();
     summary();
+    document.querySelectorAll('[data-mode-link="detail"]').forEach((a) => { const u = new URL(a.href, location.href); u.searchParams.set("ml", String(+(+A).toFixed(1))); a.href = u.pathname + u.search; });
   }
   let camFrom = null; const REF = {};
   function frameAll(animate = true) {
