@@ -18,7 +18,7 @@
  *                                                 tag: "v" verified public figure · "a" assumption · "c" conceptual
  *   finance ..................................... CAD financial model (defaults from the data module)
  */
-import { EQUIPMENT as EN_EQ, CATALOG as EN_CAT, NETS as EN_NETS, energyLinks, REPLACES, TOUR, SCHEMAS, SCENARIOS, scenarioTotals, HOW, BREAKDOWN, REGISTER } from "./ethanol-energy.js?v=ee4";
+import { EQUIPMENT as EN_EQ, CATALOG as EN_CAT, NETS as EN_NETS, energyLinks, REPLACES, TOUR, SCHEMAS, SCENARIOS, scenarioTotals, HOW, BREAKDOWN, REGISTER, INSIDE } from "./ethanol-energy.js?v=ee5";
 import { PROJECT, VERIFIED, BENCHMARKS, ASSUMPTIONS as A, SOURCES, CAPEX_SPLIT, RESEARCHED } from "./ethanol-canada.data.js?v=ca2";
 
 const E = (id, kind, type, pos, params = {}, extra = {}) => ({ id, kind, type, pos, params, ...extra });
@@ -46,6 +46,7 @@ export default {
   energySchemas: SCHEMAS,
   energyExtra: { scenarios: SCENARIOS, totals: scenarioTotals, how: HOW, breakdown: BREAKDOWN },
   register: REGISTER,
+  inside: INSIDE,
   name: "Canadian Ethanol Production Facility",
   short: "Ethanol",
   project: PROJECT, verified: VERIFIED, benchmarks: BENCHMARKS, assumptions: A, sources: SOURCES, researched: RESEARCHED,

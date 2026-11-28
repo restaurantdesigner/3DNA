@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/main.css?v=20261124d">
   <link rel="stylesheet" href="/assets/css/industrial.css?v={{industrial.cssVersion}}">
+  <link rel="stylesheet" href="/assets/css/share.css?v={{share.cssVersion}}">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 
@@ -34,5 +35,6 @@
   ]);
   mountDashboard(root, factory.default, ui, root.dataset.lang);
 </script>
+<script type="module" src="/assets/js/industrial/share.js?v={{share.jsVersion}}"></script>
 </body>
 </html>

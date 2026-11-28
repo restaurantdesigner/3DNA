@@ -54,7 +54,7 @@ const VIEW_DEFS = [
 ];
 const SKIP = new Set(["lamp", "tree", "truck", "graintruck", "worker", "sign", "skip", "monument", "parking", "gate", "muster", "rack", "bund", "conveyor", "hydrant"]);
 
-export function mountExplore({ root, stage, twin, F, esc, hex, tag, nameOf, money, onExit, onView }) {
+export function mountExplore({ root, stage, twin, F, esc, hex, tag, nameOf, money, onExit, onView, canInside, onInside }) {
   const NET = twin.networks, L = twin.links;
   const views = VIEW_DEFS.map(([id, name, nets]) => [id, name, nets.filter((n) => NET[n] && L.some((l) => l.net === n))]).filter((v) => v[2].length);
   const E = F.energyExtra || {};
@@ -110,6 +110,7 @@ export function mountExplore({ root, stage, twin, F, esc, hex, tag, nameOf, mone
       ${ins.length ? `<p class="tw-xp__k">Energy in · ${ins.length}</p><ul class="tw-xp__conn">${ins.map(row).join("")}</ul>` : ""}
       ${outs.length ? `<p class="tw-xp__k">Energy out · ${outs.length}</p><ul class="tw-xp__conn">${outs.map(row).join("")}</ul>` : ""}
       ${ls.length ? `<label class="tw-xp__trace"><input type="checkbox" data-xp-trace${traceOn ? " checked" : ""}> Highlight the full path upstream and downstream</label>` : `<p class="tw-xp__p">No energy connection in the model for this item.</p>`}
+      ${canInside && canInside(it) ? `<button type="button" class="tw-xp__inside" data-xp-inside="${esc(it.id)}">See the process inside →</button>` : ""}
       ${it.type === "building" ? `<p class="tw-xp__note">Cutaway: the walls are transparent and the roof lifted to show the equipment inside.</p>` : ""}`;
   }
   function draw() { drawTop(); if (level === 3) drawL3(); else if (level === 2) drawL2(); else drawL1(); }
@@ -149,6 +150,7 @@ export function mountExplore({ root, stage, twin, F, esc, hex, tag, nameOf, mone
     if (b.matches("[data-xp-l1]")) return goL1();
     if (b.matches("[data-xp-l2]")) return goL2(area);
     if (b.dataset.xpItem) return goL3(b.dataset.xpItem);
+    if (b.dataset.xpInside) { onInside && onInside(b.dataset.xpInside); return; }
   });
   panel.addEventListener("change", (e) => {
     const s = e.target.closest("[data-xp-scen]");

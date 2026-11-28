@@ -602,13 +602,17 @@ export async function createTwin(container, F, opts = {}) {
     if (!rec.ghosts.has(base)) { const g = base.clone(); g.transparent = true; g.depthWrite = false; rec.ghosts.set(base, g); }
     return rec.ghosts.get(base);
   };
-  const shellOpacity = (rec, fade) => { for (const [base, g] of rec.ghosts || []) g.opacity = base === M.roof ? Math.max(0, 1 - fade * 1.6) : 1 - fade * 0.88; };
-  function reveal(ids = [], only = true) {
-    const want = new Set((ids || []).filter((id) => items.has(id) && items.get(id).item.type === "building"));
+  const shellOpacity = (rec, fade) => { for (const [base, g] of rec.ghosts || []) g.opacity = base === M.roof ? Math.max(0, 1 - fade * 1.6) : 1 - fade * (rec.fullGhost ? 0.8 : 0.88); };
+  function reveal(ids = [], only = true, o = {}) {
+    const want = new Set((ids || []).filter((id) => items.has(id) && (o.full || items.get(id).item.type === "building")));
     if (only) for (const [id, r] of revealed) if (!want.has(id)) r.target = 0;
-    for (const id of want) { const r = revealed.get(id) || { fade: 0, target: 1 }; r.target = 1; revealed.set(id, r); }
+    for (const id of want) { const r = revealed.get(id) || { fade: 0, target: 1 }; r.target = 1; r.full = !!o.full && items.get(id).item.type !== "building"; items.get(id).fullGhost = r.full; revealed.set(id, r); }
     applyView(); needs = true;
   }
+  // animated overlays (equipment-level process views): an object in the scene plus a tick(dt, t) called every frame
+  const overlays = [];
+  function addOverlay(obj, tick) { scene.add(obj); overlays.push({ obj, tick }); needs = true; return obj; }
+  function removeOverlay(obj) { const i = overlays.findIndex((o) => o.obj === obj); if (i >= 0) overlays.splice(i, 1); scene.remove(obj); obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); needs = true; }
   function applyView() {
     const act = anyActive(), connected = new Set();
     if (act) for (const l of links) if (linkActive(l)) { connected.add(l.from); connected.add(l.to); }
@@ -628,7 +632,7 @@ export async function createTwin(container, F, opts = {}) {
           mat = highlightCache.get(key);
         }
         const rv = revealed.get(id);
-        if (rv && rv.fade + rv.target > 0 && SHELL.has(base) && rec.item.type === "building") {
+        if (rv && rv.fade + rv.target > 0 && (rv.full || (SHELL.has(base) && rec.item.type === "building"))) {
           const g = shellGhost(rec, base); shellOpacity(rec, rv.fade); mat = g;
           m.material = mat; m.castShadow = false; m.visible = !(base === M.roof && rv.fade > 0.6); continue;
         }
@@ -894,6 +898,7 @@ export async function createTwin(container, F, opts = {}) {
       }
       if (ch) applyView();
     }
+    if (overlays.length) { const tt = performance.now() / 1000; for (const o of overlays) o.tick(dt, tt); moving = true; }
     if (follow && !tween) {
       const k = Math.min(1, Math.max(0, (performance.now() - follow.t0) / follow.ms)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       pointAt(follow.l, e * follow.l.len, v3); const tgt = v3.clone(); tgt.y = Math.max(2, tgt.y - 2);
@@ -941,7 +946,9 @@ export async function createTwin(container, F, opts = {}) {
     get theme() { return theme; },
     links, networks: NET, validation,
     setNetworks, setTrace, selectLink, energyFlow, energyGo, energyPause,
-    reveal, pathOf, focusArea, areaItems, followLink,
+    reveal, pathOf, focusArea, areaItems, followLink, addOverlay, removeOverlay,
+    itemBox(id) { const r = items.get(id); return r ? r.box.clone() : null; },
+    get container() { return container; },
     setScenarios(list) { scenarios = new Set(list || []); for (const r of items.values()) if (r.item.scenario) r.group.visible = scenarios.has(r.item.scenario); applyView(); needs = true; },
     get scenarios() { return [...scenarios]; },
     get energySteps() { return STEPS.length; }, get energyTour() { return !!TOUR; },
@@ -954,7 +961,7 @@ export async function createTwin(container, F, opts = {}) {
     setFlow: () => {},
     // optional (FactoryBuilder energy views): highlight an explicit set of links, scale all flow animation
     // frame a set of equipment (e.g. everything a network connects)
-    focusItems(ids, o = {}) { const box = bounds(ids); if (box.isEmpty()) return; const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()); const r = (Math.max(size.x, size.z, size.y * 1.2) * 0.5 + 8) * (o.pad || 1); const dist = (r / Math.sin((camera.fov * Math.PI / 180) / 2)) * 1.0; const dir = camera.position.clone().sub(controls.target).normalize(); dir.y = Math.max(0.45, Math.min(0.7, dir.y)); dir.normalize(); const tgt = c.clone().setY(Math.min(size.y * 0.4, 10)); if (o.lift) { const g = new THREE.Vector3(dir.x, 0, dir.z).normalize().multiplyScalar(r * o.lift); tgt.add(g); } flyTo(tgt.clone().add(dir.multiplyScalar(dist)), tgt, o.ms || 1600); },
+    focusItems(ids, o = {}) { const box = bounds(ids); if (box.isEmpty()) return; const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()); const r = (Math.max(size.x, size.z, size.y * 1.2) * 0.5 + (o.tight ? 1.5 : 8)) * (o.pad || 1); const dist = (r / Math.sin((camera.fov * Math.PI / 180) / 2)) * 1.0; const dir = camera.position.clone().sub(controls.target).normalize(); dir.y = Math.max(0.45, Math.min(0.7, dir.y)); dir.normalize(); const tgt = c.clone().setY(Math.min(size.y * 0.4, 10)); if (o.lift) { const g = new THREE.Vector3(dir.x, 0, dir.z).normalize().multiplyScalar(r * o.lift); tgt.add(g); } flyTo(tgt.clone().add(dir.multiplyScalar(dist)), tgt, o.ms || 1600); },
     setTraceLinks(ids) { traceOn = false; traceSet = new Set(ids || []); applyView(); needs = true; },
     setFlowFactor(f) { flowFactor = Math.max(0, +f || 0); needs = true; },
     setPipeLabels: (on) => { pipeLabelsOn = !!on; needs = true; },

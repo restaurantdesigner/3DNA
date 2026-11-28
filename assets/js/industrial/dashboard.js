@@ -8,9 +8,10 @@
  * Stage: Engineering Networks layers (select all / hide all / reset), Trace Connections, Energy Flow.
  * All figures come from the factory's data module and finance model; they are illustrative.
  */
-import { createTwin, tr, nameOf } from "./engine.js?v=ind22";
-import { schemaSvg, mountExplore } from "./energy-explore.js?v=ex2";
+import { createTwin, tr, nameOf } from "./engine.js?v=ind23";
+import { schemaSvg, mountExplore } from "./energy-explore.js?v=ex3";
 import { mountRegister } from "./register.js?v=rg2";
+import { mountInside } from "./process-inside.js?v=pi3";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
@@ -187,6 +188,7 @@ export async function mountDashboard(root, F, ui, lang) {
       <label class="tw-nets__trace"><input type="checkbox" data-trace><span>${esc(t.networks.trace)}</span></label>
       <button type="button" class="tw-nets__energy" data-energy aria-pressed="false">${esc(t.networks.energy)}</button>
       ${F.energyTour ? `<button type="button" class="tw-nets__energy tw-nets__explore" data-explore>Explore energy systems</button>` : ""}
+      ${F.inside ? `<button type="button" class="tw-nets__energy tw-nets__inside" data-inside>Inside the Process</button>` : ""}
       <p class="tw-nets__note">${esc(t.networks.note)}</p>
     </div>`;
   const setNetsOpen = (open) => { const h = netBox.querySelector(".tw-nets__head"); h.setAttribute("aria-expanded", String(open)); netBox.querySelector(".tw-nets__body").hidden = !open; root.classList.toggle("nets-open", open); };
@@ -281,13 +283,25 @@ export async function mountDashboard(root, F, ui, lang) {
     root.classList.toggle("is-tour", !!on);
   };
   // manual exploration (three levels: facility → department → equipment)
-  const explore = F.energyTour ? mountExplore({ root, stage, twin, F, esc, hex, tag: (k) => tagE(k), nameOf: (it) => nameOf(F, it, lang), onView: (n) => register && register.setSystem(n), onExit: (next) => { focusMode(false); syncLayers(); if (next === "tour") { focusMode(true); twin.energyFlow(true); syncLayers(); } } }) : null;
+  const explore = F.energyTour ? mountExplore({ root, stage, twin, F, esc, hex, tag: (k) => tagE(k), nameOf: (it) => nameOf(F, it, lang), onView: (n) => register && register.setSystem(n), canInside: (it) => !!(inside && inside.supports(it)), onInside: (id) => openInside(id), onExit: (next) => { focusMode(false); syncLayers(); if (next === "tour") { focusMode(true); twin.energyFlow(true); syncLayers(); } } }) : null;
+  // Inside the Process: equipment-level animated cutaways
+  let inside = null;
+  function openInside(idOrType) {
+    if (!inside) return;
+    setNetsOpen(false);
+    inside.open(idOrType);
+  }
   function startExplore() {
     if (!explore) return;
     if (twin.energy) twin.energyFlow(false);
     setNetsOpen(false); focusMode(true); twin.select(null, false); explore.open(); syncLayers();
   }
   twin.on("select", (it) => { if (explore && explore.isOpen) explore.onSelect(it); });
+  inside = F.inside ? mountInside({ root, stage, twin, F, esc, tag: (k) => tagE(k), nameOf: (it) => nameOf(F, it, lang),
+    onOpen: () => { if (twin.energy) twin.energyFlow(false); if (explore && explore.isOpen) explore.close(); twin.select(null, false); focusMode(true); },
+    onClose: () => { focusMode(false); syncLayers(); } }) : null;
+  netBox.querySelector("[data-inside]")?.addEventListener("click", () => openInside());
+  { const q = new URLSearchParams(location.search).get("inside"); if (q && inside) setTimeout(() => openInside(q === "1" ? undefined : q), 900); }
   netBox.querySelector("[data-explore]")?.addEventListener("click", startExplore);
   twin.on("energy", (ev) => {
     lastEv = ev;
@@ -302,6 +316,7 @@ export async function mountDashboard(root, F, ui, lang) {
   });
   // keyboard: ← → step, space pauses, Esc stops (only while the tour runs and focus is not in a field)
   addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && inside && inside.isOpen) { inside.close(); return; }
     if (e.key === "Escape" && explore && explore.isOpen) { explore.close(); focusMode(false); syncLayers(); return; }
     if (!lastEv || !twin.energy || e.target.closest("input, textarea, select")) return;
     if (e.key === "ArrowRight") { twin.energyGo(lastEv.step + 1); e.preventDefault(); }

@@ -7,7 +7,7 @@
  *   → 6 investment estimate (model.invest).
  * The 3D view, equipment library, networks, selection and views are the existing 3DNA Industrial engine.
  */
-import { createTwin } from "../engine.js?v=ind22";
+import { createTwin } from "../engine.js?v=ind23";
 import { DISCLOSURE, DEFAULTS, FEEDSTOCKS, PRODUCTS, CURRENCIES, COUNTRIES, SCHEDULES, AUTOMATION, ENERGY, STRATEGIES, LIMITS, FIN_DEFAULTS, CATALOG, DEPARTMENTS, SOURCES, RESEARCHED, configure, invest } from "./model.js?v=fb3";
 import { generateFactory } from "./layout.js?v=fb5";
 import { LAYOUTS, layoutIcon } from "../configurator/layouts.js?v=ly1";

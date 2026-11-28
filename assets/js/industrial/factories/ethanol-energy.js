@@ -417,3 +417,50 @@ const DEMAND = {
 };
 DEMAND.mill.air = EA.airNm3h * 0.3;
 export const REGISTER = { demand: DEMAND, prices: { gas: A.gasPrice.v, power: A.powerPrice.v }, hours: A.days.v * 24, latent: EA.latent, cwDT: EA.cwDT, tag: { power: "a", steam: "e", cool: "a", water: "e", air: "a", gas: "e" } };
+
+// ---------------------------------------------------------------- Inside the Process (equipment-level explanation)
+// Plain-language description of each core unit; values tagged v verified · b benchmark (typical dry-mill range) ·
+// a assumption · e estimate (calculated in this model). Labels are drawn next to the animated streams.
+export const INSIDE = {
+  mill: { name: "Hammer mill", short: "Hammer mill", fn: "Breaks the wheat kernels into a coarse meal so water and enzymes can reach the starch.",
+    in: ["Cleaned feed wheat"], transform: "Hammers on a fast rotor shatter the kernels; the meal passes through a screen once it is fine enough.", out: ["Wheat meal to the slurry tank"],
+    util: [["Mill motor", kw(EA.power.mill), "a"], ["Plant air · dust filter", `${Math.round(EA.airNm3h * 0.3)} Nm³/h`, "a"]],
+    kpi: [["Wheat milled", "≈ 110 t/day", "v"], ["Mill type", "Hammer mill", "v"]],
+    labels: { in: "Wheat in", out: "Meal out" } },
+  slurry: { name: "Slurry tank (mash preparation)", short: "Slurry tank", fn: "Mixes the meal with process water and enzyme into a pumpable slurry.",
+    in: ["Wheat meal", "Process water", "Alpha-amylase enzyme"], transform: "The agitator keeps the meal suspended while it wets and the enzyme starts to work.", out: ["Slurry to the jet cooker"],
+    util: [["Process water", m3(procW), "e"]], kpi: [["Wheat", "≈ 110 t/day", "v"]],
+    labels: { in: "Meal in", water: "Water + enzyme", out: "Slurry → cooker" } },
+  cooker: { name: "Continuous jet cooker", short: "Jet cooker", fn: "Heats the slurry in seconds by injecting live steam, sterilising it and opening up the starch.",
+    in: ["Slurry", "Live steam"], transform: "Steam condenses directly into the slurry in the nozzle; the starch granules swell and gelatinise.", out: ["Hot cooked mash to liquefaction"],
+    util: [["Steam", `${th(st.cook)} · ${kw(kWof(st.cook))}`, "e"]], kpi: [["Cooking temperature", "≈ 105–120 °C", "b"], ["Contact time", "seconds to minutes", "b"], ["Type", "Continuous jet cooker", "v"]],
+    labels: { in: "Slurry in", steam: "Live steam", out: "Cooked mash" } },
+  liq: { name: "Liquefaction tank", short: "Liquefaction", fn: "Holds the hot mash while the enzyme cuts the long starch chains into shorter sugars.",
+    in: ["Cooked mash"], transform: "A steam coil keeps the mash at temperature; slow circulation, no boiling.", out: ["Liquefied mash to the mash cooler"],
+    util: [["Steam (coil)", `${th(st.liq1)} per tank`, "e"]], kpi: [["Temperature", "≈ 85–95 °C", "b"], ["Holding time", "≈ 1–2 h", "b"]],
+    labels: { in: "Cooked mash in", steam: "Steam to coil", out: "Liquefied mash" } },
+  ferm: { name: "Fermenter", short: "Fermenter", fn: "Yeast turns the sugars into ethanol and CO₂; the heat it releases is removed by an external plate cooler.",
+    in: ["Cooled mash (sugars)", "Yeast"], transform: "Yeast ferments the sugars; CO₂ bubbles rise; the agitator keeps solids suspended; beer is circulated through the cooler.", out: ["Beer to the beer well", "CO₂ to the scrubber"],
+    util: [["Cooling (plate cooler)", kw(coolKW.ferm), "e"], ["Agitator", "8 kW", "a"]],
+    kpi: [["Volume", "283,000 L", "v"], ["Fill time", "≈ 20 h", "v"], ["Fermentation", "48 h", "v"], ["Beer strength", "10–12 % v/v", "v"], ["Temperature", "≈ 30–34 °C", "b"], ["CO₂", th(co2Th / 4), "e"]],
+    labels: { in: "Mash in", out: "Beer out", cool: "Cooling loop", gas: "CO₂ → scrubber" } },
+  column: { name: "Beer column", short: "Beer column", fn: "Strips the alcohol from the fermented beer: steam heat at the bottom boils it, the vapour rises tray by tray.",
+    in: ["Beer (10–12 % v/v)", "Steam heat via the reboiler"], transform: "On every tray rising vapour meets falling liquid; the light alcohol goes up, water and solids go down.", out: ["Alcohol vapour (≈ 94 %) to the rectifier", "Whole stillage to the centrifuges"],
+    util: [["Steam (reboiler)", `${th(st.rebBeer)} · ${kw(kWof(st.rebBeer))}`, "e"], ["Cooling (condenser)", kw(coolKW.cond), "a"]],
+    kpi: [["Overhead strength", "≈ 94 %", "v"], ["Bottom temperature", "≈ 100–110 °C", "b"], ["Pressure", "near atmospheric", "a"]],
+    labels: { in: "Beer feed", heat: "Steam heat", out: "Alcohol vapour", bottoms: "Whole stillage" } },
+  rect: { name: "Rectifier column", short: "Rectifier", fn: "Concentrates the alcohol vapour from the beer column before dehydration.",
+    in: ["Alcohol vapour from the beer column"], transform: "More trays and reflux refine the vapour; water-rich liquid drains to the bottom.", out: ["Rectified vapour to the molecular sieve", "Water-rich bottoms"],
+    util: [["Steam (reboiler)", `${th(st.rebRect)} · ${kw(kWof(st.rebRect))}`, "e"]], kpi: [["Feed strength", "≈ 94 %", "v"]],
+    labels: { in: "Vapour in", heat: "Steam heat", out: "To molecular sieve", bottoms: "Water-rich bottoms" } },
+  sieve: { name: "Molecular sieve", short: "Molecular sieve", fn: "Removes the last water: zeolite beads adsorb water molecules and let ethanol pass.",
+    in: ["Superheated alcohol vapour (≈ 94 %)"], transform: "Two beds adsorb while the other two release their water; the pairs switch on a timed cycle.", out: ["Anhydrous ethanol (99.5 %)", "Regeneration stream back to distillation"],
+    util: [["Steam (vaporiser)", kw(kWof(st.vap)), "e"], ["Instrument air · switching valves", `${Math.round(EA.airNm3h * 0.25)} Nm³/h`, "a"]],
+    kpi: [["Vessels", "4", "v"], ["Outlet purity", "99.5 %", "v"], ["Upgrade", "2011 (KATZEN design)", "v"]],
+    labels: { in: "Vapour ≈ 94 %", out: "Ethanol 99.5 %", regen: "Regeneration" } },
+  centrifuge: { name: "Decanter centrifuge", short: "Centrifuge", fn: "Splits the whole stillage into a wet cake and a thin liquid.",
+    in: ["Whole stillage from the beer column"], transform: "The spinning bowl throws the solids to the wall; a scroll pushes them to one end while the liquid leaves the other.", out: ["Wet distillers grain (WDG)", "Thin stillage to the feedlot"],
+    util: [["Drive motors", kw(EA.power.co), "a"]], kpi: [["WDG moisture", "75–78 %", "v"], ["Thin stillage", "≈ 9 % dissolved solids", "v"]],
+    labels: { in: "Whole stillage", out: "Wet cake (WDG)", thin: "Thin stillage" } },
+  evap: { name: "Evaporation and drying", short: "Evaporation", na: true, fn: "Not part of this plant: the stillage is not evaporated or dried — wet cake and thin stillage go to the adjacent feedlot, which avoids the plant's largest thermal load (verified public information)." }
+};
