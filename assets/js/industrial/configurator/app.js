@@ -12,6 +12,7 @@ import { configure, DISCLOSURE } from "../builder/model.js?v=fb1";
 
 const PRESETS = [5, 12.5, 25, 50, 100];
 const RANGE = [2, 120];
+import { LAYOUTS, layoutById, layoutIcon, placeZones } from "./layouts.js?v=ly1";
 const GAP = 14, CELL_GAP = 3.2;
 const ZONES = [
   { id: "grain", name: "Grain storage", color: 0xe3b341, parts: [["silos", "silo"], ["receiving", "intake"]] },
@@ -73,7 +74,7 @@ function build(kind, cap, color) {
 const NAMES = { silo: "Grain storage silo", intake: "Truck intake pit", mill: "Hammer mill line", mash: "Slurry / mash system", liq: "Liquefaction tank", fermenter: "Fermenter", train: "Distillation train", sieve: "Molecular-sieve unit", centrifuge: "Decanter centrifuge", bunker: "Wet distillers grain bunker", tank: "Ethanol storage tank", bay: "Tanker loading bay", boiler: "Steam boiler", cell: "Cooling-tower cell", transformer: "Power transformer", ro: "Reverse-osmosis train", well: "Deep well", clarifier: "Wastewater line" };
 
 // ---------------------------------------------------------------- layout of one plant from the engine result
-function planPlant(target, prefix) {
+function planPlant(target, prefix, layout = "linear") {
   const cfg = configure({ target, period: "year", strategy: "standard" });
   const S = cfg.S, zones = [];
   for (const z of ZONES) {
@@ -89,12 +90,9 @@ function planPlant(target, prefix) {
     zones.push({ ...z, groups, W, D, count: groups.reduce((a, g) => a + g.n, 0) });
   }
   // process zones in a row (production sequence), utilities behind them
-  const proc = zones.filter((z) => !z.row), util = zones.filter((z) => z.row);
-  let x = 0; for (const z of proc) { z.x = x + z.W / 2; z.z = 0; x += z.W + GAP; }
-  const procW = x - GAP, procD = Math.max(...proc.map((z) => z.D));
-  let ux = 0; for (const z of util) { z.x = ux + z.W / 2; ux += z.W + GAP; }
-  for (const z of util) { z.x += (procW - (ux - GAP)) / 2; z.z = procD / 2 + GAP + z.D / 2; }
-  for (const z of zones) z.x -= procW / 2;
+  // zones follow the chosen facility layout (linear, L, T, U, H, grid, ring, radial)
+  const proc = zones.filter((z) => !z.row), util = zones.find((z) => z.row) || null;
+  const { roads } = placeZones(proc, util, layout, GAP);
   const items = [];
   for (const z of zones) {
     let zc = z.z - z.D / 2 + 2;
@@ -108,7 +106,7 @@ function planPlant(target, prefix) {
     }
   }
   const xs = zones.flatMap((z) => [z.x - z.W / 2, z.x + z.W / 2]), zs = zones.flatMap((z) => [z.z - z.D / 2, z.z + z.D / 2]);
-  return { target, cfg, zones, items, bounds: { x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }, units: items.length };
+  return { target, cfg, zones, items, roads, layout, bounds: { x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }, units: items.length };
 }
 
 export function mountPlantConfigurator(root) {
@@ -167,19 +165,47 @@ export function mountPlantConfigurator(root) {
     }
     for (const [key, m] of zoneMeshes) if (!want.has(key)) { m.userData.to = { ...m.userData.to, w: 0.01, d: 0.01 }; m.userData.dead = true; }
   }
+  function shiftRoads(p, dz) { p.roads = p.roads.map((r) => r.ring ? { ...r, c: [r.c[0], r.c[1] + dz] } : r.map(([x, z]) => [x, z + dz])); }
   function syncLines(plants) {
     lines.children.forEach((c) => c.geometry.dispose()); lines.clear();
+    const edge = (z, tx, tz) => { const dx = tx - z.x, dz = tz - z.z; return Math.abs(dx) / (z.W / 2 || 1) > Math.abs(dz) / (z.D / 2 || 1) ? [z.x + Math.sign(dx) * (z.W / 2 - 1), z.z] : [z.x, z.z + Math.sign(dz) * (z.D / 2 - 1)]; };
     for (const p of plants) {
       const proc = p.zones.filter((z) => !z.row);
       for (let i = 1; i < proc.length; i++) {
-        const a = proc[i - 1], b = proc[i], y = 1.1, z = Math.min(a.z + a.D / 2, b.z + b.D / 2) + 3.5 + (p.prefix === "B" ? 0 : 0);
-        const pts = [new THREE.Vector3(a.x, y, a.z + a.D / 2 - 1), new THREE.Vector3(a.x, y, z), new THREE.Vector3(b.x, y, z), new THREE.Vector3(b.x, y, b.z + b.D / 2 - 1)];
+        const a = proc[i - 1], b = proc[i], y = 1.1;
+        const [ax, az] = edge(a, b.x, b.z), [bx, bz] = edge(b, a.x, a.z);
+        // elbow: leave along the axis of the exit side, turn once
+        const firstX = az === a.z;
+        const pts = [new THREE.Vector3(ax, y, az), firstX ? new THREE.Vector3(bx, y, az) : new THREE.Vector3(ax, y, bz), new THREE.Vector3(bx, y, bz)].filter((q, k, arr) => !k || q.distanceTo(arr[k - 1]) > 0.05);
+        if (pts.length < 2) continue;
         const curve = new THREE.CurvePath(); for (let k = 1; k < pts.length; k++) curve.add(new THREE.LineCurve3(pts[k - 1], pts[k]));
         const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.45, 8, false), accent(a.color)); tube.castShadow = true; lines.add(tube);
-        const arrow = new THREE.Mesh(new THREE.ConeGeometry(1.1, 2.2, 12), accent(a.color)); arrow.rotation.z = -Math.PI / 2; arrow.position.set((a.x + b.x) / 2, y, z); lines.add(arrow);
+        // arrow on the longest leg, pointing downstream
+        let best = 1; for (let k = 2; k < pts.length; k++) if (pts[k].distanceTo(pts[k - 1]) > pts[best].distanceTo(pts[best - 1])) best = k;
+        const p0 = pts[best - 1], p1 = pts[best], dir = p1.clone().sub(p0).normalize();
+        const arrow = new THREE.Mesh(new THREE.ConeGeometry(1.1, 2.2, 12), accent(a.color));
+        arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); arrow.position.copy(p0.clone().lerp(p1, 0.5)); lines.add(arrow);
       }
-      const ut = p.zones.find((z) => z.row);
-      if (ut) { const pts = [new THREE.Vector3(ut.x, 0.7, ut.z - ut.D / 2), new THREE.Vector3(ut.x, 0.7, ut.z - ut.D / 2 - GAP / 2 + 1.5)]; lines.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(...pts), 4, 0.35, 8), MAT.pipe)); }
+    }
+  }
+  // the layout spine: a light road band with a thin centre line, under the zones
+  const roadsG = new THREE.Group(); scene.add(roadsG);
+  const ROAD = new THREE.MeshStandardMaterial({ color: 0xd9dee6, roughness: 0.95 }), ROADC = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.6 });
+  function syncRoads(plants) {
+    roadsG.children.forEach((c) => c.geometry.dispose()); roadsG.clear();
+    for (const p of plants) for (const r of p.roads || []) {
+      if (r.ring) {
+        const band = new THREE.Mesh(new THREE.RingGeometry(r.r - 3, r.r + 3, 128), ROAD); band.rotation.x = -Math.PI / 2; band.position.set(r.c[0], 0.04, r.c[1]); band.receiveShadow = true; roadsG.add(band);
+        const line = new THREE.Mesh(new THREE.RingGeometry(r.r - 0.35, r.r + 0.35, 128), ROADC); line.rotation.x = -Math.PI / 2; line.position.set(r.c[0], 0.06, r.c[1]); roadsG.add(line);
+        continue;
+      }
+      for (let i = 1; i < r.length; i++) {
+        const [x0, z0] = r[i - 1], [x1, z1] = r[i], len = Math.hypot(x1 - x0, z1 - z0); if (len < 0.1) continue;
+        const ang = Math.atan2(z1 - z0, x1 - x0);
+        for (const [w, mat, y, ext] of [[6, ROAD, 0.04, 3], [0.7, ROADC, 0.06, 0.35]]) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(len + ext * 2, 0.02, w), mat); m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.rotation.y = -ang; m.receiveShadow = true; roadsG.add(m);
+        }
+      }
     }
   }
 
@@ -199,28 +225,27 @@ export function mountPlantConfigurator(root) {
   }
 
   // ---------------------------------------------------------------- state and UI
-  const mlIn = +new URLSearchParams(location.search).get("ml");
-  let compare = false, A = mlIn >= 5 && mlIn <= 100 ? mlIn : 12.5, B = 50, plants = [];
+  let layout = (() => { const q = new URLSearchParams(location.search).get("layout"); return LAYOUTS.some((l) => l.id === q) ? q : "linear"; })();
+  let compare = false, A = 12.5, B = 50, plants = [];
   function plan() {
-    const pa = planPlant(A, "A"); pa.prefix = "A";
+    const pa = planPlant(A, "A", layout); pa.prefix = "A";
     plants = [pa];
     if (compare) {
-      const pb = planPlant(B, "B"); pb.prefix = "B";
+      const pb = planPlant(B, "B", layout); pb.prefix = "B";
       const dz = (pa.bounds.z1 - pb.bounds.z0) + 46;
-      for (const z of pb.zones) z.z += dz; for (const it of pb.items) it.z += dz; pb.bounds.z0 += dz; pb.bounds.z1 += dz;
+      for (const z of pb.zones) z.z += dz; for (const it of pb.items) it.z += dz; pb.bounds.z0 += dz; pb.bounds.z1 += dz; shiftRoads(pb, dz);
       // centre both plants together
       const zmid = (pa.bounds.z0 + pb.bounds.z1) / 2;
-      for (const p of [pa, pb]) { for (const z of p.zones) z.z -= zmid; for (const it of p.items) it.z -= zmid; p.bounds.z0 -= zmid; p.bounds.z1 -= zmid; }
+      for (const p of [pa, pb]) { for (const z of p.zones) z.z -= zmid; for (const it of p.items) it.z -= zmid; p.bounds.z0 -= zmid; p.bounds.z1 -= zmid; shiftRoads(p, -zmid); }
       plants.push(pb);
     }
-    syncObjects(plants.flatMap((p) => p.items)); syncZones(plants); syncLines(plants); syncLabels(plants);
+    syncObjects(plants.flatMap((p) => p.items)); syncZones(plants); syncLines(plants); syncRoads(plants); syncLabels(plants);
     const x0 = Math.min(...plants.map((p) => p.bounds.x0)), x1 = Math.max(...plants.map((p) => p.bounds.x1)), z0 = Math.min(...plants.map((p) => p.bounds.z0)), z1 = Math.max(...plants.map((p) => p.bounds.z1));
     fit = { w: x1 - x0 + 40, d: z1 - z0 + 40, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
     const S = Math.max(fit.w, fit.d) * 0.8; sun.position.set(fit.cx + S * 0.5, S * 1.2, fit.cz + S * 0.7); sun.target.position.set(fit.cx, 0, fit.cz);
     Object.assign(sun.shadow.camera, { left: -S, right: S, top: S, bottom: -S, near: 1, far: S * 4 }); sun.shadow.camera.updateProjectionMatrix();
     if (!userZoomed) frameAll();
     summary();
-    document.querySelectorAll('[data-mode-link="detail"]').forEach((a) => { const u = new URL(a.href, location.href); u.searchParams.set("ml", String(+(+A).toFixed(1))); a.href = u.pathname + u.search; });
   }
   let camFrom = null; const REF = {};
   function frameAll(animate = true) {
@@ -244,6 +269,18 @@ export function mountPlantConfigurator(root) {
   const toPos = (v) => (Math.log(v) - Math.log(RANGE[0])) / (Math.log(RANGE[1]) - Math.log(RANGE[0])) * 1000;      // logarithmic slider
   const fromPos = (p) => { const v = Math.exp(Math.log(RANGE[0]) + (p / 1000) * (Math.log(RANGE[1]) - Math.log(RANGE[0]))); return v < 20 ? Math.round(v * 2) / 2 : Math.round(v); };
   const presetHtml = (which) => PRESETS.map((v) => `<button type="button" data-pc-preset="${v}" data-pc-which="${which}">${v === 12.5 ? "12.5" : v} M</button>`).join("");
+  const lbox = $("[data-pc-layouts]");
+  if (lbox) {
+    lbox.innerHTML = LAYOUTS.map((l) => `<button type="button" data-pc-layout="${l.id}" aria-pressed="${l.id === layout}" title="${esc(l.hint)}">${layoutIcon(l)}<span>${esc(l.name)}</span></button>`).join("");
+    lbox.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pc-layout]"); if (!b) return;
+      layout = b.dataset.pcLayout; lbox.querySelectorAll("[data-pc-layout]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const note = $("[data-pc-layout-hint]"); if (note) note.textContent = layoutById(layout).hint;
+      try { const u = new URL(location.href); if (layout === "linear") u.searchParams.delete("layout"); else u.searchParams.set("layout", layout); history.replaceState(null, "", u); } catch {}
+      hideInfo(); replan();
+    });
+    const note = $("[data-pc-layout-hint]"); if (note) note.textContent = layoutById(layout).hint;
+  }
   $("[data-pc-presets]").innerHTML = presetHtml("A"); $("[data-pc-presets-b]").innerHTML = presetHtml("B");
   root.querySelectorAll("[data-pc-preset]").forEach((b) => { b.style.left = `${toPos(+b.dataset.pcPreset) / 10}%`; });
   const showVals = () => {

@@ -21,18 +21,3 @@ html.shr-open{ overflow: hidden; }
 .shr-btn{ width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
 .shr-btn svg{ width: 22px; height: 22px; }
 .shr-btn:hover{ background: rgba(15,23,42,.06); }
-
-/* one configurator, two modes: Quick scale ↔ Detailed design (header of both pages) */
-.cfg-mode{ display: inline-flex; flex: none; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(127,127,127,.14); font: 600 12px/1 "Inter", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
-.cfg-mode a{ padding: 7px 12px; border-radius: 999px; color: inherit; opacity: .7; text-decoration: none; white-space: nowrap; }
-.cfg-mode a:hover{ opacity: 1; }
-.cfg-mode a[aria-current="page"]{ opacity: 1; background: #fff; color: #0b0f16; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
-.fb__top .cfg-mode{ color: #fff; background: rgba(255,255,255,.1); }
-.pc__brand .cfg-mode{ margin-left: 6px; color: #12161d; }
-.pc__brand .cfg-mode a[aria-current="page"]{ background: #0b0f16; color: #fff; }
-@media (max-width: 600px){ .cfg-mode{ font-size: 11px; } .cfg-mode a{ padding: 6px 9px; } }
-@media (max-width: 900px){
-  .pc__brand{ flex-wrap: wrap; row-gap: 8px; }
-  .pc__brand .cfg-mode{ order: 3; flex: 1 0 100%; margin: 4px 0 0; }
-  .pc__brand .cfg-mode a{ flex: 1; text-align: center; }
-}

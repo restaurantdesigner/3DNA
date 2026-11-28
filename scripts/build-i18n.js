@@ -577,7 +577,7 @@ function render(lang, options = { isRoot: false }, tpl = template) {
     if (key === "share.jsVersion") return fileVersion("assets/js/industrial/share.js");
     if (key === "configurator.meta.title") return escapeHtml(industrialPage.configuratorMeta(lang).title);
     if (key === "configurator.html") return industrialPage.configuratorHtml(lang);
-    if (key === "configurator.jsVersion") return ["configurator/app", "builder/model", "factories/ethanol-canada.data"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
+    if (key === "configurator.jsVersion") return ["configurator/app", "configurator/layouts", "builder/model", "factories/ethanol-canada.data"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
     if (key === "configurator.cssVersion") return fileVersion("assets/css/plant-configurator.css");
     if (key === "builder.cssVersion") return fileVersion("assets/css/factory-builder.css");
     if (key === "twin.html") {

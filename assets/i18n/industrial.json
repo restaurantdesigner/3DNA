@@ -19,7 +19,7 @@
       "cta2": "Request a Digital Twin",
       "hint": "Interactive 3D model · drag to rotate",
       "loading": "Loading the 3D model…",
-      "cta3": "Plant Configurator",
+      "cta3": "Build Your Own Factory",
       "cta4": "Plant Configurator"
     },
     "service": {
@@ -432,18 +432,12 @@
           "Generated configurations are conceptual engineering estimates for visualization — they require independent professional engineering validation."
         ],
         "links": "More tools: the detailed Interactive Factory and FactoryBuilder."
-      },
-      "modes": {
-        "label": "Configurator mode",
-        "quick": "Quick scale",
-        "detail": "Detailed design",
-        "designCta": "Design this plant in detail"
       }
     },
     "tools": {
       "label": "Interactive tools",
-      "title": "Two ways to explore an industrial plant",
-      "lead": "A detailed digital twin of a real-scale facility, and one configurator that takes you from a one-slider view of production scale to a complete conceptual plant — each runs in the browser, no installation needed.",
+      "title": "Three ways to explore an industrial plant",
+      "lead": "From a detailed digital twin of a real-scale facility to a one-slider view of production scale — each tool runs in the browser, no installation needed.",
       "whatIs": "What it is",
       "shows": "What it shows",
       "note": "All configurations, layouts and figures are conceptual and illustrative — not certified engineering.",
@@ -469,7 +463,7 @@
         },
         {
           "id": "builder",
-          "name": "Plant Configurator · Detailed design",
+          "name": "FactoryBuilder",
           "kicker": "Parametric factory generator",
           "alt": "Conceptual ethanol factory generated in 3D by FactoryBuilder",
           "cta": "Build your own factory",
@@ -488,20 +482,19 @@
         {
           "id": "configurator",
           "name": "Plant Configurator",
-          "kicker": "Quick scale · detailed design",
+          "kicker": "Production scale at a glance",
           "alt": "Minimalist isometric 3D view of an ethanol plant configured for 50 million litres per year",
           "cta": "Open the configurator",
-          "is": "One configurator with two modes. Quick scale: one slider and a clean 3D workspace — no engineering knowledge needed. Detailed design: the same plant generated in full, with its equipment, layout, energy and investment.",
+          "is": "The simplest way to understand production scale: one question, one slider and one clean 3D workspace — no engineering knowledge needed.",
           "shows": [
             "How many silos, fermenters, columns and tanks a plant needs, from 5 to 100 million litres per year",
-            "Two capacities side by side in compare mode",
-            "Detailed design: equipment sized for every stage with standby units, a 3D layout with pipe rack and engineering networks",
-            "Energy flows by network, operating modes and optimization measures",
-            "Indicative CAPEX, OPEX, EBITDA and payback; scenarios side by side; CSV equipment list"
+            "Each unit as a separate object, added or removed as you move the slider",
+            "The number of units above every production zone",
+            "Two capacities side by side in compare mode"
           ],
           "share": {
             "title": "3DNA Plant Configurator",
-            "text": "How big is an ethanol plant? Move one slider from 5 to 100 million litres a year, then open the detailed design: equipment, layout, energy and investment in 3D."
+            "text": "How big is an ethanol plant? Move one slider from 5 to 100 million litres a year and see the silos, fermenters and tanks multiply."
           }
         }
       ],

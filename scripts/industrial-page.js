@@ -28,7 +28,7 @@ function createIndustrialPage(i18n, { whatsappNumber, plantPath, landingPath, bu
       <h1 class="ind-hero__title" id="ind-title"><span>${esc(h.title[0])}</span> <em>${esc(h.title[1])}</em></h1>
       <p class="ind-hero__sub">${esc(h.sub)}</p>
       <p class="ind-hero__ctas"><a class="ind-btn ind-btn--light" href="${plantPath(lang)}" data-track="industrial_factory_clicked" data-track-location="hero">${esc(h.cta)} ${ARROW}</a><button type="button" class="ind-btn ind-btn--ghost open-panel" data-track="start_project_clicked" data-track-location="industrial_hero">${esc(h.cta2)}</button></p>
-      ${configuratorPath ? `<p class="ind-hero__build ind-hero__build--one"><a class="ind-btn ind-btn--build" href="${configuratorPath(lang)}" data-track="plant_configurator_clicked" data-track-location="hero">${esc(h.cta3)} ${ARROW}</a></p>` : ""}
+      ${builderPath ? `<p class="ind-hero__build"><a class="ind-btn ind-btn--build" href="${builderPath(lang)}" data-track="factory_builder_clicked" data-track-location="hero">${esc(h.cta3)} ${ARROW}</a>${configuratorPath ? `<a class="ind-btn ind-btn--ghost" href="${configuratorPath(lang)}" data-track="plant_configurator_clicked" data-track-location="hero">${esc(h.cta4)}</a>` : ""}</p>` : ""}
       <p class="ind-hero__hint">${esc(h.hint)}</p>
     </div>
   </section>`;
@@ -74,7 +74,7 @@ function createIndustrialPage(i18n, { whatsappNumber, plantPath, landingPath, bu
     return `<section class="ab-sec ind-tools" id="tools" aria-labelledby="ind-tools-t">
   <div class="ab-wrap">
     <div class="ab-narrow" data-reveal><p class="ab-label">${esc(k.label)}</p><h2 class="ab-h2" id="ind-tools-t">${esc(k.title)}</h2><p class="ab-p">${esc(k.lead)}</p></div>
-    <ul class="ind-tools__grid">${k.items.filter((x) => href[x.id] && x.id !== "builder").map((x) => `<li class="ind-tool" data-reveal>
+    <ul class="ind-tools__grid">${k.items.filter((x) => href[x.id]).map((x) => `<li class="ind-tool" data-reveal>
       <a class="ind-tool__img" href="${href[x.id]}" data-track="industrial_tool_clicked" data-track-location="${x.id}" tabindex="-1" aria-hidden="true"><video class="ind-tool__vid" muted loop playsinline preload="none" poster="/images/industrial/tool-${x.id}-960.webp" data-tool-video="/images/industrial/tool-${x.id}.mp4" width="960" height="540" aria-label="${esc(x.alt)}"></video><img src="/images/industrial/tool-${x.id}-960.webp" width="960" height="540" alt="${esc(x.alt)}" loading="lazy" decoding="async"></a>
       <p class="ind-tool__k">${esc(x.kicker)}</p>
       <h3 class="ind-tool__t"><a href="${href[x.id]}">${esc(x.name)}</a></h3>
@@ -244,17 +244,11 @@ ${twinBand(lang, s)}`);
   }
 
   // 3DNA FactoryBuilder (/en/industrial/factory-builder/): app shell; the module builds everything else in the browser
-  // one configurator, two modes: the switch sits in the header of both pages; the apps keep ?ml= in the links
-  function modeSwitch(lang, active) {
-    const m = T(lang).configurator.modes;
-    const a = (id, href, label) => `<a href="${href}" data-mode-link="${id}"${id === active ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
-    return `<nav class="cfg-mode" aria-label="${esc(m.label)}">${a("quick", configuratorPath(lang), m.quick)}${a("detail", builderPath(lang), m.detail)}</nav>`;
-  }
   function builderHtml(lang) {
     const b = T(lang).builder, p = T(lang).twin.pricing;
     return `<div class="fb side-open" data-fb data-wa="${esc(whatsappNumber(lang))}">
   <header class="fb__top">
-    <a class="fb__brand" href="${landingPath(lang)}" title="${esc(b.back)}"><b>3DNA</b> Plant Configurator</a>${modeSwitch(lang, "detail")}
+    <a class="fb__brand" href="${landingPath(lang)}" title="${esc(b.back)}"><b>3DNA</b> FactoryBuilder</a>
     <nav class="fb__nav" data-nav aria-label="FactoryBuilder"></nav>
     <div class="fb__ctas">${shareBtn(lang, "builder", "fb-btn fb-share")}<button type="button" class="fb-btn fb-btn--ghost" data-cta-twin>${esc(b.ctaTwin)}</button></div>
   </header>
@@ -283,11 +277,12 @@ ${twinBand(lang, s)}`);
     const c = T(lang).configurator;
     return `<div class="pc" data-pc>
   <header class="pc__head">
-    <div class="pc__brand"><a href="${landingPath(lang)}"><b>3DNA</b> Industrial</a><span>${esc(c.brand)}</span>${modeSwitch(lang, "quick")}</div>
+    <p class="pc__brand"><a href="${landingPath(lang)}"><b>3DNA</b> Industrial</a><span>${esc(c.brand)}</span></p>
     <h1 class="pc__q">${esc(c.question)}</h1>
-    <div class="pc__tools">${shareBtn(lang, "configurator", "pc-share")}<a class="pc-design" href="${builderPath(lang)}" data-mode-link="detail" data-track="plant_configurator_detail" data-track-location="quick_header">${esc(c.modes.designCta)} →</a><button type="button" data-pc-compare aria-pressed="false">Compare</button><button type="button" data-pc-fit>Fit view</button></div>
+    <div class="pc__tools">${shareBtn(lang, "configurator", "pc-share")}<button type="button" data-pc-compare aria-pressed="false">Compare</button><button type="button" data-pc-fit>Fit view</button></div>
     <div class="pc__ctl">
       <div class="pc__row"><span class="pc__tagab">A</span><label class="pc__val"><span data-pc-value></span><small>per year</small></label><div class="pc__track"><input class="pc__slider" type="range" min="0" max="1000" step="1" data-pc-slider aria-label="Annual ethanol production (plant A)"><div class="pc__presets" data-pc-presets></div></div></div>
+      <div class="pc__lay"><p class="pc__layk">Facility layout <small data-pc-layout-hint></small></p><div class="pc__layouts" data-pc-layouts role="group" aria-label="Facility layout"></div></div>
       <div class="pc__row pc__row--b" data-pc-row-b><span class="pc__tagab">B</span><label class="pc__val"><span data-pc-value-b></span><small>per year</small></label><div class="pc__track"><input class="pc__slider" type="range" min="0" max="1000" step="1" data-pc-slider-b aria-label="Annual ethanol production (plant B)"><div class="pc__presets" data-pc-presets-b></div></div></div>
     </div>
   </header>
