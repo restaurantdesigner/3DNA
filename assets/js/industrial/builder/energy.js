@@ -107,6 +107,10 @@ export function energyModel(cfg, layout, { mode = "normal", measures = {} } = {}
   // department panels and the pump house: lighting, ventilation, controls (≈ 1 % of the load each, assumption)
   for (const id of [...ids(/^CAB-[A-Z]+$/), ...ids(/^CWP-01$/)]) add(id, "power", powerBaseKW * 0.01);
   spread(ids(/^BLR-\d+$/), "power", powerBaseKW * 0.03);                         // burner fans and controls (assumption)
+  // the per-item loads share the plant electrical load: normalise so they sum exactly to it (no load outside the total)
+  { const blr = ids(/^BLR-\d+$/), eb = (id) => (electricBoilerKW && blr.includes(id) ? electricBoilerKW / blr.length : 0);
+    const keys = Object.keys(D).filter((id) => D[id].power), sum = keys.reduce((a, id) => a + D[id].power - eb(id), 0), k = sum > 0 ? powerBaseKW / sum : 1;
+    for (const id of keys) D[id].power = (D[id].power - eb(id)) * k + eb(id); }
   // boilers take feedwater equal to the steam they raise (condensate + make-up)
   spread(ids(/^BLR-\d+$/), "steam", steamTh * 1000);
   // water users

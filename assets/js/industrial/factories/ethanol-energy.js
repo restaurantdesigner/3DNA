@@ -396,3 +396,24 @@ export const BREAKDOWN = {
   heat: [["Boiler losses", heatMW * 1000 * (1 - EA.boilerEff), "#64748b"], ["Distillation", sk(st.rebBeer + st.rebRect), "#3b82f6"], ["Jet cooker", sk(st.cook), "#f97316"], ["Liquefaction", sk(st.liq1 + st.liq2), "#fb923c"], ["Sieve vaporiser", sk(st.vap), "#22d3ee"], ["Deaerator", sk(st.dea), "#fdba74"]],
   power: [["Hammer mill", EA.power.mill, "#f59e0b"], ["Fermentation", EA.power.ferm, "#a855f7"], ["Centrifuges", EA.power.co, "#a16207"], ["Boiler house", EA.power.boiler, "#f97316"], ["Cooling pumps + fans", EA.power.cool + EA.power.tower, "#3b82f6"], ["Distillation", EA.power.dist, "#60a5fa"], ["Other", EA.power.grain + EA.power.sieve + EA.power.tank + EA.power.air + EA.power.ro + EA.power.ww + EA.power.admin, "#94a3b8"]]
 };
+
+// ---------------------------------------------------------------- per-equipment demand (Equipment Register)
+// Each item carries only its own load; a department's feeder load that is not itemised to a motor sits on the
+// department's local panel, so equipment and department totals never double count. Totals reconcile with the model:
+// electricity 333 kW (EA.power), steam to consumers (EA.split), cooling (EA.cool + fermentation), water, air.
+const pw = EA.power;
+const DEMAND = {
+  mill: { power: pw.mill }, elevator: { power: 9 }, "cab-grain": { power: pw.grain - 9 },
+  "ferm-1": { power: 8 }, "ferm-2": { power: 8 }, "ferm-3": { power: 8 }, "ferm-4": { power: 8 }, "pump-1": { power: pw.ferm - 32 },
+  "pump-2": { power: pw.dist }, "cab-sieve": { power: pw.sieve }, "pump-3": { power: pw.tank }, centrifuge: { power: pw.co },
+  boiler: { power: pw.boiler - 15 - 4, gas: heatMW }, "bfp-a": { power: 15 }, "cdp-a": { power: 4 },
+  cwpump: { power: pw.cool }, cooling: { power: pw.tower, water: towerMU }, compressor: { power: pw.air },
+  ro: { power: pw.ro - 6, water: wellM3h }, "well-1": { power: 3 }, "well-2": { power: 3 }, wwpump: { power: pw.ww }, admin: { power: pw.admin },
+  cooker: { steam: st.cook * 1000 }, "liq-1": { steam: st.liq1 * 1000 }, "liq-2": { steam: st.liq2 * 1000 },
+  "reb-beer": { steam: st.rebBeer * 1000 }, "reb-rect": { steam: st.rebRect * 1000 }, "sieve-vap": { steam: st.vap * 1000 }, dea: { steam: st.dea * 1000, water: makeup },
+  condenser: { cool: coolKW.cond }, cooler: { cool: coolKW.mash }, prodcooler: { cool: coolKW.prod },
+  "fhx-1": { cool: coolKW.ferm }, "fhx-2": { cool: coolKW.ferm }, "fhx-3": { cool: coolKW.ferm }, "fhx-4": { cool: coolKW.ferm },
+  slurry: { water: procW }, "dist-structure": { air: EA.airNm3h * 0.35 }, "sieve-3": { air: EA.airNm3h * 0.25 }, "cv-cook": { air: EA.airNm3h * 0.1 }
+};
+DEMAND.mill.air = EA.airNm3h * 0.3;
+export const REGISTER = { demand: DEMAND, prices: { gas: A.gasPrice.v, power: A.powerPrice.v }, hours: A.days.v * 24, latent: EA.latent, cwDT: EA.cwDT, tag: { power: "a", steam: "e", cool: "a", water: "e", air: "a", gas: "e" } };

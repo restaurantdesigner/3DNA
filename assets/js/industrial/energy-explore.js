@@ -54,7 +54,7 @@ const VIEW_DEFS = [
 ];
 const SKIP = new Set(["lamp", "tree", "truck", "graintruck", "worker", "sign", "skip", "monument", "parking", "gate", "muster", "rack", "bund", "conveyor", "hydrant"]);
 
-export function mountExplore({ root, stage, twin, F, esc, hex, tag, nameOf, money, onExit }) {
+export function mountExplore({ root, stage, twin, F, esc, hex, tag, nameOf, money, onExit, onView }) {
   const NET = twin.networks, L = twin.links;
   const views = VIEW_DEFS.map(([id, name, nets]) => [id, name, nets.filter((n) => NET[n] && L.some((l) => l.net === n))]).filter((v) => v[2].length);
   const E = F.energyExtra || {};
@@ -115,6 +115,7 @@ export function mountExplore({ root, stage, twin, F, esc, hex, tag, nameOf, mone
   function draw() { drawTop(); if (level === 3) drawL3(); else if (level === 2) drawL2(); else drawL1(); }
   function applyNets() {
     twin.setNetworks(nets());
+    if (onView) onView(view === "all" ? "all" : nets()[0]);
     if (level === 3 && item && traceOn) twin.setTraceLinks(twin.pathOf(item, nets()).all);
     else twin.setTraceLinks([]);
   }

@@ -7,13 +7,14 @@
  *   → 6 investment estimate (model.invest).
  * The 3D view, equipment library, networks, selection and views are the existing 3DNA Industrial engine.
  */
-import { createTwin } from "../engine.js?v=ind21";
+import { createTwin } from "../engine.js?v=ind22";
 import { DISCLOSURE, DEFAULTS, FEEDSTOCKS, PRODUCTS, CURRENCIES, COUNTRIES, SCHEDULES, AUTOMATION, ENERGY, STRATEGIES, LIMITS, FIN_DEFAULTS, CATALOG, DEPARTMENTS, SOURCES, RESEARCHED, configure, invest } from "./model.js?v=fb3";
 import { generateFactory } from "./layout.js?v=fb5";
 import { LAYOUTS, layoutIcon } from "../configurator/layouts.js?v=ly1";
+import { mountRegister } from "../register.js?v=rg2";
 const revealOnSelect = (twin) => twin.on("select", (it) => twin.reveal && twin.reveal(it && it.type === "building" ? [it.id] : [], true));
-import { energyModel, compareScenarios, pathLinks, MODES, MEASURES } from "./energy.js?v=en1";
-import { decorateLinks, ENG_VIEWS, FAMILY, equipmentRows, linkRows, sankeySvg, applyEnergyToInvest } from "./energy-ui.js?v=en1";
+import { energyModel, compareScenarios, pathLinks, MODES, MEASURES } from "./energy.js?v=en2";
+import { decorateLinks, ENG_VIEWS, FAMILY, equipmentRows, linkRows, sankeySvg, applyEnergyToInvest } from "./energy-ui.js?v=en2";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
@@ -28,8 +29,10 @@ export async function mountBuilder(root, ui) {
   const $ = (s) => root.querySelector(s);
   const side = $("[data-side]"), canvasBox = $("[data-canvas]"), detail = $("[data-detail]"), prog = $("[data-progress]");
   const mobile = () => matchMedia("(max-width: 900px)").matches;
-  let energyMode = "normal", measures = {}, engView = "full";
-  let input = { ...DEFAULTS }, finOver = {}, rates = Object.fromEntries(Object.entries(CURRENCIES).map(([k, c]) => [k, c.rate]));
+  const QS = new URLSearchParams(location.search);          // shared configuration: ?ml · ?layout · ?m · ?eq · ?dept · ?net
+  let energyMode = "normal", measures = Object.fromEntries((QS.get("m") || "").split(",").filter((k) => MEASURES[k]).map((k) => [k, true])), engView = "full";
+  const mlIn = +QS.get("ml"), layIn = QS.get("layout");
+  let input = { ...DEFAULTS, ...(mlIn >= 2 && mlIn <= 250 ? { target: mlIn, period: "year" } : {}), ...(LAYOUTS.some((l) => l.id === layIn) ? { layout: layIn } : {}) }, finOver = {}, rates = Object.fromEntries(Object.entries(CURRENCIES).map(([k, c]) => [k, c.rate]));
   let state = null, twin = null, nav = "configure", busy = false, layers = new Set();
   let scenarios = [null, null, null]; try { scenarios = JSON.parse(localStorage.getItem(STORE) || "null") || scenarios; } catch {}
 
@@ -61,7 +64,33 @@ export async function mountBuilder(root, ui) {
     side.querySelector("[data-panel]").innerHTML = ({ configure: pConfigure, generate: pGenerate, explore: pExplore, energy: pEnergy, equipment: pEquipment, invest: pInvest, compare: pCompare })[nav]();
     if (nav === "invest") animateInvest();
     if (nav === "generate") animateGenerate();
+    reg = null;
+    if (nav === "equipment" && state) mountReg();
   }
+  // ---------------------------------------------------------------- Equipment Register (single source: the generated model and its energy model)
+  let reg = null;
+  const shareUrl = (p = {}, absolute) => {
+    const u = new URL(location.pathname, location.origin), L = state ? state.cfg.flows.Ly / 1e6 : input.target;
+    u.searchParams.set("ml", String(+L.toFixed(1))); if (input.layout && input.layout !== "linear") u.searchParams.set("layout", input.layout);
+    const m = Object.keys(measures).filter((k) => measures[k]); if (m.length) u.searchParams.set("m", m.join(","));
+    for (const [k, v] of Object.entries(p)) u.searchParams.set(k, v);
+    return absolute ? u.href : u.pathname + u.search;
+  };
+  // register view of the energy model: boilers raise steam (an output, not a demand) and burn fuel (gas input)
+  const regDemand = (D) => Object.fromEntries(Object.entries(D).map(([id, d]) => { const o = { ...d }; if (/^BLR-\d+$/.test(id)) delete o.steam; if (o.fuel) { o.gas = o.fuel; delete o.fuel; } return [id, o]; }));
+  function mountReg() {
+    const box = side.querySelector("[data-register]"); if (!box || !state || !twin) return;
+    const L = state.cfg.flows.Ly, lay = (LAYOUTS.find((l) => l.id === (input.layout || "linear")) || LAYOUTS[0]).name;
+    reg = mountRegister(box, {
+      F: state.F, links: twin.links, demand: regDemand(state.em.demand || {}), prices: { gas: state.cfg.fin.fuelPrice, power: state.cfg.fin.powerPrice }, hours: state.em.opH, latent: 2.2, cwDT: 10,
+      inventory: state.inventory, facility: `conceptual ethanol plant · ${ML(L)}/year · ${lay}`, currency: "C$", fileTag: `${num(L / 1e6, 1)}ML-${lay}`,
+      tags: { power: "e", steam: "e", cool: "e", water: "e", air: "e", gas: "e" },
+      csvMeta: [`Annual production: ${ML(L)}/year (target)`, `Facility layout: ${lay}`, `Operating mode: ${energyMode}`, `Energy measures: ${Object.keys(measures).filter((k) => measures[k]).map((k) => MEASURES[k].name).join("; ") || "none"}`, `Energy prices: gas C$${state.cfg.fin.fuelPrice}/GJ, electricity C$${state.cfg.fin.powerPrice}/kWh (assumptions)`, `Operating hours: ${num(state.em.opH)} h/year`],
+      shareUrl, esc, hex, nameOf: (e) => (state.inventory.find((r) => r.obj === e.id || r.id === e.id) || {}).name || (CATALOG[e.kind] || {}).name || e.id,
+      onFocus: (id) => { twin.select(id, true); if (mobile()) root.classList.remove("side-open"); }
+    });
+  }
+  const toast = (msg) => { const st = $("[data-canvas]").parentElement, n = document.createElement("div"); n.className = "tw-toast"; n.setAttribute("role", "status"); n.textContent = msg; st.appendChild(n); setTimeout(() => n.classList.add("is-out"), 4200); setTimeout(() => n.remove(), 4700); };
   const opt = (set, v, label = (x) => x.name) => Object.entries(set).map(([k, x]) => `<option value="${k}"${k === v ? " selected" : ""}>${esc(label(x))}</option>`).join("");
   const field = (id, label, html, hint = "") => `<label class="fb-f"><span>${esc(label)}</span>${html}${hint ? `<small>${hint}</small>` : ""}</label>`;
   function pConfigure() {
@@ -173,9 +202,10 @@ export async function mountBuilder(root, ui) {
     const rows = state.inventory;
     const byDept = Object.keys(DEPARTMENTS).map((d) => [d, rows.filter((r) => r.dept === d)]).filter(([, r]) => r.length);
     const total = rows.reduce((a, r) => a + r.price, 0);
-    return `<h2 class="fb-h">Equipment inventory</h2><p class="fb-p">${num(rows.length)} priced items · ${money(total)} purchase · ${money(rows.reduce((a, r) => a + r.install, 0))} installation</p>
+    return `<h2 class="fb-h">Equipment</h2><div class="fb-reg" data-register></div>
+      <details class="fb-adv fb-priced"><summary>Priced inventory (purchase and installation)</summary><h2 class="fb-h">Equipment inventory</h2><p class="fb-p">${num(rows.length)} priced items · ${money(total)} purchase · ${money(rows.reduce((a, r) => a + r.install, 0))} installation</p>
       <div class="fb-row"><input type="search" class="fb-search" data-search placeholder="Search equipment, ID or department…" aria-label="Search equipment"><button type="button" class="fb-btn" data-csv>Export CSV</button></div>
-      <div data-inv>${byDept.map(([d, r]) => `<details class="fb-grp" open><summary><i style="background:${hex(DEPARTMENTS[d].color)}"></i>${esc(DEPARTMENTS[d].name)}<em>${r.length}</em></summary><ul>${r.map((x) => `<li><button type="button" data-obj="${esc(x.obj)}" data-row="${esc(x.id)}"><code>${esc(x.id)}</code><span>${esc(x.name)}${x.standby ? ' <em class="fb-chip">standby</em>' : ""}</span><b>${money(x.price, 2)}</b></button></li>`).join("")}</ul></details>`).join("")}</div>`;
+      <div data-inv>${byDept.map(([d, r]) => `<details class="fb-grp" open><summary><i style="background:${hex(DEPARTMENTS[d].color)}"></i>${esc(DEPARTMENTS[d].name)}<em>${r.length}</em></summary><ul>${r.map((x) => `<li><button type="button" data-obj="${esc(x.obj)}" data-row="${esc(x.id)}"><code>${esc(x.id)}</code><span>${esc(x.name)}${x.standby ? ' <em class="fb-chip">standby</em>' : ""}</span><b>${money(x.price, 2)}</b></button></li>`).join("")}</ul></details>`).join("")}</div></details>`;
   }
   function pInvest() {
     if (!state) return `<h2 class="fb-h">Investment</h2><p class="fb-p">Generate a factory first.</p>`;
@@ -293,7 +323,7 @@ export async function mountBuilder(root, ui) {
       const engineChecks = [...(twin.validation.orphans || []).map((id) => ({ level: "error", msg: `Connection ${id} could not be attached (missing equipment or port).` })), ...(twin.validation.crossings && twin.validation.crossings.length ? [{ level: "warn", msg: `${twin.validation.crossings.length} conceptual pipe routes pass over or through equipment envelopes (e.g. ${twin.validation.crossings.slice(0, 3).join(", ")}) — routing needs engineering review.` }] : [])];
       state = { cfg, F: g.F, inventory: g.inventory, stats: g.stats, checks: g.checks, engineChecks, inv: iv, timings, g, em: energyModel(cfg, g, { mode: energyMode, measures }), cmp: compareScenarios(cfg, g, Object.keys(measures).some((x) => measures[x]) ? measures : { heatRecovery: true, condensate: true, water: true, chp: true }) };
       applyEngView(engView, true); twin.setFlowFactor(modeFactor());
-      twin.on("select", (it) => { if (it) { showDetail(null, it.id); highlightPathOf({ node: it.id }); } else { hideDetail(); twin.setTraceLinks([]); } });
+      twin.on("select", (it) => { if (it) { showDetail(null, it.id); highlightPathOf({ node: it.id }); } else { hideDetail(); twin.setTraceLinks([]); } if (reg) reg.select(it ? it.id : null, { scroll: !mobile() }); });
       twin.on("link", (l) => { if (l) showLinkDetail(l); });
       $("[data-hero]")?.classList.add("is-small");
       updateStrip();
@@ -419,5 +449,11 @@ export async function mountBuilder(root, ui) {
   render();
   await generate({ nav: mobile() ? "generate" : "configure" });
   if (mobile()) root.classList.remove("side-open");
+  {
+    const eq = QS.get("eq"), dept = QS.get("dept"), net = QS.get("net");
+    if (eq) { if (state && state.F.equipment.some((e) => e.id === eq)) { go("equipment"); twin.select(eq, true); if (reg) reg.select(eq); if (mobile()) root.classList.remove("side-open"); } else toast(`Equipment “${eq}” is not part of this configuration (${ML(state.cfg.flows.Ly)}/year).`); }
+    else if (dept) { if (state && state.F.areas.some((a) => a.id === dept)) { go("equipment"); twin.focusArea(dept); if (reg) reg.openDept(dept); } else toast(`Department “${dept}” is not part of this configuration.`); }
+    else if (net) { if (twin.networks[net]) { twin.setNetworks([net]); go("equipment"); if (reg) reg.setSystem(net); } else toast(`Engineering system “${net}” is not part of this configuration.`); }
+  }
   return { get state() { return state; }, generate, get twin() { return twin; }, setInput: (o) => { input = { ...input, ...o }; render(); } };
 }

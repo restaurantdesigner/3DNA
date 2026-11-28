@@ -8,8 +8,9 @@
  * Stage: Engineering Networks layers (select all / hide all / reset), Trace Connections, Energy Flow.
  * All figures come from the factory's data module and finance model; they are illustrative.
  */
-import { createTwin, tr, nameOf } from "./engine.js?v=ind21";
-import { schemaSvg, mountExplore } from "./energy-explore.js?v=ex1";
+import { createTwin, tr, nameOf } from "./engine.js?v=ind22";
+import { schemaSvg, mountExplore } from "./energy-explore.js?v=ex2";
+import { mountRegister } from "./register.js?v=rg2";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
@@ -122,22 +123,41 @@ export async function mountDashboard(root, F, ui, lang) {
       <p class="tw-disclosure">${esc(F.project.disclosure)}</p>`;
   }
 
-  // ---------------------------------------------------------------- equipment list
-  const list = $("[data-equipment]");
-  const visibleItems = F.equipment.filter((e) => !e.decor && !["bund", "truck", "graintruck", "conveyor"].includes(e.kind));
-  list.innerHTML = F.areas.map((a) => {
-    const rows = visibleItems.filter((e) => e.area === a.id);
-    if (!rows.length) return "";
-    return `<details class="tw-group"${a.step <= 8 ? " open" : ""}><summary><i style="background:${hex(a.color)}"></i><span>${a.step}. ${esc(tr(a.name, lang))}</span><em>${rows.length}</em></summary>
-      <ul>${rows.map((e) => `<li><button type="button" data-eq="${e.id}">${esc(nameOf(F, e, lang))}</button></li>`).join("")}</ul></details>`;
-  }).join("");
+  // ---------------------------------------------------------------- Equipment Register (left panel · bottom sheet on phones)
   const closeSheets = () => { if (!mobile()) return; root.classList.remove("left-open", "right-open"); labelToggles(); };
-  list.addEventListener("click", (ev) => { const b = ev.target.closest("[data-eq]"); if (b) { closeSheets(); twin.select(b.dataset.eq); } });
-  $("[data-search]").addEventListener("input", (ev) => {
-    const q = ev.target.value.trim().toLowerCase();
-    list.querySelectorAll("[data-eq]").forEach((b) => { b.parentElement.hidden = q && !b.textContent.toLowerCase().includes(q); });
-    list.querySelectorAll(".tw-group").forEach((g) => { g.hidden = q && !g.querySelector("li:not([hidden])"); if (q) g.open = true; });
-  });
+  const leftTabs = root.querySelector(".tw__left [data-tabs]");
+  const eqPane = root.querySelector('[data-pane="equipment"]');
+  const R = F.register || {};
+  const shareUrl = (p, absolute) => { const u = new URL(location.pathname, location.origin); for (const [k, v] of Object.entries(p || {})) u.searchParams.set(k, v); return absolute ? u.href : u.pathname + u.search; };
+  // focus an item from the register or a shared link: camera, highlight, connected networks traced, cutaway, data sheet
+  function focusEq(id) {
+    const it = F.equipment.find((e) => e.id === id); if (!it) return false;
+    if (twin.energy) twin.energyFlow(false);
+    twin.select(id, true);
+    const p = twin.pathOf(id, Object.keys(NET).filter((n) => !["fire", "control"].includes(n)));
+    twin.setTraceLinks(p.all);
+    if (it.type === "building") twin.reveal([id], true);
+    showRight("detail");
+    return true;
+  }
+  const register = eqPane ? mountRegister(eqPane, {
+    F, links: twin.links, demand: R.demand || {}, prices: R.prices || {}, hours: R.hours, latent: R.latent, cwDT: R.cwDT, tags: R.tag || {},
+    facility: tr(F.name, lang) || "facility", currency: "C$", fileTag: F.id || "plant", shareUrl, esc, hex, nameOf: (e) => nameOf(F, e, lang), tagLabel: t.tags,
+    csvMeta: [`Facility: ${tr(F.name, lang)}`, "Production: 14.0 M L/year (verified public figure)", "Layout: case-study layout (conceptual)", "Assumptions: see the Sources tab and factories/ethanol-energy.js (EA)"],
+    onFocus: (id) => { closeSheets(); focusEq(id); },
+    onSystem: (n) => { if (n && n !== "all" && NET[n]) { twin.setTraceLinks([]); twin.setNetworks([n]); syncLayers(); } }
+  }) : null;
+  twin.on("select", (it) => { if (register) register.select(it ? it.id : null, { scroll: !mobile() }); if (!it) twin.setTraceLinks([]); });
+  // a small notice (shared link to an item that is not in this facility, …)
+  const toast = (msg) => { const n = document.createElement("div"); n.className = "tw-toast"; n.setAttribute("role", "status"); n.textContent = msg; stage.appendChild(n); setTimeout(() => n.classList.add("is-out"), 4200); setTimeout(() => n.remove(), 4700); };
+  // deep links: ?eq=ID · ?dept=area · ?net=network
+  {
+    const qs = new URLSearchParams(location.search), eq = qs.get("eq"), dept = qs.get("dept"), net = qs.get("net");
+    const openReg = () => { if (leftTabs) openTab(leftTabs, "equipment"); if (!mobile()) { root.classList.add("left-open"); labelToggles(); setTimeout(() => twin.resize(), 320); } };
+    if (eq) setTimeout(() => { if (register && register.has(eq) && focusEq(eq)) { openReg(); register.select(eq); } else toast(`Equipment “${eq}” is not part of this facility.`); }, 700);
+    else if (dept) setTimeout(() => { if (F.areas.some((a) => a.id === dept)) { twin.focusArea(dept); openReg(); register && register.openDept(dept); } else toast(`Department “${dept}” is not part of this facility.`); }, 700);
+    else if (net) setTimeout(() => { if (NET[net]) { twin.setNetworks([net]); syncLayers(); register && register.setSystem(net); openReg(); } else toast(`Engineering system “${net}” is not part of this facility.`); }, 700);
+  }
 
   // ---------------------------------------------------------------- process steps + streams
   $("[data-steps]").innerHTML = F.areas.map((a) => `<li><button type="button" data-area="${a.id}"><span class="tw-step__n" style="--c:${hex(a.color)}">${String(a.step).padStart(2, "0")}</span><span><b>${esc(tr(a.name, lang))}</b><small>${esc(tr(a.desc, lang))}</small></span></button></li>`).join("");
@@ -261,7 +281,7 @@ export async function mountDashboard(root, F, ui, lang) {
     root.classList.toggle("is-tour", !!on);
   };
   // manual exploration (three levels: facility → department → equipment)
-  const explore = F.energyTour ? mountExplore({ root, stage, twin, F, esc, hex, tag: (k) => tagE(k), nameOf: (it) => nameOf(F, it, lang), onExit: (next) => { focusMode(false); syncLayers(); if (next === "tour") { focusMode(true); twin.energyFlow(true); syncLayers(); } } }) : null;
+  const explore = F.energyTour ? mountExplore({ root, stage, twin, F, esc, hex, tag: (k) => tagE(k), nameOf: (it) => nameOf(F, it, lang), onView: (n) => register && register.setSystem(n), onExit: (next) => { focusMode(false); syncLayers(); if (next === "tour") { focusMode(true); twin.energyFlow(true); syncLayers(); } } }) : null;
   function startExplore() {
     if (!explore) return;
     if (twin.energy) twin.energyFlow(false);
@@ -276,6 +296,7 @@ export async function mountDashboard(root, F, ui, lang) {
     if (tour) { focusMode(true); twin.select(null, false); } else if (!(explore && explore.isOpen)) focusMode(false);
     stopBtn.hidden = !ev || tour; root.classList.toggle("is-energy", !!ev);
     tourCard.hidden = !tour; if (tour) drawTour(ev);
+    if (tour && register && ev.st && ev.st.focus && ev.st.focus[0]) register.select(ev.st.focus[0], { scroll: false });
     if (ev && ev.step === 0) setNetsOpen(false);
     syncLayers();
   });
@@ -306,7 +327,6 @@ export async function mountDashboard(root, F, ui, lang) {
   };
   twin.on("select", showSelCard);
   function showDetail(it) {
-    list.querySelectorAll("[data-eq]").forEach((b) => b.classList.toggle("is-on", !!it && b.dataset.eq === it.id));
     if (!it) { detail.innerHTML = `<p class="tw-empty">${esc(t.detailEmpty)}</p>`; return; }
     const c = F.catalog[it.kind] || {}, a = F.areas.find((x) => x.id === it.area) || {};
     const mine = twin.links.filter((l) => l.from === it.id || l.to === it.id);

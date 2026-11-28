@@ -35,7 +35,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/main.css?v=20261124d">
-  <link rel="stylesheet" href="/assets/css/industrial.css?v=cc350159">
+  <link rel="stylesheet" href="/assets/css/industrial.css?v=657189c5">
   <link rel="stylesheet" href="/assets/css/factory-builder.css?v=9b28b072">
   <link rel="stylesheet" href="/assets/css/share.css?v=229e0fe6">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -246,7 +246,7 @@
 <script type="module">
   const root = document.querySelector("[data-fb]");
   const ui = JSON.parse(root.querySelector("[data-fb-ui]").textContent);
-  const { mountBuilder } = await import("/assets/js/industrial/builder/app.js?v=89d607fe83");
+  const { mountBuilder } = await import("/assets/js/industrial/builder/app.js?v=5a57716d83");
   window.__fb = await mountBuilder(root, ui);
 </script>
 <script type="module" src="/assets/js/industrial/share.js?v=1715f891"></script>

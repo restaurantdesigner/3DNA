@@ -565,14 +565,14 @@ function render(lang, options = { isRoot: false }, tpl = template) {
     if (key === "industrialPage.url") return pagePathFor("industrial", lang);
     if (key === "industrialPage.nav") return escapeHtml(industrialPage.nav(INDUSTRIAL_LANGS.includes(lang) ? lang : "en"));
     if (key === "industrial.cssVersion") return fileVersion("assets/css/industrial.css");
-    if (key === "industrial.jsVersion") return ["engine", "equipment", "dashboard", "showcase", "overview", "overview-view", "factories/ethanol", "factories/ethanol-energy", "energy-explore"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
+    if (key === "industrial.jsVersion") return ["engine", "equipment", "dashboard", "showcase", "overview", "overview-view", "factories/ethanol", "factories/ethanol-energy", "energy-explore", "register"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
     if (key === "industrial.meta.title") return escapeHtml(industrialPage.meta(lang).title);
     if (key === "industrial.heroHtml") return industrialPage.heroHtml(lang);
     if (key === "industrial.bodyHtml") return industrialPage.bodyHtml(lang);
     if (key === "twin.meta.title") return escapeHtml(industrialPage.twinMeta(lang).title);
     if (key === "builder.meta.title") return escapeHtml(industrialPage.builderMeta(lang).title);
     if (key === "builder.html") return industrialPage.builderHtml(lang);
-    if (key === "builder.jsVersion") return ["engine", "equipment", "builder/app", "builder/model", "builder/layout", "builder/energy", "builder/energy-ui", "configurator/layouts", "factories/ethanol", "factories/ethanol-energy", "factories/ethanol-canada.data"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
+    if (key === "builder.jsVersion") return ["engine", "equipment", "builder/app", "builder/model", "builder/layout", "builder/energy", "builder/energy-ui", "configurator/layouts", "register", "factories/ethanol", "factories/ethanol-energy", "factories/ethanol-canada.data"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
     if (key === "share.cssVersion") return fileVersion("assets/css/share.css");
     if (key === "share.jsVersion") return fileVersion("assets/js/industrial/share.js");
     if (key === "configurator.meta.title") return escapeHtml(industrialPage.configuratorMeta(lang).title);

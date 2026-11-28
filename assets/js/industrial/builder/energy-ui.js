@@ -8,7 +8,7 @@
  *   applyEnergyToInvest(inv, em)    energy and water costs + optimization investment into the investment estimate
  * Tags: "c" calculated estimate · "a" illustrative assumption · "v" public figure.
  */
-import { CARRIER, UNIT, linkFlows, MEASURES } from "./energy.js?v=en1";
+import { CARRIER, UNIT, linkFlows, MEASURES } from "./energy.js?v=en2";
 
 const NET_BASE = { steam: 0.3, condensate: 0.18, gas: 0.15, cooling: 0.27, water: 0.19, air: 0.11, recovery: 0.2, co2: 0.13, power: 0.07, control: 0.05, waste: 0.18, fire: 0.2 };
 // operating conditions per network (illustrative assumptions)

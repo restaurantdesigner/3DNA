@@ -498,7 +498,7 @@ export async function createTwin(container, F, opts = {}) {
     const el = document.createElement("button"); el.type = "button";
     el.className = "twin__pipe"; el.style.setProperty("--c", "#" + new THREE.Color(l.color).getHexString());
     el.textContent = l.name;
-    if (l.flow) { const b = document.createElement("b"); b.textContent = l.flow; el.appendChild(b); }
+    if (typeof l.flow === "string" && l.flow) { const b = document.createElement("b"); b.textContent = l.flow; el.appendChild(b); }
     el.addEventListener("click", () => selectLink(l.id));
     pipeLayer.appendChild(el); l.label = el;
   }
