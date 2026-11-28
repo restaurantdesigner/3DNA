@@ -11,8 +11,8 @@
  * sit south of it. Each department is packed in rows of equipment blocks with clearances; departments are
  * separated by service lanes; a perimeter road, the fence and the site size follow the packed extents.
  */
-import ref from "../factories/ethanol.js?v=ind16";
-import { DEPARTMENTS } from "./model.js?v=fb1";
+import ref from "../factories/ethanol.js?v=ind17";
+import { DEPARTMENTS } from "./model.js?v=fb2";
 
 const SECOND_ROW = new Set(); const CLR = 4, DEPT_GAP = 12, RACK_W = 10, RACK_CLEAR = 9, ROAD = 8;
 
@@ -27,6 +27,7 @@ export function generateFactory(cfg) {
   const one = (dept, e, w, d, order = 0) => blockOf(dept, w, d, [{ ...e, dx: 0, dz: 0 }], order);
   const invRow = (id, stage, name, dept, cap, unit, price, installF, obj, extra = {}) => inv.push({ id, stage, name, dept, cap, unit, price, install: price * installF, obj: obj || id, ...extra });
   const st = (id) => S[id];
+  const all0 = (type) => { const s0 = Object.values(S).find((x) => x.type === type); return s0 ? Array.from({ length: s0.units }, (_, i) => `${type}-${String(i + 1).padStart(2, "0")}`) : []; };
   const ids = (s) => Array.from({ length: s ? s.units : 0 }, (_, i) => `${s.type}-${String(i + 1).padStart(2, "0")}`);
 
   // ---------------------------------------------------------------- raw material
@@ -42,7 +43,8 @@ export function generateFactory(cfg) {
   one("cooking", E("COL-01", "cooler", "exchanger", { r: 0.6, len: 5 }), 6, 2.5, 2);
   // ---------------------------------------------------------------- fermentation
   { const s = st("ferm"), k = scale(s.unitCap, 283), r = 3.6 * k;
-    ids(s).forEach((id, i) => { one("fermentation", E(id, "fermenter", "tank", { r, h: 7 * k, roof: "dome", legs: 1.6, agitator: true }, { n: i + 1 }), 2 * r + 2.5, 2 * r + 2.5, 0); invRow(id, s, `Fermenter ${i + 1}`, "fermentation", s.unitCap, s.unit, s.unitCost, s.install, id, { standby: i >= s.n, dims: `Ø ${(2 * r).toFixed(1)} × ${(7 * k + 1.6).toFixed(1)} m` }); });
+    ids(s).forEach((id, i) => { one("fermentation", E(id, "fermenter", "tank", { r, h: 7 * k, roof: "dome", legs: 1.6, agitator: true }, { n: i + 1 }), 2 * r + 2.5, 2 * r + 2.5, 0);
+      const hx = id.replace("FRM", "FHX"); one("fermentation", E(hx, "fermcooler", "plateHx", { w: 0.9, l: 1.4 * Math.sqrt(k), h: 2.0, color: "paintBlue" }, { n: i + 1 }), 3.4, 2.4, 0); invRow(hx, null, `Fermenter cooler ${i + 1} (plate heat exchanger)`, "fermentation", null, "", 60000, 0.3, hx, { dims: "≈ 2.2 × 1.0 × 2.2 m" }); invRow(id, s, `Fermenter ${i + 1}`, "fermentation", s.unitCap, s.unit, s.unitCost, s.install, id, { standby: i >= s.n, dims: `Ø ${(2 * r).toFixed(1)} × ${(7 * k + 1.6).toFixed(1)} m` }); });
     const bw = 3 * Math.sqrt(k);
     one("fermentation", E("BWL-01", "beerwell", "tank", { r: bw, h: 7 * Math.sqrt(k), roof: "dome" }), 2 * bw + 2, 2 * bw + 2, 1);
     one("fermentation", E("YST-01", "yeast", "vessel", { r: 1.4, h: 4, legs: 1.2 }), 4, 4, 1);
@@ -54,8 +56,10 @@ export function generateFactory(cfg) {
         { ...E(id, "beercol", "column", { r: 0.95 * k, h: 18, step: 6 }, { n: i + 1 }), dx: -4, dz: -4 },
         { ...E(`${id}-R`, "rectifier", "column", { r: 0.8 * k, h: 20, step: 6 }, { n: i + 1 }), dx: 2, dz: -4 },
         { ...E(`${id}-S`, "structure", "structure", { w: 12, d: 6, levels: 3, lh: 5 }), dx: 0, dz: 3.5 },
-        { ...E(`${id}-C`, "condenser", "exchanger", { r: 0.7, len: 5 }), dx: 6.5, dz: 7.5 }
+        { ...E(`${id}-C`, "condenser", "exchanger", { r: 0.7, len: 5 }), dx: 6.5, dz: 7.5 },
+        { ...E(`${id}-V`, "valve", "valve", { color: "cabRed" }), dx: -6, dz: 7.5 }
       ]);
+      invRow(`${id}-V`, null, `Steam control valve · distillation train ${i + 1}`, "distillation", null, "", 18000, 0.35, `${id}-V`);
       invRow(id, s, `Distillation train ${i + 1} — beer column`, "distillation", s.unitCap, s.unit, s.unitCost * 0.45, s.install, id, { standby: i >= s.n });
       invRow(`${id}-R`, s, `Distillation train ${i + 1} — rectifier`, "distillation", s.unitCap, s.unit, s.unitCost * 0.35, s.install, `${id}-R`);
       invRow(`${id}-S`, s, `Distillation train ${i + 1} — reboilers, condensers and structure`, "distillation", s.unitCap, s.unit, s.unitCost * 0.2, s.install, `${id}-S`);
@@ -110,6 +114,34 @@ export function generateFactory(cfg) {
   // aux rows (fixed budget items)
   for (const [id, dept, name, price] of cfg.aux) if (price) invRow(id, null, name, dept, null, "", price, 0.35, id);
 
+  // ---------------------------------------------------------------- engineering components (energy and utility systems)
+  // Every item below is connected to a network in the engineering graph; prices are illustrative assumptions.
+  const comp = (dept, id, kind, type, params, w, d, order, name, price, extra = {}) => { one(dept, E(id, kind, type, params, extra), w, d, order); if (name) invRow(id, null, name, dept, null, "", price, 0.35, id, extra.dims ? { dims: extra.dims } : {}); };
+  // steam consumers get a control-valve station; distillation trains get theirs in the train block
+  all0("MSH").forEach((m) => comp("cooking", "CV-" + m, "valve", "valve", { color: "cabRed" }, 3.4, 1.6, 0, `Steam control valve · ${m}`, 18000));
+  comp("cooking", "CV-LIQ-01", "valve", "valve", { color: "cabRed" }, 3.4, 1.6, 1, "Steam control valve · liquefaction", 18000);
+  comp("cooking", "HRX-01", "hrx", "plateHx", { w: 1.1, l: 2.2, h: 2.4, color: "paintGreen" }, 3.6, 2.4, 2, "Heat-recovery exchanger (condenser heat → mash)", 0, { dims: "option — priced in Energy optimization" });
+  comp("cooking", "HRP-01", "hrpump", "pump", { color: "paintGreen" }, 3, 2, 2, "Heat-recovery loop pump", 0);
+  comp("fermentation", "BTP-01", "xferpump", "pump", { color: "paintBlue" }, 3, 2, 1, "Beer transfer pump", 25000);
+  comp("storage", "PTP-01", "xferpump", "pump", { color: "paintBlue" }, 3, 2, 0, "Product transfer pump", 25000);
+  comp("coproducts", "CO2-01", "co2skid", "vessel", { r: 1.2, h: 5, legs: 1.2, mat: "white" }, 4, 4, 1, "CO₂ recovery skid (option)", 0, { dims: "option — not in the base budget" });
+  // steam plant: gas metering, steam header with flow meter, feedwater and condensate stations
+  if (inp.energy === "gas") comp("utilities", "GMS-01", "gasskid", "gasSkid", {}, 6, 3.6, 0, "Gas pressure-reduction and metering skid", 150000);
+  comp("utilities", "FMS-01", "meter", "meter", { color: "cabRed" }, 2, 1.2, 0, "Steam flow meter", 12000);
+  comp("utilities", "STH-01", "header", "header", { len: 7, branches: Math.min(6, 2 + all0("DST").length + all0("MSH").length), color: "cabRed" }, 7.6, 1.6, 0, "Steam distribution header", 45000);
+  comp("utilities", "DEA-01", "deaerator", "deaerator", { r: 1.0, len: 5 }, 6.2, 2.8, 1, "Deaerator and feedwater tank", 220000);
+  for (const x of ["A", "B"]) comp("utilities", "BFP-" + x, "bfpump", "pump", { color: "cabRed" }, 2.8, 1.8, 1, `Boiler feed pump ${x}`, 28000);
+  comp("utilities", "CDT-01", "condtank", "tank", { r: 1.3, h: 3, roof: "dome", ladder: false }, 3.4, 3.4, 1, "Condensate receiver tank", 40000);
+  for (const x of ["A", "B"]) comp("utilities", "CDP-" + x, "cdpump", "pump", { color: "paintBlue" }, 2.8, 1.8, 1, `Condensate return pump ${x}`, 18000);
+  // cooling water: duty / standby pumps, supply and return headers
+  for (const x of ["A", "B"]) comp("utilities", "CWP-" + x, "cwpumpu", "pump", { color: "paintBlue" }, 2.8, 1.8, 2, `Cooling-water pump ${x}`, 35000);
+  comp("utilities", "CWS-01", "header", "header", { len: 6, branches: 4, color: "paintBlue" }, 6.6, 1.6, 2, "Cooling-water supply header", 30000);
+  comp("utilities", "CWR-01", "header", "header", { len: 6, branches: 4, color: "paintBlue", y: 1.2 }, 6.6, 1.6, 2, "Cooling-water return header", 30000);
+  // process water: pumps and meter; compressed air receiver
+  for (const x of ["A", "B"]) comp("utilities", "PWP-" + x, "pwpump", "pump", { color: "paintGreen" }, 2.8, 1.8, 3, `Process-water pump ${x}`, 15000);
+  comp("utilities", "FMW-01", "meter", "meter", { color: "paintGreen" }, 2, 1.2, 3, "Process-water flow meter", 8000);
+  comp("utilities", "ART-01", "receiver", "vessel", { r: 0.8, h: 3, legs: 0.8, mat: "white" }, 2.4, 2.4, 1, "Compressed-air receiver", 22000);
+
   // ---------------------------------------------------------------- pack departments
   const placed = {}, areaBox = {};
   const pack = (dept, x0, side) => {
@@ -136,15 +168,24 @@ export function generateFactory(cfg) {
   };
   const north = ["grain", "milling", "cooking", "fermentation", "distillation", "dehydration", "storage"], south = ["admin", "utilities", "coproducts", "wastewater", "electrical"];
   let xn = 0; for (const d of north) { const w = pack(d, xn, "n"); if (w) xn += w + DEPT_GAP; }
-  let xs = 0; for (const d of south) { const w = pack(d, xs, "s"); if (w) xs += w + DEPT_GAP; }
-  const width = Math.max(xn, xs) - DEPT_GAP;
+  // south row: utilities sit opposite the process core (cooking → distillation) so steam, cooling and water runs stay short
+  const rowW = (d) => blocks[d].reduce((a, b) => a + b.w + CLR, 0);
+  const core = ["cooking", "fermentation", "distillation"].filter((d) => areaBox[d]);
+  const coreC = core.length ? (Math.min(...core.map((d) => areaBox[d].x[0])) + Math.max(...core.map((d) => areaBox[d].x[1]))) / 2 : xn / 2;
+  // fill the space left of utilities with the south departments that fit (largest first); the rest follow it
+  const room = Math.max(0, coreC - rowW("utilities") / 2 - DEPT_GAP), others = south.filter((d) => d !== "utilities" && blocks[d].length).sort((a, b) => rowW(b) - rowW(a));
+  const left = []; let used = 0; for (const d of others) if (used + rowW(d) + DEPT_GAP <= room) { left.push(d); used += rowW(d) + DEPT_GAP; }
+  const southOrder = [...south.filter((d) => left.includes(d)), "utilities", ...south.filter((d) => d !== "utilities" && !left.includes(d))];
+  let xs = coreC - rowW("utilities") / 2 - used; const xs0 = xs;
+  for (const d of southOrder) { const w = pack(d, xs, "s"); if (w) xs += w + DEPT_GAP; }
+  const minX = Math.min(0, xs0), maxX = Math.max(xn, xs) - DEPT_GAP, width = maxX - minX;
   // centre on x = 0
-  const shift = -width / 2;
+  const shift = -(minX + width / 2);
   for (const e of items) e.pos = [e.pos[0] + shift, e.pos[1]];
   for (const b of Object.values(areaBox)) b.x = [b.x[0] + shift, b.x[1] + shift];
 
   // ---------------------------------------------------------------- site, roads, rack, fence
-  const zs = Object.values(areaBox).flatMap((b) => b.z), X0 = shift - 6, X1 = shift + width + 6, Z0 = Math.min(...zs) - 4, Z1 = Math.max(...zs) + 4;
+  const zs = Object.values(areaBox).flatMap((b) => b.z), X0 = minX + shift - 6, X1 = minX + shift + width + 6, Z0 = Math.min(...zs) - 4, Z1 = Math.max(...zs) + 4;
   const rx0 = X0 - ROAD / 2 - 4, rx1 = X1 + ROAD / 2 + 4, rz0 = Z0 - ROAD / 2 - 4, rz1 = Z1 + ROAD / 2 + 4;
   const site = { x: [rx0 - ROAD / 2 - 6, rx1 + ROAD / 2 + 6], z: [rz0 - ROAD / 2 - 6, rz1 + ROAD / 2 + 6] };
   const fence = { x: [site.x[0] - 2, site.x[1] + 2], z: [site.z[0] - 2, site.z[1] + 2] };
@@ -167,7 +208,7 @@ export function generateFactory(cfg) {
   }
   // decor: lamps along the main walkway, trees on the verges, vehicles on the perimeter road
   const lampN = Math.max(3, Math.floor(width / 40));
-  for (let i = 0; i <= lampN; i++) items.push({ id: `LMP-${i}`, kind: "lamp", type: "lamp", pos: [shift + (width * i) / lampN, RACK_W / 2 + 4.6], params: { h: 8 }, decor: true, area: "admin", rot: Math.PI / 2 });
+  for (let i = 0; i <= lampN; i++) items.push({ id: `LMP-${i}`, kind: "lamp", type: "lamp", pos: [minX + shift + (width * i) / lampN, RACK_W / 2 + 4.6], params: { h: 8 }, decor: true, area: "admin", rot: Math.PI / 2 });
   const treeN = Math.floor((rx1 - rx0) / 14);
   for (let i = 0; i <= treeN; i++) { items.push({ id: `TRS-${i}`, kind: "tree", type: "tree", pos: [rx0 + 7 + i * 14, rz1 + ROAD / 2 + 3], params: { s: 0.85, seed: i }, decor: true, area: "admin" }); items.push({ id: `TRN-${i}`, kind: "tree", type: "tree", pos: [rx0 + 7 + i * 14, rz0 - ROAD / 2 - 3], params: { s: 0.8, seed: i + 50 }, decor: true, area: "admin" }); }
   const ld = placed["LDG-01"], rc = placed["RCV-01"];
@@ -209,34 +250,96 @@ export function generateFactory(cfg) {
   cents.forEach((c, i) => { C(c, "TST-01", "thin"); C(c, wdgs[i % wdgs.length], "stillage"); });
 
   // ---------------------------------------------------------------- engineering networks
+  // Each link: network, source, destination, purpose, direction (supply / return). Flows, sizes and animation are
+  // assigned afterwards from the energy model (builder/energy.js), so every visible line carries a defined demand.
   const links = [];
-  const Lk = (net, from, to, name, extra = {}) => { if (has(from) && has(to) && from !== to) links.push({ id: `${net.toUpperCase().slice(0, 2)}-${String(links.filter((l) => l.net === net).length + 1).padStart(3, "0")}`, net, from, to, name, direct: same(from, to), ...extra }); };
+  const CODE = { power: "EL", control: "CT", steam: "ST", condensate: "CD", gas: "NG", cooling: "CW", water: "WT", recovery: "HR", air: "CA", co2: "C2", waste: "WW", fire: "FW" };
+  const Lk = (net, from, to, name, extra = {}) => { if (has(from) && has(to) && from !== to) links.push({ id: `${CODE[net] || net.toUpperCase().slice(0, 2)}-${String(links.filter((l) => l.net === net).length + 1).padStart(3, "0")}`, net, from, to, name, direct: same(from, to), ...extra }); };
+  const boilers = all("BLR"), towers = Object.keys(placed).filter((id) => /^CWT-T\d+$/.test(id));
+  const steamUsers = [...mash, liqs[0], ...trains.map((t) => `${t}-S`), ...dhyUnits.map((u) => `${u}-C`)].filter(Boolean);
+  const valveOf = (u) => (/^DST-\d+-S$/.test(u) ? u.replace(/-S$/, "-V") : has("CV-" + u) ? "CV-" + u : null);
+  // natural gas → boilers
+  boilers.forEach((bl) => Lk("gas", "GMS-01", bl, "Natural gas to boiler burner", { kind: "supply" }));
+  // steam: boilers → meter → header → control valves → consumers
+  boilers.forEach((bl) => Lk("steam", bl, "FMS-01", "Steam from boiler", { kind: "supply" }));
+  Lk("steam", "FMS-01", "STH-01", "Steam to distribution header", { kind: "supply" });
+  steamUsers.forEach((u) => { const v = valveOf(u); if (v) { Lk("steam", "STH-01", v, "Steam branch", { kind: "supply" }); Lk("steam", v, u, "Controlled steam supply", { kind: "supply" }); } else Lk("steam", "STH-01", u, "Steam branch", { kind: "supply" }); });
+  // condensate and boiler feedwater: consumers → receiver → return pumps → deaerator → feed pumps → boilers
+  steamUsers.forEach((u) => Lk("condensate", u, "CDT-01", "Condensate return", { kind: "return" }));
+  ["CDP-A", "CDP-B"].forEach((p) => { Lk("condensate", "CDT-01", p, "Condensate to pump", { kind: "return" }); Lk("condensate", p, "DEA-01", "Condensate to deaerator", { kind: "return" }); });
+  ["BFP-A", "BFP-B"].forEach((p) => { Lk("condensate", "DEA-01", p, "Feedwater to pump", { kind: "supply" }); boilers.forEach((bl) => Lk("condensate", p, bl, "Boiler feedwater", { kind: "supply" })); });
+  // electricity: substation → MCC → department panels → motors
   Lk("power", "SUB-01", "MCC-01", "Main feeder (MV)"); Lk("power", "GEN-01", "MCC-01", "Standby generator feeder");
   cabinets.forEach((c) => Lk("power", "MCC-01", c.id, `LV feeder · ${DEPARTMENTS[c.area].name}`));
-  [...all("BLR"), "CWP-01", "CMP-01", ...all("ROT"), "WWP-01", "FWP-01", "ADM-01", ...Object.keys(placed).filter((id) => /^CWT-T\d+$/.test(id))].forEach((id) => Lk("power", "MCC-01", id, "LV feeder"));
-  cabinets.forEach((c) => Lk("control", "ADM-01", c.id, "Control network")); ["MCC-01", "FWP-01", ...all("BLR")].forEach((id) => Lk("control", "ADM-01", id, "Control network"));
-  const blr = all("BLR")[0];
-  all("BLR").forEach((b) => { mash.forEach((m) => Lk("steam", b, m, "Steam to jet cooker", { kind: "supply" })); Lk("steam", b, liqs[0], "Steam to liquefaction", { kind: "supply" }); trains.forEach((t) => Lk("steam", b, `${t}-S`, "Steam to reboilers", { kind: "supply" })); });
-  trains.forEach((t) => Lk("steam", `${t}-S`, blr, "Condensate return", { kind: "return" }));
-  const towers = Object.keys(placed).filter((id) => /^CWT-T\d+$/.test(id));
-  towers.forEach((t) => Lk("cooling", t, "CWP-01", "Cold-water basin to pumps", { kind: "supply" }));
-  [...ferms, ...trains.map((t) => `${t}-C`), "PCL-01", "COL-01"].forEach((to) => { Lk("cooling", "CWP-01", to, "Cooling water supply", { kind: "supply" }); Lk("cooling", to, towers[0], "Cooling water return", { kind: "return" }); });
+  const motorRe = /^(RCV|CLN|MIL|MSH|FRM|CNT|BTP|PTP|HRP|LDG)-\d+$|^DST-\d+-S$|^DHY-\d+-C$/;
+  Object.values(placed).filter((e) => motorRe.test(e.id)).forEach((e) => { const cab = cabinets.find((c) => c.area === e.area); if (cab) Lk("power", cab.id, e.id, "Motor feeder", { motor: true }); });
+  [...boilers, "CWP-A", "CWP-B", "BFP-A", "BFP-B", "CDP-A", "CDP-B", "PWP-A", "PWP-B", "CMP-01", ...all("ROT"), ...all("WEL"), "WWP-01", "FWP-01", "ADM-01", ...towers].forEach((id) => Lk("power", "MCC-01", id, "LV feeder · utilities", { motor: /-[AB]$|^WEL|^CMP/.test(id) }));
+  // automation and control
+  Lk("power", "MCC-01", "CWP-01", "LV feeder · pump house (lighting, ventilation, controls)");
+  cabinets.forEach((c) => Lk("control", "ADM-01", c.id, "Control network")); ["MCC-01", "FWP-01", ...boilers, "STH-01", "DEA-01"].forEach((id) => Lk("control", "ADM-01", id, "Control network"));
+  // cooling water: tower basins → pumps → supply header → consumers → return header → towers
+  towers.forEach((t) => ["CWP-A", "CWP-B"].forEach((p) => Lk("cooling", t, p, "Cold-water basin to pump", { kind: "supply" })));
+  ["CWP-A", "CWP-B"].forEach((p) => Lk("cooling", p, "CWS-01", "Pump discharge to supply header", { kind: "supply" }));
+  const coolUsers = [...ferms.map((x) => x.replace("FRM", "FHX")), "COL-01", "PCL-01", ...trains.map((t) => `${t}-C`)].filter((id) => has(id));
+  coolUsers.forEach((u) => { Lk("cooling", "CWS-01", u, "Cooling water supply", { kind: "supply" }); Lk("cooling", u, "CWR-01", "Warm cooling water return", { kind: "return" }); });
+  towers.forEach((t) => Lk("cooling", "CWR-01", t, "Return to cooling tower", { kind: "return" }));
+  // process water: wells → RO → meter → storage → pumps → users; make-up to deaerator and towers
   all("WEL").forEach((w) => Lk("water", w, all("ROT")[0], "Raw well water"));
-  all("ROT").forEach((r) => Lk("water", r, "WTK-01", "Treated water to storage"));
-  Lk("water", "WTK-01", "WTK-02", "Storage balance line"); mash.forEach((m) => Lk("water", "WTK-01", m, "Process water to mashing")); Lk("water", "WTK-02", blr, "Boiler make-up"); towers.forEach((t) => Lk("water", "WTK-02", t, "Cooling tower make-up"));
-  trains.forEach((t) => Lk("air", "CMP-01", `${t}-S`, "Instrument air · distillation")); dhyUnits.forEach((u) => Lk("air", "CMP-01", `${u}-C`, "Instrument air · molecular sieve")); mills.forEach((m) => Lk("air", "CMP-01", m, "Plant air · dust filters"));
-  Lk("waste", "BWL-01", "WWP-01", "Process drains"); Lk("waste", blr, "WWP-01", "Boiler blow-down"); all("ROT").forEach((r) => Lk("waste", r, "WWP-01", "RO reject"));
+  all("ROT").forEach((r) => Lk("water", r, "FMW-01", "Treated water"));
+  Lk("water", "FMW-01", "WTK-01", "Treated water to storage"); Lk("water", "WTK-01", "WTK-02", "Storage balance line");
+  ["PWP-A", "PWP-B"].forEach((p) => Lk("water", "WTK-01", p, "Suction to process-water pump"));
+  mash.forEach((m) => ["PWP-A", "PWP-B"].forEach((p) => Lk("water", p, m, "Process water to mashing")));
+  Lk("water", "WTK-02", "DEA-01", "Boiler make-up water"); towers.forEach((t) => Lk("water", "WTK-02", t, "Cooling-tower make-up"));
+  // heat recovery (closed loop): condensers → recovery exchanger → mash; loop pump returns the water
+  trains.forEach((t) => { Lk("recovery", `${t}-C`, "HRX-01", "Recovered condenser heat (hot water)", { kind: "supply" }); Lk("recovery", "HRP-01", `${t}-C`, "Cooled loop water back to condenser", { kind: "return" }); });
+  Lk("recovery", "HRX-01", "HRP-01", "Loop water to circulation pump", { kind: "return" });
+  mash.forEach((m) => Lk("recovery", "HRX-01", m, "Mash preheating", { kind: "supply" }));
+  // compressed air: compressor → receiver → users
+  Lk("air", "CMP-01", "ART-01", "Compressed air to receiver");
+  trains.forEach((t) => Lk("air", "ART-01", `${t}-S`, "Instrument air · distillation")); dhyUnits.forEach((u) => Lk("air", "ART-01", `${u}-C`, "Instrument air · molecular sieve")); mills.forEach((m) => Lk("air", "ART-01", m, "Plant air · dust filters"));
+  // CO₂: fermenter off-gas → scrubber (process) → recovery skid
+  Lk("co2", "SCR-01", "CO2-01", "Scrubbed CO₂ to recovery skid (option)");
+  // wastewater and fire protection
+  Lk("waste", "BWL-01", "WWP-01", "Process drains"); boilers.forEach((bl) => Lk("waste", bl, "WWP-01", "Boiler blow-down")); all("ROT").forEach((r) => Lk("waste", r, "WWP-01", "RO reject"));
   all("WWT").forEach((c) => { Lk("waste", "WWP-01", c, "To clarifier"); Lk("waste", c, `${c}-B`, "To aeration basin"); });
   Lk("fire", "FWT-01", "FWP-01", "Fire-water suction"); hydrants.forEach((h) => Lk("fire", "FWP-01", h.id, `Hydrant · ${DEPARTMENTS[h.area].name}`));
+  // material transfer pumps on the production line
+  if (has("BTP-01")) C("BWL-01", "BTP-01", "beer"); if (has("PTP-01") && tanksL[0]) C(tanksL[0], "PTP-01", "ethanol");
 
   // ---------------------------------------------------------------- factory object
   const areas = Object.entries(areaBox).map(([id, b]) => ({ id, step: DEPARTMENTS[id].step, color: DEPARTMENTS[id].color, x: [b.x[0] - 2, b.x[1] + 2], z: [b.z[0] - 2, b.z[1] + 2], name: DEPARTMENTS[id].name, desc: `${DEPARTMENTS[id].name} — generated by the conceptual layout rules.` })).sort((a, b) => a.step - b.step);
-  const catalog = { ...ref.catalog, cleaner: { name: "Grain cleaner", fn: "Removes stones, straw and dust before storage and milling.", specs: [] }, fuelyard: { name: "Biomass fuel yard", fn: "Covered storage for boiler fuel.", specs: [] } };
+  const NETS = {
+    ...ref.networks,
+    process: { ...ref.networks.process, name: "Material & product flow" },
+    steam: { ...ref.networks.steam, name: "Steam generation & distribution", desc: "Saturated steam from the boilers through the meter and header to control valves at every consumer." },
+    condensate: { name: "Condensate return & feedwater", color: 0xfdba74, style: "insulated", tier: 1, r: 0.18, desc: "Condensate from every consumer to the receiver, return pumps, deaerator and boiler feed pumps." },
+    gas: { name: "Natural gas supply", color: 0xfde047, style: "pipe", tier: 1, r: 0.16, desc: "Gas from the pressure-reduction and metering skid to the boiler burners." },
+    recovery: { name: "Heat recovery loop", color: 0xec4899, style: "insulated", tier: 1, r: 0.2, desc: "Closed hot-water loop: condenser heat preheats the mash; the loop pump returns the cooled water." },
+    co2: { name: "CO₂ recovery", color: 0xcbd5e1, style: "pipe", tier: 1, r: 0.14, desc: "Scrubbed fermentation CO₂ to a recovery skid (option)." }
+  };
+  const catalog = { ...ref.catalog,
+    valve: { name: "Control-valve station", fn: "Globe control valve with actuator, isolating valves and bypass — regulates the supply to one consumer.", specs: [] },
+    header: { name: "Distribution header", fn: "Manifold that splits the supply into branches for individual consumers.", specs: [] },
+    fermcooler: { name: "Fermenter cooler", fn: "Plate heat exchanger: cooling water removes the heat released by fermentation.", specs: [] },
+    hrx: { name: "Heat-recovery exchanger", fn: "Transfers condenser heat into the incoming mash (closed hot-water loop).", specs: [] },
+    hrpump: { name: "Heat-recovery loop pump", fn: "Circulates the closed hot-water loop between condensers and the recovery exchanger.", specs: [] },
+    xferpump: { name: "Transfer pump", fn: "Moves beer or finished ethanol between process steps.", specs: [] },
+    co2skid: { name: "CO₂ recovery skid", fn: "Compresses and purifies fermentation CO₂ for sale or use (option).", specs: [] },
+    gasskid: { name: "Gas metering skid", fn: "Pressure reduction, filtration and fiscal metering of natural gas.", specs: [] },
+    meter: { name: "Flow meter", fn: "Measures the flow in a main line for energy accounting.", specs: [] },
+    deaerator: { name: "Deaerator", fn: "Removes dissolved oxygen from feedwater and stores it hot for the boilers.", specs: [] },
+    bfpump: { name: "Boiler feed pump", fn: "Pumps deaerated feedwater into the boilers (duty / standby).", specs: [] },
+    condtank: { name: "Condensate receiver", fn: "Collects condensate returned from the consumers.", specs: [] },
+    cdpump: { name: "Condensate return pump", fn: "Pumps condensate to the deaerator (duty / standby).", specs: [] },
+    cwpumpu: { name: "Cooling-water pump", fn: "Circulates cooling water from the tower basin to the consumers (duty / standby).", specs: [] },
+    pwpump: { name: "Process-water pump", fn: "Supplies treated water to mashing (duty / standby).", specs: [] },
+    receiver: { name: "Compressed-air receiver", fn: "Buffers compressed air for instruments and actuators.", specs: [] },
+    cleaner: { name: "Grain cleaner", fn: "Removes stones, straw and dust before storage and milling.", specs: [] }, fuelyard: { name: "Biomass fuel yard", fn: "Covered storage for boiler fuel.", specs: [] } };
   for (const k of Object.keys(catalog)) catalog[k] = { ...catalog[k], specs: [] };
   const streams = { grain: { color: 0xf2c14e, name: "Grain" }, ...ref.streams };
   const F = {
     id: "factory-builder", name: "3DNA FactoryBuilder — conceptual ethanol facility", short: "FactoryBuilder",
-    site, fence, rack, roads, areas, equipment: items, streams, connections: conns, networks: ref.networks, links, catalog, vehicles,
+    site, fence, rack, roads, areas, equipment: items, streams, connections: conns, networks: NETS, links, catalog, vehicles,
     paths: [{ pts: [[X0, RACK_W / 2 + 3.5], [X1, RACK_W / 2 + 3.5]] }],
     lawns: [[(rx0 + rx1) / 2, rz1 + ROAD / 2 + 3, rx1 - rx0, 3.5], [(rx0 + rx1) / 2, rz0 - ROAD / 2 - 3, rx1 - rx0, 3.5]],
     paving: [{ kind: "slab", x: (Math.min(...procX) + Math.max(...procX)) / 2, z: (Math.min(...north.filter((d) => areaBox[d]).flatMap((d) => areaBox[d].z)) - RACK_W / 2) / 2, w: Math.max(...procX) - Math.min(...procX) + 6, d: Math.abs(Math.min(...north.filter((d) => areaBox[d]).flatMap((d) => areaBox[d].z))) - RACK_W / 2 + 4 }],

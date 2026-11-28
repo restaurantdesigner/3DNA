@@ -7,15 +7,17 @@
  *   → 6 investment estimate (model.invest).
  * The 3D view, equipment library, networks, selection and views are the existing 3DNA Industrial engine.
  */
-import { createTwin } from "../engine.js?v=ind16";
-import { DISCLOSURE, DEFAULTS, FEEDSTOCKS, PRODUCTS, CURRENCIES, COUNTRIES, SCHEDULES, AUTOMATION, ENERGY, STRATEGIES, LIMITS, FIN_DEFAULTS, CATALOG, DEPARTMENTS, SOURCES, RESEARCHED, configure, invest } from "./model.js?v=fb1";
-import { generateFactory } from "./layout.js?v=fb1";
+import { createTwin } from "../engine.js?v=ind17";
+import { DISCLOSURE, DEFAULTS, FEEDSTOCKS, PRODUCTS, CURRENCIES, COUNTRIES, SCHEDULES, AUTOMATION, ENERGY, STRATEGIES, LIMITS, FIN_DEFAULTS, CATALOG, DEPARTMENTS, SOURCES, RESEARCHED, configure, invest } from "./model.js?v=fb2";
+import { generateFactory } from "./layout.js?v=fb2";
+import { energyModel, compareScenarios, pathLinks, MODES, MEASURES } from "./energy.js?v=en1";
+import { decorateLinks, ENG_VIEWS, FAMILY, equipmentRows, linkRows, sankeySvg, applyEnergyToInvest } from "./energy-ui.js?v=en1";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
 class InputError extends Error {}
 const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
-const NAV = [["configure", "Configure"], ["generate", "Generate"], ["explore", "Explore"], ["equipment", "Equipment"], ["invest", "Investment"], ["compare", "Compare"]];
+const NAV = [["configure", "Configure"], ["generate", "Generate"], ["explore", "Explore"], ["energy", "Energy"], ["equipment", "Equipment"], ["invest", "Investment"], ["compare", "Compare"]];
 const STEPS = ["Validating inputs", "Sizing equipment", "Generating layout and networks", "Checking geometry and references", "Building the 3D model and routing networks", "Estimating the investment"];
 const VIEWS = [["realistic", "Realistic"], ["process", "Process"], ["xray", "X-ray"], ["thermal", "Thermal"], ["blueprint", "Blueprint"], ["night", "Night"]];
 const STORE = "fb-scenarios";
@@ -24,6 +26,7 @@ export async function mountBuilder(root, ui) {
   const $ = (s) => root.querySelector(s);
   const side = $("[data-side]"), canvasBox = $("[data-canvas]"), detail = $("[data-detail]"), prog = $("[data-progress]");
   const mobile = () => matchMedia("(max-width: 900px)").matches;
+  let energyMode = "normal", measures = {}, engView = "full";
   let input = { ...DEFAULTS }, finOver = {}, rates = Object.fromEntries(Object.entries(CURRENCIES).map(([k, c]) => [k, c.rate]));
   let state = null, twin = null, nav = "configure", busy = false, layers = new Set();
   let scenarios = [null, null, null]; try { scenarios = JSON.parse(localStorage.getItem(STORE) || "null") || scenarios; } catch {}
@@ -34,7 +37,7 @@ export async function mountBuilder(root, ui) {
   const money = (cad, d = 1) => { if (cad == null || !isFinite(cad)) return "—"; const v = cad * rates[input.currency]; const a = Math.abs(v); return `${v < 0 ? "−" : ""}${cur().symbol}${a >= 1e6 ? num(a / 1e6, d) + " M" : a >= 1e3 ? num(a / 1e3, 0) + " k" : num(a, 2)}`; };
   const perL = (cad) => `${cur().symbol}${num(cad * rates[input.currency], 3)}/L`;
   const ML = (L) => `${num(L / 1e6, 1)} M L`;
-  const tag = (k) => `<em class="fb-tag fb-tag--${k || "a"}">${k === "v" ? "Public figure" : k === "b" ? "Benchmark" : "Assumption"}</em>`;
+  const tag = (k) => `<em class="fb-tag fb-tag--${k || "a"}">${k === "v" ? "Public figure" : k === "b" ? "Benchmark" : k === "c" ? "Estimate" : "Assumption"}</em>`;
   const lastShown = {};
   const animate = (el, to, fmt, key) => { const from = key in lastShown ? lastShown[key] : 0; lastShown[key] = to; el.dataset.v = to; const t0 = performance.now(), D = 600; const step = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; if (matchMedia("(prefers-reduced-motion: reduce)").matches) el.textContent = fmt(to); else requestAnimationFrame(step); };
 
@@ -53,7 +56,7 @@ export async function mountBuilder(root, ui) {
 
   // ---------------------------------------------------------------- panels
   function render() {
-    side.querySelector("[data-panel]").innerHTML = ({ configure: pConfigure, generate: pGenerate, explore: pExplore, equipment: pEquipment, invest: pInvest, compare: pCompare })[nav]();
+    side.querySelector("[data-panel]").innerHTML = ({ configure: pConfigure, generate: pGenerate, explore: pExplore, energy: pEnergy, equipment: pEquipment, invest: pInvest, compare: pCompare })[nav]();
     if (nav === "invest") animateInvest();
     if (nav === "generate") animateGenerate();
   }
@@ -117,11 +120,50 @@ export async function mountBuilder(root, ui) {
     if (!twin) return `<h2 class="fb-h">Explore</h2><p class="fb-p">Generate a factory first.</p>`;
     const counts = Object.fromEntries(Object.keys(twin.networks).map((k) => [k, twin.links.filter((l) => l.net === k).length]));
     return `<h2 class="fb-h">Explore the factory</h2><p class="fb-p">Drag to orbit, scroll or pinch to zoom, click any equipment for its data sheet.</p>
-      <p class="fb-k">View</p><div class="fb-seg" data-views>${VIEWS.map(([k, n]) => `<button type="button" data-view="${k}" aria-pressed="${twin.view === k}">${n}</button>`).join("")}</div>
+      <p class="fb-k">Engineering views</p><div class="fb-views">${ENG_VIEWS.map((v) => `<button type="button" data-engview="${v.id}" aria-pressed="${engView === v.id}">${esc(v.name)}</button>`).join("")}</div>
+      <p class="fb-note">Line thickness and particle density follow the demand each connection carries. Click a pipe or a piece of equipment to highlight its complete upstream and downstream path.</p>
+      <p class="fb-k">Display style</p><div class="fb-seg" data-views>${VIEWS.map(([k, n]) => `<button type="button" data-view="${k}" aria-pressed="${twin.view === k}">${n}</button>`).join("")}</div>
       <p class="fb-k">Engineering layers</p><ul class="fb-layers">${Object.entries(twin.networks).filter(([k]) => counts[k]).map(([k, n]) => `<li><label><input type="checkbox" data-layer="${k}"${layers.has(k) ? " checked" : ""}><i style="background:${hex(n.color)}"></i><span>${esc(n.name)}</span><em>${counts[k]}</em></label></li>`).join("")}</ul>
       <div class="fb-row fb-row--btns"><button type="button" class="fb-btn" data-layers-all>All layers</button><button type="button" class="fb-btn" data-layers-none>Hide all</button><button type="button" class="fb-btn" data-energy aria-pressed="${twin.energy}">${twin.energy ? "Stop energy flow" : "Animate energy flow"}</button><button type="button" class="fb-btn" data-home>Overview</button></div>
       <p class="fb-k">Departments</p><ul class="fb-list fb-list--btn">${state.F.areas.map((a) => `<li><button type="button" data-area="${a.id}"><i style="background:${hex(a.color)}"></i>${esc(a.name)}</button></li>`).join("")}</ul>
       <p class="fb-note">Connections are conceptual routes generated from equipment IDs and attachment points — not verified infrastructure.</p>`;
+  }
+  function pEnergy() {
+    if (!state || !state.em) return `<h2 class="fb-h">Energy</h2><p class="fb-p">Generate a factory first.</p>`;
+    const em = state.em, T = em.totals, c = state.cmp, cfg = state.cfg;
+    const k = (label, v, sub = "", t = "c") => `<div class="fb-kpi"><span>${esc(label)} ${tag(t)}</span><b>${esc(v)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+    const maxStage = Math.max(...em.stages.map((x) => x.elec + x.heat), 1e-6);
+    return `<h2 class="fb-h">Energy & process intelligence</h2><p class="fb-p">How electricity, steam, cooling, water and air move through this plant — computed from the configuration (${num(cfg.producedL / 1e6, 1)} M L/year). Follow each network in 3D under Explore → Engineering views.</p>
+      <p class="fb-k">Operating mode</p><div class="fb-views" data-modes>${Object.entries(MODES).map(([id, m]) => `<button type="button" data-mode="${id}" aria-pressed="${energyMode === id}">${esc(m.name)}</button>`).join("")}</div>
+      <p class="fb-note">${esc(em.modeInfo.note)}</p>
+      <div class="fb-kpis">
+        ${k("Electrical demand", `${num(T.powerKW)} kW`, T.chpKWe ? `grid ${num(T.gridKW)} kW · CHP ${num(T.chpKWe)} kW` : "average")}
+        ${k("Thermal demand", `${num(T.thermalMW, 2)} MW`, "process heat")}
+        ${k("Steam consumption", `${num(T.steamTh, 2)} t/h`, "10 bar(g) saturated")}
+        ${k("Cooling demand", `${num(T.coolMW, 2)} MW`, "rejected in the towers")}
+        ${k("Water consumption", `${num(T.freshWater, 1)} m³/h`, `wastewater ${num(T.wasteWater, 1)} m³/h`)}
+        ${k("Energy per litre", T.mjPerL ? `${num(T.mjPerL, 2)} MJ/L` : "—", "fuel + electricity input")}
+        ${k("Recoverable heat", `${num(T.recoverableMW, 2)} MW`, T.recoveredMW ? `${num(T.recoveredMW, 2)} MW recovered now` : "condenser heat, not yet recovered", "a")}
+        ${k("Estimated losses", `${num(T.lossesMW, 2)} MW`, "flue gas, distribution, make-up heat")}
+        <div class="fb-kpi is-main"><span>Annual energy and water cost ${tag("c")}</span><b>${money(em.cost.total)}</b><small>gas ${money(em.cost.gas)} · electricity ${money(em.cost.power)} · water ${money(em.cost.water)}${em.cost.perL ? ` · ${perL(em.cost.perL)}` : ""}</small></div>
+      </div>
+      <p class="fb-k">Energy flow (MW) — hover for values</p><div class="fb-sankey-box">${sankeySvg(em.sankey)}</div>
+      <p class="fb-k">Energy by production stage</p><ul class="fb-bars fb-bars--stack">${em.stages.map((x) => `<li><span>${esc(x.name)}</span><i><b style="width:${(x.heat / maxStage) * 100}%;background:#f97316"></b><b style="width:${(x.elec / maxStage) * 100}%;background:#facc15"></b></i><em>${num((x.elec + x.heat) * 1000)} kW</em></li>`).join("")}</ul>
+      <p class="fb-small"><i class="fb-dot" style="background:#f97316"></i> heat · <i class="fb-dot" style="background:#facc15"></i> electricity</p>
+      <p class="fb-k">Energy optimization</p>
+      <ul class="fb-measures">${Object.entries(MEASURES).map(([id, m]) => `<li><label><input type="checkbox" data-measure="${id}"${measures[id] ? " checked" : ""}><span>${esc(m.name)}<small>${esc(m.basis)}</small></span></label></li>`).join("")}</ul>
+      <div class="fb-scroll"><table class="fb-t"><thead><tr><th></th><th>Conventional</th><th>Optimized</th></tr></thead><tbody>
+        <tr><td>Steam</td><td>${num(c.base.totals.steamTh, 2)} t/h</td><td>${num(c.opt.totals.steamTh, 2)} t/h</td></tr>
+        <tr><td>Grid electricity</td><td>${num(c.base.totals.gridKW)} kW</td><td>${num(c.opt.totals.gridKW)} kW</td></tr>
+        <tr><td>Fresh water</td><td>${num(c.base.totals.freshWater, 1)} m³/h</td><td>${num(c.opt.totals.freshWater, 1)} m³/h</td></tr>
+        <tr><td>Energy per litre</td><td>${num(c.base.totals.mjPerL, 2)} MJ/L</td><td>${num(c.opt.totals.mjPerL, 2)} MJ/L</td></tr>
+        <tr><td>Annual cost</td><td>${money(c.base.cost.total)}</td><td>${money(c.opt.cost.total)}</td></tr>
+        <tr><td>Saving per year</td><td></td><td class="${c.saving > 0 ? "is-good" : ""}">${money(c.saving)}</td></tr>
+        <tr><td>Additional investment</td><td></td><td>${money(c.capex)}</td></tr>
+        <tr><td>Payback of the measures</td><td></td><td>${c.payback ? `${num(c.payback, 1)} years` : "—"}</td></tr>
+      </tbody></table></div>
+      <p class="fb-note">Ticked measures are built into the 3D networks (for example the heat-recovery loop carries flow) and into the Investment simulator: CAPEX gains an "Energy optimization" line and the energy and water costs follow this model.</p>
+      <p class="fb-disc">${tag("c")} calculated estimate from the configuration · ${tag("a")} illustrative assumption · ${tag("v")} public figure. Conceptual simulation — not measured, real-time or validated engineering data.</p>`;
   }
   function pEquipment() {
     if (!state) return `<h2 class="fb-h">Equipment</h2><p class="fb-p">Generate a factory first.</p>`;
@@ -175,6 +217,7 @@ export async function mountBuilder(root, ui) {
   // ---------------------------------------------------------------- panel events
   side.addEventListener("submit", (e) => { if (e.target.closest("[data-form]")) { e.preventDefault(); readForm(); generate(); } });
   side.addEventListener("change", (e) => {
+    if (e.target.matches("[data-measure]")) { measures = { ...measures, [e.target.dataset.measure]: e.target.checked }; generate({ keepNav: true, nav: "energy" }).then(() => go("energy")); return; }
     const f = e.target.closest("[data-form]");
     if (f && ["period", "currency", "feedstock"].includes(e.target.name)) {
       if (e.target.name === "period") { const t = +f.target.value || 0; input.period = e.target.value; input.target = e.target.value === "day" ? Math.round((t * 1e6) / (+f.days.value || 350)) : +(t * (+f.days.value || 350) / 1e6).toFixed(1); }
@@ -188,8 +231,19 @@ export async function mountBuilder(root, ui) {
     if (e.target.matches("[data-rate]")) { const v = +e.target.value; if (v > 0) { rates[e.target.dataset.rate] = v; updateStrip(); } }
     if (e.target.matches("[data-search]")) { const q = e.target.value.trim().toLowerCase(); side.querySelectorAll("[data-row]").forEach((b) => { b.parentElement.hidden = q && !b.textContent.toLowerCase().includes(q); }); side.querySelectorAll(".fb-grp").forEach((g) => { g.hidden = q && !g.querySelector("li:not([hidden])"); }); }
   });
+  function applyEngView(id, quiet) {
+    const v = ENG_VIEWS.find((x) => x.id === id) || ENG_VIEWS[0]; engView = v.id;
+    if (twin.energy) twin.energyFlow(false);
+    twin.setTraceLinks([]); twin.setView(v.view); twin.setNetworks(v.nets); layers = new Set(v.nets);
+    // fly to the part of the plant the network serves (full facility: back to the overview)
+    if (!quiet) { if (v.nets.length) { const ends = [...new Set(twin.links.filter((l) => v.nets.includes(l.net) && !l.idle).flatMap((l) => [l.from, l.to]))]; if (ends.length) twin.focusItems(ends); } else twin.home(); }
+    if (!quiet) render();
+  }
+  const modeFactor = () => { const m = MODES[energyMode]; if (energyMode === "peak") return 1.15; return Math.max(0.08, (m.power + m.thermal + m.cooling) / 3); };
   side.addEventListener("click", (e) => {
     const b = (s) => e.target.closest(s);
+    const ev = b("[data-engview]"); if (ev) { applyEngView(ev.dataset.engview); return; }
+    const md = b("[data-mode]"); if (md) { energyMode = md.dataset.mode; state.em = energyModel(state.cfg, state.g, { mode: energyMode, measures }); twin.setFlowFactor(modeFactor()); render(); return; }
     if (b("[data-view]")) { twin.setView(b("[data-view]").dataset.view); side.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b("[data-view]")))); return; }
     if (b("[data-layers-all]")) { layers = new Set(Object.keys(twin.networks)); if (twin.energy) twin.energyFlow(false); twin.setNetworks([...layers]); render(); return; }
     if (b("[data-layers-none]")) { layers.clear(); if (twin.energy) twin.energyFlow(false); twin.setNetworks([]); render(); return; }
@@ -223,7 +277,7 @@ export async function mountBuilder(root, ui) {
     try {
       const v = await stage(0, () => { const lim = LIMITS.target[input.period]; if (!isFinite(input.target) || input.target <= 0) throw new InputError("Enter a positive production target."); if (input.target < lim[0] || input.target > lim[1]) throw new InputError(`The target must be between ${num(lim[0])} and ${num(lim[1])} ${input.period === "year" ? "million litres per year" : "litres per day"}.`); if (!isFinite(input.days) || input.days < LIMITS.days[0] || input.days > LIMITS.days[1]) throw new InputError(`Operating days must be between ${LIMITS.days[0]} and ${LIMITS.days[1]}.`); return true; });
       const cfg = await stage(1, () => configure(input, finOver));
-      const g = await stage(2, () => generateFactory(cfg));
+      const g = await stage(2, () => { const gg = generateFactory(cfg); gg.em = energyModel(cfg, gg, { mode: "normal", measures }); decorateLinks(gg.F, gg.em); return gg; });
       await stage(3, () => g.checks);
       const nt = await stage(4, async () => {
         if (twin) { try { twin.dispose(); } catch {} twin = null; }
@@ -231,10 +285,11 @@ export async function mountBuilder(root, ui) {
         return tw;
       });
       twin = nt; layers.clear();
-      const iv = await stage(5, () => invest(cfg, g.stats));
+      const iv = await stage(5, () => applyEnergyToInvest(invest(cfg, g.stats), g.em, true));
       const engineChecks = [...(twin.validation.orphans || []).map((id) => ({ level: "error", msg: `Connection ${id} could not be attached (missing equipment or port).` })), ...(twin.validation.crossings && twin.validation.crossings.length ? [{ level: "warn", msg: `${twin.validation.crossings.length} conceptual pipe routes pass over or through equipment envelopes (e.g. ${twin.validation.crossings.slice(0, 3).join(", ")}) — routing needs engineering review.` }] : [])];
-      state = { cfg, F: g.F, inventory: g.inventory, stats: g.stats, checks: g.checks, engineChecks, inv: iv, timings };
-      twin.on("select", (it) => { if (it) showDetail(null, it.id); else hideDetail(); });
+      state = { cfg, F: g.F, inventory: g.inventory, stats: g.stats, checks: g.checks, engineChecks, inv: iv, timings, g, em: energyModel(cfg, g, { mode: energyMode, measures }), cmp: compareScenarios(cfg, g, Object.keys(measures).some((x) => measures[x]) ? measures : { heatRecovery: true, condensate: true, water: true, chp: true }) };
+      applyEngView(engView, true); twin.setFlowFactor(modeFactor());
+      twin.on("select", (it) => { if (it) { showDetail(null, it.id); highlightPathOf({ node: it.id }); } else { hideDetail(); twin.setTraceLinks([]); } });
       twin.on("link", (l) => { if (l) showLinkDetail(l); });
       $("[data-hero]")?.classList.add("is-small");
       updateStrip();
@@ -248,7 +303,7 @@ export async function mountBuilder(root, ui) {
       setTimeout(() => { if (!busy) prog.hidden = true; }, 900);
     }
   }
-  function reinvest(rerender) { if (!state) return; const cfg = configure(input, finOver); state.cfg.fin = cfg.fin; state.inv = invest(state.cfg, state.stats); if (rerender) render(); else { const keep = side.scrollTop, act = document.activeElement?.dataset?.fin; render(); side.scrollTop = keep; if (act) { const el = side.querySelector(`[data-fin="${act}"]`); if (el) { el.focus(); const v = el.value; el.value = ""; el.value = v; } } } updateStrip(); }
+  function reinvest(rerender) { if (!state) return; const cfg = configure(input, finOver); state.cfg.fin = cfg.fin; state.g.em = energyModel(state.cfg, state.g, { mode: "normal", measures }); state.em = energyModel(state.cfg, state.g, { mode: energyMode, measures }); state.inv = applyEnergyToInvest(invest(state.cfg, state.stats), state.g.em, true); if (rerender) render(); else { const keep = side.scrollTop, act = document.activeElement?.dataset?.fin; render(); side.scrollTop = keep; if (act) { const el = side.querySelector(`[data-fin="${act}"]`); if (el) { el.focus(); const v = el.value; el.value = ""; el.value = v; } } } updateStrip(); }
 
   // ---------------------------------------------------------------- KPI strip over the viewport
   function updateStrip() {
@@ -281,15 +336,33 @@ export async function mountBuilder(root, ui) {
         ${r0 ? `<tr><th>Estimated purchase price</th><td>${money(r0.price, 2)}</td></tr><tr><th>Installation estimate</th><td>${money(r0.install, 2)}</td></tr>` : `<tr><th>Price</th><td>Included in the department budget</td></tr>`}
         ${s ? `<tr><th>Supporting infrastructure</th><td>${esc(s.aux)}</td></tr>` : ""}
       </tbody></table>
+      ${engRows(e.id, e)}
       ${byNet.length ? `<p class="fb-k">Connected infrastructure</p>${byNet.map(([k, ls]) => `<p class="fb-net"><i style="background:${hex(twin.networks[k].color)}"></i>${esc(twin.networks[k].name)}</p><ul class="fb-links">${ls.map((l) => `<li><button type="button" data-goto="${esc(l.from === e.id ? l.to : l.from)}">${l.from === e.id ? "→" : "←"} ${esc(nameOf(l.from === e.id ? l.to : l.from))} <small>${esc(l.name)} · <code>${esc(l.id)}</code></small></button></li>`).join("")}</ul>`).join("")}` : ""}
       <p class="fb-k">Data sources and assumptions</p>
       <p class="fb-note">${s ? `${tag(s.tag)} ${esc(s.note || "Unit size, price and installation factor are illustrative assumptions from the FactoryBuilder catalogue.")}` : tag("a") + " Auxiliary item with an illustrative budget price."} Requires professional engineering validation.</p>`;
     root.classList.add("detail-open");
   }
+  function engRows(id, e) {
+    if (!state.em) return "";
+    const rows = equipmentRows(id, e, state.em, state.cfg); if (!rows.length) return "";
+    return `<p class="fb-k">Engineering · ${esc(MODES[energyMode].name.toLowerCase())}</p><table class="fb-spec"><tbody>${rows.map((r) => `<tr><th>${esc(r.k)} ${r.tag ? tag(r.tag) : ""}</th><td>${esc(r.v)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  function highlightPathOf(start) {
+    const nets = start.link ? FAMILY[start.link.net] || [start.link.net] : [...new Set(twin.links.filter((l) => l.from === start.node || l.to === start.node).map((l) => l.net))];
+    if (!nets.length) { twin.setTraceLinks([]); return 0; }
+    const ids = pathLinks(twin.links, start, nets);
+    if (!start.link) for (const n of nets) layers.add(n);
+    twin.setNetworks([...new Set([...layers, ...nets])]); twin.setTraceLinks(ids);
+    return ids.length;
+  }
   function showLinkDetail(l) {
     const n = twin.networks[l.net];
+    const pathN = highlightPathOf({ link: l });
     detail.innerHTML = `<button type="button" class="fb-x" data-detail-close aria-label="Close">×</button><p class="fb-d__dept"><i style="background:${hex(n.color)}"></i>${esc(n.name)}</p><h3 class="fb-d__name">${esc(l.name)}</h3><p class="fb-d__id"><code>${esc(l.id)}</code></p>
-      <table class="fb-spec"><tbody><tr><th>From</th><td><button type="button" data-goto="${esc(l.from)}"><code>${esc(l.from)}</code></button></td></tr><tr><th>To</th><td><button type="button" data-goto="${esc(l.to)}"><code>${esc(l.to)}</code></button></td></tr><tr><th>Route length</th><td>≈ ${num(l.len)} m</td></tr></tbody></table>
+      <p class="fb-d__fn">${esc(n.desc || "")}</p>
+      <table class="fb-spec"><tbody><tr><th>From</th><td><button type="button" data-goto="${esc(l.from)}"><code>${esc(l.from)}</code></button></td></tr><tr><th>To</th><td><button type="button" data-goto="${esc(l.to)}"><code>${esc(l.to)}</code></button></td></tr>
+      ${linkRows(l, state.em).map((r) => `<tr><th>${esc(r.k)} ${r.tag ? tag(r.tag) : ""}</th><td>${esc(r.v)}</td></tr>`).join("")}
+      <tr><th>Highlighted path</th><td>${pathN} connections upstream and downstream</td></tr></tbody></table>
       <p class="fb-note">Conceptual connection generated from equipment IDs and attachment points — not verified infrastructure.</p>`;
     root.classList.add("detail-open");
   }

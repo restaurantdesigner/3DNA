@@ -379,6 +379,73 @@ const G = {
     b.add(M.cabRed, new THREE.TorusGeometry(0.14, 0.025, 6, 16), b.T(0.45, 1.25, 0, 0, Math.PI / 2));
     return { height: 1.3, radius: 1.1, ports: { in: [1.1, 0.55, 0], out: [0.45, 1.3, 0] } };
   },
+  // ---------------------------------------------------------------- engineering components (FactoryBuilder energy systems)
+  // control-valve station: pipe spool on supports, isolating valves, globe control valve with diaphragm actuator,
+  // and a flanged bypass — the colour band marks the service (steam, cooling, water, gas, air)
+  valve(b, { color = "cabRed", len = 3.2, y = 1.1 } = {}) {
+    const M = b.M, C = M[color] || M.cabRed;
+    for (const x of [-len / 2 + 0.3, len / 2 - 0.3]) { b.box(M.paintGrey, 0.15, y, 0.15, x, y / 2, 0); b.box(M.concrete, 0.5, 0.15, 0.5, x, 0.075, 0); }
+    b.add(M.steel, new THREE.CylinderGeometry(0.13, 0.13, len, 14), b.T(0, y, 0, 0, 0, Math.PI / 2));
+    b.add(M.steel, new THREE.CylinderGeometry(0.1, 0.1, len * 0.7, 12), b.T(0, y + 0.7, 0, 0, 0, Math.PI / 2));
+    for (const x of [-len * 0.35, len * 0.35]) b.rod(M.steel, 0.1, [x, y, 0], [x, y + 0.7, 0], 10);
+    for (const x of [-len * 0.28, len * 0.28]) { b.add(C, new THREE.CylinderGeometry(0.2, 0.2, 0.18, 14), b.T(x, y, 0, 0, 0, Math.PI / 2)); b.cyl(M.darkSteel, 0.03, 0.35, x, y + 0.3, 0, 6); b.add(C, new THREE.TorusGeometry(0.13, 0.025, 6, 14), b.T(x, y + 0.48, 0, Math.PI / 2)); }
+    b.add(M.darkSteel, new THREE.SphereGeometry(0.26, 16, 10), b.T(0, y, 0));
+    b.cyl(M.steel, 0.04, 0.45, 0, y + 0.45, 0, 8);
+    b.cyl(C, 0.3, 0.22, 0, y + 0.78, 0, 18); b.add(C, new THREE.SphereGeometry(0.3, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), b.T(0, y + 0.89, 0));
+    b.box(M.yellow, 0.18, 0.18, 0.12, 0.22, y + 0.55, 0.12);
+    return { height: y + 1.2, radius: len / 2, ports: { in: [-len / 2, y, 0], out: [len / 2, y, 0] } };
+  },
+  // distribution header (manifold) on supports with branch nozzles, drain and pressure gauge
+  header(b, { len = 8, r = 0.32, branches = 4, color = "cabRed", y = 1.6 } = {}) {
+    const M = b.M, C = M[color] || M.cabRed;
+    for (const x of [-len * 0.38, 0, len * 0.38]) { b.box(M.paintGrey, 0.2, y, 0.2, x, y / 2, 0); b.box(M.paintGrey, 0.7, 0.12, 0.2, x, y - 0.1, 0); }
+    b.add(M.steel, new THREE.CylinderGeometry(r, r, len, 20), b.T(0, y + r, 0, 0, 0, Math.PI / 2));
+    for (const x of [-len / 2, len / 2]) b.add(M.steel, new THREE.SphereGeometry(r, 16, 10), b.T(x, y + r, 0));
+    for (let i = 0; i < branches; i++) { const x = -len * 0.4 + (len * 0.8 * i) / Math.max(1, branches - 1); b.cyl(M.steel, r * 0.45, 0.7, x, y + 2 * r + 0.35, 0, 12); b.add(C, new THREE.TorusGeometry(r * 0.5, 0.04, 6, 14), b.T(x, y + 2 * r + 0.55, 0, Math.PI / 2)); }
+    b.add(C, new THREE.CylinderGeometry(r * 1.05, r * 1.05, 0.3, 20), b.T(len * 0.45, y + r, 0, 0, 0, Math.PI / 2));
+    b.cyl(M.steel, 0.05, 0.6, -len * 0.45, y - 0.3, 0, 8);
+    b.add(M.white || M.steel, new THREE.CylinderGeometry(0.14, 0.14, 0.06, 16), b.T(len * 0.2, y + 2 * r + 0.25, 0.2, Math.PI / 2));
+    return { height: y + 2 * r + 0.8, radius: len / 2, ports: { in: [-len / 2, y + r, 0], out: [len / 2, y + r, 0] } };
+  },
+  // plate heat exchanger: frame, plate pack, tie bars and four nozzles
+  plateHx(b, { w = 1.0, l = 1.8, h = 2.2, color = "paintBlue" } = {}) {
+    const M = b.M, C = M[color] || M.paintBlue;
+    b.box(M.paintGrey, l + 0.6, 0.15, w + 0.3, 0, 0.075, 0);
+    b.box(C, 0.25, h, w, -l / 2, 0.15 + h / 2, 0); b.box(C, 0.25, h, w, l / 2, 0.15 + h / 2, 0);
+    b.box(M.steel, l - 0.3, h * 0.86, w * 0.9, 0, 0.15 + h / 2, 0);
+    for (let x = -l / 2 + 0.25; x < l / 2 - 0.2; x += 0.09) b.box(M.darkSteel, 0.012, h * 0.86, w * 0.92, x, 0.15 + h / 2, 0);
+    for (const yy of [0.35, h - 0.05]) for (const z of [-w / 2 - 0.05, w / 2 + 0.05]) b.add(M.darkSteel, new THREE.CylinderGeometry(0.04, 0.04, l + 0.5, 8), b.T(0, 0.15 + yy, z, 0, 0, Math.PI / 2));
+    for (const [yy, z] of [[h * 0.85, -w * 0.25], [h * 0.85, w * 0.25], [0.45, -w * 0.25], [0.45, w * 0.25]]) b.add(M.steel, new THREE.CylinderGeometry(0.12, 0.12, 0.4, 12), b.T(-l / 2 - 0.3, 0.15 + yy, z, 0, 0, Math.PI / 2));
+    return { height: h + 0.3, radius: l / 2 + 0.4, ports: { in: [-l / 2 - 0.5, 0.15 + h * 0.85, -w * 0.25], out: [-l / 2 - 0.5, 0.6, w * 0.25] } };
+  },
+  // deaerator: horizontal storage drum on saddles with a vertical degassing dome
+  deaerator(b, { r = 1.1, len = 6 } = {}) {
+    const M = b.M;
+    for (const x of [-len * 0.3, len * 0.3]) { b.box(M.paintGrey, 0.5, 1.6, r * 2, x, 0.8, 0); b.box(M.concrete, 0.9, 0.3, r * 2.4, x, 0.15, 0); }
+    b.add(M.insulation, new THREE.CylinderGeometry(r, r, len, 32), b.T(0, 1.6 + r, 0, 0, 0, Math.PI / 2));
+    for (const x of [-len / 2, len / 2]) b.add(M.insulation, new THREE.SphereGeometry(r, 24, 12), b.T(x, 1.6 + r, 0));
+    b.cyl(M.insulation, r * 0.5, 2.2, len * 0.15, 1.6 + 2 * r + 1, 0, 24); b.sphereCap(M.insulation, r * 0.5, 1.6 + 2 * r + 2.1, r * 0.25);
+    b.cyl(M.cabRed, 0.08, 0.6, len * 0.15, 1.6 + 2 * r + 2.5, 0, 8);
+    return { height: 1.6 + 2 * r + 2.8, radius: len / 2 + r, ports: { in: [len * 0.15, 1.6 + 2 * r + 2.1, 0], out: [-len * 0.35, 1.2, 0] } };
+  },
+  // gas pressure-reduction and metering skid in a fenced enclosure
+  gasSkid(b, { w = 6, d = 3.5 } = {}) {
+    const M = b.M;
+    b.box(M.concrete, w, 0.25, d, 0, 0.125, 0);
+    for (const [x0, z0, x1, z1] of [[-w / 2, -d / 2, w / 2, -d / 2], [w / 2, -d / 2, w / 2, d / 2], [w / 2, d / 2, -w / 2, d / 2], [-w / 2, d / 2, -w / 2, -d / 2]]) { b.rod(M.galv || M.steel, 0.03, [x0, 1.8, z0], [x1, 1.8, z1], 4); b.rod(M.galv || M.steel, 0.03, [x0, 0.9, z0], [x1, 0.9, z1], 4); b.box(M.galv || M.steel, 0.08, 1.8, 0.08, x0, 0.9, z0); }
+    for (const z of [-0.6, 0.6]) { b.add(M.yellow, new THREE.CylinderGeometry(0.16, 0.16, w - 1, 14), b.T(0, 1.0, z, 0, 0, Math.PI / 2)); b.add(M.darkSteel, new THREE.SphereGeometry(0.3, 14, 10), b.T(-0.8, 1.0, z)); b.box(M.paintGrey, 0.6, 0.5, 0.5, 0.9, 1.0, z); }
+    b.cyl(M.yellow, 0.14, 2.6, w / 2 - 0.6, 1.3, 0, 12);
+    return { height: 2.8, radius: w / 2, ports: { in: [-w / 2, 1.0, 0], out: [w / 2 - 0.6, 2.6, 0] } };
+  },
+  // inline flow meter (electromagnetic / vortex) with transmitter head
+  meter(b, { color = "paintBlue", len = 1.6 } = {}) {
+    const M = b.M, C = M[color] || M.paintBlue;
+    b.box(M.paintGrey, 0.15, 0.9, 0.15, 0, 0.45, 0);
+    b.add(M.steel, new THREE.CylinderGeometry(0.11, 0.11, len, 12), b.T(0, 1.0, 0, 0, 0, Math.PI / 2));
+    b.add(C, new THREE.CylinderGeometry(0.24, 0.24, 0.45, 18), b.T(0, 1.0, 0, 0, 0, Math.PI / 2));
+    b.box(M.darkSteel, 0.24, 0.3, 0.24, 0, 1.4, 0); b.box(M.signal || M.yellow, 0.12, 0.1, 0.02, 0, 1.45, 0.13);
+    return { height: 1.6, radius: len / 2, ports: { in: [-len / 2, 1.0, 0], out: [len / 2, 1.0, 0] } };
+  },
   // industrial building: panel walls, ribbon windows, roller doors, low-pitch roof, roof units
   building(b, { w = 30, d = 18, h = 10, wall = "wallPanel", windows = true, doors = 1, glass = false, lit = true } = {}) {
     const M = b.M, W = M[wall] || M.wallPanel;

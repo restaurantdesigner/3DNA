@@ -287,7 +287,7 @@
 <script type="module">
   const root = document.querySelector("[data-twin]");
   const ui = JSON.parse(root.querySelector("[data-twin-ui]").textContent);
-  const v = "?v=2298a21b6e";
+  const v = "?v=77bb2d98ea";
   const [{ mountDashboard }, factory] = await Promise.all([
     import("/assets/js/industrial/dashboard.js" + v),
     import(`/assets/js/industrial/factories/${root.dataset.factory}.js` + v)

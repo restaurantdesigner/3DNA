@@ -17,7 +17,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { createRenderer, setupLighting, mergeGeometries } from "/assets/js/shared-3d/archviz.js?v=ind1";
-import { createMaterials, createTextures, buildEquipment, createBuilder } from "./equipment.js?v=ind11";
+import { createMaterials, createTextures, buildEquipment, createBuilder } from "./equipment.js?v=ind12";
 
 export const tr = (v, lang) => (v && typeof v === "object" && !Array.isArray(v) ? (v[lang] || v.en || v.es || "") : v);
 // display name of an equipment item: its kind's catalogue name + number
@@ -290,7 +290,7 @@ export async function createTwin(container, F, opts = {}) {
   for (const def of linkDefs) {
     const A = items.get(def.from), B = items.get(def.to), net = NET[def.net];
     if (!A || !B || !net) { validation.orphans.push(def.id); continue; }
-    const style = net.style || "pipe", r = style === "tray" ? 0.08 : style === "cable" ? 0.05 : (net.r || 0.22) * (def.kind === "return" ? 0.9 : 1);
+    const style = net.style || "pipe", r = def.r != null ? def.r : style === "tray" ? 0.08 : style === "cable" ? 0.05 : (net.r || 0.22) * (def.kind === "return" ? 0.9 : 1);   // def.r: optional demand-weighted size
     const ay = style === "tray" || style === "cable" ? 1.2 : 1.8;
     const tierY = RK.tiers[net.tier || 0];
     const laneY = style === "tray" || style === "cable" ? tierY + 0.12 : tierY + r + 0.14;
@@ -386,7 +386,7 @@ export async function createTwin(container, F, opts = {}) {
   const sphere = new THREE.SphereGeometry(1, 8, 6);
   for (const id of Object.keys(NET)) {
     const own = links.filter((l) => l.net === id); if (!own.length) continue;
-    const slots = []; for (const l of own) { const n = Math.max(2, Math.round(l.len / 5)); for (let k = 0; k < n; k++) slots.push({ l, o: (k / n) * l.len }); }
+    const slots = []; for (const l of own) { const n = Math.max(2, Math.round((l.len / 5) * (l.weight || 1))); for (let k = 0; k < n; k++) slots.push({ l, o: (k / n) * l.len }); }   // l.weight: optional particle density
     const im = new THREE.InstancedMesh(sphere, new THREE.MeshBasicMaterial({ color: NET[id].color, toneMapped: false }), slots.length);
     im.visible = false; im.frustumCulled = false; im.raycast = () => {};
     scene.add(im); particles.set(id, { im, slots, size: NET[id].style === "tray" || NET[id].style === "cable" ? 0.2 : 0.34 });
@@ -458,7 +458,7 @@ export async function createTwin(container, F, opts = {}) {
   const highlightCache = new Map(), connectedCache = new Map();
   let view = "realistic", selected = null, streamFocus = null, needs = true, pipeLabelsOn = true;
   const activeNets = new Set();
-  let traceOn = false, traceSet = new Set(), selectedLink = null;
+  let traceOn = false, traceSet = new Set(), selectedLink = null, flowFactor = 1;
   const baseMat = (mesh) => mesh.userData.base || (mesh.userData.base = mesh.material);
   // "realistic" and "night" share the physical materials (and the engineering layers); thermal / blueprint recolour everything
   const REAL = () => view === "realistic" || view === "night";
@@ -732,7 +732,7 @@ export async function createTwin(container, F, opts = {}) {
         let n = 0;
         for (const sl of p.slots) {
           const on = linkActive(sl.l);
-          const d = on ? (sl.o + ptime * 6) % sl.l.len : 0;
+          const d = on ? (sl.o + ptime * 6 * (sl.l.speed || 1) * flowFactor) % sl.l.len : 0;
           pointAt(sl.l, d, v3); mtx.makeScale(on ? p.size : 0, on ? p.size : 0, on ? p.size : 0).setPosition(v3);
           p.im.setMatrixAt(n++, mtx);
         }
@@ -786,6 +786,11 @@ export async function createTwin(container, F, opts = {}) {
     get trace() { return traceOn; },
     get energy() { return !!energy; },
     setFlow: () => {},
+    // optional (FactoryBuilder energy views): highlight an explicit set of links, scale all flow animation
+    // frame a set of equipment (e.g. everything a network connects)
+    focusItems(ids) { const box = bounds(ids); if (box.isEmpty()) return; const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()); const r = Math.max(size.x, size.z, size.y * 1.2) * 0.5 + 8; const dist = (r / Math.sin((camera.fov * Math.PI / 180) / 2)) * 1.0; const dir = camera.position.clone().sub(controls.target).normalize(); dir.y = Math.max(0.45, Math.min(0.7, dir.y)); dir.normalize(); flyTo(c.clone().add(dir.multiplyScalar(dist)), c.clone().setY(Math.min(size.y * 0.4, 10))); },
+    setTraceLinks(ids) { traceOn = false; traceSet = new Set(ids || []); applyView(); needs = true; },
+    setFlowFactor(f) { flowFactor = Math.max(0, +f || 0); needs = true; },
     setPipeLabels: (on) => { pipeLabelsOn = !!on; needs = true; },
     setAutoRotate: (on) => { controls.autoRotate = !!on; },
     home: () => { select(null, false); frameHome(); flyTo(home.pos.clone(), home.target.clone()); },
