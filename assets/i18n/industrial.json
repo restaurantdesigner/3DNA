@@ -17,8 +17,8 @@
       "sub": "Interactive 3D industrial environments, production process visualization and investment intelligence.",
       "cta": "Explore Interactive Factory",
       "cta2": "Request a Digital Twin",
-      "hint": "Interactive 3D model · drag to rotate",
-      "loading": "Loading the 3D model…",
+      "hint": "Rendered from the 3DNA digital twin",
+      "loading": "Loading…",
       "cta3": "Build Your Own Factory",
       "cta4": "Plant Configurator"
     },
@@ -587,8 +587,8 @@
       "sub": "Entornos industriales 3D interactivos, visualización de procesos de producción e inteligencia de inversión.",
       "cta": "Explorar la Fábrica interactiva",
       "cta2": "Solicitar un gemelo digital",
-      "hint": "Modelo 3D interactivo · arrastre para girar",
-      "loading": "Cargando el modelo 3D…",
+      "hint": "Renderizado a partir del gemelo digital 3DNA",
+      "loading": "Cargando…",
       "cta3": "Diseñe su propia fábrica",
       "cta4": "Configurador de planta"
     },
@@ -1157,8 +1157,8 @@
       "sub": "Интерактивные 3D-модели промышленных объектов, визуализация производственных процессов и инвестиционная аналитика.",
       "cta": "Открыть «Интерактивный завод»",
       "cta2": "Заказать цифровой двойник",
-      "hint": "Интерактивная 3D-модель · тяните, чтобы вращать",
-      "loading": "Загрузка 3D-модели…",
+      "hint": "Визуализация цифрового двойника 3DNA",
+      "loading": "Загрузка…",
       "cta3": "Постройте свой завод",
       "cta4": "Конфигуратор завода"
     },
@@ -1727,8 +1727,8 @@
       "sub": "Інтерактивні 3D-моделі промислових об’єктів, візуалізація виробничих процесів та інвестиційна аналітика.",
       "cta": "Відкрити «Інтерактивний завод»",
       "cta2": "Замовити цифровий двійник",
-      "hint": "Інтерактивна 3D-модель · потягніть, щоб обертати",
-      "loading": "Завантаження 3D-моделі…",
+      "hint": "Візуалізація цифрового двійника 3DNA",
+      "loading": "Завантаження…",
       "cta3": "Створіть власний завод",
       "cta4": "Конфігуратор заводу"
     },
