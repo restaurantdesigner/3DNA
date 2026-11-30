@@ -1069,16 +1069,21 @@ body.twpage:has(.tw.is-tour) .wa-float{ display: none; }
 }
 
 /* process tour film (#film and /<lang>/industrial/process-tour/): caption */
-.ind-tour .ind-film__cap{ max-width: 58em; }
-.ind-tour__k{ display: block; margin: 0 0 6px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #8b9098; }
-.ind-film__cap .ind-tour__k{ margin-left: 0; }
-.ind-tour__t{ display: block; margin: 0 0 4px; font-family: var(--ff-body); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.12; font-weight: 600; letter-spacing: -.01em; color: var(--a-ink, #0b1020); }
-.ind-tour__t em{ font-family: "DM Serif Text", Georgia, serif; font-style: italic; font-weight: 400; }
-.ind-film__cap .ind-tour__m{ display: inline-block; margin: 0 0 6px; }
 .ind-tourpage{ padding-top: clamp(96px, 12vh, 132px); }
-.ind-tourpage .ind-film{ margin-top: 0; }
-.ind-tourpage .ind-tour__t{ font-size: clamp(28px, 3.6vw, 44px); }
 .ind-tourpage__links{ display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-top: 30px; }
 .ind-tourpage__steps{ margin-top: 34px; }
 .ind-tourpage__steps ol{ margin: 8px 0 0; padding-left: 1.4em; columns: 2 260px; column-gap: 40px; font-size: 15px; line-height: 1.9; color: #3c4252; }
 .ind-tourpage__back{ font-size: 14px; color: #4b5563; }
+
+/* process film: heading above, the video edge to edge across the page (up to the screen height) */
+.ind-tour.ind-film{ margin-top: clamp(56px, 8vh, 96px); }
+.ind-tour__head{ display: block; margin: 0 auto clamp(22px, 3vh, 34px); }
+.ind-tour__k{ display: block; margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #8b9098; }
+.ind-tour__t{ margin: 0; font-family: var(--ff-body); font-size: clamp(34px, 5.2vw, 72px); line-height: 1.02; font-weight: 600; letter-spacing: -.02em; color: var(--a-ink, #0b1020); }
+.ind-tour__t em{ display: block; font-family: "DM Serif Text", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.ind-tour__m{ display: block; margin: 16px 0 0; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: #8b9098; }
+.ind-tour__l{ display: block; margin: 6px 0 0; max-width: 46em; font-size: 15px; line-height: 1.6; color: var(--a-text, #3c4252); }
+.ind-tour .ind-film__frame{ width: 100vw; margin-left: calc(50% - 50vw); height: min(56.25vw, 100vh); aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+.ind-tour .ind-film__v{ object-fit: cover; }
+.ind-tourpage .ind-tour.ind-film{ margin-top: 0; }
+.ind-tourpage .ind-tour__t{ font-size: clamp(36px, 5.6vw, 80px); }
