@@ -1078,7 +1078,8 @@ body.twpage:has(.tw.is-tour) .wa-float{ display: none; }
 /* process film: the video edge to edge (up to the screen height); before it plays, the heading lies over the
    picture with a play button (click anywhere to start) and fades away while the film runs. Phones: heading above. */
 .ind-tour.ind-film{ margin-top: clamp(56px, 8vh, 96px); }
-.ind-tour .ind-film__frame{ width: 100vw; margin-left: calc(50% - 50vw); height: min(56.25vw, 100vh); aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+#film{ scroll-margin-top: var(--film-top, 76px); }
+.ind-tour .ind-film__frame{ width: calc(100vw - var(--sbw, 0px)); margin-left: calc(50% - 50vw + var(--sbw, 0px) / 2); height: min(calc((100vw - var(--sbw, 0px)) * .5625), calc(100vh - var(--film-top, 76px))); aspect-ratio: auto; border-radius: 0; box-shadow: none; }
 .ind-tour .ind-film__v{ object-fit: cover; }
 .ind-tour__head{ position: absolute; inset: 0 0 64px 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 max(24px, calc((100vw - 1200px) / 2)); background: linear-gradient(90deg, rgba(5,8,18,.82) 0%, rgba(5,8,18,.5) 38%, rgba(5,8,18,0) 70%); color: #fff; cursor: pointer; transition: opacity .6s ease, visibility .6s; }
 .ind-tour__head::after{ content: ""; position: absolute; left: 0; right: 0; bottom: -64px; height: 64px; background: linear-gradient(0deg, rgba(5,8,18,.55), rgba(5,8,18,0)); pointer-events: none; }
