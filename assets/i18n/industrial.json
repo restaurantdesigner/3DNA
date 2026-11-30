@@ -529,28 +529,9 @@
     "tour": {
       "label": "3DNA Industrial · Digital Twin",
       "title": "Explore industry before you build it.",
-      "lead": "The whole production process in two and a half minutes, rendered from the 3DNA digital twin. Choose a chapter to jump to it — the panel beside the film explains the science behind each step.",
+      "lead": "The whole production process in two and a half minutes, rendered from the 3DNA digital twin.",
       "meta": "2 min 31 s · with sound",
       "videoLabel": "Play the film From grain to ethanol: the production process step by step (2 minutes 31 seconds)",
-      "chapters": "Chapters",
-      "intro": "Opening: the plant on the prairie",
-      "scienceK": "The science",
-      "scienceNote": "General process science and textbook values — not measured data from the reference facility.",
-      "science": [
-        "A digital twin keeps layout, equipment and engineering networks in one geometric model at real scale. The same model serves engineering review, investment presentation and training.",
-        "Wheat is mostly starch: long chains of glucose units stored in the kernel. Moisture and foreign material are checked on arrival because they affect safe storage and the final yield.",
-        "Grinding multiplies the surface area of the grain so that water and enzymes can reach the starch granules. Particle size is a trade-off between conversion and the later separation of solids.",
-        "Heat gelatinises the starch granules; the enzyme α-amylase cuts the long chains into shorter dextrins. Glucoamylase then releases glucose: (C₆H₁₀O₅)ₙ + n H₂O → n C₆H₁₂O₆.",
-        "Yeast converts glucose without oxygen: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂. The reaction releases heat, so coolers keep the fermenters within the temperature range the yeast tolerates.",
-        "Ethanol boils at 78.4 °C and water at 100 °C. Repeated evaporation and condensation on the column trays enriches the vapour in ethanol — but only up to the azeotrope, about 95.6 % ethanol by mass.",
-        "Boiling cannot break the azeotrope. Zeolite 3A molecular sieves have pores of about 3 Å: water molecules (≈2.8 Å) are adsorbed, larger ethanol molecules (≈4.4 Å) pass through. The vessels alternate between drying and regeneration.",
-        "Fuel ethanol is denatured — a small share of gasoline is added — so it cannot be sold as drinking alcohol. It is volatile and flammable, so tanks and loading are designed to control vapours.",
-        "Roughly a third of the grain’s mass is not converted: protein, fibre, fat and the yeast itself. Concentrated as distillers grains, it becomes a high-protein livestock feed.",
-        "Most of the plant’s heat goes into cooking and distillation. Condensate is returned to the boiler to save water and energy; the cooling tower rejects heat by evaporating a small part of the circulating water.",
-        "Microorganisms in an aerated basin consume dissolved organic matter, measured as BOD and COD. In the clarifier the biomass settles, so the treated water can be discharged or reused.",
-        "Ethanol vapour is flammable between about 3.3 % and 19 % by volume in air. Process areas therefore use rated electrical equipment, and the fire main is kept under pressure at all times.",
-        "The control system runs the plant through closed loops of temperature, pressure, level and flow. The laboratory checks product quality, such as ethanol strength and water content, against the fuel specification."
-      ],
       "shareTitle": "3DNA Industrial · Explore industry before you build it",
       "shareText": "3DNA Industrial · Explore industry before you build it. From grain to ethanol: the whole production process of a Canadian ethanol facility in 2.5 minutes — a film rendered from the 3DNA digital twin.",
       "shareLabel": "Share this film",
@@ -558,7 +539,7 @@
       "back": "3DNA Industrial",
       "page": {
         "metaTitle": "Explore industry before you build it · Film | 3DNA Industrial",
-        "metaDescription": "The production process of a Canadian ethanol facility, step by step, in a 2.5-minute film rendered from the 3DNA digital twin — with the science behind each step.",
+        "metaDescription": "The production process of a Canadian ethanol facility, step by step, in a 2.5-minute film rendered from the 3DNA digital twin.",
         "ogTitle": "3DNA Industrial · Explore industry before you build it",
         "ogImageAlt": "Digital twin of a Canadian ethanol production facility on the prairie at sunset, rendered by 3DNA Industrial"
       },
@@ -566,7 +547,8 @@
       "titleParts": [
         "Explore industry",
         "before you build it."
-      ]
+      ],
+      "inFilm": "In the film"
     }
   },
   "es": {
@@ -1099,28 +1081,9 @@
     "tour": {
       "label": "3DNA Industrial · Gemelo digital",
       "title": "Explore la industria antes de construirla.",
-      "lead": "Todo el proceso de producción en dos minutos y medio, renderizado a partir del gemelo digital 3DNA. Elija un capítulo para ir a él: el panel junto a la película explica la ciencia de cada etapa.",
+      "lead": "Todo el proceso de producción en dos minutos y medio, renderizado a partir del gemelo digital 3DNA.",
       "meta": "2 min 31 s · con sonido",
       "videoLabel": "Reproducir la película Del grano al etanol: el proceso de producción paso a paso (2 minutos 31 segundos)",
-      "chapters": "Capítulos",
-      "intro": "Apertura: la planta en la pradera",
-      "scienceK": "La ciencia",
-      "scienceNote": "Ciencia general del proceso y valores de manual, no datos medidos en la planta de referencia.",
-      "science": [
-        "Un gemelo digital reúne la distribución, los equipos y las redes de ingeniería en un único modelo geométrico a escala real. El mismo modelo sirve para la revisión técnica, la presentación a inversores y la formación.",
-        "El trigo es sobre todo almidón: largas cadenas de unidades de glucosa almacenadas en el grano. A la llegada se controlan la humedad y las impurezas, porque afectan al almacenamiento seguro y al rendimiento final.",
-        "La molienda multiplica la superficie del grano para que el agua y las enzimas lleguen a los gránulos de almidón. El tamaño de partícula es un equilibrio entre la conversión y la posterior separación de sólidos.",
-        "El calor gelatiniza los gránulos de almidón; la enzima α-amilasa corta las cadenas largas en dextrinas más cortas. Después, la glucoamilasa libera glucosa: (C₆H₁₀O₅)ₙ + n H₂O → n C₆H₁₂O₆.",
-        "La levadura transforma la glucosa sin oxígeno: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂. La reacción desprende calor, por lo que los enfriadores mantienen los fermentadores en el rango de temperatura que tolera la levadura.",
-        "El etanol hierve a 78,4 °C y el agua a 100 °C. La evaporación y condensación repetidas en los platos de la columna enriquecen el vapor en etanol, pero solo hasta el azeótropo, en torno al 95,6 % de etanol en masa.",
-        "La ebullición no puede romper el azeótropo. Los tamices moleculares de zeolita 3A tienen poros de unos 3 Å: las moléculas de agua (≈2,8 Å) quedan adsorbidas y las de etanol, más grandes (≈4,4 Å), pasan. Los recipientes alternan entre secado y regeneración.",
-        "El etanol combustible se desnaturaliza, añadiendo una pequeña parte de gasolina, para que no pueda venderse como alcohol de consumo. Es volátil e inflamable, por eso los tanques y la carga se diseñan para controlar los vapores.",
-        "Aproximadamente un tercio de la masa del grano no se convierte: proteína, fibra, grasa y la propia levadura. Concentrado en forma de granos de destilería, se convierte en un pienso rico en proteína.",
-        "La mayor parte del calor de la planta se destina a la cocción y la destilación. El condensado vuelve a la caldera para ahorrar agua y energía; la torre de refrigeración disipa el calor evaporando una pequeña parte del agua en circulación.",
-        "Los microorganismos de un estanque aireado consumen la materia orgánica disuelta, medida como DBO y DQO. En el clarificador se sedimenta la biomasa, de modo que el agua tratada puede verterse o reutilizarse.",
-        "El vapor de etanol es inflamable entre aproximadamente el 3,3 % y el 19 % en volumen en el aire. Por eso las zonas de proceso usan equipos eléctricos homologados y la red contra incendios se mantiene siempre presurizada.",
-        "El sistema de control gobierna la planta mediante lazos cerrados de temperatura, presión, nivel y caudal. El laboratorio comprueba la calidad del producto, como la graduación y el contenido de agua, frente a la especificación del combustible."
-      ],
       "shareTitle": "3DNA Industrial · Explore la industria antes de construirla",
       "shareText": "3DNA Industrial · Explore la industria antes de construirla. Del grano al etanol: todo el proceso de producción de una planta de etanol canadiense en 2,5 minutos, una película renderizada a partir del gemelo digital 3DNA.",
       "shareLabel": "Compartir esta película",
@@ -1128,7 +1091,7 @@
       "back": "3DNA Industrial",
       "page": {
         "metaTitle": "Explore la industria antes de construirla | 3DNA Industrial",
-        "metaDescription": "El proceso de una planta de etanol canadiense, paso a paso, en una película de 2,5 minutos del gemelo digital 3DNA, con la ciencia de cada etapa.",
+        "metaDescription": "El proceso de una planta de etanol canadiense, paso a paso, en una película de 2,5 minutos del gemelo digital 3DNA.",
         "ogTitle": "3DNA Industrial · Explore la industria antes de construirla",
         "ogImageAlt": "Gemelo digital de una planta de producción de etanol canadiense en la pradera al atardecer, renderizado por 3DNA Industrial"
       },
@@ -1136,7 +1099,8 @@
       "titleParts": [
         "Explore la industria",
         "antes de construirla."
-      ]
+      ],
+      "inFilm": "En la película"
     }
   },
   "ru": {
@@ -1669,28 +1633,9 @@
     "tour": {
       "label": "3DNA Industrial · Цифровой двойник",
       "title": "Исследуйте производство ещё до его строительства.",
-      "lead": "Весь производственный процесс за две с половиной минуты — фильм, созданный на основе цифрового двойника 3DNA. Выберите главу, чтобы перейти к ней; панель рядом с фильмом объясняет научную основу каждого этапа.",
+      "lead": "Весь производственный процесс за две с половиной минуты — фильм, созданный на основе цифрового двойника 3DNA.",
       "meta": "2 мин 31 с · со звуком",
       "videoLabel": "Смотреть фильм «От зерна до этанола»: производственный процесс шаг за шагом (2 минуты 31 секунда)",
-      "chapters": "Главы",
-      "intro": "Вступление: завод в прерии",
-      "scienceK": "Наука",
-      "scienceNote": "Общие научные основы процесса и справочные значения — не данные измерений на референсном заводе.",
-      "science": [
-        "Цифровой двойник объединяет компоновку, оборудование и инженерные сети в одной геометрической модели в реальном масштабе. Одна и та же модель служит для инженерной экспертизы, презентации инвесторам и обучения персонала.",
-        "Пшеница состоит в основном из крахмала — длинных цепочек глюкозы, запасённых в зерне. При приёмке контролируют влажность и примеси: от них зависят безопасное хранение и итоговый выход.",
-        "Помол многократно увеличивает площадь поверхности зерна, чтобы вода и ферменты добрались до крахмальных гранул. Размер частиц — компромисс между полнотой превращения и последующим отделением твёрдой фазы.",
-        "Нагрев клейстеризует крахмальные гранулы; фермент α-амилаза разрезает длинные цепочки на более короткие декстрины. Затем глюкоамилаза высвобождает глюкозу: (C₆H₁₀O₅)ₙ + n H₂O → n C₆H₁₂O₆.",
-        "Дрожжи превращают глюкозу без доступа кислорода: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂. Реакция идёт с выделением тепла, поэтому охладители удерживают ферментеры в диапазоне температур, который выдерживают дрожжи.",
-        "Этанол кипит при 78,4 °C, вода — при 100 °C. Многократное испарение и конденсация на тарелках колонны обогащают пар этанолом — но только до азеотропа, около 95,6 % этанола по массе.",
-        "Кипячением азеотроп не преодолеть. Молекулярные сита из цеолита 3A имеют поры около 3 Å: молекулы воды (≈2,8 Å) адсорбируются, а более крупные молекулы этанола (≈4,4 Å) проходят. Аппараты поочерёдно работают на осушку и регенерацию.",
-        "Топливный этанол денатурируют — добавляют небольшую долю бензина, — чтобы его нельзя было продавать как пищевой спирт. Он летуч и горюч, поэтому резервуары и налив проектируют с контролем паров.",
-        "Примерно треть массы зерна не превращается: белок, клетчатка, жир и сами дрожжи. Сконцентрированные в виде барды, они становятся высокобелковым кормом для скота.",
-        "Большая часть тепла завода уходит на варку и дистилляцию. Конденсат возвращается в котёл, экономя воду и энергию; градирня отводит тепло, испаряя небольшую часть циркулирующей воды.",
-        "Микроорганизмы в аэрируемом бассейне поглощают растворённую органику, которую измеряют как БПК и ХПК. В осветлителе биомасса оседает, и очищенную воду можно сбросить или использовать повторно.",
-        "Пары этанола горючи в диапазоне примерно от 3,3 % до 19 % по объёму в воздухе. Поэтому в технологических зонах применяют взрывозащищённое электрооборудование, а противопожарный водопровод постоянно находится под давлением.",
-        "Система управления ведёт завод через замкнутые контуры температуры, давления, уровня и расхода. Лаборатория проверяет качество продукта — крепость и содержание воды — на соответствие спецификации топлива."
-      ],
       "shareTitle": "3DNA Industrial · Исследуйте производство до того, как его построить",
       "shareText": "3DNA Industrial · Исследуйте производство до того, как его построить. От зерна до этанола: весь производственный процесс канадского этанолового завода за 2,5 минуты — фильм на основе цифрового двойника 3DNA.",
       "shareLabel": "Поделиться этим фильмом",
@@ -1698,7 +1643,7 @@
       "back": "3DNA Industrial",
       "page": {
         "metaTitle": "Исследуйте производство до строительства | 3DNA Industrial",
-        "metaDescription": "Производственный процесс канадского этанолового завода шаг за шагом — 2,5-минутный фильм на основе цифрового двойника 3DNA с научным объяснением каждого этапа.",
+        "metaDescription": "Производственный процесс канадского этанолового завода шаг за шагом — 2,5-минутный фильм на основе цифрового двойника 3DNA.",
         "ogTitle": "3DNA Industrial · Исследуйте производство до того, как его построить",
         "ogImageAlt": "Цифровой двойник канадского завода по производству этанола в прерии на закате, визуализация 3DNA Industrial"
       },
@@ -1706,7 +1651,8 @@
       "titleParts": [
         "Исследуйте производство",
         "ещё до его строительства."
-      ]
+      ],
+      "inFilm": "В фильме"
     }
   },
   "uk": {
@@ -2239,28 +2185,9 @@
     "tour": {
       "label": "3DNA Industrial · Цифровий двійник",
       "title": "Досліджуйте виробництво ще до його будівництва.",
-      "lead": "Увесь виробничий процес за дві з половиною хвилини — фільм, створений на основі цифрового двійника 3DNA. Оберіть розділ, щоб перейти до нього; панель поруч із фільмом пояснює наукову основу кожного етапу.",
+      "lead": "Увесь виробничий процес за дві з половиною хвилини — фільм, створений на основі цифрового двійника 3DNA.",
       "meta": "2 хв 31 с · зі звуком",
       "videoLabel": "Дивитися фільм «Від зерна до етанолу»: виробничий процес крок за кроком (2 хвилини 31 секунда)",
-      "chapters": "Розділи",
-      "intro": "Вступ: завод у прерії",
-      "scienceK": "Наука",
-      "scienceNote": "Загальні наукові основи процесу та довідкові значення — не дані вимірювань на референсному заводі.",
-      "science": [
-        "Цифровий двійник поєднує компонування, обладнання та інженерні мережі в одній геометричній моделі в реальному масштабі. Та сама модель слугує для інженерної експертизи, презентації інвесторам і навчання персоналу.",
-        "Пшениця складається переважно з крохмалю — довгих ланцюжків глюкози, запасених у зерні. Під час приймання контролюють вологість і домішки: від них залежать безпечне зберігання та кінцевий вихід.",
-        "Помел багаторазово збільшує площу поверхні зерна, щоб вода та ферменти дісталися крохмальних гранул. Розмір частинок — компроміс між повнотою перетворення та подальшим відокремленням твердої фази.",
-        "Нагрівання клейстеризує крохмальні гранули; фермент α-амілаза розрізає довгі ланцюжки на коротші декстрини. Потім глюкоамілаза вивільняє глюкозу: (C₆H₁₀O₅)ₙ + n H₂O → n C₆H₁₂O₆.",
-        "Дріжджі перетворюють глюкозу без доступу кисню: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂. Реакція відбувається з виділенням тепла, тому охолоджувачі утримують ферментери в діапазоні температур, який витримують дріжджі.",
-        "Етанол кипить за 78,4 °C, вода — за 100 °C. Багаторазове випаровування й конденсація на тарілках колони збагачують пару етанолом — але лише до азеотропу, близько 95,6 % етанолу за масою.",
-        "Кип’ятінням азеотроп не подолати. Молекулярні сита з цеоліту 3A мають пори близько 3 Å: молекули води (≈2,8 Å) адсорбуються, а більші молекули етанолу (≈4,4 Å) проходять. Апарати по черзі працюють на осушення та регенерацію.",
-        "Паливний етанол денатурують — додають невелику частку бензину, — щоб його не можна було продавати як харчовий спирт. Він леткий і горючий, тому резервуари та налив проєктують із контролем парів.",
-        "Приблизно третина маси зерна не перетворюється: білок, клітковина, жир і самі дріжджі. Сконцентровані у вигляді барди, вони стають високобілковим кормом для худоби.",
-        "Більша частина тепла заводу йде на варіння та дистиляцію. Конденсат повертається в котел, заощаджуючи воду та енергію; градирня відводить тепло, випаровуючи невелику частину циркулюючої води.",
-        "Мікроорганізми в аерованому басейні поглинають розчинену органіку, яку вимірюють як БСК і ХСК. В освітлювачі біомаса осідає, і очищену воду можна скинути або використати повторно.",
-        "Пари етанолу горючі в діапазоні приблизно від 3,3 % до 19 % за об’ємом у повітрі. Тому в технологічних зонах застосовують вибухозахищене електрообладнання, а протипожежний водопровід постійно перебуває під тиском.",
-        "Система керування веде завод через замкнені контури температури, тиску, рівня та витрати. Лабораторія перевіряє якість продукту — міцність і вміст води — на відповідність специфікації палива."
-      ],
       "shareTitle": "3DNA Industrial · Досліджуйте виробництво ще до його будівництва",
       "shareText": "3DNA Industrial · Досліджуйте виробництво ще до його будівництва. Від зерна до етанолу: увесь виробничий процес канадського етанолового заводу за 2,5 хвилини — фільм на основі цифрового двійника 3DNA.",
       "shareLabel": "Поділитися цим фільмом",
@@ -2268,7 +2195,7 @@
       "back": "3DNA Industrial",
       "page": {
         "metaTitle": "Досліджуйте виробництво до будівництва | 3DNA Industrial",
-        "metaDescription": "Виробничий процес канадського етанолового заводу крок за кроком — 2,5-хвилинний фільм на основі цифрового двійника 3DNA з науковим поясненням кожного етапу.",
+        "metaDescription": "Виробничий процес канадського етанолового заводу крок за кроком — 2,5-хвилинний фільм на основі цифрового двійника 3DNA.",
         "ogTitle": "3DNA Industrial · Досліджуйте виробництво ще до його будівництва",
         "ogImageAlt": "Цифровий двійник канадського заводу з виробництва етанолу в прерії на заході сонця, візуалізація 3DNA Industrial"
       },
@@ -2276,7 +2203,8 @@
       "titleParts": [
         "Досліджуйте виробництво",
         "ще до його будівництва."
-      ]
+      ],
+      "inFilm": "У фільмі"
     }
   }
 }

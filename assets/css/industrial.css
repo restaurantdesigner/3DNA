@@ -1068,35 +1068,17 @@ body.twpage:has(.tw.is-tour) .wa-float{ display: none; }
   html:is([lang="ru"], [lang="uk"], [lang="es"]) .ind-hero__label{ margin-bottom: 12px; font-size: 10.5px; letter-spacing: .2em; }
 }
 
-/* process tour film (#film and /<lang>/industrial/process-tour/): caption, chapters, science panel */
+/* process tour film (#film and /<lang>/industrial/process-tour/): caption */
 .ind-tour .ind-film__cap{ max-width: 58em; }
 .ind-tour__k{ display: block; margin: 0 0 6px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #8b9098; }
 .ind-film__cap .ind-tour__k{ margin-left: 0; }
 .ind-tour__t{ display: block; margin: 0 0 4px; font-family: var(--ff-body); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.12; font-weight: 600; letter-spacing: -.01em; color: var(--a-ink, #0b1020); }
 .ind-tour__t em{ font-family: "DM Serif Text", Georgia, serif; font-style: italic; font-weight: 400; }
 .ind-film__cap .ind-tour__m{ display: inline-block; margin: 0 0 6px; }
-.ind-tour__body{ display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; margin-top: 26px; align-items: start; }
-.ind-tour__sk{ margin: 0 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #6b7280; }
-.ind-tour__ch{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
-.ind-tour__ch button{ display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; font: inherit; font-size: 14px; line-height: 1.35; color: #3c4252; cursor: pointer; transition: background .15s, color .15s; }
-.ind-tour__ch button:hover{ background: #f1f3f6; }
-.ind-tour__ch button[aria-current="true"]{ background: #0b1020; color: #fff; }
-.ind-tour__ch button[aria-current="true"] .ind-tour__tm{ color: #7dd3a8; }
-.ind-tour__ch button:focus-visible{ outline: 2px solid #22c55e; outline-offset: 2px; }
-.ind-tour__tm{ flex: 0 0 34px; font-size: 12px; font-variant-numeric: tabular-nums; color: #8b9098; }
-.ind-tour__nm i{ font-style: normal; opacity: .55; margin-right: 2px; }
-.ind-tour__sci{ position: sticky; top: 90px; padding: 22px 24px; border-radius: 14px; background: #0b1020; color: #e5e7eb; }
-.ind-tour__sci .ind-tour__sk{ color: #7dd3a8; }
-.ind-tour__st{ margin: 0 0 10px; font-size: 18px; font-weight: 600; line-height: 1.3; color: #fff; }
-.ind-tour__sp{ margin: 0; font-size: 15px; line-height: 1.65; color: #d1d5db; min-height: 6.6em; }
-.ind-tour__sp.is-in{ animation: indTourIn .45s ease both; }
-@keyframes indTourIn{ from{ opacity: 0; transform: translateY(4px); } to{ opacity: 1; transform: none; } }
-.ind-tour__sn{ margin: 16px 0 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; line-height: 1.5; color: #8b9098; }
-@media (prefers-reduced-motion: reduce){ .ind-tour__sp.is-in{ animation: none; } }
-@media (max-width: 900px){ .ind-tour__body{ grid-template-columns: 1fr; } .ind-tour__sci{ position: static; order: -1; } }
-@media (max-width: 560px){ .ind-tour__ch{ grid-template-columns: 1fr; } .ind-tour__sci{ padding: 18px; } }
 .ind-tourpage{ padding-top: clamp(96px, 12vh, 132px); }
 .ind-tourpage .ind-film{ margin-top: 0; }
 .ind-tourpage .ind-tour__t{ font-size: clamp(28px, 3.6vw, 44px); }
 .ind-tourpage__links{ display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-top: 30px; }
+.ind-tourpage__steps{ margin-top: 34px; }
+.ind-tourpage__steps ol{ margin: 8px 0 0; padding-left: 1.4em; columns: 2 260px; column-gap: 40px; font-size: 15px; line-height: 1.9; color: #3c4252; }
 .ind-tourpage__back{ font-size: 14px; color: #4b5563; }

@@ -1,6 +1,7 @@
 /*
  * 3DNA Industrial landing: the plant behind the hero ([data-ind-hero]).
- * A silent, seamless loop of the golden-hour flight over the plant on the prairie (from the process film),
+ * A silent, seamless loop mixing the realistic golden-hour flight (process film), technical-drawing x-ray
+ * shots of the process networks and the original night fly-through of the 3D model,
  * 1600×900 on larger screens and 960×540 on phones. It loads only when the hero is on screen.
  * With reduced motion the still poster stays and the video is not downloaded.
  * The live 3D model is in the Interactive Factory (/<lang>/industrial/ethanol/).
@@ -16,7 +17,7 @@ if (el) {
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
     v.poster = "/images/industrial/hero-prairie-poster.webp";
     v.preload = still ? "none" : "auto";
-    if (!still) v.src = small ? "/images/industrial/hero-prairie-540.mp4" : "/images/industrial/hero-prairie-900.mp4";
+    if (!still) v.src = small ? "/images/industrial/hero-mix-540.mp4" : "/images/industrial/hero-mix-900.mp4";
     el.prepend(v);
     el.querySelector("[data-loading]")?.remove();
     el.classList.add("is-ready");

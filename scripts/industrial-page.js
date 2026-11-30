@@ -115,32 +115,25 @@ ${energyFilm(lang, k.energyFilm)}`;
     uk: { closePanel: "Закрити панель", togglePanel: "Показати або сховати панель", eqDetails: "Дані обладнання", pricesNote: "Це ціни на розробку цифрового двійника 3DNA, а не вартість будівництва заводу.", compare: "Порівняти", fit: "Показати все", layout: "Компонування заводу", hint: "Перетягніть для обертання · коліщатко або щипок для масштабу · натисніть на обладнання для подробиць", disc: "Концептуальна інженерна оцінка · кількість обладнання розраховано рушієм 3DNA FactoryBuilder" }
   };
   const ui = (lang) => UI[lang] || UI.en;
-  // the process tour film (replaces the 48 s fly-through at #film): chapters, a science panel that follows
-  // the film and the share icon; shared links point to the film's own page (/<lang>/industrial/process-tour/) so messengers show its preview card.
-  const TOUR_T = [0, 45, 53, 61, 69, 77, 83, 91, 99, 107, 115, 121, 129];
-  const mmss = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`;
+  // the process film (replaces the 48 s fly-through at #film) with its share icon; shared links point to the
+  // film's own page (/<lang>/industrial/process-tour/) so messengers show its preview card.
   function tourFilm(lang, page = false) {
-    const v = T(lang).tour, steps = T(lang).process.steps; if (!v) return "";
-    const names = [v.intro, ...steps];
-    return `<figure class="ab-wrap ind-film ind-tour" id="film" ${page ? "" : "data-reveal "}data-tour>
+    const v = T(lang).tour; if (!v) return "";
+    return `<figure class="ab-wrap ind-film ind-tour" id="film"${page ? "" : " data-reveal"}>
     <div class="ind-film__frame">${shareAny({ title: v.shareTitle, text: v.shareText, url: tourPath(lang), img: `/images/industrial/share-process-tour-${lang}.jpg`, cls: "ind-film__share", label: v.shareLabel, track: "film", icon: true })}
-      <video class="ind-film__v" controls playsinline preload="none" poster="/images/industrial/process-tour-poster.webp" width="1920" height="1080" aria-label="${esc(v.videoLabel)}" data-tour-v>
+      <video class="ind-film__v" controls playsinline preload="none" poster="/images/industrial/process-tour-poster.webp" width="1920" height="1080" aria-label="${esc(v.videoLabel)}">
         <source src="/images/industrial/process-tour-1080.mp4" type="video/mp4" media="(min-width: 1000px)">
         <source src="/images/industrial/process-tour-720.mp4" type="video/mp4">
       </video>
     </div>
     <figcaption class="ind-film__cap"><span class="ind-tour__k">${esc(v.label)}</span><${page ? "h1" : "b"} class="ind-tour__t">${esc(v.titleParts[0])} <em>${esc(v.titleParts[1])}</em></${page ? "h1" : "b"}><span class="ind-tour__m">${esc(v.sub)} · ${esc(v.meta)}</span><br>${esc(v.lead)}</figcaption>
-    <div class="ind-tour__body">
-      <div class="ind-tour__chw"><p class="ind-tour__sk">${esc(v.chapters)}</p><ol class="ind-tour__ch">${names.map((n, i) => `<li><button type="button" data-tour-at="${TOUR_T[i]}" data-i="${i}"${i === 0 ? ' aria-current="true"' : ""}><span class="ind-tour__tm">${mmss(TOUR_T[i])}</span><span class="ind-tour__nm">${i ? `<i>${String(i).padStart(2, "0")}</i> ` : ""}${esc(n)}</span></button></li>`).join("")}</ol></div>
-      <aside class="ind-tour__sci" aria-live="polite"><p class="ind-tour__sk">${esc(v.scienceK)}</p><p class="ind-tour__st" data-tour-st>${esc(names[0])}</p><p class="ind-tour__sp" data-tour-sp>${esc(v.science[0])}</p><p class="ind-tour__sn">${esc(v.scienceNote)}</p>
-        <script type="application/json" data-tour-data>${jsonForScript({ names, science: v.science })}</script></aside>
-    </div>
   </figure>`;
   }
   function tourPageHtml(lang) {
     const v = T(lang).tour;
     return `<section class="ab-sec ind-tourpage" aria-label="${esc(v.title)}">
   ${tourFilm(lang, true)}
+  <div class="ab-wrap ind-tourpage__steps"><p class="ind-tour__k">${esc(v.inFilm)}</p><ol>${T(lang).process.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>
   <div class="ab-wrap ind-tourpage__links"><a class="ind-btn" href="${plantPath(lang)}" data-track="industrial_tour_page_cta" data-track-location="twin">${esc(v.more)} ${ARROW}</a><a class="ind-tourpage__back" href="${landingPath(lang)}">← ${esc(v.back)}</a></div>
 </section>`;
   }
