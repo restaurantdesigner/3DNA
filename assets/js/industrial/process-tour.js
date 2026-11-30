@@ -1,6 +1,6 @@
 /* 3DNA Industrial — process tour film (#film on the landing page and /<lang>/industrial/process-tour/).
  * Chapters jump to a step and start the film; while it plays, the current chapter is highlighted and the
- * science panel shows the principle behind that step. "Copy link" copies the film page's address. */
+ * science panel shows the principle behind that step. */
 for (const root of document.querySelectorAll("[data-tour]")) {
   const v = root.querySelector("[data-tour-v]");
   const btns = [...root.querySelectorAll("[data-tour-at]")];
@@ -26,11 +26,4 @@ for (const root of document.querySelectorAll("[data-tour]")) {
   // a chapter number in the hash (#film-7) selects that chapter
   const m = location.hash.match(/^#film-(\d{1,2})$/);
   if (m && btns[+m[1]]) { show(+m[1]); root.scrollIntoView({ block: "start" }); }
-  const cp = root.querySelector("[data-tour-copy]");
-  if (cp) cp.addEventListener("click", async () => {
-    const url = cp.dataset.tourCopy, label = cp.textContent;
-    try { await navigator.clipboard.writeText(url); }
-    catch { const i = document.createElement("input"); i.value = url; document.body.append(i); i.select(); document.execCommand && document.execCommand("copy"); i.remove(); }
-    cp.textContent = cp.dataset.copied || "✓"; setTimeout(() => (cp.textContent = label), 1800);
-  });
 }

@@ -116,18 +116,9 @@ ${energyFilm(lang, k.energyFilm)}`;
   };
   const ui = (lang) => UI[lang] || UI.en;
   // the process tour film (replaces the 48 s fly-through at #film): chapters, a science panel that follows
-  // the film, a share icon and direct links to WhatsApp, Telegram and the other networks. Shared links point to
-  // the film's own page (/<lang>/industrial/process-tour/) so messengers show its preview card.
+  // the film and the share icon; shared links point to the film's own page (/<lang>/industrial/process-tour/) so messengers show its preview card.
   const TOUR_T = [0, 45, 53, 61, 69, 77, 83, 91, 99, 107, 115, 121, 129];
-  const SITE = "https://3dna.es";
   const mmss = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`;
-  function tourShareLinks(lang, v) {
-    const url = SITE + tourPath(lang), u = encodeURIComponent(url), tx = encodeURIComponent(v.shareText + " " + url);
-    const L = [["WhatsApp", `https://wa.me/?text=${tx}`], ["Telegram", `https://t.me/share/url?url=${u}&text=${encodeURIComponent(v.shareText)}`],
-      ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${u}`], ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`],
-      ["X", `https://twitter.com/intent/tweet?text=${encodeURIComponent(v.shareText)}&url=${u}`], ["E-mail", `mailto:?subject=${encodeURIComponent(v.shareTitle)}&body=${tx}`]];
-    return `<div class="ind-tour__share"><p class="ind-tour__sk">${esc(v.shareK)}</p><div class="ind-tour__sl">${L.map(([n, h]) => `<a class="ind-tour__sb${n === "WhatsApp" ? " ind-tour__sb--wa" : ""}" href="${esc(h)}" target="_blank" rel="noopener" data-track="industrial_share_clicked" data-track-location="tour_${n.toLowerCase()}">${n}</a>`).join("")}<button type="button" class="ind-tour__sb" data-tour-copy="${esc(url)}" data-copied="${esc(v.copied)}">${esc(v.copy)}</button></div></div>`;
-  }
   function tourFilm(lang, page = false) {
     const v = T(lang).tour, steps = T(lang).process.steps; if (!v) return "";
     const names = [v.intro, ...steps];
@@ -144,7 +135,6 @@ ${energyFilm(lang, k.energyFilm)}`;
       <aside class="ind-tour__sci" aria-live="polite"><p class="ind-tour__sk">${esc(v.scienceK)}</p><p class="ind-tour__st" data-tour-st>${esc(names[0])}</p><p class="ind-tour__sp" data-tour-sp>${esc(v.science[0])}</p><p class="ind-tour__sn">${esc(v.scienceNote)}</p>
         <script type="application/json" data-tour-data>${jsonForScript({ names, science: v.science })}</script></aside>
     </div>
-    ${tourShareLinks(lang, v)}
   </figure>`;
   }
   function tourPageHtml(lang) {
