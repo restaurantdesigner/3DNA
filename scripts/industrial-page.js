@@ -125,7 +125,7 @@ ${energyFilm(lang, k.energyFilm)}`;
         <source src="/images/industrial/process-tour-1080.mp4" type="video/mp4" media="(min-width: 1000px)">
         <source src="/images/industrial/process-tour-720.mp4" type="video/mp4">
       </video>
-      <div class="ind-tour__head" data-film-cover><span class="ind-tour__k">${esc(v.label)}</span><${page ? "h1" : "h2"} class="ind-tour__t">${esc(v.titleParts[0])} <em>${esc(v.titleParts[1])}</em></${page ? "h1" : "h2"}><span class="ind-tour__play" aria-hidden="true"></span></div>
+      <div class="ind-tour__head" data-film-cover><span class="ind-tour__k">${esc(v.label)}</span><${page ? "h1" : "h2"} class="ind-tour__t">${esc(v.titleParts[0])} <em>${esc(v.titleParts[1])}</em></${page ? "h1" : "h2"}><span class="ind-tour__s">${esc(v.cover)}</span><span class="ind-tour__play" aria-hidden="true"></span></div>
     </div>
   </figure>`;
   }

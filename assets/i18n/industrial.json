@@ -548,7 +548,8 @@
         "Explore industry",
         "before you build it."
       ],
-      "inFilm": "In the film"
+      "inFilm": "In the film",
+      "cover": "See the whole facility — every area, every process, from grain to ethanol."
     }
   },
   "es": {
@@ -1100,7 +1101,8 @@
         "Explore la industria",
         "antes de construirla."
       ],
-      "inFilm": "En la película"
+      "inFilm": "En la película",
+      "cover": "Recorra toda la planta: cada área, cada proceso, del grano al etanol."
     }
   },
   "ru": {
@@ -1652,7 +1654,8 @@
         "Исследуйте производство",
         "ещё до его строительства."
       ],
-      "inFilm": "В фильме"
+      "inFilm": "В фильме",
+      "cover": "Весь завод целиком — каждый участок, каждый процесс, от зерна до этанола."
     }
   },
   "uk": {
@@ -2204,7 +2207,8 @@
         "Досліджуйте виробництво",
         "ще до його будівництва."
       ],
-      "inFilm": "У фільмі"
+      "inFilm": "У фільмі",
+      "cover": "Увесь завод цілком — кожна ділянка, кожен процес, від зерна до етанолу."
     }
   }
 }
