@@ -120,12 +120,12 @@ ${energyFilm(lang, k.energyFilm)}`;
   function tourFilm(lang, page = false) {
     const v = T(lang).tour; if (!v) return "";
     return `<figure class="ind-film ind-tour" id="film"${page ? "" : " data-reveal"}>
-    <figcaption class="ab-wrap ind-tour__head"><span class="ind-tour__k">${esc(v.label)}</span><${page ? "h1" : "h2"} class="ind-tour__t">${esc(v.titleParts[0])} <em>${esc(v.titleParts[1])}</em></${page ? "h1" : "h2"}><span class="ind-tour__m">${esc(v.sub)} · ${esc(v.meta)}</span><span class="ind-tour__l">${esc(v.lead)}</span></figcaption>
-    <div class="ind-film__frame">${shareAny({ title: v.shareTitle, text: v.shareText, url: tourPath(lang), img: `/images/industrial/share-process-tour-${lang}.jpg`, cls: "ind-film__share", label: v.shareLabel, track: "film", icon: true })}
+    <div class="ind-film__frame" data-film>${shareAny({ title: v.shareTitle, text: v.shareText, url: tourPath(lang), img: `/images/industrial/share-process-tour-${lang}.jpg`, cls: "ind-film__share", label: v.shareLabel, track: "film", icon: true })}
       <video class="ind-film__v" controls playsinline preload="none" poster="/images/industrial/process-tour-poster.webp" width="1920" height="1080" aria-label="${esc(v.videoLabel)}">
         <source src="/images/industrial/process-tour-1080.mp4" type="video/mp4" media="(min-width: 1000px)">
         <source src="/images/industrial/process-tour-720.mp4" type="video/mp4">
       </video>
+      <div class="ind-tour__head" data-film-cover><span class="ind-tour__k">${esc(v.label)}</span><${page ? "h1" : "h2"} class="ind-tour__t">${esc(v.titleParts[0])} <em>${esc(v.titleParts[1])}</em></${page ? "h1" : "h2"}><span class="ind-tour__play" aria-hidden="true"></span></div>
     </div>
   </figure>`;
   }
