@@ -45,6 +45,7 @@ const OG_PAGE_IMAGES = {
   "industrial-ethanol": (lang) => "/images/industrial/og-industrial-plant-en.jpg",
   "industrial-builder": (lang) => "/images/industrial/share-builder.jpg",
   "industrial-configurator": (lang) => "/images/industrial/share-configurator.jpg",
+  "industrial-tour": (lang) => `/images/industrial/share-process-tour-${lang}.jpg`,
 };
 // client project pages: the project's own preview image
 const projectKey = (id) => `project-${id}`;
@@ -87,6 +88,7 @@ const aboutTemplate = read("templates/about.html");
 const marketingTemplate = read("templates/marketing.html");
 const marketingProjectTemplate = read("templates/marketing-project.html");
 const industrialTemplate = read("templates/industrial.html");
+const industrialTourTemplate = read("templates/industrial-tour.html");
 const industrialPlantTemplate = read("templates/industrial-plant.html");
 const industrialBuilderTemplate = read("templates/industrial-builder.html");
 const industrialConfiguratorTemplate = read("templates/industrial-configurator.html");
@@ -139,7 +141,8 @@ const industrialPage = require("./industrial-page.js").createIndustrialPage(indu
   landingPath: (lang) => pagePathFor("industrial", lang),
   plantPath: (lang) => pagePathFor("industrial-ethanol", lang),
   builderPath: (lang) => pagePathFor("industrial-builder", lang),
-  configuratorPath: (lang) => pagePathFor("industrial-configurator", lang)
+  configuratorPath: (lang) => pagePathFor("industrial-configurator", lang),
+  tourPath: (lang) => pagePathFor("industrial-tour", lang)
 });
 const marketingPage = require("./marketing-page.js").createMarketingPage(translations, {
   whatsappHref: (lang) => whatsappHref(lang),
@@ -260,6 +263,14 @@ const PAGES = {
     langs: INDUSTRIAL_LANGS,
     fallbackLang: "en",
     meta: (lang) => industrialPage.builderMeta(lang)
+  },
+  // process film page: /en/industrial/process-tour/ (the link people share; its own preview card)
+  "industrial-tour": {
+    template: () => industrialTourTemplate,
+    subPath: () => "industrial/process-tour/",
+    langs: INDUSTRIAL_LANGS,
+    fallbackLang: "en",
+    meta: (lang) => industrialPage.tourMeta(lang)
   },
   // 3DNA Plant Configurator: /en/industrial/plant-configurator/
   "industrial-configurator": {
@@ -565,10 +576,12 @@ function render(lang, options = { isRoot: false }, tpl = template) {
     if (key === "industrialPage.url") return pagePathFor("industrial", lang);
     if (key === "industrialPage.nav") return escapeHtml(industrialPage.nav(INDUSTRIAL_LANGS.includes(lang) ? lang : "en"));
     if (key === "industrial.cssVersion") return fileVersion("assets/css/industrial.css");
-    if (key === "industrial.jsVersion") return ["engine", "equipment", "dashboard", "showcase", "overview", "overview-view", "factories/ethanol", "factories/ethanol-energy", "energy-explore", "register", "process-inside"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
+    if (key === "industrial.jsVersion") return ["engine", "equipment", "dashboard", "showcase", "overview", "overview-view", "factories/ethanol", "factories/ethanol-energy", "process-tour", "energy-explore", "register", "process-inside"].map((m) => fileVersion(`assets/js/industrial/${m}.js`)).join("").slice(0, 10);
     if (key === "industrial.meta.title") return escapeHtml(industrialPage.meta(lang).title);
     if (key === "industrial.heroHtml") return industrialPage.heroHtml(lang);
     if (key === "industrial.bodyHtml") return industrialPage.bodyHtml(lang);
+    if (key === "tour.meta.title") return escapeHtml(industrialPage.tourMeta(lang).title);
+    if (key === "tour.html") return industrialPage.tourPageHtml(lang);
     if (key === "twin.meta.title") return escapeHtml(industrialPage.twinMeta(lang).title);
     if (key === "builder.meta.title") return escapeHtml(industrialPage.builderMeta(lang).title);
     if (key === "builder.html") return industrialPage.builderHtml(lang);

@@ -9,7 +9,7 @@ const esc = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</
 const jsonForScript = (d) => JSON.stringify(d).replace(/</g, "\\u003c");
 
 const FLAG = "<svg class=\"tw-flag\" viewBox=\"0 0 24 12\" width=\"22\" height=\"11\" role=\"img\" aria-label=\"Canada\"><rect width=\"24\" height=\"12\" fill=\"#fff\"/><rect width=\"6\" height=\"12\" fill=\"#d52b1e\"/><rect x=\"18\" width=\"6\" height=\"12\" fill=\"#d52b1e\"/><path d=\"M12 2.2l.75 1.45 .9-.4-.35 2.1 1.15-1.05.25.75 1.2-.2-.45 1.35.55.3-2.2 1.75.25.85-1.85-.25V10h-.5V8.85l-1.85.25.25-.85-2.2-1.75.55-.3-.45-1.35 1.2.2.25-.75 1.15 1.05-.35-2.1.9.4z\" fill=\"#d52b1e\"/></svg>";
-function createIndustrialPage(i18n, { whatsappNumber, plantPath, landingPath, builderPath, configuratorPath }) {
+function createIndustrialPage(i18n, { whatsappNumber, plantPath, landingPath, builderPath, configuratorPath, tourPath }) {
   const T = (lang) => i18n[lang] || i18n.en;
   const ARROW = '<span aria-hidden="true">&rarr;</span>';
   const SHARE_ICON = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"5\" r=\"3\" fill=\"currentColor\"/><circle cx=\"6\" cy=\"12\" r=\"3\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"19\" r=\"3\" fill=\"currentColor\"/><path d=\"M8.6 10.5l6.8-4M8.6 13.5l6.8 4\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/></svg>";
@@ -115,6 +115,45 @@ ${energyFilm(lang, k.energyFilm)}`;
     uk: { closePanel: "Закрити панель", togglePanel: "Показати або сховати панель", eqDetails: "Дані обладнання", pricesNote: "Це ціни на розробку цифрового двійника 3DNA, а не вартість будівництва заводу.", compare: "Порівняти", fit: "Показати все", layout: "Компонування заводу", hint: "Перетягніть для обертання · коліщатко або щипок для масштабу · натисніть на обладнання для подробиць", disc: "Концептуальна інженерна оцінка · кількість обладнання розраховано рушієм 3DNA FactoryBuilder" }
   };
   const ui = (lang) => UI[lang] || UI.en;
+  // the process tour film (replaces the 48 s fly-through at #film): chapters, a science panel that follows
+  // the film, a share icon and direct links to WhatsApp, Telegram and the other networks. Shared links point to
+  // the film's own page (/<lang>/industrial/process-tour/) so messengers show its preview card.
+  const TOUR_T = [0, 45, 53, 61, 69, 77, 83, 91, 99, 107, 115, 121, 129];
+  const SITE = "https://3dna.es";
+  const mmss = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`;
+  function tourShareLinks(lang, v) {
+    const url = SITE + tourPath(lang), u = encodeURIComponent(url), tx = encodeURIComponent(v.shareText + " " + url);
+    const L = [["WhatsApp", `https://wa.me/?text=${tx}`], ["Telegram", `https://t.me/share/url?url=${u}&text=${encodeURIComponent(v.shareText)}`],
+      ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${u}`], ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+      ["X", `https://twitter.com/intent/tweet?text=${encodeURIComponent(v.shareText)}&url=${u}`], ["E-mail", `mailto:?subject=${encodeURIComponent(v.shareTitle)}&body=${tx}`]];
+    return `<div class="ind-tour__share"><p class="ind-tour__sk">${esc(v.shareK)}</p><div class="ind-tour__sl">${L.map(([n, h]) => `<a class="ind-tour__sb${n === "WhatsApp" ? " ind-tour__sb--wa" : ""}" href="${esc(h)}" target="_blank" rel="noopener" data-track="industrial_share_clicked" data-track-location="tour_${n.toLowerCase()}">${n}</a>`).join("")}<button type="button" class="ind-tour__sb" data-tour-copy="${esc(url)}" data-copied="${esc(v.copied)}">${esc(v.copy)}</button></div></div>`;
+  }
+  function tourFilm(lang, page = false) {
+    const v = T(lang).tour, steps = T(lang).process.steps; if (!v) return "";
+    const names = [v.intro, ...steps];
+    return `<figure class="ab-wrap ind-film ind-tour" id="film" ${page ? "" : "data-reveal "}data-tour>
+    <div class="ind-film__frame">${shareAny({ title: v.shareTitle, text: v.shareText, url: tourPath(lang), img: `/images/industrial/share-process-tour-${lang}.jpg`, cls: "ind-film__share", label: v.shareLabel, track: "film", icon: true })}
+      <video class="ind-film__v" controls playsinline preload="none" poster="/images/industrial/process-tour-poster.webp" width="1920" height="1080" aria-label="${esc(v.videoLabel)}" data-tour-v>
+        <source src="/images/industrial/process-tour-1080.mp4" type="video/mp4" media="(min-width: 1000px)">
+        <source src="/images/industrial/process-tour-720.mp4" type="video/mp4">
+      </video>
+    </div>
+    <figcaption class="ind-film__cap"><span class="ind-tour__k">${esc(v.label)}</span><${page ? "h1" : "b"} class="ind-tour__t">${esc(v.titleParts[0])} <em>${esc(v.titleParts[1])}</em></${page ? "h1" : "b"}><span class="ind-tour__m">${esc(v.sub)} · ${esc(v.meta)}</span><br>${esc(v.lead)}</figcaption>
+    <div class="ind-tour__body">
+      <div class="ind-tour__chw"><p class="ind-tour__sk">${esc(v.chapters)}</p><ol class="ind-tour__ch">${names.map((n, i) => `<li><button type="button" data-tour-at="${TOUR_T[i]}" data-i="${i}"${i === 0 ? ' aria-current="true"' : ""}><span class="ind-tour__tm">${mmss(TOUR_T[i])}</span><span class="ind-tour__nm">${i ? `<i>${String(i).padStart(2, "0")}</i> ` : ""}${esc(n)}</span></button></li>`).join("")}</ol></div>
+      <aside class="ind-tour__sci" aria-live="polite"><p class="ind-tour__sk">${esc(v.scienceK)}</p><p class="ind-tour__st" data-tour-st>${esc(names[0])}</p><p class="ind-tour__sp" data-tour-sp>${esc(v.science[0])}</p><p class="ind-tour__sn">${esc(v.scienceNote)}</p>
+        <script type="application/json" data-tour-data>${jsonForScript({ names, science: v.science })}</script></aside>
+    </div>
+    ${tourShareLinks(lang, v)}
+  </figure>`;
+  }
+  function tourPageHtml(lang) {
+    const v = T(lang).tour;
+    return `<section class="ab-sec ind-tourpage" aria-label="${esc(v.title)}">
+  ${tourFilm(lang, true)}
+  <div class="ab-wrap ind-tourpage__links"><a class="ind-btn" href="${plantPath(lang)}" data-track="industrial_tour_page_cta" data-track-location="twin">${esc(v.more)} ${ARROW}</a><a class="ind-tourpage__back" href="${landingPath(lang)}">← ${esc(v.back)}</a></div>
+</section>`;
+  }
   const PROCESS_FILMS = ["grain", "milling", "cooking", "fermentation", "distillation", "sieve", "storage", "coproducts", "utilities", "wastewater", "electrical", "control"];
   function bodyHtml(lang) {
     const t = T(lang), out = [toolsHtml(lang)];
@@ -140,14 +179,7 @@ ${twinBand(lang, s)}`);
       <p class="ind-pv__note">${esc(p.cardsNote || "")}</p>
     </div>
   </div>
-  <figure class="ab-wrap ind-film" id="film" data-reveal>
-    <div class="ind-film__frame">${shareAny({ title: p.video.share.title, text: p.video.share.text, url: `${landingPath(lang)}#film`, img: "/images/industrial/share-film.jpg", cls: "ind-film__share", label: p.video.share.label, track: "film", icon: true })}
-      <video class="ind-film__v" controls playsinline preload="none" poster="/images/industrial/flythrough-tour-poster.webp" width="1280" height="720" aria-label="${esc(p.video.label)}">
-        <source src="/images/industrial/flythrough-tour-720.mp4" type="video/mp4">
-      </video>
-    </div>
-    <figcaption class="ind-film__cap"><b>${esc(p.video.title)}</b> <span>${esc(p.video.meta)}</span><br>${esc(p.video.caption)}</figcaption>
-  </figure>
+  ${tourFilm(lang)}
 </section>`);
     const e = t.equipment, f = t.finance;
     out.push(`<section class="ab-sec ind-duo" aria-labelledby="ind-equipment-t">
@@ -312,7 +344,7 @@ ${twinBand(lang, s)}`);
 </div>
 <section class="pc-about" aria-labelledby="pc-about-t"><div class="pc-about__in"><h2 id="pc-about-t">${esc(c.about.title)}</h2>${c.about.text.map((p) => `<p>${esc(p)}</p>`).join("")}<p class="pc-about__links"><a href="${plantPath(lang)}">${esc(T(lang).tools.items[0].name)} →</a> <a href="${builderPath(lang)}">${esc(T(lang).tools.items[1].name)} →</a></p></div></section>`;
   }
-  return { heroHtml, bodyHtml, plantHtml, builderHtml, configuratorHtml, configuratorMeta: (lang) => ({ title: T(lang).configurator.metaTitle, description: T(lang).configurator.metaDescription, ogTitle: T(lang).configurator.ogTitle, ogImageAlt: T(lang).configurator.ogImageAlt }), builderMeta: (lang) => ({ title: T(lang).builder.metaTitle, description: T(lang).builder.metaDescription, ogTitle: T(lang).builder.ogTitle, ogImageAlt: T(lang).builder.ogImageAlt }), meta: (lang) => T(lang).meta, twinMeta: (lang) => ({ title: T(lang).twin.metaTitle, description: T(lang).twin.metaDescription, ogTitle: T(lang).twin.ogTitle, ogImageAlt: T(lang).twin.ogImageAlt }), nav: (lang) => T(lang).nav };
+  return { tourPageHtml, tourMeta: (lang) => ({ title: T(lang).tour.page.metaTitle, description: T(lang).tour.page.metaDescription, ogTitle: T(lang).tour.page.ogTitle, ogImageAlt: T(lang).tour.page.ogImageAlt }), heroHtml, bodyHtml, plantHtml, builderHtml, configuratorHtml, configuratorMeta: (lang) => ({ title: T(lang).configurator.metaTitle, description: T(lang).configurator.metaDescription, ogTitle: T(lang).configurator.ogTitle, ogImageAlt: T(lang).configurator.ogImageAlt }), builderMeta: (lang) => ({ title: T(lang).builder.metaTitle, description: T(lang).builder.metaDescription, ogTitle: T(lang).builder.ogTitle, ogImageAlt: T(lang).builder.ogImageAlt }), meta: (lang) => T(lang).meta, twinMeta: (lang) => ({ title: T(lang).twin.metaTitle, description: T(lang).twin.metaDescription, ogTitle: T(lang).twin.ogTitle, ogImageAlt: T(lang).twin.ogImageAlt }), nav: (lang) => T(lang).nav };
 }
 
 module.exports = { createIndustrialPage };

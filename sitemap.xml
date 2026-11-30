@@ -127,7 +127,7 @@
   </url>
   <url>
     <loc>https://3dna.es/en/industrial/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/"/>
@@ -149,6 +149,16 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/plant-configurator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/plant-configurator/"/>
     <image:image><image:loc>https://3dna.es/images/industrial/share-configurator.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://3dna.es/en/industrial/process-tour/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/process-tour/"/>
+    <image:image><image:loc>https://3dna.es/images/industrial/share-process-tour-en.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://3dna.es/en/real-estate/</loc>
@@ -408,7 +418,7 @@
   </url>
   <url>
     <loc>https://3dna.es/es/industrial/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/"/>
@@ -430,6 +440,16 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/plant-configurator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/plant-configurator/"/>
     <image:image><image:loc>https://3dna.es/images/industrial/share-configurator.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://3dna.es/es/industrial/process-tour/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/process-tour/"/>
+    <image:image><image:loc>https://3dna.es/images/industrial/share-process-tour-es.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://3dna.es/es/marketing-digital/</loc>
@@ -835,7 +855,7 @@
   </url>
   <url>
     <loc>https://3dna.es/ru/industrial/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/"/>
@@ -857,6 +877,16 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/plant-configurator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/plant-configurator/"/>
     <image:image><image:loc>https://3dna.es/images/industrial/share-configurator.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://3dna.es/ru/industrial/process-tour/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/process-tour/"/>
+    <image:image><image:loc>https://3dna.es/images/industrial/share-process-tour-ru.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://3dna.es/ru/real-estate/</loc>
@@ -1171,7 +1201,7 @@
   </url>
   <url>
     <loc>https://3dna.es/uk/industrial/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/"/>
@@ -1193,6 +1223,16 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/plant-configurator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/plant-configurator/"/>
     <image:image><image:loc>https://3dna.es/images/industrial/share-configurator.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://3dna.es/uk/industrial/process-tour/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/es/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://3dna.es/uk/industrial/process-tour/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dna.es/en/industrial/process-tour/"/>
+    <image:image><image:loc>https://3dna.es/images/industrial/share-process-tour-uk.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://3dna.es/uk/real-estate/</loc>
