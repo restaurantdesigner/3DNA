@@ -76,7 +76,9 @@
         "height": 720,
         "smallWidth": 640,
         "video": "/images/marketing/projects/todorenting/hero-1280.mp4",
-        "videoSmall": "/images/marketing/projects/todorenting/hero-640.mp4"
+        "videoSmall": "/images/marketing/projects/todorenting/hero-640.mp4",
+        "mobileFull": true,
+        "videoPhone": "/images/marketing/projects/todorenting/hero-portrait-720.mp4"
       },
       "og": {
         "es": "/images/marketing/projects/todorenting/og-es-1200.jpg"

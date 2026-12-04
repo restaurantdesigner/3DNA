@@ -108,8 +108,8 @@ ${anyVideo ? MVIDEO_JS : ""}</section>`;
 
   // silent looping video over its poster image (card media, hero): assets/js/mproject-video.js loads it
   // when it comes near the screen, pauses it off screen and keeps the poster with reduced motion
-  function mvideo(src, small, poster) {
-    return `<video class="mvideo" data-mvideo="${src}"${small ? ` data-mvideo-small="${small}"` : ""} poster="${poster}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>`;
+  function mvideo(src, small, poster, phone) {
+    return `<video class="mvideo" data-mvideo="${src}"${small ? ` data-mvideo-small="${small}"` : ""}${phone ? ` data-mvideo-phone="${phone}"` : ""} poster="${poster}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>`;
   }
   const MVIDEO_JS = `<script src="${jsSrc("mproject-video.js")}" defer></script>\n`;
 
@@ -127,9 +127,9 @@ ${anyVideo ? MVIDEO_JS : ""}</section>`;
 
   function heroHtml(lang, id) {
     const p = byId(id), c = C(p, lang), u = U(lang), h = c.hero;
-    return `  <section class="sector-hero ahero mpphero" aria-labelledby="mpp-title">
+    return `  <section class="sector-hero ahero mpphero${p.hero.mobileFull ? " mpphero--full" : ""}" aria-labelledby="mpp-title">
     <picture class="ahero__media">
-      <img src="${p.hero.small}" srcset="${p.hero.small} ${p.hero.smallWidth || 960}w, ${p.hero.src} ${p.hero.width}w" sizes="100vw" width="${p.hero.width}" height="${p.hero.height}" fetchpriority="high" decoding="async" alt="${esc(c.hero.alt || c.card.alt)}">${p.hero.video ? "\n      " + mvideo(p.hero.video, p.hero.videoSmall, p.hero.src) : ""}
+      <img src="${p.hero.small}" srcset="${p.hero.small} ${p.hero.smallWidth || 960}w, ${p.hero.src} ${p.hero.width}w" sizes="100vw" width="${p.hero.width}" height="${p.hero.height}" fetchpriority="high" decoding="async" alt="${esc(c.hero.alt || c.card.alt)}">${p.hero.video ? "\n      " + mvideo(p.hero.video, p.hero.videoSmall, p.hero.src, p.hero.mobileFull && p.hero.videoPhone) : ""}
     </picture>${p.hero.video ? "\n    " + MVIDEO_JS.trim() : ""}
     <div class="ahero__shade" aria-hidden="true"></div>
     ${p.hero.conceptual ? `<span class="mpp-concept mpp-concept--hero">${esc(u.conceptual)}</span>` : ""}

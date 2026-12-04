@@ -435,3 +435,18 @@
 .mz-shot__hook{ position: absolute; z-index: 1; top: 30%; left: 12px; right: 12px; margin: 0; text-align: center; font: 800 17px/1.5 "Inter", system-ui, -apple-system, Arial, sans-serif; color: var(--mz-ink); }
 .mz-shot__hook span{ background: var(--mz-accent); padding: 3px 8px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (min-width: 901px){ .mz-feed--six{ grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; } }
+
+/* hero on phones (project flag hero.mobileFull): the video fills the whole screen, the copy sits over it at the bottom */
+@media (max-width: 600px){
+  .apage section.sector-hero.ahero.mpphero--full{ height: 100vh !important; height: 100svh !important; min-height: 560px !important; background: #06070d; }
+  .mpphero--full .ahero__media{ position: absolute; inset: 0; margin-top: 0; height: 100%; aspect-ratio: auto; }
+  .mpphero--full .ahero__media img{ object-position: 60% 50%; }
+  .mpphero--full .ahero__media video{ object-position: 50% 50% !important; } /* the phone cut (data-mvideo-phone) is already framed per scene */
+  .mpphero--full .ahero__shade{ display: block; inset: 0; height: auto; background: linear-gradient(180deg, rgba(6, 7, 13, .6) 0%, rgba(6, 7, 13, 0) 20%), linear-gradient(0deg, rgba(6, 7, 13, .9) 0%, rgba(6, 7, 13, .6) 40%, rgba(6, 7, 13, 0) 66%); }
+  .mpphero--full .ahero__copy{ position: absolute; left: 0; right: 0; bottom: 0; background: transparent; padding: 0 20px calc(30px + env(safe-area-inset-bottom)); color: #fff; }
+  .mpphero--full .ahero__label{ color: rgba(255, 255, 255, .86); }
+  .apage .mpphero--full .ahero__title{ color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+  .mpphero--full .ahero__sub{ color: rgba(255, 255, 255, .92); text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+  .apage .mpphero--full .mpp-btn--light{ background: #fff; color: var(--mz-ink); }
+  .apage .mpphero--full .mpp-btn--ghost, .apage .mpphero--full button.mpp-btn{ border-color: rgba(255, 255, 255, .6); color: #fff; }
+}
