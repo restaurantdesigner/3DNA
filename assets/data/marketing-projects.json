@@ -82,8 +82,17 @@
       "budget": {
         "perVideo": 99,
         "videos": 12,
-        "months": 3,
-        "vat": "sin IVA"
+        "minVideos": 6,
+        "vat": "sin IVA",
+        "packs": [
+          {
+            "videos": 6
+          },
+          {
+            "videos": 12,
+            "featured": true
+          }
+        ]
       },
       "formats": [
         {
@@ -101,8 +110,8 @@
         "es": {
           "meta": {
             "title": "TodoRenting — Propuesta de campaña de vídeo | 3DNA",
-            "description": "Propuesta de 3DNA para TodoRenting: 12 vídeos verticales con IA, 6 historias y 6 episodios con un presentador propio, coste por vídeo, calendario y guiones.",
-            "ogTitle": "TodoRenting · Campaña de vídeo: 12 vídeos, 2 formatos",
+            "description": "Propuesta de 3DNA para TodoRenting: pack de 12 vídeos verticales en 4 semanas, historias y un presentador propio, 99 € por vídeo sin IVA, especificaciones técnicas y guiones.",
+            "ogTitle": "TodoRenting · 12 vídeos en 4 semanas para redes sociales",
             "ogImageAlt": "Propuesta de 3DNA para TodoRenting: un coche nuevo en una carretera de costa"
           },
           "card": {
@@ -114,10 +123,8 @@
             "label": "Propuesta de 3DNA para Daniel · Diciembre 2026",
             "title": "TodoRenting",
             "subtitle": "Tu vida no puede parar",
-            "lead": "Campaña de vídeo vertical para redes sociales: 12 vídeos en 12 semanas, con historias de personas reales y un presentador propio que explica todo lo que incluye la cuota.",
-            "note": "Documento de propuesta preparado por 3DNA. Las personas y escenas de los vídeos están generadas con IA.",
-            "cta": "Ver el coste",
-            "cta2": "Hablemos"
+            "lead": "Pack de 12 vídeos verticales para redes sociales en 4 semanas: historias de personas reales y un presentador propio que explica todo lo que incluye la cuota.",
+            "cta": "Ver el coste"
           },
           "campaign": {
             "summary": {
@@ -133,43 +140,43 @@
                   "Solicitudes de presupuesto desde redes sociales"
                 ],
                 [
-                  "Piezas",
-                  "12 vídeos verticales 9:16, con subtítulos"
+                  "Pack",
+                  "12 vídeos verticales en 4 semanas"
                 ],
                 [
                   "Formatos",
-                  "6 historias (30–40 s) · 6 episodios con presentador (20–25 s)"
+                  "6 historias · 6 episodios con presentador · 18–30 s cada vídeo"
                 ],
                 [
                   "Ritmo",
-                  "1 vídeo por semana, formatos alternados"
+                  "3 vídeos por semana: lunes, miércoles y viernes"
                 ],
                 [
-                  "Duración",
-                  "12 semanas (3 meses)"
+                  "Calidad",
+                  "Full HD vertical 1080 × 1920, 9:16, con subtítulos"
                 ],
                 [
                   "Canales",
                   "Instagram Reels, TikTok, Facebook, YouTube Shorts"
                 ],
                 [
-                  "Producción",
-                  "Escenas generadas con IA, locución nativa de España, montaje 3DNA"
+                  "Precio",
+                  "99 € por vídeo sin IVA · pack de 12: 1.188 € sin IVA"
                 ],
                 [
-                  "Presupuesto",
-                  "12 vídeos × 99 € = 1.188 € sin IVA"
+                  "Pedido mínimo",
+                  "6 vídeos (no se contratan vídeos sueltos)"
                 ],
                 [
                   "Estado",
-                  "Vídeos 1 y 2 producidos; 10 vídeos pendientes de aprobación"
+                  "3 vídeos de ejemplo producidos"
                 ]
               ]
             },
             "formats": {
               "label": "Formatos",
               "title": "Dos formatos, un mensaje",
-              "lead": "Los dos primeros vídeos ya están producidos y fijan el estilo de la campaña. La historia emociona; el presentador explica.",
+              "lead": "Los ejemplos ya producidos fijan el estilo del pack. La historia emociona; el presentador explica.",
               "cols": [
                 "",
                 "Formato A · Historia",
@@ -183,8 +190,8 @@
                 ],
                 [
                   "Duración",
-                  "30–40 s",
-                  "20–25 s"
+                  "18–30 s",
+                  "18–30 s"
                 ],
                 [
                   "Estructura",
@@ -219,41 +226,14 @@
             },
             "cost": {
               "label": "Coste",
-              "title": "Coste por vídeo",
-              "lead": "Precio fijo por vídeo terminado: 99 € sin IVA, el mismo para las historias y para los episodios del presentador. 12 vídeos suman 1.188 € sin IVA.",
-              "summaryCols": [
-                "Concepto",
-                "Vídeos",
-                "Importe"
-              ],
-              "summaryRows": [
-                [
-                  "Un vídeo terminado",
-                  1
-                ],
-                [
-                  "Un mes de campaña",
-                  4
-                ],
-                [
-                  "Serie Historias",
-                  6
-                ],
-                [
-                  "Serie Presentador",
-                  6
-                ],
-                [
-                  "Campaña completa",
-                  12
-                ]
-              ],
+              "title": "Precio y packs",
+              "lead": "Precio por vídeo terminado: 99 € sin IVA, el mismo para historias y episodios del presentador. Se contrata por packs: no se encargan vídeos sueltos y el pedido mínimo es de 6 vídeos.",
               "splitTitle": "Reparto del precio de un vídeo (orientativo)",
               "splitCols": [
                 "Partida",
                 "%",
                 "Por vídeo",
-                "12 vídeos"
+                "Pack 12"
               ],
               "split": [
                 [
@@ -282,12 +262,39 @@
                 ]
               ],
               "total": "Total",
-              "note": "Precios de producción, sin IVA. No incluyen la inversión en publicidad pagada en redes (presupuesto de medios), que se define aparte."
+              "note": "Precios de producción, sin IVA. No incluyen la inversión en publicidad pagada en redes (presupuesto de medios), que se define aparte.",
+              "perVideo": "Precio por vídeo",
+              "packs": {
+                "name": "Pack {n} vídeos",
+                "featured": "Recomendado",
+                "items": {
+                  "6": {
+                    "when": "Pedido mínimo",
+                    "sum": "3 historias y 3 episodios del presentador.",
+                    "list": [
+                      "6 vídeos Full HD verticales",
+                      "Guiones y locución",
+                      "Subtítulos, portada y texto de publicación"
+                    ]
+                  },
+                  "12": {
+                    "when": "4 semanas · 3 vídeos por semana",
+                    "sum": "La campaña completa: 6 historias y 6 episodios del presentador.",
+                    "list": [
+                      "12 vídeos Full HD verticales",
+                      "Guiones, locución y personajes propios",
+                      "Subtítulos, portada y texto de publicación",
+                      "Calendario de publicación de las 4 semanas"
+                    ]
+                  }
+                },
+                "min": "Pedido mínimo: 6 vídeos. No se contratan vídeos sueltos."
+              }
             },
             "plan": {
               "label": "Calendario",
-              "title": "12 semanas, un vídeo por semana",
-              "lead": "Las semanas impares publican una historia y las pares el episodio del presentador que explica el servicio de esa historia.",
+              "title": "12 vídeos en 4 semanas",
+              "lead": "Tres vídeos por semana —lunes, miércoles y viernes—, alternando historias y episodios del presentador. Cada episodio explica el servicio de la historia anterior.",
               "cols": [
                 "Semana",
                 "Mes",
@@ -338,14 +345,20 @@
                 [
                   "Solicitudes",
                   "Presupuestos pedidos desde cada vídeo",
-                  "Mensual"
+                  "Al final de la semana 4"
                 ]
               ],
               "kpiCols": [
                 "Métrica",
                 "Cómo",
                 "Revisión"
-              ]
+              ],
+              "days": [
+                "Lunes",
+                "Miércoles",
+                "Viernes"
+              ],
+              "weekLabel": "Semana"
             },
             "stories": {
               "label": "Serie Historias",
@@ -421,7 +434,7 @@
             "presenter": {
               "label": "Serie Presentador",
               "title": "Un presentador propio para TodoRenting",
-              "lead": "Proponemos crear los personajes de la marca: una cara reconocible que aparece cada dos semanas y que el público asocia con TodoRenting. Nombres provisionales.",
+              "lead": "Proponemos crear los personajes de la marca: una cara reconocible que aparece cada semana y que el público asocia con TodoRenting. Nombres provisionales.",
               "charCols": [
                 "Ficha",
                 "Marcos · presentador principal",
@@ -572,7 +585,7 @@
                 ],
                 [
                   "6 · Entrega",
-                  "Archivo 9:16 listo para publicar y texto de la publicación",
+                  "Archivos MP4 Full HD, subtítulos .SRT, portadas y textos de publicación",
                   "3DNA → TodoRenting"
                 ]
               ],
@@ -585,8 +598,8 @@
             },
             "contact": {
               "label": "Siguiente paso",
-              "title": "Empezamos por el mes 1",
-              "text": "Con la aprobación de la propuesta enviamos los guiones de las semanas 3 y 4 y la ficha definitiva de los personajes. Los vídeos 1 y 2 están listos para publicar.",
+              "title": "Empezamos por la semana 1",
+              "text": "Con la aprobación de la propuesta enviamos los guiones de las 4 semanas y la ficha definitiva de los personajes. Los vídeos de ejemplo ya están listos para publicar.",
               "whatsapp": "Escribir por WhatsApp",
               "whatsappText": "Hola, he visto la propuesta de campaña de vídeo para TodoRenting",
               "email": "O por correo:"
@@ -595,16 +608,123 @@
               "label": "Para Daniel",
               "greeting": "Hola, Daniel:",
               "paragraphs": [
-                "Te hemos preparado esta propuesta para la campaña de vídeo de TodoRenting. Los dos primeros vídeos ya están producidos —una historia y el primer episodio del presentador—, para que veas el estilo antes de decidir nada.",
-                "La idea es sencilla: durante 12 semanas publicamos un vídeo por semana. Las historias muestran a personas con un problema con su coche viejo; el presentador explica, servicio a servicio, todo lo que incluye la cuota. Todos los vídeos terminan igual: pedir presupuesto en TodoRenting.es.",
-                "Cada vídeo cuesta 99 € sin IVA; los 12 vídeos, 1.188 € sin IVA. Más abajo tienes el calendario, los guiones y las fichas de los personajes. Si te encaja, empezamos por el mes 1."
+                "Te hemos preparado esta propuesta para la campaña de vídeo de TodoRenting. Ya hemos producido tres vídeos de ejemplo —una historia, el primer episodio del presentador y un anuncio de servicios—, para que veas el estilo antes de decidir nada.",
+                "La idea es sencilla: un pack de 12 vídeos en 4 semanas, tres por semana. Las historias muestran a personas con un problema con su coche viejo; el presentador explica, servicio a servicio, todo lo que incluye la cuota. Todos los vídeos terminan igual: pedir presupuesto en TodoRenting.es.",
+                "El pack de 12 vídeos cuesta 1.188 € sin IVA (99 € por vídeo). El pedido mínimo es de 6 vídeos. Más abajo tienes las especificaciones técnicas, el calendario, los guiones y las fichas de los personajes."
               ],
               "signoff": "Un saludo,",
               "sign": "El equipo de 3DNA"
+            },
+            "social": {
+              "label": "En redes",
+              "title": "Así se verán en Instagram y TikTok",
+              "lead": "Los tres vídeos de ejemplo, tal como aparecerán en el móvil de tus clientes. El texto y los subtítulos quedan dentro de las zonas seguras, sin chocar con los botones de cada red.",
+              "note": "Simulación. El nombre de la cuenta y los textos de las publicaciones son orientativos.",
+              "account": "todorenting",
+              "follow": "Seguir",
+              "audio": "Audio original",
+              "items": [
+                {
+                  "label": "Instagram Reels · Historia",
+                  "caption": "¿Otra avería? ¿Otra factura inesperada? Tu vida no puede parar 🚗 Pide tu presupuesto en TodoRenting.es"
+                },
+                {
+                  "label": "TikTok · Presentador",
+                  "caption": "¿Qué incluye de verdad la cuota de un renting? Te lo cuento en 20 segundos 👇 #renting #coches"
+                },
+                {
+                  "label": "Instagram Reels · Anuncio de servicios",
+                  "caption": "Seguro a todo riesgo, mantenimiento, neumáticos y kilometraje ilimitado. Todo en una cuota."
+                }
+              ]
+            },
+            "specs": {
+              "label": "Especificaciones técnicas",
+              "title": "Qué recibes con cada vídeo",
+              "rows": [
+                [
+                  "Formato",
+                  "Vertical 9:16"
+                ],
+                [
+                  "Resolución",
+                  "Full HD · 1080 × 1920 px"
+                ],
+                [
+                  "Fotogramas",
+                  "30 fps"
+                ],
+                [
+                  "Duración",
+                  "18–30 s por vídeo"
+                ],
+                [
+                  "Archivo",
+                  "MP4 (H.264), listo para subir a cada red"
+                ],
+                [
+                  "Audio",
+                  "AAC estéreo 48 kHz; locución y música mezcladas y niveladas para redes"
+                ],
+                [
+                  "Voz",
+                  "Locución nativa de español de España"
+                ],
+                [
+                  "Subtítulos",
+                  "En español, incrustados en el vídeo, y archivo .SRT aparte"
+                ],
+                [
+                  "Zonas seguras",
+                  "Textos y logo fuera de las zonas que tapan los botones de Instagram y TikTok"
+                ],
+                [
+                  "Pantalla final",
+                  "Logo, servicios de la cuota y «Solicita tu presupuesto»"
+                ],
+                [
+                  "Portada",
+                  "Imagen de portada 1080 × 1920 por vídeo"
+                ],
+                [
+                  "Publicación",
+                  "Texto y hashtags sugeridos para cada vídeo"
+                ],
+                [
+                  "Contenido IA",
+                  "Personas y escenas generadas con IA, con la etiqueta de cada red"
+                ],
+                [
+                  "Entrega",
+                  "Enlace de descarga con todos los archivos del pack"
+                ]
+              ]
             }
+          },
+          "share": {
+            "button": "Compartir",
+            "title": "TodoRenting · 12 vídeos en 4 semanas para redes sociales",
+            "text": "Propuesta de 3DNA para TodoRenting: 12 vídeos verticales en 4 semanas, con historias reales y un presentador propio. 99 € por vídeo sin IVA."
           }
         }
-      }
+      },
+      "social": [
+        {
+          "platform": "instagram",
+          "video": "/images/marketing/projects/todorenting/historia-01-720.mp4",
+          "poster": "/images/marketing/projects/todorenting/historia-01-poster.webp"
+        },
+        {
+          "platform": "tiktok",
+          "video": "/images/marketing/projects/todorenting/influencer-01-720.mp4",
+          "poster": "/images/marketing/projects/todorenting/influencer-01-poster.webp"
+        },
+        {
+          "platform": "instagram",
+          "video": "/images/marketing/projects/todorenting/anuncio-01-720.mp4",
+          "poster": "/images/marketing/projects/todorenting/anuncio-01-poster.webp"
+        }
+      ]
     },
     {
       "id": "letreros-programables",

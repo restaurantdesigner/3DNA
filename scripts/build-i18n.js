@@ -607,7 +607,8 @@ function render(lang, options = { isRoot: false }, tpl = template) {
       // the campaign layout (tables) has its own small stylesheet
       if (key === "mproject.extraHead") return marketingProjects.layout(id) === "campaign"
         ? `
-  <link rel="stylesheet" href="/assets/css/mproject-campaign.css?v=${fileVersion("assets/css/mproject-campaign.css")}">` : "";
+  <link rel="stylesheet" href="/assets/css/mproject-campaign.css?v=${fileVersion("assets/css/mproject-campaign.css")}">
+  <link rel="stylesheet" href="/assets/css/share.css?v=${fileVersion("assets/css/share.css")}">` : "";
     }
     if (key === "designQuotes.html") return designQuotes.sectionHtml(lang);
     if (key === "fitnessPage.voicesHtml") return designQuotes.fitnessVoicesHtml(lang);
