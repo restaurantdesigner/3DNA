@@ -604,6 +604,10 @@ function render(lang, options = { isRoot: false }, tpl = template) {
       if (key === "mproject.bodyHtml") return marketingProjects.bodyHtml(lang, id);
       if (key === "mproject.meta.title") return escapeHtml(marketingProjects.meta(lang, id).title);
       if (key === "mproject.heroPreload") return marketingProjects.heroPreload(id);
+      // the campaign layout (tables) has its own small stylesheet
+      if (key === "mproject.extraHead") return marketingProjects.layout(id) === "campaign"
+        ? `
+  <link rel="stylesheet" href="/assets/css/mproject-campaign.css?v=${fileVersion("assets/css/mproject-campaign.css")}">` : "";
     }
     if (key === "designQuotes.html") return designQuotes.sectionHtml(lang);
     if (key === "fitnessPage.voicesHtml") return designQuotes.fitnessVoicesHtml(lang);

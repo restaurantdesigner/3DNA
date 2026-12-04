@@ -34,8 +34,10 @@ function createMarketingProjects(data, ui, { marketingSlug, whatsappNumber, emai
     if (!projects.length) return "";
     const u = U(lang);
     const cards = projects.map((p) => {
-      const c = C(p, lang);
-      const note = langOf(p, lang) !== lang && u.gallery.langNote ? `<span class="mpg__lang">${esc(u.gallery.langNote)}</span>` : "";
+      // cardText: the card summary in languages the presentation does not exist in; langNote: per-project note
+      const c = { ...C(p, lang), card: { ...C(p, lang).card, ...((p.cardText || {})[lang] || {}) } };
+      const noteText = (p.langNote && p.langNote[lang]) || u.gallery.langNote;
+      const note = langOf(p, lang) !== lang && noteText ? `<span class="mpg__lang">${esc(noteText)}</span>` : "";
       // featured: the wide card across the grid (dark panel with badge, client logo, name, summary,
       // button; the feature image on the right)
       if (p.featured && p.feature) {
@@ -51,7 +53,7 @@ function createMarketingProjects(data, ui, { marketingSlug, whatsappNumber, emai
             <span class="mpg__fbtn">${esc(u.gallery.viewProposal)} <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </span>
           <span class="mpg__fmedia">
-            <img src="${im.src}" width="${im.width}" height="${im.height}" loading="lazy" decoding="async" alt="${esc(c.card.featureAlt || c.card.alt)}">
+            <img src="${im.src}" width="${im.width}" height="${im.height}" loading="lazy" decoding="async" alt="${esc(c.card.featureAlt || c.card.alt)}">${im.video ? "\n            " + mvideo(im.video, null, im.src) : ""}
             ${im.conceptual ? `<span class="mpg__concept">${esc(u.conceptual)}</span>` : ""}
           </span>
         </a>
@@ -78,6 +80,7 @@ function createMarketingProjects(data, ui, { marketingSlug, whatsappNumber, emai
     // featured projects: full-screen chapters, edge to edge (outside the centred column);
     // the others: the 3 / 2 / 1-column grid
     const isFeature = (p) => !!(p.featured && p.feature);
+    const anyVideo = projects.some((p) => isFeature(p) && p.feature.image.video);
     const features = projects.map((p, i) => (isFeature(p) ? cards[i] : null)).filter(Boolean);
     const grid = projects.map((p, i) => (isFeature(p) ? null : cards[i])).filter(Boolean);
     return `<section class="ab-sec mpg" id="projects" aria-labelledby="mpg-title">
@@ -96,8 +99,15 @@ ${grid.length ? `  <div class="ab-wrap">
 ${grid.join("\n")}
     </ul>
   </div>` : ""}
-</section>`;
+${anyVideo ? MVIDEO_JS : ""}</section>`;
   }
+
+  // silent looping video over its poster image (card media, hero): assets/js/mproject-video.js loads it
+  // when it comes near the screen, pauses it off screen and keeps the poster with reduced motion
+  function mvideo(src, small, poster) {
+    return `<video class="mvideo" data-mvideo="${src}"${small ? ` data-mvideo-small="${small}"` : ""} poster="${poster}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>`;
+  }
+  const MVIDEO_JS = `<script src="/assets/js/mproject-video.js" defer></script>\n`;
 
   // in-page navigation of the marketing page
   function localNavHtml(lang) {
@@ -115,8 +125,8 @@ ${grid.join("\n")}
     const p = byId(id), c = C(p, lang), u = U(lang), h = c.hero;
     return `  <section class="sector-hero ahero mpphero" aria-labelledby="mpp-title">
     <picture class="ahero__media">
-      <img src="${p.hero.small}" srcset="${p.hero.small} ${p.hero.smallWidth || 960}w, ${p.hero.src} ${p.hero.width}w" sizes="100vw" width="${p.hero.width}" height="${p.hero.height}" fetchpriority="high" decoding="async" alt="${esc(c.hero.alt || c.card.alt)}">
-    </picture>
+      <img src="${p.hero.small}" srcset="${p.hero.small} ${p.hero.smallWidth || 960}w, ${p.hero.src} ${p.hero.width}w" sizes="100vw" width="${p.hero.width}" height="${p.hero.height}" fetchpriority="high" decoding="async" alt="${esc(c.hero.alt || c.card.alt)}">${p.hero.video ? "\n      " + mvideo(p.hero.video, p.hero.videoSmall, p.hero.src) : ""}
+    </picture>${p.hero.video ? "\n    " + MVIDEO_JS.trim() : ""}
     <div class="ahero__shade" aria-hidden="true"></div>
     ${p.hero.conceptual ? `<span class="mpp-concept mpp-concept--hero">${esc(u.conceptual)}</span>` : ""}
     <div class="ahero__copy">
@@ -124,7 +134,7 @@ ${grid.join("\n")}
       <h1 class="ahero__title" id="mpp-title"><span>${esc(h.title)}</span> <em>${esc(h.subtitle)}</em></h1>
       <p class="ahero__sub">${esc(h.lead)}</p>
       <p class="mpp-hero__note">${esc(h.note)}</p>
-      <p class="mpp-hero__ctas"><a class="mpp-btn mpp-btn--light" href="#inversion">${esc(h.cta)} ${ARROW}</a><a class="mpp-btn mpp-btn--ghost" href="#contacto">${esc(h.cta2)}</a></p>
+      <p class="mpp-hero__ctas"><a class="mpp-btn mpp-btn--light" href="#${p.layout === "campaign" ? "coste" : "inversion"}">${esc(h.cta)} ${ARROW}</a><a class="mpp-btn mpp-btn--ghost" href="#contacto">${esc(h.cta2)}</a></p>
     </div>
   </section>`;
   }
@@ -134,7 +144,13 @@ ${grid.join("\n")}
     const out = [];
 
     // project facts strip + back link
-    out.push(`<section class="mpp-strip" aria-label="${esc(u.page.by)}">
+    out.push(stripHtml(p, u, L));
+    if (p.layout === "campaign") return out.concat(campaignHtml(p, c, L)).join("\n\n");
+    return bodyFullHtml(p, c, u, L, out);
+  }
+
+  function stripHtml(p, u, L) {
+    return `<section class="mpp-strip" aria-label="${esc(u.page.by)}">
   <div class="ab-wrap mpp-strip__in">
     <a class="mpp-back" href="/${L}/${marketingSlug(L)}/#projects">&larr; ${esc(u.page.back)}</a>
     <dl class="mpp-strip__dl">
@@ -148,8 +164,10 @@ ${grid.join("\n")}
       <ul class="mpp-strip__services" aria-labelledby="mpp-svc-l">${p.services.map((s, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span>${esc(u.services[s])}</li>`).join("")}</ul>
     </div>
   </div>
-</section>`);
+</section>`;
+  }
 
+  function bodyFullHtml(p, c, u, L, out) {
     // 02 · the company and its product families (a family visual is a path, or { src, small, width, height })
     const co = c.company, fam = p.visuals.families;
     const famImg = (v) => typeof v === "string"
@@ -368,7 +386,165 @@ ${p.packages.map((k) => {
     return out.join("\n\n");
   }
 
+  // ------------------------------------------------------------------ campaign layout (layout:"campaign")
+  // A video-campaign proposal laid out like a magazine (assets/css/mproject-campaign.css): editorial intro
+  // with the campaign sheet, the two formats with their first videos, the price per video, the 12-week
+  // plan, the story series, the presenter series, the process. Light pages, hairline rules, large light
+  // headlines (Plus Jakarta Sans) and serif italic pull quotes (DM Serif Text).
+  // Prices come from p.budget (perVideo × videos) so one change updates every figure.
+  function campaignHtml(p, c, L) {
+    const k = c.campaign, b = p.budget, num = (i) => String(i).padStart(2, "0");
+    // 1.188 € / 99 € / 14,85 €: dot for thousands, comma for decimals (only when there are cents)
+    const money = (n) => {
+      const r = Math.round(n * 100) / 100, [i, d] = r.toFixed(2).split(".");
+      return i.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (d === "00" ? "" : "," + d) + " €";
+    };
+    const head = (n, lb, id, title, lead) => `<header class="mz-head" data-reveal>
+      <p class="mz-kicker"><span>${num(n)}</span>${esc(lb)}</p>
+      <h2 class="mz-h2" id="${id}">${esc(title)}</h2>
+      ${lead ? `<p class="mz-dek">${esc(lead)}</p>` : ""}
+    </header>`;
+    const sec = (id, inner, cls = "") => `<section class="mz-sec ${cls}" id="${id}" aria-labelledby="${id}-t"><div class="mz-wrap">${inner}</div></section>`;
+    // a ledger: hairline rows, label left, values right (tabular figures)
+    const ledger = (cols, rows, cls = "") => `<div class="mz-ledger-wrap" data-reveal><table class="mz-ledger ${cls}">
+      ${cols ? `<thead><tr>${cols.map((x) => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead>` : ""}
+      <tbody>${rows.map((r) => `<tr>${r.map((x, i) => i === 0 ? `<th scope="row">${x}</th>` : `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div>`;
+    const out = [];
+
+    // 02 · editorial intro: the lead as a standfirst with a drop cap, the campaign sheet beside it
+    const sm = k.summary, hero = c.hero;
+    out.push(sec("resumen", `<div class="mz-intro">
+      <div class="mz-intro__text" data-reveal>
+        <p class="mz-kicker"><span>02</span>${esc(sm.label)}</p>
+        <p class="mz-standfirst">${esc(hero.lead)}</p>
+        <p class="mz-body mz-cols">${esc(k.formats.lead)} ${esc(k.plan.lead)} ${esc(k.stories.lead)}</p>
+      </div>
+      <aside class="mz-sheet" data-reveal aria-labelledby="resumen-t">
+        <h2 class="mz-sheet__t" id="resumen-t">${esc(sm.title)}</h2>
+        <dl>${sm.rows.map(([a, v]) => `<div><dt>${esc(a)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      </aside>
+    </div>`));
+
+    // 03 · the two formats, a two-column spread with the produced videos
+    const f = k.formats, fr = f.rows;
+    out.push(sec("formatos", head(3, f.label, "formatos-t", f.title) + `
+      <div class="mz-spread">${p.formats.map((v, i) => `<article class="mz-format" data-reveal>
+        <div class="mz-phone"><video controls playsinline preload="none" poster="${v.poster}" width="720" height="1280" aria-label="${esc(f.videos[i])}"><source src="${v.video}" type="video/mp4"></video></div>
+        <div class="mz-format__text">
+          <p class="mz-eyebrow">${esc(f.cols[i + 1])}</p>
+          <h3 class="mz-h3">${esc(fr.find((r) => r[0] === "Imagen")[i + 1])}</h3>
+          <p class="mz-pull">${esc(fr.find((r) => r[0] === "Función")[i + 1])}</p>
+          <dl class="mz-facts">${fr.filter((r) => !["Imagen", "Función"].includes(r[0])).map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[i + 1])}</dd></div>`).join("")}</dl>
+          <p class="mz-caption">${esc(f.videos[i])}</p>
+        </div>
+      </article>`).join("")}</div>`));
+
+    // 04 · price: one big figure, the equation, the ledger and the split
+    const co = k.cost, per = b.perVideo;
+    out.push(sec("coste", head(4, co.label, "coste-t", co.title) + `
+      <div class="mz-price">
+        <div class="mz-price__fig" data-reveal>
+          <p class="mz-price__v">${money(per).replace(" €", "")}<span>€</span></p>
+          <p class="mz-price__k">${esc(co.summaryRows[0][0])} · ${esc(b.vat)}</p>
+          <p class="mz-price__eq">${b.videos} × ${money(per)} = <b>${money(per * b.videos)}</b></p>
+        </div>
+        <div class="mz-price__side">
+          <p class="mz-body" data-reveal>${esc(co.lead)}</p>
+          ${ledger(null, co.summaryRows.map(([t, n]) => [esc(t), `${n} ${n === 1 ? "vídeo" : "vídeos"}`, money(per * n)]), "mz-ledger--num")}
+        </div>
+      </div>
+      <h3 class="mz-h4" data-reveal>${esc(co.splitTitle)}</h3>
+      ${ledger(co.splitCols, co.split.map(([t, pc]) => [esc(t), `<span class="mz-bar" style="--w:${pc * 3}%"></span>${pc}&nbsp;%`, money(per * pc / 100), money(per * b.videos * pc / 100)])
+        .concat([[esc(co.total), "100&nbsp;%", money(per), money(per * b.videos)]]), "mz-ledger--num mz-ledger--total")}
+      <p class="mz-foot" data-reveal>${esc(co.note)}</p>`, "mz-sec--paper"));
+
+    // 05 · plan: twelve issues, a contents page
+    const pl = k.plan, st = k.stories.items, ep = k.presenter.episodes;
+    const weeks = Array.from({ length: b.videos }, (_, i) => {
+      const w = i + 1, story = w % 2 === 1, it = story ? st[(w - 1) / 2] : ep[w / 2 - 1];
+      const done = story ? it[7] : it[5];
+      return `<li class="mz-week${story ? "" : " mz-week--b"}">
+        <span class="mz-week__n">${num(w)}</span>
+        <span class="mz-week__f">${esc(story ? pl.story : pl.influencer)} · ${esc(pl.cols[1])} ${Math.ceil(w / 4)}</span>
+        <span class="mz-week__t">${esc(it[0])}</span>
+        <span class="mz-week__s">${esc(story ? it[5] : it[4])}</span>
+        ${done ? `<span class="mz-week__done">${esc(pl.done)}</span>` : ""}
+      </li>`;
+    });
+    out.push(sec("calendario", head(5, pl.label, "calendario-t", pl.title, pl.lead) + `
+      <ol class="mz-weeks" data-reveal>${weeks.join("")}</ol>
+      <div class="mz-split">
+        <div data-reveal><h3 class="mz-h4">${esc(pl.funnelTitle)}</h3>
+          <ol class="mz-steps">${pl.funnel.map(([a, t, x]) => `<li><span class="mz-steps__k">${esc(a)}</span><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join("")}</ol></div>
+        <div><h3 class="mz-h4" data-reveal>${esc(pl.kpiTitle)}</h3>${ledger(pl.kpiCols, pl.kpis.map((r) => r.map(esc)))}</div>
+      </div>`));
+
+    // 06 · stories: six short articles, each with its pull quote
+    const s = k.stories, beat = s.cols;
+    out.push(sec("historias", head(6, s.label, "historias-t", s.title, s.lead) + `
+      <div class="mz-stories">${st.map((r, i) => `<article class="mz-story" data-reveal>
+        <p class="mz-story__n">${num(i + 1)}</p>
+        <div class="mz-story__head">
+          <h3 class="mz-h3">${esc(r[0])}</h3>
+          <p class="mz-byline">${esc(r[1])}${r[7] ? ` · <span class="mz-done">${esc(pl.done)}</span>` : ""}</p>
+        </div>
+        <dl class="mz-beats">
+          <div><dt>${esc(beat[2])}</dt><dd>${esc(r[2])}</dd></div>
+          <div><dt>${esc(beat[3])}</dt><dd>${esc(r[3])}</dd></div>
+          <div><dt>${esc(beat[4])}</dt><dd>${esc(r[4])}</dd></div>
+        </dl>
+        <blockquote class="mz-quote"><p>«${esc(r[6].replace(/^«|»$/g, ""))}»</p><cite>${esc(r[5])}</cite></blockquote>
+      </article>`).join("")}</div>`, "mz-sec--paper"));
+
+    // 07 · presenter: two profiles side by side, the episode anatomy, the six episodes
+    const pr = k.presenter, cr = pr.charRows;
+    const quoteRow = cr.find((r) => r[0] === "Frase propia");
+    const profile = (i) => {
+      const [name, role] = pr.charCols[i + 1].split(" · ");
+      return `<article class="mz-profile" data-reveal>
+        <p class="mz-eyebrow">${esc(role)}</p>
+        <h3 class="mz-name">${esc(name)}</h3>
+        <p class="mz-pull mz-pull--big">${esc(quoteRow[i + 1])}</p>
+        <dl class="mz-facts">${cr.filter((r) => r !== quoteRow).map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[i + 1])}</dd></div>`).join("")}</dl>
+      </article>`;
+    };
+    const secs = (t) => { const m = t.match(/(\d+)–(\d+)/); return m ? +m[2] - +m[1] : 1; };
+    out.push(sec("presentador", head(7, pr.label, "presentador-t", pr.title, pr.lead) + `
+      <div class="mz-spread mz-spread--profiles">${profile(0)}${profile(1)}</div>
+      <h3 class="mz-h4" data-reveal>${esc(pr.timeTitle)}</h3>
+      <ol class="mz-anatomy" data-reveal>${pr.time.map(([t, x]) => `<li style="flex-grow:${secs(t)}"><span class="mz-anatomy__t">${esc(t)}</span><span>${esc(x)}</span></li>`).join("")}</ol>
+      <div class="mz-episodes">${ep.map((r, i) => `<article class="mz-ep" data-reveal>
+        <p class="mz-story__n">${num(i + 1)}</p>
+        <div>
+          <h3 class="mz-h3">${esc(r[0])}</h3>
+          <p class="mz-byline">${esc(r[1])} · ${esc(r[4])}${r[5] ? ` · <span class="mz-done">${esc(pl.done)}</span>` : ""}</p>
+          <p class="mz-pull">${esc(r[2])}</p>
+          <p class="mz-body">${esc(r[3])}</p>
+        </div>
+      </article>`).join("")}</div>`));
+
+    // 08 · process and conditions (footnotes)
+    const pc = k.process;
+    out.push(sec("proceso", head(8, pc.label, "proceso-t", pc.title) + `
+      <ol class="mz-process" data-reveal>${pc.rows.map(([a, x, who]) => { const [n, t] = a.split(" · "); return `<li><span class="mz-process__n">${esc(n)}</span><b>${esc(t)}</b><span>${esc(x)}</span><em>${esc(who)}</em></li>`; }).join("")}</ol>
+      <h3 class="mz-h4" data-reveal>${esc(pc.notesTitle)}</h3>
+      <ol class="mz-notes" data-reveal>${pc.notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`, "mz-sec--paper"));
+
+    // 09 · contact (verified 3DNA contact details only)
+    const ct = k.contact, wa = `https://wa.me/${whatsappNumber(L)}?text=${encodeURIComponent(ct.whatsappText)}`;
+    out.push(sec("contacto", `<div class="mz-end" data-reveal>
+      <p class="mz-kicker"><span>09</span>${esc(ct.label)}</p>
+      <h2 class="mz-h2" id="contacto-t">${esc(ct.title)}</h2>
+      <p class="mz-dek">${esc(ct.text)}</p>
+      <p class="mz-cta"><a class="mz-btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_clicked" data-track-location="mproject_${esc(p.id)}_contact">${esc(ct.whatsapp)} ${ARROW}</a>
+        <span>${esc(ct.email)} <a href="mailto:${esc(email)}">${esc(email)}</a></span></p>
+    </div>`));
+    return out;
+  }
+
   return {
+    layout: (id) => byId(id).layout || "full",
     list: () => projects.map((p) => p.id),
     langs: (id) => byId(id).langs,
     indexable: (id) => byId(id).index !== false,

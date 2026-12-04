@@ -14,6 +14,593 @@
   ],
   "projects": [
     {
+      "id": "todorenting",
+      "slug": "todorenting",
+      "published": true,
+      "featured": true,
+      "index": false,
+      "status": "proposal",
+      "layout": "campaign",
+      "client": "TodoRenting",
+      "industry": "carRenting",
+      "type": "videoCampaign",
+      "website": "https://todorenting.es/",
+      "date": "2026-12-04",
+      "langs": [
+        "es"
+      ],
+      "langNote": {
+        "en": "Presentation in Spanish",
+        "ru": "Презентация на испанском",
+        "uk": "Презентація іспанською"
+      },
+      "cardText": {
+        "en": {
+          "summary": "A 12-video vertical campaign for a car-leasing company: real-life stories and a brand presenter, produced with AI."
+        },
+        "ru": {
+          "summary": "Кампания из 12 вертикальных видео для компании автомобильного рентинга: жизненные истории и собственный ведущий бренда, созданные с помощью ИИ."
+        },
+        "uk": {
+          "summary": "Кампанія з 12 вертикальних відео для компанії автомобільного рентингу: життєві історії та власний ведучий бренду, створені за допомогою ШІ."
+        }
+      },
+      "services": [
+        "strategy",
+        "scripts",
+        "aiCharacters",
+        "aiVideo",
+        "reels"
+      ],
+      "cover": {
+        "src": "/images/marketing/projects/todorenting/card-poster-900.webp",
+        "small": "/images/marketing/projects/todorenting/card-poster-900.webp",
+        "width": 900,
+        "height": 900,
+        "conceptual": false
+      },
+      "feature": {
+        "image": {
+          "src": "/images/marketing/projects/todorenting/card-poster-900.webp",
+          "width": 900,
+          "height": 900,
+          "video": "/images/marketing/projects/todorenting/card-slow-900.mp4"
+        },
+        "logo": {
+          "src": "/images/marketing/projects/todorenting/client-logo-light-680.webp",
+          "width": 680,
+          "height": 120
+        }
+      },
+      "hero": {
+        "src": "/images/marketing/projects/todorenting/hero-poster-1280.webp",
+        "small": "/images/marketing/projects/todorenting/hero-poster-640.webp",
+        "width": 1280,
+        "height": 720,
+        "smallWidth": 640,
+        "video": "/images/marketing/projects/todorenting/hero-1280.mp4",
+        "videoSmall": "/images/marketing/projects/todorenting/hero-640.mp4"
+      },
+      "og": {
+        "es": "/images/marketing/projects/todorenting/og-es-1200.jpg"
+      },
+      "budget": {
+        "perVideo": 99,
+        "videos": 12,
+        "months": 3,
+        "vat": "sin IVA"
+      },
+      "formats": [
+        {
+          "id": "story",
+          "video": "/images/marketing/projects/todorenting/historia-01-720.mp4",
+          "poster": "/images/marketing/projects/todorenting/historia-01-poster.webp"
+        },
+        {
+          "id": "influencer",
+          "video": "/images/marketing/projects/todorenting/influencer-01-720.mp4",
+          "poster": "/images/marketing/projects/todorenting/influencer-01-poster.webp"
+        }
+      ],
+      "content": {
+        "es": {
+          "meta": {
+            "title": "TodoRenting — Propuesta de campaña de vídeo | 3DNA",
+            "description": "Propuesta de 3DNA para TodoRenting: 12 vídeos verticales con IA, 6 historias y 6 episodios con un presentador propio, coste por vídeo, calendario y guiones.",
+            "ogTitle": "TodoRenting · Campaña de vídeo: 12 vídeos, 2 formatos",
+            "ogImageAlt": "Propuesta de 3DNA para TodoRenting: un coche nuevo en una carretera de costa"
+          },
+          "card": {
+            "summary": "Campaña de 12 vídeos verticales para una empresa de renting de coches: historias reales y un presentador propio de la marca, producidos con IA.",
+            "featureAlt": "Coche de TodoRenting en una carretera de costa, a cámara lenta",
+            "alt": "Coche de TodoRenting en una carretera de costa"
+          },
+          "hero": {
+            "label": "Propuesta de 3DNA · Diciembre 2026",
+            "title": "TodoRenting",
+            "subtitle": "Tu vida no puede parar",
+            "lead": "Campaña de vídeo vertical para redes sociales: 12 vídeos en 12 semanas, con historias de personas reales y un presentador propio que explica todo lo que incluye la cuota.",
+            "note": "Documento de propuesta preparado por 3DNA. Las personas y escenas de los vídeos están generadas con IA.",
+            "cta": "Ver el coste",
+            "cta2": "Hablemos"
+          },
+          "campaign": {
+            "summary": {
+              "label": "Resumen",
+              "title": "La campaña en una tabla",
+              "rows": [
+                [
+                  "Cliente",
+                  "TodoRenting · todorenting.es"
+                ],
+                [
+                  "Objetivo",
+                  "Solicitudes de presupuesto desde redes sociales"
+                ],
+                [
+                  "Piezas",
+                  "12 vídeos verticales 9:16, con subtítulos"
+                ],
+                [
+                  "Formatos",
+                  "6 historias (30–40 s) · 6 episodios con presentador (20–25 s)"
+                ],
+                [
+                  "Ritmo",
+                  "1 vídeo por semana, formatos alternados"
+                ],
+                [
+                  "Duración",
+                  "12 semanas (3 meses)"
+                ],
+                [
+                  "Canales",
+                  "Instagram Reels, TikTok, Facebook, YouTube Shorts"
+                ],
+                [
+                  "Producción",
+                  "Escenas generadas con IA, locución nativa de España, montaje 3DNA"
+                ],
+                [
+                  "Presupuesto",
+                  "12 vídeos × 99 € = 1.188 € sin IVA"
+                ],
+                [
+                  "Estado",
+                  "Vídeos 1 y 2 producidos; 10 vídeos pendientes de aprobación"
+                ]
+              ]
+            },
+            "formats": {
+              "label": "Formatos",
+              "title": "Dos formatos, un mensaje",
+              "lead": "Los dos primeros vídeos ya están producidos y fijan el estilo de la campaña. La historia emociona; el presentador explica.",
+              "cols": [
+                "",
+                "Formato A · Historia",
+                "Formato B · Presentador"
+              ],
+              "rows": [
+                [
+                  "Vídeos",
+                  "6",
+                  "6"
+                ],
+                [
+                  "Duración",
+                  "30–40 s",
+                  "20–25 s"
+                ],
+                [
+                  "Estructura",
+                  "Problema → necesidad → solución → llamada a la acción",
+                  "Gancho 3 s → explicación de un servicio → llamada a la acción"
+                ],
+                [
+                  "Personajes",
+                  "Una persona distinta en cada episodio",
+                  "Siempre el mismo presentador (y una segunda presentadora)"
+                ],
+                [
+                  "Imagen",
+                  "Mini película sin diálogos",
+                  "Pantalla dividida: coche en carretera arriba, estudio abajo"
+                ],
+                [
+                  "Audio",
+                  "Locución en off y música",
+                  "El presentador habla a cámara"
+                ],
+                [
+                  "Función",
+                  "Alcance: que el público se reconozca en el problema",
+                  "Confianza: que el público entienda la oferta"
+                ]
+              ],
+              "videos": [
+                "Historia 01 · Tu vida no puede parar",
+                "Episodio 01 · ¿Qué incluye la cuota?"
+              ]
+            },
+            "cost": {
+              "label": "Coste",
+              "title": "Coste por vídeo",
+              "lead": "Precio fijo por vídeo terminado: 99 € sin IVA, el mismo para las historias y para los episodios del presentador. 12 vídeos suman 1.188 € sin IVA.",
+              "summaryCols": [
+                "Concepto",
+                "Vídeos",
+                "Importe"
+              ],
+              "summaryRows": [
+                [
+                  "Un vídeo terminado",
+                  1
+                ],
+                [
+                  "Un mes de campaña",
+                  4
+                ],
+                [
+                  "Serie Historias",
+                  6
+                ],
+                [
+                  "Serie Presentador",
+                  6
+                ],
+                [
+                  "Campaña completa",
+                  12
+                ]
+              ],
+              "splitTitle": "Reparto del precio de un vídeo (orientativo)",
+              "splitCols": [
+                "Partida",
+                "%",
+                "Por vídeo",
+                "12 vídeos"
+              ],
+              "split": [
+                [
+                  "Concepto, guion y texto de locución",
+                  15
+                ],
+                [
+                  "Diseño de personajes y dirección de arte",
+                  10
+                ],
+                [
+                  "Generación de escenas con IA (varias tomas por plano)",
+                  30
+                ],
+                [
+                  "Locución nativa de España y música con licencia",
+                  10
+                ],
+                [
+                  "Montaje, color, subtítulos y pantalla final",
+                  25
+                ],
+                [
+                  "Revisión con el cliente y entrega",
+                  10
+                ]
+              ],
+              "total": "Total",
+              "note": "Precios de producción, sin IVA. No incluyen la inversión en publicidad pagada en redes (presupuesto de medios), que se define aparte."
+            },
+            "plan": {
+              "label": "Calendario",
+              "title": "12 semanas, un vídeo por semana",
+              "lead": "Las semanas impares publican una historia y las pares el episodio del presentador que explica el servicio de esa historia.",
+              "cols": [
+                "Semana",
+                "Mes",
+                "Formato",
+                "Título",
+                "Servicio que trabaja",
+                "Estado"
+              ],
+              "story": "Historia",
+              "influencer": "Presentador",
+              "done": "Producido",
+              "todo": "Guion",
+              "funnelTitle": "Recorrido del público",
+              "funnel": [
+                [
+                  "1 · Ver",
+                  "Historia",
+                  "El público se reconoce en el problema: la avería, la factura, el día sin coche."
+                ],
+                [
+                  "2 · Entender",
+                  "Presentador",
+                  "Un servicio por episodio, explicado en lenguaje claro."
+                ],
+                [
+                  "3 · Pedir presupuesto",
+                  "TodoRenting.es",
+                  "Misma llamada a la acción en todos los vídeos; enlace con UTM por vídeo."
+                ]
+              ],
+              "kpiTitle": "Qué medimos",
+              "kpis": [
+                [
+                  "Reproducciones",
+                  "Por vídeo y por red",
+                  "Semanal"
+                ],
+                [
+                  "Retención",
+                  "A los 3 s y al final del vídeo",
+                  "Semanal"
+                ],
+                [
+                  "Clics",
+                  "Visitas a TodoRenting.es con UTM",
+                  "Semanal"
+                ],
+                [
+                  "Solicitudes",
+                  "Presupuestos pedidos desde cada vídeo",
+                  "Mensual"
+                ]
+              ],
+              "kpiCols": [
+                "Métrica",
+                "Cómo",
+                "Revisión"
+              ]
+            },
+            "stories": {
+              "label": "Serie Historias",
+              "title": "Seis personas, seis problemas",
+              "lead": "Cada historia se apoya en un servicio de la cuota, para que la serie completa cuente toda la oferta sin repetirse.",
+              "cols": [
+                "Nº",
+                "Título · personaje",
+                "Problema",
+                "Giro",
+                "Solución",
+                "Servicio",
+                "Frase de locución"
+              ],
+              "items": [
+                [
+                  "Tu vida no puede parar",
+                  "Javier, 38 · autónomo",
+                  "No arranca a primera hora; el taller le da un presupuesto que no esperaba.",
+                  "Busca en el móvil una alternativa y encuentra TodoRenting.",
+                  "Recoge su coche nuevo y llega a tiempo a su cliente.",
+                  "Mantenimiento y reparaciones",
+                  "¿Otra avería? ¿Otra factura inesperada? Tu vida no puede parar.",
+                  true
+                ],
+                [
+                  "Kilómetro 214",
+                  "Raúl, 42 · comercial",
+                  "De noche, en la autovía, su coche con 300.000 km se para.",
+                  "Echa cuentas de grúas y kilómetros y pide presupuesto.",
+                  "Conduce tranquilo, sin mirar el cuentakilómetros.",
+                  "Asistencia en carretera · Kilometraje ilimitado",
+                  "Si tu trabajo son los kilómetros, que no sean un problema."
+                ],
+                [
+                  "Las ruedas",
+                  "Ana y Pablo · familia",
+                  "El día antes de las vacaciones: hay que cambiar las cuatro ruedas.",
+                  "Ana descubre que en renting las ruedas van incluidas.",
+                  "Salen de viaje en su coche nuevo.",
+                  "Sustitución ilimitada de neumáticos",
+                  "Las vacaciones son para disfrutarlas, no para pagar ruedas."
+                ],
+                [
+                  "Sin coche, sin turno",
+                  "Marta, 31 · enfermera",
+                  "Su coche lleva una semana en el taller y no hay autobús a las seis.",
+                  "Una compañera le cuenta que en renting te dan otro coche.",
+                  "Llega al hospital a tiempo, siempre con coche.",
+                  "Vehículo de sustitución",
+                  "Tu turno no espera. Tu coche, tampoco."
+                ],
+                [
+                  "El sobre",
+                  "Luis, 56 · dueño de un bar",
+                  "Sobres en la barra: seguro, ITV, una multa, el taller.",
+                  "Su hija le enseña que todo va en una sola cuota.",
+                  "Barra limpia, clientes atendidos, coche nuevo fuera.",
+                  "Gestión de multas · Seguro a todo riesgo",
+                  "Menos papeles, más tiempo para lo tuyo."
+                ],
+                [
+                  "Mi primer coche",
+                  "Sara, 27 · primer trabajo",
+                  "Solo puede pagar un coche de 15 años lleno de ruidos.",
+                  "Compara: coche viejo o una cuota con todo incluido.",
+                  "Llega a su primer día de trabajo en su primer coche nuevo.",
+                  "Todo incluido en la cuota",
+                  "Tu primer coche, sin sorpresas."
+                ]
+              ]
+            },
+            "presenter": {
+              "label": "Serie Presentador",
+              "title": "Un presentador propio para TodoRenting",
+              "lead": "Proponemos crear los personajes de la marca: una cara reconocible que aparece cada dos semanas y que el público asocia con TodoRenting. Nombres provisionales.",
+              "charCols": [
+                "Ficha",
+                "Marcos · presentador principal",
+                "Lucía · asesora de movilidad"
+              ],
+              "charRows": [
+                [
+                  "Quién es",
+                  "45 años, autónomo de toda la vida; ha tenido coches viejos y facturas de taller.",
+                  "34 años, conoce la letra pequeña y responde las preguntas del público."
+                ],
+                [
+                  "Aspecto",
+                  "Pelo corto canoso, gafas de sol oscuras, camisa negra.",
+                  "Melena oscura recogida, chaqueta clara."
+                ],
+                [
+                  "Escenario",
+                  "Estudio de pódcast con luces cálidas y el letrero de TodoRenting.es.",
+                  "El mismo estudio: la serie se ve como un solo programa."
+                ],
+                [
+                  "Voz y tono",
+                  "Español de España, cercano y directo, con humor seco.",
+                  "Clara y segura; explica con ejemplos, sin jerga."
+                ],
+                [
+                  "Frase propia",
+                  "«Tu vida no puede parar. Tu coche, tampoco.»",
+                  "«Te lo explico en 20 segundos.»"
+                ],
+                [
+                  "Episodios",
+                  "4 de 6 (ya aparece en el episodio 01)",
+                  "2 de 6, y el episodio final con Marcos"
+                ]
+              ],
+              "timeTitle": "Estructura de un episodio",
+              "timeCols": [
+                "Tiempo",
+                "Contenido"
+              ],
+              "time": [
+                [
+                  "0–3 s",
+                  "Gancho: una pregunta o frase que el público se ha dicho alguna vez."
+                ],
+                [
+                  "3–15 s",
+                  "Explicación de un servicio; arriba, el coche en carretera."
+                ],
+                [
+                  "15–20 s",
+                  "Llamada a la acción: «Entra en TodoRenting.es y pide tu presupuesto»."
+                ],
+                [
+                  "20–22 s",
+                  "Pantalla final: logo y los 7 servicios incluidos en la cuota."
+                ]
+              ],
+              "epCols": [
+                "Nº",
+                "Título",
+                "Presenta",
+                "Gancho (0–3 s)",
+                "Guion",
+                "Servicio"
+              ],
+              "episodes": [
+                [
+                  "¿Qué incluye la cuota?",
+                  "Marcos",
+                  "«¿Sabes lo que de verdad te cuesta tu coche viejo?»",
+                  "Taller, ruedas, seguro, grúa, multas… Con TodoRenting pagas una cuota y ya está. Entra en TodoRenting.es y pide tu presupuesto.",
+                  "Los 7 servicios",
+                  true
+                ],
+                [
+                  "Kilómetros sin miedo",
+                  "Marcos",
+                  "«Yo antes miraba más el cuentakilómetros que la carretera.»",
+                  "Si conduces mucho por trabajo, el kilometraje ilimitado lo cambia todo: no cuentas kilómetros, no pagas extra.",
+                  "Kilometraje ilimitado"
+                ],
+                [
+                  "Todo riesgo, de verdad",
+                  "Lucía",
+                  "«Te lo explico en 20 segundos: ¿qué pasa si tienes un golpe?»",
+                  "El seguro a todo riesgo va incluido en la cuota. Sin buscar aseguradora, sin renovar cada año.",
+                  "Seguro a todo riesgo"
+                ],
+                [
+                  "Ruedas y taller: cero sorpresas",
+                  "Marcos",
+                  "«Cambiar las ruedas me costó un fin de semana de vacaciones.»",
+                  "Neumáticos y mantenimiento van en la cuota. Tú solo pides cita.",
+                  "Neumáticos · Mantenimiento"
+                ],
+                [
+                  "¿Y si el coche se queda en el taller?",
+                  "Lucía",
+                  "«La pregunta que más me hacen.»",
+                  "Tienes vehículo de sustitución y asistencia en carretera. Tu día sigue aunque tu coche no pueda.",
+                  "Vehículo de sustitución · Asistencia"
+                ],
+                [
+                  "Vuestras preguntas",
+                  "Marcos y Lucía",
+                  "«Habéis preguntado, y hoy respondemos los dos.»",
+                  "Las tres preguntas más repetidas de la campaña y el paso final: cómo pedir presupuesto.",
+                  "Gestión de multas · Presupuesto"
+                ]
+              ]
+            },
+            "process": {
+              "label": "Proceso",
+              "title": "De la idea al vídeo publicado",
+              "cols": [
+                "Paso",
+                "Qué se hace",
+                "Quién"
+              ],
+              "rows": [
+                [
+                  "1 · Guion",
+                  "Guion, locución y referencias visuales de cada vídeo",
+                  "3DNA"
+                ],
+                [
+                  "2 · Aprobación",
+                  "Validación del texto y de las condiciones de la oferta",
+                  "TodoRenting"
+                ],
+                [
+                  "3 · Generación",
+                  "Escenas con IA, mismo personaje y estilo",
+                  "3DNA"
+                ],
+                [
+                  "4 · Voz y música",
+                  "Locución nativa de España, música con licencia",
+                  "3DNA"
+                ],
+                [
+                  "5 · Montaje",
+                  "Color, subtítulos, logo y pantalla final",
+                  "3DNA"
+                ],
+                [
+                  "6 · Entrega",
+                  "Archivo 9:16 listo para publicar y texto de la publicación",
+                  "3DNA → TodoRenting"
+                ]
+              ],
+              "notesTitle": "Condiciones",
+              "notes": [
+                "TodoRenting confirma por escrito las condiciones que se mencionan en los vídeos (servicios de la cuota, plazos de entrega, precios). Ningún vídeo menciona datos sin validar.",
+                "Las personas y escenas están generadas con inteligencia artificial y no representan a clientes reales. Las publicaciones llevarán la etiqueta de contenido generado con IA de cada red social, como exige la normativa europea de transparencia.",
+                "Los nombres de los personajes son provisionales y se pueden cambiar antes de producir."
+              ]
+            },
+            "contact": {
+              "label": "Siguiente paso",
+              "title": "Empezamos por el mes 1",
+              "text": "Con la aprobación de la propuesta enviamos los guiones de las semanas 3 y 4 y la ficha definitiva de los personajes. Los vídeos 1 y 2 están listos para publicar.",
+              "whatsapp": "Escribir por WhatsApp",
+              "whatsappText": "Hola, he visto la propuesta de campaña de vídeo para TodoRenting",
+              "email": "O por correo:"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "letreros-programables",
       "slug": "letreros-programables",
       "published": true,
