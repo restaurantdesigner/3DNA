@@ -12657,3 +12657,5 @@ header.topbar .nav-dd-panel a{ border-radius: 8px; }
   .mpg__feature--cover .mpg__fmedia{ aspect-ratio: auto; }
   .mpg__feature--cover .mpg__fmedia::before{ background: linear-gradient(0deg, rgba(4,8,18,.85) 0%, rgba(4,8,18,.45) 45%, rgba(4,8,18,0) 72%); }
 }
+/* burger: a 48 × 48 tap target around the 20 × 16 icon; the negative margins keep the icon where it was */
+.burger{ min-width: 48px; min-height: 48px; margin: -16px -14px; }

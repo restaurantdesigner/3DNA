@@ -1,0 +1,137 @@
+# Contrato de producción audiovisual · Campaña de vídeo TodoRenting
+
+Referencia de la oferta: 3DNA-TR-2026-12
+Versión del contrato: 1.0
+Fecha de la versión: 04/12/2026
+
+## 1. Partes
+
+Proveedor: ANDREI YAFIMENKA, con NIE Y9459881H, profesional autónomo con actividad registrada en España en el ámbito del marketing digital y la publicidad, que opera con la marca 3DNA.ES, con domicilio en Salobreña, Granada (España) y correo electrónico andrei@3dna.es (en adelante, el "Proveedor" o "3DNA.ES").
+
+Cliente: la empresa o profesional cuyos datos de identificación (razón social, NIF/CIF, domicilio fiscal y representante autorizado) constan en el formulario de contratación y en el registro de aceptación de este contrato (en adelante, el "Cliente").
+
+Este contrato se dirige exclusivamente a empresas y profesionales que contratan para su actividad empresarial o profesional.
+
+## 2. Objeto y alcance del servicio
+
+### 2.1. Objeto
+
+El Proveedor se compromete a producir para el Cliente una campaña de 12 vídeos verticales para redes sociales (6 historias y 6 episodios con presentador), conforme a la propuesta publicada en https://3dna.es/es/marketing-digital/todorenting/ y a las condiciones de este contrato.
+
+### 2.2. Alcance del servicio
+
+3DNA.ES presta servicios de desarrollo creativo y producción audiovisual. La contratación comprende exclusivamente la creación y entrega de los contenidos acordados.
+
+El servicio no está condicionado a métricas de rendimiento, reproducciones, retención de audiencia, clics, solicitudes de presupuesto, conversiones ni ventas.
+
+La publicación, distribución, promoción y medición de resultados corresponden al cliente y no están incluidas en el precio de producción.
+
+## 3. Documentos del contrato
+
+Forman parte del contrato, por este orden de prevalencia: (1) este contrato; (2) la propuesta de campaña indicada en la cláusula 2, que describe la estrategia, los formatos, el calendario y los guiones previstos; (3) las Condiciones generales del Proveedor (oferta pública, versión 1.0), publicadas en https://3dna.es/oferta-publica.html, en todo lo no previsto en los documentos anteriores.
+
+## 4. Entregables y especificaciones técnicas
+
+Cada vídeo se entrega con las siguientes características:
+
+- Formato vertical 9:16, resolución Full HD 1080 × 1920 px, 30 fps.
+- Duración de 18 a 30 segundos por vídeo.
+- Archivo MP4 (H.264) con audio AAC estéreo 48 kHz.
+- Locución en español de España.
+- Subtítulos en español incrustados en el vídeo y archivo .SRT aparte.
+- Logo del Cliente y pantalla final con llamada a la acción.
+- Imagen de portada 1080 × 1920 px.
+- Texto y hashtags sugeridos para la publicación.
+
+La entrega se realiza mediante enlace de descarga.
+
+## 5. Plazo y calendario
+
+La producción de los 12 vídeos se realiza en 4 semanas, a razón de 3 vídeos por semana, contadas desde el inicio de la producción.
+
+La producción se inicia tras la aceptación de este contrato y la recepción del pago indicado en la cláusula 9.
+
+Los retrasos del Cliente en las aprobaciones, en la entrega de información o en la respuesta a las consultas desplazan el calendario en la misma medida.
+
+## 6. Proceso de producción y aprobaciones
+
+- Los guiones de cada vídeo requieren la aprobación previa del Cliente antes de su producción.
+- La locución se realiza en español de España, previa aprobación del Cliente.
+- El inicio de la producción tiene lugar tras la aceptación del presupuesto.
+
+## 7. Modificaciones
+
+Cada vídeo incluye una única ronda de modificaciones sobre la versión entregada. Las modificaciones adicionales no están incluidas en el precio y, en su caso, se presupuestarán aparte.
+
+## 8. Precio
+
+El precio se fija por vídeo terminado según la modalidad elegida por el Cliente en el formulario de contratación (cláusula 13):
+
+- Licencia de uso comercial no exclusiva: 99 € por vídeo, más IVA. Pack de 12 vídeos: 1.188,00 € sin IVA; IVA (21 %): 249,48 €; total: 1.437,48 €.
+- Cesión exclusiva de derechos de explotación: 129 € por vídeo (99 € más un suplemento de 30 € por pieza audiovisual), más IVA. Pack de 12 vídeos: 1.548,00 € sin IVA; IVA (21 %): 325,08 €; total: 1.873,08 €.
+
+Ambas modalidades incluyen una única ronda de modificaciones por vídeo. No incluyen archivos editables ni materiales internos de producción. El precio no incluye la inversión en publicidad pagada en redes sociales (presupuesto de medios), que se define aparte.
+
+## 9. Forma de pago
+
+El pago es del 100 % del precio total, por adelantado. Tras la aceptación de este contrato, el Proveedor emitirá la factura correspondiente con las instrucciones de pago. La aceptación del contrato no implica que el pago se haya realizado: el estado del pago consta como pendiente hasta su recepción por el Proveedor.
+
+## 10. Obligaciones del Cliente
+
+- Facilitar la información necesaria y responder a las consultas y aprobaciones en tiempo razonable.
+- Confirmar por escrito las condiciones comerciales que se mencionan en los vídeos (servicios incluidos en la cuota, plazos, precios u otras ofertas). Ningún vídeo mencionará datos que el Cliente no haya validado.
+- Asegurarse de que el uso y la publicación de los vídeos cumplen la normativa aplicable a su actividad y a su publicidad.
+
+## 11. Contenido generado con inteligencia artificial
+
+Las personas, los personajes y las escenas de los vídeos se generan con herramientas de inteligencia artificial y no representan a clientes reales. Las publicaciones deberán llevar la etiqueta de contenido generado con IA que exija cada red social y la normativa aplicable en materia de transparencia.
+
+## 12. Materiales de demostración
+
+Los vídeos de demostración preliminares mostrados en la propuesta se facilitan exclusivamente para la evaluación interna del Cliente y no pueden publicarse, distribuirse ni explotarse comercialmente sin autorización expresa de 3DNA.ES.
+
+## 13. Propiedad intelectual y modalidades de explotación
+
+El Cliente podrá elegir entre las siguientes modalidades de contratación:
+
+### 13.1. Licencia de uso comercial no exclusiva
+
+La tarifa de 99 € más IVA por pieza audiovisual incluye una licencia no exclusiva de utilización comercial del vídeo final en los canales digitales, redes sociales y campañas publicitarias propias del Cliente, con ámbito mundial y durante el plazo legal de protección aplicable.
+
+3DNA.ES conservará los derechos de propiedad intelectual y explotación de los que sea titular.
+
+El Cliente no podrá revender, sublicenciar ni ceder dichos materiales a terceros sin autorización expresa del Proveedor.
+
+### 13.2. Cesión exclusiva de derechos de explotación
+
+Mediante el abono de un suplemento de 30 € más IVA por pieza audiovisual, el Cliente podrá adquirir, mediante acuerdo escrito, los derechos exclusivos de reproducción, distribución, comunicación pública y transformación del vídeo final, con ámbito mundial y durante el plazo legal de protección aplicable.
+
+La cesión será efectiva únicamente tras el pago íntegro y la entrega definitiva del material.
+
+La cesión se limitará a los derechos transmisibles de los que 3DNA.ES sea legítimamente titular, respetando las licencias de terceros y las limitaciones legales relativas a los contenidos generados mediante inteligencia artificial.
+
+### 13.3. Materiales excluidos
+
+En ninguna de las modalidades se incluyen los archivos fuente, proyectos editables, prompts, metodologías, configuraciones, personajes digitales reutilizables, herramientas de producción ni materiales preliminares, salvo contratación expresa e independiente.
+
+### 13.4. Materiales de demostración
+
+Las pruebas de concepto y los materiales preliminares no contratados se facilitan exclusivamente para su valoración interna. Su publicación, distribución o explotación comercial requerirá autorización expresa de 3DNA.ES.
+
+## 14. Responsabilidad
+
+La responsabilidad del Proveedor derivada de este contrato se limita al importe efectivamente abonado por el Cliente en virtud del mismo, salvo dolo o culpa grave. Conforme a la cláusula 2.2, el servicio no incluye ni garantiza resultados de publicación o comerciales.
+
+## 15. Protección de datos
+
+El Proveedor trata los datos de identificación del Cliente y de su representante para celebrar y ejecutar este contrato, emitir la factura y conservar la prueba de su aceptación, con base en la ejecución del contrato y en las obligaciones legales aplicables. Los datos se conservan durante la relación contractual y los plazos legales de prescripción y conservación. El Cliente puede ejercer sus derechos escribiendo a andrei@3dna.es. Más información en https://3dna.es/politica-privacidad.html.
+
+## 16. Aceptación electrónica y conservación del contrato
+
+El contrato se celebra por vía electrónica, en español, conforme a la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico. Se acepta mediante el formulario de contratación, marcando las casillas de aceptación y pulsando el botón "Aceptar oferta y contratar".
+
+El Proveedor conserva un registro de cada aceptación con los datos de identificación del Cliente, la versión del contrato, el texto contractual íntegro aceptado y su huella digital SHA-256, la fecha y hora, la referencia de la oferta, la modalidad, el precio aceptado y el estado del pago, y envía al Cliente una confirmación por correo electrónico con la oferta y las condiciones aceptadas. El texto de cada versión del contrato no se modifica una vez publicada; cualquier cambio se publica como una versión nueva.
+
+## 17. Legislación y jurisdicción
+
+Este contrato se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales competentes del territorio español, salvo disposición imperativa en contrario.

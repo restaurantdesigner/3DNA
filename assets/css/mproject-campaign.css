@@ -326,3 +326,68 @@
 .mz-cond li span{ flex: none; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--mz-accent); padding-top: 2px; }
 .mz-cond__terms{ margin: 0; padding: 12px 0 0; border-top: 1px solid var(--mz-rule); font-size: 14px; color: var(--mz-text); }
 .mz-cond__terms a{ color: var(--mz-ink); text-decoration: underline; text-decoration-color: var(--mz-accent); text-underline-offset: 3px; }
+
+/* 12 · online contracting */
+.mz-sec--legal{ background: var(--mz-white); }
+.mz-legal{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px); border-top: 1px solid var(--mz-ink); padding-top: 28px; }
+.mz-legal .mz-h4{ margin-top: 0; }
+.mz-legal__sum{ margin: 14px 0 0; }
+.mz-legal__sum > div{ display: grid; grid-template-columns: minmax(120px, 2fr) minmax(0, 3fr); gap: 16px; padding: 11px 0; border-top: 1px solid var(--mz-rule); }
+.mz-legal__sum > div:last-child{ border-bottom: 1px solid var(--mz-rule); }
+.mz-legal__sum dt{ font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mz-muted); padding-top: 2px; }
+.mz-legal__sum dd{ margin: 0; font-size: 15px; line-height: 1.5; color: var(--mz-ink); font-variant-numeric: tabular-nums; }
+.mz-legal__sum dd small{ color: var(--mz-muted); }
+.mz-mods{ display: grid; gap: 12px; margin: 14px 0 16px; }
+.mz-mod{ display: flex; gap: 14px; padding: 18px 20px; border: 1px solid var(--mz-rule); border-radius: 12px; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.mz-mod:has(input:checked){ border-color: var(--mz-accent); box-shadow: inset 0 0 0 1px var(--mz-accent); }
+.mz-mod input{ flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--mz-accent); }
+.mz-mod__b{ display: grid; gap: 4px; }
+.mz-mod__b b{ font-size: 16px; font-weight: 600; color: var(--mz-ink); }
+.mz-mod__p{ font-size: 22px; font-weight: 300; color: var(--mz-ink); }
+.mz-mod__p small{ font-size: 13px; color: var(--mz-muted); }
+.mz-mod__t{ font-size: 14px; line-height: 1.5; color: var(--mz-text); }
+.mz-mod__c{ font-size: 12px; letter-spacing: .04em; color: var(--mz-muted); }
+.mz-legal__notice{ margin: 18px 0 0; padding: 14px 16px; border-left: 3px solid var(--mz-accent); background: #fff8ec; font-size: 14.5px; line-height: 1.5; font-weight: 600; color: var(--mz-ink); }
+.mz-terms{ margin: 36px 0 0; border-top: 1px solid var(--mz-ink); border-bottom: 1px solid var(--mz-rule); }
+.mz-terms summary{ cursor: pointer; padding: 18px 0; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--mz-ink); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.mz-terms summary::-webkit-details-marker{ display: none; }
+.mz-terms summary::after{ content: "+"; color: var(--mz-accent); font-size: 22px; line-height: 1; }
+.mz-terms[open] summary::after{ content: "−"; }
+.mz-terms__body{ max-height: 70vh; overflow: auto; padding: 4px 4px 26px 0; font-size: 14.5px; line-height: 1.6; color: var(--mz-text); }
+.mz-terms__body h3{ margin: 6px 0 12px; font-size: 20px; font-weight: 500; color: var(--mz-ink); }
+.mz-terms__body h4{ margin: 22px 0 6px; font-size: 15px; font-weight: 700; color: var(--mz-ink); }
+.mz-terms__body h5{ margin: 14px 0 4px; font-size: 14.5px; font-weight: 700; color: var(--mz-ink); }
+.mz-terms__body p{ margin: 0 0 8px; } .mz-terms__body ul{ margin: 0 0 8px; padding-left: 20px; }
+.mz-pdf{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 22px 0 0; font-size: 12.5px; color: var(--mz-muted); }
+.mz-pdf code{ font-size: 11.5px; word-break: break-all; color: var(--mz-text); }
+.mz-pdf .mz-btn{ min-height: 44px; }
+.mz-cform{ margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--mz-ink); }
+.mz-cform__grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-top: 14px; }
+.mz-field{ display: grid; gap: 6px; }
+.mz-field > span:first-child{ font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mz-muted); }
+.mz-field input{ width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #c9ccd2; border-radius: 10px; background: #fff; font: inherit; font-size: 16px; color: var(--mz-ink); }
+.mz-field input:focus{ outline: 2px solid var(--mz-accent); outline-offset: 1px; border-color: var(--mz-accent); }
+.mz-field input[aria-invalid="true"]{ border-color: #c62828; }
+.mz-field__err{ font-size: 13px; color: #c62828; }
+.mz-hp{ position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.mz-consents{ margin: 28px 0 0; padding: 0; border: 0; }
+.mz-check{ display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--mz-rule); font-size: 15px; line-height: 1.5; color: var(--mz-ink); cursor: pointer; }
+.mz-check:last-child{ border-bottom: 1px solid var(--mz-rule); }
+.mz-check input{ flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--mz-accent); }
+.mz-cform__total{ margin: 22px 0 14px; font-size: 16px; color: var(--mz-ink); }
+.apage .mz-btn--accept{ min-height: 56px; padding: 0 32px; background: var(--mz-accent); border-color: var(--mz-accent); color: var(--mz-ink); font-family: inherit; font-size: 16px; cursor: pointer; }
+.apage .mz-btn--accept:hover:not(:disabled){ background: #e8941a; border-color: #e8941a; }
+.apage .mz-btn--accept:disabled{ opacity: .45; cursor: not-allowed; }
+.mz-cform__off{ margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--mz-ink); }
+.mz-cform__privacy{ margin: 14px 0 0; font-size: 13px; color: var(--mz-muted); }
+.mz-cform__privacy a{ color: var(--mz-ink); }
+.mz-cform__status{ margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; font-size: 14.5px; line-height: 1.5; }
+.mz-cform__status[data-kind="wait"]{ background: #f1f3f6; color: var(--mz-ink); }
+.mz-cform__status[data-kind="error"]{ background: #fdecea; color: #8e1c1c; }
+.mz-accepted{ margin: 40px 0 0; padding: 28px; border: 1px solid var(--mz-accent); border-radius: 14px; outline: none; }
+.mz-accepted .mz-h3{ margin: 0 0 6px; }
+@media (max-width: 900px){
+  .mz-legal{ grid-template-columns: minmax(0, 1fr); }
+  .mz-cform__grid{ grid-template-columns: minmax(0, 1fr); }
+  .mz-legal__sum > div{ grid-template-columns: 110px minmax(0, 1fr); }
+}

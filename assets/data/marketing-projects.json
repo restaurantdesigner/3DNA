@@ -726,6 +726,77 @@
                   "Enlace de descarga con todos los archivos del pack"
                 ]
               ]
+            },
+            "contract": {
+              "label": "Contratación",
+              "title": "Contratar la campaña",
+              "lead": "Resumen de la oferta, condiciones contractuales completas y contratación en línea. El contrato se acepta por vía electrónica y la confirmación llega por correo con el contrato en PDF.",
+              "summaryTitle": "Resumen de la oferta comercial",
+              "rows": {
+                "videos": "Vídeos",
+                "weeks": "Plazo",
+                "weeksUnit": "semanas",
+                "modality": "Modalidad",
+                "perVideo": "Precio por vídeo",
+                "noVat": "sin IVA",
+                "base": "Base imponible",
+                "vat": "IVA",
+                "total": "Total",
+                "payment": "Pago",
+                "revisions": "Modificaciones",
+                "ref": "Referencia",
+                "version": "versión"
+              },
+              "modalityTitle": "Modalidad de contratación",
+              "perVideoVat": "+ IVA por vídeo",
+              "modalities": {
+                "licencia": "Producción audiovisual y licencia de uso comercial no exclusiva. Los derechos de explotación de los que 3DNA.ES es titular permanecen en poder del Proveedor.",
+                "exclusiva": "Producción audiovisual y cesión exclusiva de los derechos de explotación transmisibles sobre el vídeo final, dentro del alcance contractual acordado. Suplemento de 30 € por pieza audiovisual."
+              },
+              "clause": "Cláusula",
+              "pack": "Pack de 12",
+              "vatIncl": "IVA incluido",
+              "common": "Ambas modalidades incluyen una única ronda de modificaciones. No incluyen archivos editables ni materiales internos de producción.",
+              "notice": "Aviso: los vídeos de demostración preliminares de esta página son exclusivamente para evaluación interna y no pueden publicarse, distribuirse ni explotarse comercialmente sin autorización expresa de 3DNA.ES.",
+              "termsSummary": "Condiciones contractuales completas · versión {v} ({d})",
+              "pdf": "Descargar el contrato en PDF",
+              "hashLabel": "Huella SHA-256 del texto contractual",
+              "formTitle": "Datos del cliente",
+              "fields": {
+                "legalName": "Razón social",
+                "taxId": "NIF / CIF",
+                "fiscalAddress": "Domicilio fiscal",
+                "representative": "Representante autorizado",
+                "email": "Correo electrónico"
+              },
+              "consentsTitle": "Aceptación (las cinco casillas son obligatorias)",
+              "totalLabel": "Total a contratar",
+              "button": "Aceptar oferta y contratar",
+              "disabledNote": "La contratación en línea se activará en breve.",
+              "privacy": "Los datos se usan para celebrar y ejecutar el contrato, emitir la factura y conservar la prueba de la aceptación.",
+              "privacyLink": "Política de privacidad",
+              "done": {
+                "title": "Contrato aceptado"
+              },
+              "msg": {
+                "required": "Completa este campo.",
+                "taxId": "Revisa el NIF/CIF: el formato o la letra de control no son correctos.",
+                "email": "Revisa el correo electrónico.",
+                "consents": "Marca las cinco casillas de aceptación para contratar.",
+                "sending": "Registrando la aceptación… El servidor puede tardar hasta un minuto en responder.",
+                "version": "La versión del contrato ha cambiado. Recarga la página y revisa las condiciones antes de aceptar.",
+                "rate": "Demasiados intentos seguidos. Espera unos minutos y vuelve a intentarlo.",
+                "failed": "No se ha podido registrar la aceptación, así que no se ha contratado nada. Inténtalo de nuevo o escribe a andrei@3dna.es.",
+                "record": "Número de registro",
+                "date": "Fecha y hora",
+                "client": "Cliente",
+                "modality": "Modalidad",
+                "total": "Total aceptado",
+                "payment": "Estado del pago",
+                "paymentPending": "pendiente: te enviaremos la factura del 100 % por adelantado",
+                "mailOk": "Te hemos enviado la confirmación con la oferta aceptada y el contrato en PDF a {email}.",
+                "mailFail": "La aceptación ha quedado registrada, pero no hemos podido enviar el correo de confirmación a {email}. Te la enviaremos manualmente; si no la recibes, escribe a andrei@3dna.es."
+              }
             }
           },
           "share": {
@@ -751,7 +822,12 @@
           "video": "/images/marketing/projects/todorenting/anuncio-01-720.mp4",
           "poster": "/images/marketing/projects/todorenting/anuncio-01-poster.webp"
         }
-      ]
+      ],
+      "contract": {
+        "ref": "3DNA-TR-2026-12",
+        "api": "https://threedna-site.onrender.com",
+        "enabled": false
+      }
     },
     {
       "id": "letreros-programables",

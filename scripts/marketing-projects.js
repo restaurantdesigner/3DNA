@@ -617,8 +617,94 @@ ${p.packages.map((k) => {
       <p class="mz-cta"><a class="mz-btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_clicked" data-track-location="mproject_${esc(p.id)}_contact">${esc(ct.whatsapp)} ${ARROW}</a>
         <span>${esc(ct.email)} <a href="mailto:${esc(email)}">${esc(email)}</a></span></p>
     </div>`));
+    // 12 · online contracting: offer summary, modality, full contract (canonical text, pinned SHA-256),
+    // PDF, client identification, five mandatory consents, acceptance recorded by the backend (server.js)
+    if (p.contract && k.contract) out.push(contractHtml(p, k.contract, sec, head, money));
     return out;
   }
+
+  function contractHtml(p, t, sec, head, money) {
+    const lib = require("./contract-lib.js");
+    const loaded = lib.loadOffer(p.contract.ref);
+    if (!loaded) throw new Error(`marketing-projects: unknown contract offer ${p.contract.ref}`);
+    if (!loaded.intact) throw new Error(`marketing-projects: ${loaded.offer.file} does not match its pinned SHA-256 (publish a new version instead of editing a published one)`);
+    const { offer, text, hash } = loaded, keys = Object.keys(offer.modalities), first = keys[0];
+    const am = Object.fromEntries(keys.map((x) => [x, lib.amounts(offer, x)]));
+    const e2 = (cents) => lib.eur(cents);
+    // amounts of every modality on the element; mproject-contract.js swaps them when the modality changes
+    const val = (field) => `<span data-amount="${field}" ${keys.map((x) => `data-${x}="${e2(am[x][field])}"`).join(" ")}>${e2(am[first][field])}</span>`;
+    const rows = [
+      [t.rows.videos, `${offer.videos}`],
+      [t.rows.weeks, `${offer.weeks} ${esc(t.rows.weeksUnit)}`],
+      [t.rows.modality, `<span data-amount="label" ${keys.map((x) => `data-${x}="${esc(offer.modalities[x].short)}"`).join(" ")}>${esc(offer.modalities[first].short)}</span>`],
+      [t.rows.perVideo, `${val("perVideo")} <small>${esc(t.rows.noVat)}</small>`],
+      [t.rows.base, val("base")],
+      [`${t.rows.vat} (${offer.vatRate}&nbsp;%)`, val("vat")],
+      [t.rows.total, `<b>${val("total")}</b>`],
+      [t.rows.payment, esc(offer.advance)],
+      [t.rows.revisions, esc(offer.revisions)],
+      [t.rows.ref, `${esc(offer.ref)} · ${esc(t.rows.version)} ${esc(offer.version)}`]
+    ];
+    const bl = lib.blocks(text);
+    const terms = bl.map((b, i) => {
+      if (b.t === "li") return `${bl[i - 1]?.t !== "li" ? "<ul>" : ""}<li>${esc(b.s)}</li>${bl[i + 1]?.t !== "li" ? "</ul>" : ""}`;
+      const tag = { h1: "h3", h2: "h4", h3: "h5", p: "p" }[b.t];
+      return `<${tag}>${esc(b.s)}</${tag}>`;
+    }).join("\n");
+    const field = (name, label, attrs) => `<label class="mz-field"><span>${esc(label)}</span><input name="${name}" ${attrs} required></label>`;
+    const enabled = p.contract.enabled === true;
+    return sec("contratar", head(12, t.label, "contratar-t", t.title, t.lead) + `
+      <div class="mz-legal">
+        <div class="mz-legal__offer" data-reveal>
+          <h3 class="mz-h4">${esc(t.summaryTitle)}</h3>
+          <dl class="mz-legal__sum">${rows.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        </div>
+        <div class="mz-legal__side" data-reveal>
+          <h3 class="mz-h4">${esc(t.modalityTitle)}</h3>
+          <div class="mz-mods" role="radiogroup" aria-label="${esc(t.modalityTitle)}">${keys.map((x) => { const m = offer.modalities[x]; return `
+            <label class="mz-mod"><input type="radio" name="modality" value="${x}" form="mz-cform"${x === first ? " checked" : ""}>
+              <span class="mz-mod__b"><b>${esc(m.label)}</b><span class="mz-mod__p">${e2(m.perVideo * 100)} <small>${esc(t.perVideoVat)}</small></span>
+              <span class="mz-mod__t">${esc(t.modalities[x])}</span><span class="mz-mod__c">${esc(t.clause)} ${m.clause} · ${esc(t.pack)}: ${e2(am[x].total)} ${esc(t.vatIncl)}</span></span>
+            </label>`; }).join("")}
+          </div>
+          <p class="mz-body">${esc(t.common)}</p>
+          <p class="mz-legal__notice" role="note">${esc(t.notice)}</p>
+        </div>
+      </div>
+      <details class="mz-terms" data-reveal>
+        <summary>${esc(t.termsSummary.replace("{v}", offer.version).replace("{d}", offer.versionDate))}</summary>
+        <div class="mz-terms__body" lang="es">${terms}</div>
+      </details>
+      <p class="mz-pdf" data-reveal><a class="mz-btn" href="/${offer.pdf}" download>${esc(t.pdf)} ${ARROW}</a>
+        <span>${esc(t.hashLabel)}: <code>${hash}</code></span></p>
+      <form class="mz-cform" id="mz-cform" novalidate data-reveal data-api="${esc(p.contract.api)}" data-ref="${esc(offer.ref)}" data-version="${esc(offer.version)}" data-sha="${hash}"${enabled ? "" : " data-disabled"}>
+        <h3 class="mz-h4">${esc(t.formTitle)}</h3>
+        <div class="mz-cform__grid">
+          ${field("legalName", t.fields.legalName, 'autocomplete="organization" maxlength="200"')}
+          ${field("taxId", t.fields.taxId, 'autocomplete="off" maxlength="16" spellcheck="false"')}
+          ${field("fiscalAddress", t.fields.fiscalAddress, 'autocomplete="street-address" maxlength="300"')}
+          ${field("representative", t.fields.representative, 'autocomplete="name" maxlength="150"')}
+          ${field("email", t.fields.email, 'type="email" autocomplete="email" maxlength="200"')}
+        </div>
+        <p class="mz-hp" aria-hidden="true"><label>Web <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <fieldset class="mz-consents"><legend class="mz-h4">${esc(t.consentsTitle)}</legend>
+          ${offer.consents.map((x) => `<label class="mz-check"><input type="checkbox" name="consent" value="${x.id}" required><span>${esc(x.text)}</span></label>`).join("\n          ")}
+        </fieldset>
+        <p class="mz-cform__total">${esc(t.totalLabel)}: <b>${val("total")}</b> ${esc(t.vatIncl)} · ${esc(offer.advance)}</p>
+        <button class="mz-btn mz-btn--accept" type="submit"${enabled ? "" : " disabled"}>${esc(t.button)}</button>
+        ${enabled ? "" : `<p class="mz-cform__off">${esc(t.disabledNote)}</p>`}
+        <p class="mz-cform__privacy">${esc(t.privacy)} <a href="/politica-privacidad.html">${esc(t.privacyLink)}</a>.</p>
+        <p class="mz-cform__status" role="status" aria-live="polite" hidden></p>
+      </form>
+      <div class="mz-accepted" hidden tabindex="-1">
+        <h3 class="mz-h3">${esc(t.done.title)}</h3>
+        <dl class="mz-legal__sum"></dl>
+        <p class="mz-body mz-accepted__mail"></p>
+      </div>
+      <script type="application/json" id="mz-cmsg">${JSON.stringify(t.msg).replace(/</g, "\u003c")}</script>
+      <script src="/assets/js/mproject-contract.js" defer></script>`, "mz-sec--legal");
+  }
+
 
   return {
     layout: (id) => byId(id).layout || "full",
