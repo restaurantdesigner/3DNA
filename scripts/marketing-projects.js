@@ -405,10 +405,19 @@ ${p.packages.map((k) => {
       const r = Math.round(n * 100) / 100, [i, d] = r.toFixed(2).split(".");
       return i.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (d === "00" ? "" : "," + d) + " €";
     };
-    const head = (n, lb, id, title, lead) => `<header class="mz-head" data-reveal>
+    // VAT switch (b.vatRate): amounts carry their net value in data-eur, labels in data-vat; mproject-vat.js recalculates them
+    const rate = b.vatRate || 0;
+    const eur = (n, bare) => rate ? `<span data-eur="${Math.round(n * 100) / 100}"${bare ? " data-bare" : ""}>${bare ? money(n).replace(" €", "") : money(n)}</span>` : (bare ? money(n).replace(" €", "") : money(n));
+    const vatL = () => rate ? `<span data-vat>${esc(b.vat)}</span>` : esc(b.vat);
+    // text with {pack} / {per} / {vat} placeholders
+    const fill = (s) => esc(s).replace("{pack}", eur(b.perVideo * b.videos)).replace("{per}", eur(b.perVideo)).replace(/\{vat\}/g, vatL());
+    const vatSwitch = () => rate ? `<div class="mz-vat" role="group" aria-label="${esc(k.cost.vatSwitch || "IVA")}" data-rate="${rate}" data-labels="${esc(JSON.stringify([b.vat, b.vatOn]))}">
+        <button type="button" data-on="0" aria-pressed="true">${esc(b.vat)}</button><button type="button" data-on="1" aria-pressed="false">${esc(b.vatOn)}</button>
+      </div>` : "";
+    const head = (n, lb, id, title, lead, raw) => `<header class="mz-head" data-reveal>
       <p class="mz-kicker"><span>${num(n)}</span>${esc(lb)}</p>
       <h2 class="mz-h2" id="${id}">${esc(title)}</h2>
-      ${lead ? `<p class="mz-dek">${esc(lead)}</p>` : ""}
+      ${lead ? `<p class="mz-dek">${raw ? lead : esc(lead)}</p>` : ""}
     </header>`;
     const sec = (id, inner, cls = "") => `<section class="mz-sec ${cls}" id="${id}" aria-labelledby="${id}-t"><div class="mz-wrap">${inner}</div></section>`;
     // a ledger: hairline rows, label left, values right (tabular figures)
@@ -425,9 +434,9 @@ ${p.packages.map((k) => {
         // a personal letter to the person the proposal is addressed to
         ? `<div class="mz-intro__text mz-letter" data-reveal>
         <p class="mz-kicker"><span>02</span>${esc(k.letter.label)}</p>
-        <p class="mz-letter__hi">${esc(k.letter.greeting)}</p>
+        ${k.letter.greeting ? `<p class="mz-letter__hi">${esc(k.letter.greeting)}</p>` : ""}
         ${k.letter.paragraphs.map((x, i) => `<p class="${i ? "mz-letter__p" : "mz-standfirst"}">${esc(x)}</p>`).join("")}
-        <p class="mz-letter__sign">${esc(k.letter.signoff)}<br><b>${esc(k.letter.sign)}</b></p>
+        ${k.letter.sign ? `<p class="mz-letter__sign">${esc(k.letter.signoff)}<br><b>${esc(k.letter.sign)}</b></p>` : ""}
       </div>`
         : `<div class="mz-intro__text" data-reveal>
         <p class="mz-kicker"><span>02</span>${esc(sm.label)}</p>
@@ -436,7 +445,8 @@ ${p.packages.map((k) => {
       </div>`}
       <aside class="mz-sheet" data-reveal aria-labelledby="resumen-t">
         <h2 class="mz-sheet__t" id="resumen-t">${esc(sm.title)}</h2>
-        <dl>${sm.rows.map(([a, v]) => `<div><dt>${esc(a)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        <dl>${sm.rows.map(([a, v]) => `<div><dt>${esc(a)}</dt><dd>${fill(v)}</dd></div>`).join("")}</dl>
+        ${vatSwitch()}
       </aside>
     </div>`));
 
@@ -450,6 +460,8 @@ ${p.packages.map((k) => {
           <h3 class="mz-h3">${esc(fr.find((r) => r[0] === "Imagen")[i + 1])}</h3>
           <p class="mz-pull">${esc(fr.find((r) => r[0] === "Función")[i + 1])}</p>
           <dl class="mz-facts">${fr.filter((r) => !["Imagen", "Función"].includes(r[0])).map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[i + 1])}</dd></div>`).join("")}</dl>
+          ${f.includes ? `<h4 class="mz-format__inc">${esc(f.includesTitle)}</h4>
+          <ul class="mz-pack__list">${f.includes[i].map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : ""}
           <p class="mz-caption">${esc(f.videos[i])}</p>
         </div>
       </article>`).join("")}</div>`));
@@ -494,26 +506,28 @@ ${p.packages.map((k) => {
 
     // 06 · price and packs (minimum order: b.minVideos)
     const co = k.cost, per = b.perVideo, pk = co.packs;
-    out.push(sec("coste", head(6, co.label, "coste-t", co.title, co.lead) + `
-      <div class="mz-packs">
+    out.push(sec("coste", head(6, co.label, "coste-t", co.title, fill(co.lead), true) + `
+      <div class="mz-packs mz-packs--${b.packs.length}">
         <div class="mz-price__fig" data-reveal>
-          <p class="mz-price__v">${money(per).replace(" €", "")}<span>€</span></p>
-          <p class="mz-price__k">${esc(co.perVideo)} · ${esc(b.vat)}</p>
+          <p class="mz-price__v"><b class="mz-price__n">${eur(per, true)}</b><span>€</span></p>
+          <p class="mz-price__k">${esc(co.perVideo)} · ${vatL()}</p>
+          ${vatSwitch()}
         </div>
-        ${b.packs.map((x) => { const t = pk.items[String(x.videos)]; return `<article class="mz-pack${x.featured ? " mz-pack--on" : ""}" data-reveal>
+        ${b.packs.map((x) => { const t = pk.items[String(x.videos)]; return `<article class="mz-pack${x.featured || b.packs.length === 1 ? " mz-pack--on" : ""}" data-reveal>
           <p class="mz-eyebrow">${esc(x.featured ? `${pk.featured} · ${t.when}` : t.when)}</p>
           <h3 class="mz-pack__name">${esc(pk.name.replace("{n}", x.videos))}</h3>
-          <p class="mz-pack__price">${money(per * x.videos)} <small>${esc(b.vat)}</small></p>
-          <p class="mz-pack__eq">${x.videos} × ${money(per)}</p>
+          <p class="mz-pack__price">${eur(per * x.videos)} <small>${vatL()}</small></p>
+          <p class="mz-pack__eq">${x.videos} × ${eur(per)}</p>
           <p class="mz-body">${esc(t.sum)}</p>
           <ul class="mz-pack__list">${t.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>
         </article>`; }).join("")}
       </div>
-      <p class="mz-min" data-reveal>${esc(pk.min)}</p>
+      ${pk.min ? `<p class="mz-min" data-reveal>${esc(pk.min)}</p>` : ""}
       <h3 class="mz-h4" data-reveal>${esc(co.splitTitle)}</h3>
-      ${ledger(co.splitCols, co.split.map(([t, pc]) => [esc(t), `<span class="mz-bar" style="--w:${pc * 3}%"></span>${pc}&nbsp;%`, money(per * pc / 100), money(per * b.videos * pc / 100)])
-        .concat([[esc(co.total), "100&nbsp;%", money(per), money(per * b.videos)]]), "mz-ledger--num mz-ledger--total")}
-      <p class="mz-foot" data-reveal>${esc(co.note)}</p>`, "mz-sec--paper"));
+      ${ledger(co.splitCols, co.split.map(([t, pc]) => [esc(t), `<span class="mz-bar" style="--w:${pc * 3}%"></span>${pc}&nbsp;%`, eur(per * pc / 100), eur(per * b.videos * pc / 100)])
+        .concat([[esc(co.total), "100&nbsp;%", eur(per), eur(per * b.videos)]]), "mz-ledger--num mz-ledger--total")}
+      <p class="mz-foot" data-reveal>${esc(co.note)}</p>
+      ${rate ? `<script src="/assets/js/mproject-vat.js" defer></script>` : ""}`, "mz-sec--paper"));
 
     // 07 · plan: one month, three videos a week (Mon / Wed / Fri), stories and episodes alternated
     const pl = k.plan, st = k.stories.items, ep = k.presenter.episodes, perWeek = pl.days.length;

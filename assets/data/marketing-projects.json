@@ -82,15 +82,12 @@
       "budget": {
         "perVideo": 99,
         "videos": 12,
-        "minVideos": 6,
         "vat": "sin IVA",
+        "vatOn": "con IVA",
+        "vatRate": 0.21,
         "packs": [
           {
-            "videos": 6
-          },
-          {
-            "videos": 12,
-            "featured": true
+            "videos": 12
           }
         ]
       },
@@ -120,7 +117,7 @@
             "alt": "Coche de TodoRenting en una carretera de costa"
           },
           "hero": {
-            "label": "Propuesta de 3DNA para Daniel · Diciembre 2026",
+            "label": "Proyecto de 3DNA para TodoRenting · Diciembre 2026",
             "title": "TodoRenting",
             "subtitle": "Tu vida no puede parar",
             "lead": "Pack de 12 vídeos verticales para redes sociales en 4 semanas: historias de personas reales y un presentador propio que explica todo lo que incluye la cuota.",
@@ -161,11 +158,7 @@
                 ],
                 [
                   "Precio",
-                  "99 € por vídeo sin IVA · pack de 12: 1.188 € sin IVA"
-                ],
-                [
-                  "Pedido mínimo",
-                  "6 vídeos (no se contratan vídeos sueltos)"
+                  "Pack de 12 vídeos: {pack} {vat} · {per} por vídeo"
                 ],
                 [
                   "Estado",
@@ -205,12 +198,12 @@
                 ],
                 [
                   "Imagen",
-                  "Mini película sin diálogos",
+                  "Mini película con diálogos y voz en off",
                   "Pantalla dividida: coche en carretera arriba, estudio abajo"
                 ],
                 [
                   "Audio",
-                  "Locución en off y música",
+                  "Diálogos de los personajes, voz en off y música",
                   "El presentador habla a cámara"
                 ],
                 [
@@ -222,12 +215,42 @@
               "videos": [
                 "Historia 01 · Tu vida no puede parar",
                 "Episodio 01 · ¿Qué incluye la cuota?"
+              ],
+              "includesTitle": "Qué incluye cada vídeo",
+              "includes": [
+                [
+                  "Guion de la historia",
+                  "Personajes generados con IA, una persona distinta en cada vídeo",
+                  "Escenas generadas con IA (varias tomas por plano)",
+                  "Diálogos entre los personajes",
+                  "Voz en off nativa de español de España",
+                  "Música con licencia",
+                  "Montaje y corrección de color",
+                  "Subtítulos incrustados y archivo .SRT",
+                  "Logo de TodoRenting al final del vídeo",
+                  "Pantalla final con los servicios de la cuota y «Solicita tu presupuesto»",
+                  "Portada 1080 × 1920",
+                  "Texto y hashtags para la publicación"
+                ],
+                [
+                  "Guion del episodio",
+                  "Presentador propio generado con IA, el mismo en todos los episodios",
+                  "Pantalla dividida: coche en carretera arriba, estudio abajo",
+                  "Voz del presentador a cámara, en español de España",
+                  "Música con licencia",
+                  "Montaje y corrección de color",
+                  "Subtítulos incrustados y archivo .SRT",
+                  "Logo de TodoRenting al final del vídeo",
+                  "Pantalla final con los servicios de la cuota y «Solicita tu presupuesto»",
+                  "Portada 1080 × 1920",
+                  "Texto y hashtags para la publicación"
+                ]
               ]
             },
             "cost": {
               "label": "Coste",
               "title": "Precio y packs",
-              "lead": "Precio por vídeo terminado: 99 € sin IVA, el mismo para historias y episodios del presentador. Se contrata por packs: no se encargan vídeos sueltos y el pedido mínimo es de 6 vídeos.",
+              "lead": "Precio por vídeo terminado: {per} {vat}, el mismo para historias y episodios del presentador. La campaña se contrata como pack de 12 vídeos en 4 semanas.",
               "splitTitle": "Reparto del precio de un vídeo (orientativo)",
               "splitCols": [
                 "Partida",
@@ -262,21 +285,11 @@
                 ]
               ],
               "total": "Total",
-              "note": "Precios de producción, sin IVA. No incluyen la inversión en publicidad pagada en redes (presupuesto de medios), que se define aparte.",
+              "note": "Precios de producción. No incluyen la inversión en publicidad pagada en redes (presupuesto de medios), que se define aparte.",
               "perVideo": "Precio por vídeo",
               "packs": {
                 "name": "Pack {n} vídeos",
-                "featured": "Recomendado",
                 "items": {
-                  "6": {
-                    "when": "Pedido mínimo",
-                    "sum": "3 historias y 3 episodios del presentador.",
-                    "list": [
-                      "6 vídeos Full HD verticales",
-                      "Guiones y locución",
-                      "Subtítulos, portada y texto de publicación"
-                    ]
-                  },
                   "12": {
                     "when": "4 semanas · 3 vídeos por semana",
                     "sum": "La campaña completa: 6 historias y 6 episodios del presentador.",
@@ -287,9 +300,9 @@
                       "Calendario de publicación de las 4 semanas"
                     ]
                   }
-                },
-                "min": "Pedido mínimo: 6 vídeos. No se contratan vídeos sueltos."
-              }
+                }
+              },
+              "vatSwitch": "Mostrar precios"
             },
             "plan": {
               "label": "Calendario",
@@ -598,27 +611,24 @@
             },
             "contact": {
               "label": "Siguiente paso",
-              "title": "Empezamos por la semana 1",
-              "text": "Con la aprobación de la propuesta enviamos los guiones de las 4 semanas y la ficha definitiva de los personajes. Los vídeos de ejemplo ya están listos para publicar.",
+              "title": "¿Una campaña así para tu empresa?",
+              "text": "Preparamos estrategias de vídeo para redes sociales con personajes, guiones y calendario a medida de cada negocio. Escríbenos y te contamos cómo sería la tuya.",
               "whatsapp": "Escribir por WhatsApp",
-              "whatsappText": "Hola, he visto la propuesta de campaña de vídeo para TodoRenting",
+              "whatsappText": "Hola, he visto la campaña de vídeo de TodoRenting y me interesa una para mi empresa",
               "email": "O por correo:"
             },
             "letter": {
-              "label": "Para Daniel",
-              "greeting": "Hola, Daniel:",
+              "label": "El proyecto",
               "paragraphs": [
-                "Te hemos preparado esta propuesta para la campaña de vídeo de TodoRenting. Ya hemos producido tres vídeos de ejemplo —una historia, el primer episodio del presentador y un anuncio de servicios—, para que veas el estilo antes de decidir nada.",
-                "La idea es sencilla: un pack de 12 vídeos en 4 semanas, tres por semana. Las historias muestran a personas con un problema con su coche viejo; el presentador explica, servicio a servicio, todo lo que incluye la cuota. Todos los vídeos terminan igual: pedir presupuesto en TodoRenting.es.",
-                "El pack de 12 vídeos cuesta 1.188 € sin IVA (99 € por vídeo). El pedido mínimo es de 6 vídeos. Más abajo tienes las especificaciones técnicas, el calendario, los guiones y las fichas de los personajes."
-              ],
-              "signoff": "Un saludo,",
-              "sign": "El equipo de 3DNA"
+                "Daniel, de TodoRenting, se puso en contacto con 3DNA para preparar una campaña de vídeos de marketing para las redes sociales de su empresa de renting de coches. Para él desarrollamos esta estrategia.",
+                "La idea es sencilla: un pack de 12 vídeos verticales en 4 semanas, tres por semana. Las historias muestran a personas con un problema con su coche viejo; un presentador propio explica, servicio a servicio, todo lo que incluye la cuota. Todos los vídeos terminan igual: pedir presupuesto en TodoRenting.es.",
+                "Antes de la propuesta produjimos tres vídeos de ejemplo —una historia, el primer episodio del presentador y un anuncio de servicios— para fijar el estilo. En esta página están la estrategia completa, el contenido de cada vídeo, las especificaciones técnicas, el precio, el calendario, los guiones y las fichas de los personajes."
+              ]
             },
             "social": {
               "label": "En redes",
               "title": "Así se verán en Instagram y TikTok",
-              "lead": "Los tres vídeos de ejemplo, tal como aparecerán en el móvil de tus clientes. El texto y los subtítulos quedan dentro de las zonas seguras, sin chocar con los botones de cada red.",
+              "lead": "Los tres vídeos de ejemplo, tal como aparecerán en el móvil de los clientes de TodoRenting. El texto y los subtítulos quedan dentro de las zonas seguras, sin chocar con los botones de cada red.",
               "note": "Simulación. El nombre de la cuenta y los textos de las publicaciones son orientativos.",
               "account": "todorenting",
               "follow": "Seguir",

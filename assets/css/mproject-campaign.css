@@ -81,7 +81,7 @@
 /* ---------- 04 price ---------- */
 .mz-price{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; align-items: end; }
 .mz-price__v{ margin: 0; font-weight: 200; font-size: clamp(130px, 18vw, 280px); line-height: .82; letter-spacing: -.06em; color: var(--mz-ink); font-variant-numeric: tabular-nums; }
-.mz-price__v span{ margin-left: .06em; font-size: .32em; font-weight: 300; letter-spacing: 0; vertical-align: .95em; color: var(--mz-accent); }
+.mz-price__v > span{ margin-left: .06em; font-size: .32em; font-weight: 300; letter-spacing: 0; vertical-align: .95em; color: var(--mz-accent); }
 .mz-price__k{ margin: 22px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--mz-ink); }
 .mz-price__eq{ margin: 10px 0 0; font-family: var(--mz-serif); font-style: italic; font-size: clamp(20px, 1.7vw, 26px); color: var(--mz-text); }
 .mz-price__eq b{ font-weight: 400; color: var(--mz-ink); }
@@ -302,3 +302,18 @@
   .mz-pack--on{ padding-left: 16px !important; padding-right: 16px !important; }
   .mz-month{ grid-template-columns: minmax(0, 1fr); }
 }
+
+/* sin IVA / con IVA switch */
+.mz-vat{ display: inline-flex; align-self: flex-start; margin: 22px 0 0; padding: 3px; border: 1px solid var(--mz-rule); border-radius: 999px; background: var(--mz-white); }
+.mz-vat button{ appearance: none; border: 0; background: none; padding: 8px 16px; border-radius: 999px; font: 600 12px/1 inherit; font-family: inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--mz-muted); cursor: pointer; transition: background .2s, color .2s; }
+.mz-vat button[aria-pressed="true"]{ background: var(--mz-accent); color: var(--mz-ink); }
+.mz-vat button:focus-visible{ outline: 2px solid var(--mz-accent); outline-offset: 2px; }
+.mz-sheet .mz-vat{ margin-top: 16px; }
+.mz-price__n{ font-weight: inherit; }
+.mz-vat-on .mz-price__v{ font-size: clamp(64px, 9.5vw, 150px); }
+.mz-packs--1{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.mz-packs--1 > :nth-child(2){ border-left: 1px solid var(--mz-rule); padding-left: 3vw; }
+@media (max-width: 900px){ .mz-packs--1{ grid-template-columns: minmax(0, 1fr); } .mz-packs--1 > :first-child{ border-bottom: 1px solid var(--mz-rule); } .mz-packs--1 > :nth-child(2){ border-left: 0; } }
+
+/* what each video includes */
+.mz-format .mz-format__inc{ margin: 26px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--mz-ink); }
