@@ -575,7 +575,19 @@ ${p.packages.map((k) => {
 
     // 08 · stories: six short articles, each with its pull quote
     const s = k.stories, beat = s.cols;
+    // the story stills as Instagram Reels / TikTok screens: the client logo, the on-screen hook, the platform UI and the post text
+    const shots = s.shots && p.storyShots ? `<h3 class="mz-h4" data-reveal>${esc(s.shots.title)}</h3>
+      <div class="mz-feed mz-feed--six">${p.storyShots.map((v, i) => { const it = s.shots.items[i]; return `<figure class="mz-feed__item" data-reveal>
+        <div class="mz-device"><div class="mz-device__screen">
+          <img src="${v.image}" width="640" height="1138" loading="lazy" decoding="async" alt="${esc(it.alt)}">
+          <div class="mz-shot" aria-hidden="true">${p.storyLogo ? `<img class="mz-shot__logo" src="${p.storyLogo}" alt="">` : ""}<p class="mz-shot__hook"><span>${esc(it.hook)}</span></p></div>
+          ${ui(v.platform, it)}
+        </div></div>
+        <figcaption>${esc(it.label)}</figcaption>
+      </figure>`; }).join("")}</div>
+      <p class="mz-foot" data-reveal>${esc(s.shots.note)}</p>` : "";
     out.push(sec("historias", head(8, s.label, "historias-t", s.title, s.lead) + `
+      ${shots}
       <div class="mz-stories">${st.map((r, i) => `<article class="mz-story" data-reveal>
         <p class="mz-story__n">${num(i + 1)}</p>
         <div class="mz-story__head">

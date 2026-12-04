@@ -436,7 +436,49 @@
                   "Todo incluido en la cuota",
                   "Tu primer coche, sin sorpresas."
                 ]
-              ]
+              ],
+              "shots": {
+                "title": "Así se verán las historias en el móvil",
+                "note": "Fotogramas de las historias en Instagram Reels y TikTok. Simulación: los textos de las publicaciones son orientativos.",
+                "items": [
+                  {
+                    "label": "Instagram Reels · Historia",
+                    "hook": "Tu cliente esperando… y tu coche, otra vez parado",
+                    "caption": "¿Otra avería? ¿Otra factura inesperada? Tu vida no puede parar 🚗 Pide tu presupuesto en TodoRenting.es",
+                    "alt": "Un hombre con traje mira el móvil junto a su coche averiado, con el capó abierto; detrás le esperan tres compañeros"
+                  },
+                  {
+                    "label": "TikTok · Historia",
+                    "hook": "Primer día de vacaciones. Rueda pinchada.",
+                    "caption": "Las vacaciones son para disfrutarlas, no para pagar ruedas. En renting, los neumáticos van en la cuota.",
+                    "alt": "Una familia junto a la carretera mira la rueda pinchada de su coche cargado de maletas"
+                  },
+                  {
+                    "label": "Instagram Reels · Historia",
+                    "hook": "Seguro, ITV, taller, multas…",
+                    "caption": "Menos papeles, más tiempo para lo tuyo. Todo en una sola cuota con TodoRenting.es",
+                    "alt": "Un hombre con delantal, preocupado, revisa facturas del coche en la mesa de su cocina"
+                  },
+                  {
+                    "label": "TikTok · Historia",
+                    "hook": "Avería en plena carretera",
+                    "caption": "Si tu trabajo son los kilómetros, que no sean un problema. Asistencia en carretera incluida.",
+                    "alt": "Un hombre habla por teléfono junto a su coche averiado en el arcén, con el triángulo de emergencia puesto"
+                  },
+                  {
+                    "label": "Instagram Reels · Historia",
+                    "hook": "Otra mañana que no arranca",
+                    "caption": "Tu día no puede empezar en el taller. Pide tu presupuesto en TodoRenting.es",
+                    "alt": "Un hombre intenta arrancar su coche viejo, aparcado en una calle de casas blancas"
+                  },
+                  {
+                    "label": "TikTok · Historia",
+                    "hook": "«¿Cuánto me va a costar esto?»",
+                    "caption": "Con el mantenimiento y las reparaciones en la cuota, el taller deja de ser una sorpresa.",
+                    "alt": "Un mecánico enseña un presupuesto a un cliente preocupado en el taller"
+                  }
+                ]
+              }
             },
             "presenter": {
               "label": "Serie Presentador",
@@ -779,6 +821,15 @@
           }
         }
       },
+      "storyLogo": "/images/marketing/projects/todorenting/client-logo-light-680.webp",
+      "storyShots": [
+        { "platform": "instagram", "image": "/images/marketing/projects/todorenting/historia-foto-01.webp" },
+        { "platform": "tiktok", "image": "/images/marketing/projects/todorenting/historia-foto-02.webp" },
+        { "platform": "instagram", "image": "/images/marketing/projects/todorenting/historia-foto-03.webp" },
+        { "platform": "tiktok", "image": "/images/marketing/projects/todorenting/historia-foto-04.webp" },
+        { "platform": "instagram", "image": "/images/marketing/projects/todorenting/historia-foto-05.webp" },
+        { "platform": "tiktok", "image": "/images/marketing/projects/todorenting/historia-foto-06.webp" }
+      ],
       "social": [
         {
           "platform": "instagram",

@@ -424,3 +424,14 @@
 .mz-snaps li{ padding: 6px 0; }
 .mz-snaps a{ color: var(--mz-ink); text-decoration: underline; text-decoration-color: var(--mz-accent); text-underline-offset: 3px; margin-right: 8px; }
 .mz-snaps code{ font-size: 11.5px; word-break: break-all; }
+
+/* 08 · story stills as Reels / TikTok screens (client logo, on-screen hook) */
+.mz-feed--six{ margin: 18px 0 8px; }
+.mz-feed--six + .mz-foot{ margin-bottom: clamp(40px, 6vw, 72px); }
+.mz-shot{ position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.mz-shot::before{ content: ""; position: absolute; left: 0; right: 0; top: 0; height: 34%; background: linear-gradient(rgba(20, 24, 33, .55), rgba(20, 24, 33, 0)); }
+.mz-shot::after{ content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(rgba(20, 24, 33, 0), rgba(20, 24, 33, .6)); }
+.mz-shot__logo{ position: absolute; z-index: 1; top: 76px; left: 50%; width: 44%; transform: translateX(-50%); filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .45)); }
+.mz-shot__hook{ position: absolute; z-index: 1; top: 30%; left: 12px; right: 12px; margin: 0; text-align: center; font: 800 17px/1.5 "Inter", system-ui, -apple-system, Arial, sans-serif; color: var(--mz-ink); }
+.mz-shot__hook span{ background: var(--mz-accent); padding: 3px 8px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (min-width: 901px){ .mz-feed--six{ grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; } }
