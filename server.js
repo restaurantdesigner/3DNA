@@ -433,6 +433,8 @@ function contractSummaryLines(record) {
     `Número de registro: ${record.recordId}`,
     `Contrato: ${record.contractTitle}, versión ${record.contractVersion}`,
     `Fecha y hora de aceptación: ${record.acceptedAtMadrid} · ${record.acceptedAt} (UTC)`,
+    `SHA-256 del contrato: ${record.contractSha256}`,
+    ...record.snapshots.map((x) => `${x.label}: ${x.file.split('/').pop()} · SHA-256 ${x.sha256}`),
     '',
     `Cliente: ${record.client.legalName}`,
     `NIF/CIF: ${record.client.taxId}`,
@@ -465,7 +467,7 @@ app.post('/api/contract', async (req, res) => {
     // 1. the offer and the exact version the client saw
     const loaded = contractLib.loadOffer(String(body.offerRef || ''));
     if (!loaded) return fail(400, 'offer');
-    const { offer, text, hash } = loaded;
+    const { offer, text, hash, snapshots } = loaded;
     if (!loaded.intact) {
       console.error('POST /api/contract refused: contract text does not match its pinned SHA-256', offer.ref);
       return fail(503, 'contract-integrity');
@@ -506,6 +508,8 @@ app.post('/api/contract', async (req, res) => {
       contractVersionDate: offer.versionDate,
       contractFile: offer.file,
       contractSha256: hash,
+      // fixed copies of the proposal and the general conditions incorporated by the contract (clause 3)
+      snapshots: snapshots.map((x) => ({ id: x.id, label: x.label, file: x.file, sha256: x.hash, text: x.text })),
       acceptedAt: now.toISOString(),
       acceptedAtMadrid: madridTime(now),
       acceptanceChannel: `${offer.page}#contratar`,
@@ -539,6 +543,7 @@ app.post('/api/contract', async (req, res) => {
     const txtName = offer.file.split('/').pop();
     const pdfName = offer.pdf.split('/').pop();
     const summary = contractSummaryLines(record);
+    const snapshotFiles = snapshots.map((x) => ({ filename: x.file.split('/').pop(), content: Buffer.from(x.text, 'utf8').toString('base64') }));
 
     // 6. the record e-mail to 3DNA: without it nothing is accepted
     const internal = await resend.emails.send({
@@ -562,7 +567,8 @@ app.post('/api/contract', async (req, res) => {
       attachments: [
         { filename: `${record.recordId}.json`, content: Buffer.from(recordJson, 'utf8').toString('base64') },
         { filename: pdfName, content: pdf.toString('base64') },
-        { filename: txtName, content: Buffer.from(text, 'utf8').toString('base64') }
+        { filename: txtName, content: Buffer.from(text, 'utf8').toString('base64') },
+        ...snapshotFiles
       ]
     });
     if (internal?.error) throw new Error(internal.error.message || 'Resend send failed (record)');
@@ -586,7 +592,7 @@ app.post('/api/contract', async (req, res) => {
           '',
           'Los vídeos de demostración preliminares son exclusivamente para evaluación interna y no pueden publicarse sin autorización de 3DNA.ES.',
           '',
-          `Adjuntamos el contrato aceptado en PDF (${pdfName}) y su texto canónico (${txtName}). Huella SHA-256 del texto: ${hash}`,
+          `Adjuntamos el contrato aceptado en PDF (${pdfName}), su texto canónico (${txtName}; SHA-256 ${hash}) y las copias fijas de la propuesta de campaña y de las Condiciones generales que forman parte del contrato.`,
           '',
           '---------------------------------------------',
           'CONDICIONES CONTRACTUALES ACEPTADAS',
@@ -599,7 +605,8 @@ app.post('/api/contract', async (req, res) => {
         ].join('\n'),
         attachments: [
           { filename: pdfName, content: pdf.toString('base64') },
-          { filename: txtName, content: Buffer.from(text, 'utf8').toString('base64') }
+          { filename: txtName, content: Buffer.from(text, 'utf8').toString('base64') },
+          ...snapshotFiles
         ]
       });
       if (sent?.error) throw new Error(sent.error.message || 'Resend send failed (client)');

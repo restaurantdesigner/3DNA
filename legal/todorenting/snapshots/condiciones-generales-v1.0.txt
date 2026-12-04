@@ -1,0 +1,53 @@
+Condiciones generales de 3DNA.ES (oferta pública, versión 1.0)
+Copia fija tomada de https://3dna.es/oferta-publica.html el 04/12/2026.
+
+Imprimir / Guardar PDF
+CONTRATO DE OFERTA PÚBLICA Y CONDICIONES GENERALES DE USO DEL SISTEMA DIGITAL
+
+Versión 1.0 | Fecha de entrada en vigor: 30/04/2026
+
+El presente documento constituye una oferta pública vinculante que regula el acceso, uso y funcionamiento de un sistema digital automatizado de captación, conversión y gestión de usuarios (en adelante, el “Sistema”), ofrecido por el titular del mismo (en adelante, el “Proveedor”), y aceptado por cualquier persona física o jurídica (en adelante, el “Usuario”) que acceda, interactúe o utilice total o parcialmente dicho Sistema, independientemente del medio, canal o dispositivo empleado.
+
+El acceso, navegación, uso, interacción, envío de datos, realización de pagos o cualquier otra acción vinculada al Sistema implicará la aceptación plena, expresa e irrevocable de las presentes condiciones, sin necesidad de firma adicional, entendiéndose que el Usuario ha leído, comprendido y aceptado íntegramente el contenido del presente documento.
+
+El objeto del presente contrato es la puesta a disposición del Usuario de una infraestructura digital que puede incluir, entre otros elementos, páginas web, formularios, sistemas de automatización, integraciones con plataformas externas, herramientas de comunicación, sistemas de pago, almacenamiento de datos y cualquier otra funcionalidad necesaria para la captación, procesamiento y conversión de usuarios finales, todo ello en un entorno tecnológico dinámico, sujeto a actualizaciones, mejoras y modificaciones continuas.
+
+El Usuario reconoce expresamente que el Sistema constituye una herramienta tecnológica de carácter instrumental, cuya finalidad es facilitar procesos digitales orientados a la captación, conversión y mejora del rendimiento comercial, sin que en ningún caso pueda interpretarse como garantía de resultados económicos, financieros o comerciales, ni como asesoramiento profesional de carácter legal, técnico, financiero, arquitectónico o de ingeniería.
+
+Asimismo, el Usuario reconoce y acepta expresamente que la actividad del Proveedor se encuentra registrada oficialmente en el ámbito del marketing digital, publicidad y servicios electrónicos, incluyendo actividades relacionadas con profesionales de la publicidad, relaciones públicas y explotación electrónica por terceros, conforme a la normativa fiscal aplicable.
+
+En consecuencia, todas las soluciones, estructuras, diseños, representaciones visuales, modelos 3D, sistemas digitales y propuestas desarrolladas por el Proveedor deberán interpretarse exclusivamente dentro de dicho marco de actividad económica, quedando expresamente excluida cualquier consideración de los mismos como proyectos técnicos, arquitectónicos, de ingeniería, documentación constructiva o desarrollo de software personalizado bajo especificaciones del Usuario.
+
+Cualquier modelo, visualización, simulación, recorrido virtual, estructura digital o propuesta de distribución tiene carácter exclusivamente conceptual, estratégico y orientado a marketing, siendo su finalidad la mejora de la percepción, la captación de clientes, la generación de contenido y la optimización de la conversión, no constituyendo en ningún caso documentación válida para ejecución de obra, obtención de licencias, certificaciones o implementación técnica directa.
+
+El Usuario acepta que cualquier uso, interpretación o aplicación de dichos elementos fuera del ámbito del marketing y la publicidad será bajo su exclusiva responsabilidad, renunciando expresamente a cualquier reclamación derivada de expectativas técnicas, constructivas o profesionales no contempladas en la naturaleza del servicio.
+
+El Proveedor declara que el Sistema ha sido desarrollado, probado e implementado conforme a estándares técnicos razonables en el momento de su puesta en funcionamiento, si bien el Usuario acepta que, debido a la naturaleza de los entornos digitales, el funcionamiento del Sistema puede verse afectado por factores externos ajenos al control del Proveedor, incluyendo, entre otros, fallos en servicios de terceros, interrupciones de red, actualizaciones de software, incompatibilidades técnicas o incidencias imprevistas.
+
+En consecuencia, el Usuario acepta que el acceso y uso del Sistema se realiza “tal cual” y “según disponibilidad”, sin garantías explícitas o implícitas adicionales más allá de las estrictamente establecidas en la legislación aplicable, quedando excluidas, en la máxima medida permitida por la ley, cualquier garantía de continuidad, disponibilidad ininterrumpida, ausencia de errores o adecuación a fines específicos.
+
+El Sistema podrá integrar servicios de terceros tales como, a título meramente enunciativo y no limitativo, plataformas de pago, servicios de mensajería, automatización, hosting, almacenamiento o APIs externas, sobre las cuales el Proveedor no ejerce control directo, por lo que el Usuario acepta que cualquier fallo, interrupción, limitación o modificación en dichos servicios podrá afectar al funcionamiento global del Sistema sin que ello genere responsabilidad alguna para el Proveedor.
+
+El Usuario será el único responsable del uso que realice del Sistema, incluyendo la veracidad de los datos proporcionados, el cumplimiento de la normativa aplicable en materia de protección de datos, comercio electrónico y cualquier otra legislación relevante en su jurisdicción, así como de las decisiones comerciales, estratégicas o financieras que adopte en base al mismo.
+
+En ningún caso el Proveedor será responsable por daños directos o indirectos, pérdidas económicas, lucro cesante, pérdida de oportunidades de negocio, daño reputacional, pérdida de datos o cualquier otra consecuencia derivada del uso o imposibilidad de uso del Sistema, incluso en el caso de haber sido informado previamente de la posibilidad de tales daños, limitándose en todo caso la responsabilidad máxima del Proveedor, en aquellos supuestos en los que legalmente no pueda excluirse, al importe efectivamente abonado por el Usuario por el acceso al Sistema.
+
+Todos los pagos realizados en relación con el acceso o uso del Sistema tendrán carácter definitivo y no reembolsable, salvo disposición legal imperativa en contrario, reconociendo el Usuario que adquiere acceso a un servicio digital de naturaleza intangible cuya ejecución comienza de forma inmediata tras su activación.
+
+El Proveedor se reserva el derecho de modificar, suspender, limitar o cancelar el acceso al Sistema en cualquier momento y sin necesidad de previo aviso, especialmente en casos de uso indebido, incumplimiento de las presentes condiciones, riesgos técnicos o de seguridad, o por razones operativas, estratégicas o legales, sin que ello genere derecho a compensación alguna.
+
+Todos los elementos que componen el Sistema, incluyendo, entre otros, código, diseño, estructura, lógica, contenido, materiales visuales, modelos 3D y funcionalidades, son propiedad exclusiva del Proveedor o de sus licenciantes, quedando prohibida su reproducción, distribución, transformación, ingeniería inversa o explotación sin autorización expresa.
+
+El presente contrato se regirá e interpretará conforme a la legislación vigente en España y, en lo que resulte aplicable, al marco normativo de la Unión Europea, sometiéndose cualquier controversia a los juzgados y tribunales competentes del territorio español, salvo disposición imperativa en contrario.
+
+En caso de que alguna de las disposiciones del presente documento sea declarada nula, inválida o inaplicable, dicha circunstancia no afectará a la validez del resto del contrato, que continuará en pleno vigor y efecto.
+
+El uso continuado del Sistema tras cualquier modificación del presente documento implicará la aceptación de los cambios introducidos.
+
+IDENTIFICACIÓN DEL PROVEEDOR
+
+El presente servicio es ofrecido por:
+
+ANDREI YAFIMENKA, con NIE Y9459881H, con actividad registrada en España en el ámbito de marketing digital y publicidad, actuando como profesional autónomo (en adelante, el “Proveedor”), con domicilio en Salobreña, Granada (España).
+
+Enlace permanente para documentos: https://3dna.es/oferta-publica.html

@@ -221,31 +221,27 @@
               "includesTitle": "Qué incluye cada vídeo",
               "includes": [
                 [
-                  "Guion de la historia",
+                  "Guion de la historia, aprobado por escrito",
                   "Personajes generados con IA, una persona distinta en cada vídeo",
                   "Escenas generadas con IA (varias tomas por plano)",
                   "Diálogos entre los personajes",
-                  "Voz en off nativa de español de España",
+                  "Voz en off digital en español de España, según muestra aprobada por escrito",
                   "Música con licencia",
                   "Montaje y corrección de color",
                   "Subtítulos incrustados y archivo .SRT",
                   "Logo de TodoRenting al final del vídeo",
-                  "Pantalla final con los servicios de la cuota y «Solicita tu presupuesto»",
-                  "Portada 1080 × 1920",
-                  "Texto y hashtags para la publicación"
+                  "Pantalla final con los servicios de la cuota y «Solicita tu presupuesto»"
                 ],
                 [
-                  "Guion del episodio",
+                  "Guion del episodio, aprobado por escrito",
                   "Presentador propio generado con IA, el mismo en todos los episodios",
                   "Pantalla dividida: coche en carretera arriba, estudio abajo",
-                  "Voz del presentador a cámara, en español de España",
+                  "Voz del presentador a cámara, digital, en español de España, según muestra aprobada por escrito",
                   "Música con licencia",
                   "Montaje y corrección de color",
                   "Subtítulos incrustados y archivo .SRT",
                   "Logo de TodoRenting al final del vídeo",
-                  "Pantalla final con los servicios de la cuota y «Solicita tu presupuesto»",
-                  "Portada 1080 × 1920",
-                  "Texto y hashtags para la publicación"
+                  "Pantalla final con los servicios de la cuota y «Solicita tu presupuesto»"
                 ]
               ]
             },
@@ -274,7 +270,7 @@
                   30
                 ],
                 [
-                  "Locución nativa de España y música con licencia",
+                  "Locución digital en español de España y música con licencia",
                   10
                 ],
                 [
@@ -298,7 +294,7 @@
                     "list": [
                       "12 vídeos Full HD verticales",
                       "Guiones, locución y personajes propios",
-                      "Subtítulos, portada y texto de publicación",
+                      "Subtítulos incrustados y archivo .SRT",
                       "Calendario de publicación de las 4 semanas"
                     ]
                   }
@@ -308,9 +304,9 @@
               "conditions": {
                 "title": "Condiciones de producción",
                 "items": [
-                  "Aprobación previa de los guiones.",
-                  "Una ronda de modificaciones por vídeo.",
-                  "Locución en español de España, previa aprobación.",
+                  "Aprobación previa y por escrito de los guiones.",
+                  "Una única ronda de modificaciones por vídeo, con observaciones escritas y consolidadas.",
+                  "Locución digital en español de España, según muestra aprobada por escrito.",
                   "Inicio de producción tras la aceptación del presupuesto.",
                   "Materiales de prueba no autorizados para publicación."
                 ],
@@ -577,7 +573,7 @@
                 ],
                 [
                   "4 · Voz y música",
-                  "Locución nativa de España, música con licencia",
+                  "Locución digital en español de España (según muestra aprobada), música con licencia",
                   "3DNA"
                 ],
                 [
@@ -587,7 +583,7 @@
                 ],
                 [
                   "6 · Entrega",
-                  "Archivos MP4 Full HD, subtítulos .SRT, portadas y textos de publicación",
+                  "Archivos MP4 Full HD y subtítulos .SRT",
                   "3DNA → TodoRenting"
                 ]
               ],
@@ -667,7 +663,7 @@
                 ],
                 [
                   "Voz",
-                  "Locución nativa de español de España"
+                  "Locución digital en español de España, según muestra aprobada por escrito"
                 ],
                 [
                   "Subtítulos",
@@ -682,20 +678,16 @@
                   "Logo, servicios de la cuota y «Solicita tu presupuesto»"
                 ],
                 [
-                  "Portada",
-                  "Imagen de portada 1080 × 1920 por vídeo"
-                ],
-                [
-                  "Publicación",
-                  "Texto y hashtags sugeridos para cada vídeo"
-                ],
-                [
                   "Contenido IA",
                   "Personas y escenas generadas con IA, con la etiqueta de cada red"
                 ],
                 [
                   "Entrega",
                   "Enlace de descarga con todos los archivos del pack"
+                ],
+                [
+                  "No incluido",
+                  "Portadas individuales, textos de publicación y hashtags (se contratan aparte)"
                 ]
               ]
             },

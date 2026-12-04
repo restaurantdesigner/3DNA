@@ -1,0 +1,564 @@
+Propuesta de campaña de vídeo · TodoRenting
+Copia fija tomada de https://3dna.es/es/marketing-digital/todorenting/ el 04/12/2026.
+
+PROYECTO DE 3DNA PARA TODORENTING · DICIEMBRE 2026
+
+TodoRenting
+Tu vida no puede parar
+
+Pack de 12 vídeos verticales para redes sociales en 4 semanas: historias de personas reales y un presentador propio que explica todo lo que incluye la cuota.
+
+Ver el coste
+Compartir
+
+← PROYECTOS DE MARKETING
+CLIENTE
+TodoRenting
+SECTOR
+Renting de coches
+ESTADO
+Propuesta
+WEB
+todorenting.es
+
+SERVICIOS
+
+01
+Estrategia de marketing
+02
+Guiones
+03
+Personajes con IA
+04
+Producción de vídeo con IA
+05
+Reels de Instagram
+
+02
+EL PROYECTO
+
+Daniel se puso en contacto con 3DNA para explorar la posibilidad de desarrollar una campaña de vídeos publicitarios para las redes sociales de TodoRenting.es. A partir de esta conversación, hemos elaborado la siguiente propuesta estratégica.
+
+La idea es sencilla: un pack de 12 vídeos verticales en 4 semanas, tres por semana. Las historias muestran a personas con un problema con su coche viejo; un presentador propio explica, servicio a servicio, todo lo que incluye la cuota. Todos los vídeos terminan igual: pedir presupuesto en TodoRenting.es.
+
+Antes de la propuesta produjimos tres vídeos de ejemplo —una historia, el primer episodio del presentador y un anuncio de servicios— para fijar el estilo. En esta página están la estrategia completa, el contenido de cada vídeo, las especificaciones técnicas, el precio, el calendario, los guiones y las fichas de los personajes.
+
+LA CAMPAÑA EN UNA TABLA
+CLIENTE
+TodoRenting · todorenting.es
+OBJETIVO
+Solicitudes de presupuesto desde redes sociales
+PACK
+12 vídeos verticales en 4 semanas
+FORMATOS
+6 historias · 6 episodios con presentador · 18–30 s cada vídeo
+RITMO
+3 vídeos por semana: lunes, miércoles y viernes
+CALIDAD
+Full HD vertical 1080 × 1920, 9:16, con subtítulos
+CANALES
+Instagram Reels, TikTok, Facebook, YouTube Shorts
+PRECIO
+Pack de 12 vídeos: 1.188 € sin IVA · 99 € por vídeo
+ESTADO
+3 vídeos de ejemplo producidos
+
+03
+FORMATOS
+
+Dos formatos, un mensaje
+
+FORMATO A · HISTORIA
+
+Mini película con diálogos y voz en off
+
+Alcance: que el público se reconozca en el problema
+
+VÍDEOS
+6
+DURACIÓN
+18–30 s
+ESTRUCTURA
+Problema → necesidad → solución → llamada a la acción
+PERSONAJES
+Una persona distinta en cada episodio
+AUDIO
+Diálogos de los personajes, voz en off y música
+QUÉ INCLUYE CADA VÍDEO
+Guion de la historia, aprobado por escrito
+Personajes generados con IA, una persona distinta en cada vídeo
+Escenas generadas con IA (varias tomas por plano)
+Diálogos entre los personajes
+Voz en off digital en español de España, según muestra aprobada por escrito
+Música con licencia
+Montaje y corrección de color
+Subtítulos incrustados y archivo .SRT
+Logo de TodoRenting al final del vídeo
+Pantalla final con los servicios de la cuota y «Solicita tu presupuesto»
+
+Historia 01 · Tu vida no puede parar
+
+FORMATO B · PRESENTADOR
+
+Pantalla dividida: coche en carretera arriba, estudio abajo
+
+Confianza: que el público entienda la oferta
+
+VÍDEOS
+6
+DURACIÓN
+18–30 s
+ESTRUCTURA
+Gancho 3 s → explicación de un servicio → llamada a la acción
+PERSONAJES
+Siempre el mismo presentador (y una segunda presentadora)
+AUDIO
+El presentador habla a cámara
+QUÉ INCLUYE CADA VÍDEO
+Guion del episodio, aprobado por escrito
+Presentador propio generado con IA, el mismo en todos los episodios
+Pantalla dividida: coche en carretera arriba, estudio abajo
+Voz del presentador a cámara, digital, en español de España, según muestra aprobada por escrito
+Música con licencia
+Montaje y corrección de color
+Subtítulos incrustados y archivo .SRT
+Logo de TodoRenting al final del vídeo
+Pantalla final con los servicios de la cuota y «Solicita tu presupuesto»
+
+Episodio 01 · ¿Qué incluye la cuota?
+
+04
+EN REDES
+
+Así se verán en Instagram y TikTok
+
+Los tres vídeos de ejemplo, tal como aparecerán en el móvil de los clientes de TodoRenting. El texto y los subtítulos quedan dentro de las zonas seguras, sin chocar con los botones de cada red.
+
+INSTAGRAM REELS · HISTORIA
+TIKTOK · PRESENTADOR
+INSTAGRAM REELS · ANUNCIO DE SERVICIOS
+
+Simulación. El nombre de la cuenta y los textos de las publicaciones son orientativos.
+
+05
+ESPECIFICACIONES TÉCNICAS
+
+Qué recibes con cada vídeo
+FORMATO
+Vertical 9:16
+RESOLUCIÓN
+Full HD · 1080 × 1920 px
+FOTOGRAMAS
+30 fps
+DURACIÓN
+18–30 s por vídeo
+ARCHIVO
+MP4 (H.264), listo para subir a cada red
+AUDIO
+AAC estéreo 48 kHz; locución y música mezcladas y niveladas para redes
+VOZ
+Locución digital en español de España, según muestra aprobada por escrito
+SUBTÍTULOS
+En español, incrustados en el vídeo, y archivo .SRT aparte
+ZONAS SEGURAS
+Textos y logo fuera de las zonas que tapan los botones de Instagram y TikTok
+PANTALLA FINAL
+Logo, servicios de la cuota y «Solicita tu presupuesto»
+CONTENIDO IA
+Personas y escenas generadas con IA, con la etiqueta de cada red
+ENTREGA
+Enlace de descarga con todos los archivos del pack
+NO INCLUIDO
+Portadas individuales, textos de publicación y hashtags (se contratan aparte)
+
+06
+COSTE
+
+Precio y packs
+
+Precio por vídeo terminado: 99 € sin IVA, el mismo para historias y episodios del presentador. La campaña se contrata como pack de 12 vídeos en 4 semanas.
+
+99€
+
+PRECIO POR VÍDEO · SIN IVA
+
+4 SEMANAS · 3 VÍDEOS POR SEMANA
+
+Pack 12 vídeos
+
+1.188 € sin IVA
+
+12 × 99 €
+
+La campaña completa: 6 historias y 6 episodios del presentador.
+
+12 vídeos Full HD verticales
+Guiones, locución y personajes propios
+Subtítulos incrustados y archivo .SRT
+Calendario de publicación de las 4 semanas
+CONDICIONES DE PRODUCCIÓN
+01
+Aprobación previa y por escrito de los guiones.
+02
+Una única ronda de modificaciones por vídeo, con observaciones escritas y consolidadas.
+03
+Locución digital en español de España, según muestra aprobada por escrito.
+04
+Inicio de producción tras la aceptación del presupuesto.
+05
+Materiales de prueba no autorizados para publicación.
+
+Se aplican además las Condiciones generales (oferta pública).
+
+REPARTO DEL PRECIO DE UN VÍDEO (ORIENTATIVO)
+PARTIDA % POR VÍDEO PACK 12
+Concepto, guion y texto de locución 15 % 14,85 € 178,20 €
+Diseño de personajes y dirección de arte 10 % 9,90 € 118,80 €
+Generación de escenas con IA (varias tomas por plano) 30 % 29,70 € 356,40 €
+Locución digital en español de España y música con licencia 10 % 9,90 € 118,80 €
+Montaje, color, subtítulos y pantalla final 25 % 24,75 € 297 €
+Revisión con el cliente y entrega 10 % 9,90 € 118,80 €
+Total 100 % 99 € 1.188 €
+
+Precios de producción. No incluyen la inversión en publicidad pagada en redes (presupuesto de medios), que se define aparte.
+
+07
+CALENDARIO
+
+12 vídeos en 4 semanas
+
+Tres vídeos por semana —lunes, miércoles y viernes—, alternando historias y episodios del presentador. Cada episodio explica el servicio de la historia anterior.
+
+SEMANA 1
+
+01
+HISTORIA · LUNES
+Tu vida no puede parar
+Mantenimiento y reparaciones
+Producido
+02
+PRESENTADOR · MIÉRCOLES
+¿Qué incluye la cuota?
+Los 7 servicios
+Producido
+03
+HISTORIA · VIERNES
+Kilómetro 214
+Asistencia en carretera · Kilometraje ilimitado
+
+SEMANA 2
+
+04
+PRESENTADOR · LUNES
+Kilómetros sin miedo
+Kilometraje ilimitado
+05
+HISTORIA · MIÉRCOLES
+Las ruedas
+Sustitución ilimitada de neumáticos
+06
+PRESENTADOR · VIERNES
+Todo riesgo, de verdad
+Seguro a todo riesgo
+
+SEMANA 3
+
+07
+HISTORIA · LUNES
+Sin coche, sin turno
+Vehículo de sustitución
+08
+PRESENTADOR · MIÉRCOLES
+Ruedas y taller: cero sorpresas
+Neumáticos · Mantenimiento
+09
+HISTORIA · VIERNES
+El sobre
+Gestión de multas · Seguro a todo riesgo
+
+SEMANA 4
+
+10
+PRESENTADOR · LUNES
+¿Y si el coche se queda en el taller?
+Vehículo de sustitución · Asistencia
+11
+HISTORIA · MIÉRCOLES
+Mi primer coche
+Todo incluido en la cuota
+12
+PRESENTADOR · VIERNES
+Vuestras preguntas
+Gestión de multas · Presupuesto
+RECORRIDO DEL PÚBLICO
+1 · VER
+Historia
+El público se reconoce en el problema: la avería, la factura, el día sin coche.
+2 · ENTENDER
+Presentador
+Un servicio por episodio, explicado en lenguaje claro.
+3 · PEDIR PRESUPUESTO
+TodoRenting.es
+Misma llamada a la acción en todos los vídeos; enlace con UTM por vídeo.
+
+08
+SERIE HISTORIAS
+
+Seis personas, seis problemas
+
+Cada historia se apoya en un servicio de la cuota, para que la serie completa cuente toda la oferta sin repetirse.
+
+01
+
+Tu vida no puede parar
+
+Javier, 38 · autónomo · Producido
+
+PROBLEMA
+No arranca a primera hora; el taller le da un presupuesto que no esperaba.
+GIRO
+Busca en el móvil una alternativa y encuentra TodoRenting.
+SOLUCIÓN
+Recoge su coche nuevo y llega a tiempo a su cliente.
+
+«¿Otra avería? ¿Otra factura inesperada? Tu vida no puede parar.»
+
+MANTENIMIENTO Y REPARACIONES
+
+02
+
+Kilómetro 214
+
+Raúl, 42 · comercial
+
+PROBLEMA
+De noche, en la autovía, su coche con 300.000 km se para.
+GIRO
+Echa cuentas de grúas y kilómetros y pide presupuesto.
+SOLUCIÓN
+Conduce tranquilo, sin mirar el cuentakilómetros.
+
+«Si tu trabajo son los kilómetros, que no sean un problema.»
+
+ASISTENCIA EN CARRETERA · KILOMETRAJE ILIMITADO
+
+03
+
+Las ruedas
+
+Ana y Pablo · familia
+
+PROBLEMA
+El día antes de las vacaciones: hay que cambiar las cuatro ruedas.
+GIRO
+Ana descubre que en renting las ruedas van incluidas.
+SOLUCIÓN
+Salen de viaje en su coche nuevo.
+
+«Las vacaciones son para disfrutarlas, no para pagar ruedas.»
+
+SUSTITUCIÓN ILIMITADA DE NEUMÁTICOS
+
+04
+
+Sin coche, sin turno
+
+Marta, 31 · enfermera
+
+PROBLEMA
+Su coche lleva una semana en el taller y no hay autobús a las seis.
+GIRO
+Una compañera le cuenta que en renting te dan otro coche.
+SOLUCIÓN
+Llega al hospital a tiempo, siempre con coche.
+
+«Tu turno no espera. Tu coche, tampoco.»
+
+VEHÍCULO DE SUSTITUCIÓN
+
+05
+
+El sobre
+
+Luis, 56 · dueño de un bar
+
+PROBLEMA
+Sobres en la barra: seguro, ITV, una multa, el taller.
+GIRO
+Su hija le enseña que todo va en una sola cuota.
+SOLUCIÓN
+Barra limpia, clientes atendidos, coche nuevo fuera.
+
+«Menos papeles, más tiempo para lo tuyo.»
+
+GESTIÓN DE MULTAS · SEGURO A TODO RIESGO
+
+06
+
+Mi primer coche
+
+Sara, 27 · primer trabajo
+
+PROBLEMA
+Solo puede pagar un coche de 15 años lleno de ruidos.
+GIRO
+Compara: coche viejo o una cuota con todo incluido.
+SOLUCIÓN
+Llega a su primer día de trabajo en su primer coche nuevo.
+
+«Tu primer coche, sin sorpresas.»
+
+TODO INCLUIDO EN LA CUOTA
+
+09
+SERIE PRESENTADOR
+
+Un presentador propio para TodoRenting
+
+Proponemos crear los personajes de la marca: una cara reconocible que aparece cada semana y que el público asocia con TodoRenting. Nombres provisionales.
+
+PRESENTADOR PRINCIPAL
+
+Marcos
+
+«Tu vida no puede parar. Tu coche, tampoco.»
+
+QUIÉN ES
+45 años, autónomo de toda la vida; ha tenido coches viejos y facturas de taller.
+ASPECTO
+Pelo corto canoso, gafas de sol oscuras, camisa negra.
+ESCENARIO
+Estudio de pódcast con luces cálidas y el letrero de TodoRenting.es.
+VOZ Y TONO
+Español de España, cercano y directo, con humor seco.
+EPISODIOS
+4 de 6 (ya aparece en el episodio 01)
+
+ASESORA DE MOVILIDAD
+
+Lucía
+
+«Te lo explico en 20 segundos.»
+
+QUIÉN ES
+34 años, conoce la letra pequeña y responde las preguntas del público.
+ASPECTO
+Melena oscura recogida, chaqueta clara.
+ESCENARIO
+El mismo estudio: la serie se ve como un solo programa.
+VOZ Y TONO
+Clara y segura; explica con ejemplos, sin jerga.
+EPISODIOS
+2 de 6, y el episodio final con Marcos
+ESTRUCTURA DE UN EPISODIO
+0–3 s
+Gancho: una pregunta o frase que el público se ha dicho alguna vez.
+3–15 s
+Explicación de un servicio; arriba, el coche en carretera.
+15–20 s
+Llamada a la acción: «Entra en TodoRenting.es y pide tu presupuesto».
+20–22 s
+Pantalla final: logo y los 7 servicios incluidos en la cuota.
+
+01
+
+¿Qué incluye la cuota?
+
+Marcos · Los 7 servicios · Producido
+
+«¿Sabes lo que de verdad te cuesta tu coche viejo?»
+
+Taller, ruedas, seguro, grúa, multas… Con TodoRenting pagas una cuota y ya está. Entra en TodoRenting.es y pide tu presupuesto.
+
+02
+
+Kilómetros sin miedo
+
+Marcos · Kilometraje ilimitado
+
+«Yo antes miraba más el cuentakilómetros que la carretera.»
+
+Si conduces mucho por trabajo, el kilometraje ilimitado lo cambia todo: no cuentas kilómetros, no pagas extra.
+
+03
+
+Todo riesgo, de verdad
+
+Lucía · Seguro a todo riesgo
+
+«Te lo explico en 20 segundos: ¿qué pasa si tienes un golpe?»
+
+El seguro a todo riesgo va incluido en la cuota. Sin buscar aseguradora, sin renovar cada año.
+
+04
+
+Ruedas y taller: cero sorpresas
+
+Marcos · Neumáticos · Mantenimiento
+
+«Cambiar las ruedas me costó un fin de semana de vacaciones.»
+
+Neumáticos y mantenimiento van en la cuota. Tú solo pides cita.
+
+05
+
+¿Y si el coche se queda en el taller?
+
+Lucía · Vehículo de sustitución · Asistencia
+
+«La pregunta que más me hacen.»
+
+Tienes vehículo de sustitución y asistencia en carretera. Tu día sigue aunque tu coche no pueda.
+
+06
+
+Vuestras preguntas
+
+Marcos y Lucía · Gestión de multas · Presupuesto
+
+«Habéis preguntado, y hoy respondemos los dos.»
+
+Las tres preguntas más repetidas de la campaña y el paso final: cómo pedir presupuesto.
+
+10
+PROCESO
+
+De la idea al vídeo publicado
+1
+Guion
+Guion, locución y referencias visuales de cada vídeo
+3DNA
+2
+Aprobación
+Validación del texto y de las condiciones de la oferta
+TODORENTING
+3
+Generación
+Escenas con IA, mismo personaje y estilo
+3DNA
+4
+Voz y música
+Locución digital en español de España (según muestra aprobada), música con licencia
+3DNA
+5
+Montaje
+Color, subtítulos, logo y pantalla final
+3DNA
+6
+Entrega
+Archivos MP4 Full HD y subtítulos .SRT
+3DNA → TODORENTING
+CONDICIONES
+TodoRenting confirma por escrito las condiciones que se mencionan en los vídeos (servicios de la cuota, plazos de entrega, precios). Ningún vídeo menciona datos sin validar.
+Las personas y escenas están generadas con inteligencia artificial y no representan a clientes reales. Las publicaciones llevarán la etiqueta de contenido generado con IA de cada red social, como exige la normativa europea de transparencia.
+Los nombres de los personajes son provisionales y se pueden cambiar antes de producir.
+
+11
+SIGUIENTE PASO
+
+¿Una campaña así para tu empresa?
+
+Preparamos estrategias de vídeo para redes sociales con personajes, guiones y calendario a medida de cada negocio. Escríbenos y te contamos cómo sería la tuya.
+
+Escribir por WhatsApp
+O por correo: andrei@3dna.es

@@ -1,0 +1,208 @@
+# Contrato de producción audiovisual · Campaña de vídeo TodoRenting
+
+Referencia de la oferta: 3DNA-TR-2026-12
+Versión del contrato: 1.1
+Fecha de la versión: 04/12/2026
+
+## 1. Partes
+
+Proveedor: ANDREI YAFIMENKA, con NIE Y9459881H, profesional autónomo con actividad registrada en España en el ámbito del marketing digital y la publicidad, que opera con la marca 3DNA.ES, con domicilio en Salobreña, Granada (España) y correo electrónico andrei@3dna.es (en adelante, el "Proveedor" o "3DNA.ES").
+
+Cliente: la empresa o profesional cuyos datos de identificación (razón social, NIF/CIF, domicilio fiscal y representante autorizado) constan en el formulario de contratación y en el registro de aceptación de este contrato (en adelante, el "Cliente").
+
+La persona que acepta este contrato declara y confirma por escrito, mediante la casilla correspondiente del formulario de contratación, que actúa en nombre del Cliente y dispone de facultades suficientes para obligarlo.
+
+Este contrato se dirige exclusivamente a empresas y profesionales que contratan para su actividad empresarial o profesional.
+
+## 2. Objeto y alcance del servicio
+
+### 2.1. Objeto
+
+El Proveedor se compromete a producir para el Cliente una campaña de 12 vídeos verticales para redes sociales (6 historias y 6 episodios con presentador), conforme a la propuesta publicada en https://3dna.es/es/marketing-digital/todorenting/ y a las condiciones de este contrato.
+
+### 2.2. Alcance del servicio
+
+3DNA.ES presta servicios de desarrollo creativo y producción audiovisual. La contratación comprende exclusivamente la creación y entrega de los contenidos acordados.
+
+El servicio no está condicionado a métricas de rendimiento, reproducciones, retención de audiencia, clics, solicitudes de presupuesto, conversiones ni ventas.
+
+La publicación, distribución, promoción y medición de resultados corresponden al cliente y no están incluidas en el precio de producción.
+
+## 3. Documentos del contrato
+
+Forman parte del contrato, por este orden de prevalencia: (1) este contrato; (2) la propuesta de campaña indicada en la cláusula 2, que describe la estrategia, los formatos, el calendario y los guiones previstos; (3) las Condiciones generales del Proveedor (oferta pública, versión 1.0), publicadas en https://3dna.es/oferta-publica.html, en todo lo no previsto en los documentos anteriores.
+
+La propuesta de campaña y las Condiciones generales se incorporan en la versión vigente en el momento de la aceptación, conservada como copia fija e inalterable:
+
+- Propuesta de campaña: https://3dna.es/legal/todorenting/snapshots/propuesta-todorenting-v1.1.txt · SHA-256 c2a2d4006ac25a14d031db36583d20c6e23582a9595d40f82aa31df5369fd0f3
+- Condiciones generales: https://3dna.es/legal/todorenting/snapshots/condiciones-generales-v1.0.txt · SHA-256 9b3e9af4c5d56ca96886179d71eeb13523e74dc956aedc9943935f32db379fea
+
+Los cambios posteriores en la página web o en las Condiciones generales no modifican este contrato.
+
+## 4. Entregables y especificaciones técnicas
+
+Cada vídeo se entrega con las siguientes características:
+
+- Formato vertical 9:16, resolución Full HD 1080 × 1920 px, 30 fps.
+- Duración de 18 a 30 segundos por vídeo.
+- Archivo MP4 (H.264) con audio AAC estéreo 48 kHz.
+- Locución digital en español de España.
+- Subtítulos en español incrustados en el vídeo y archivo .SRT aparte.
+- Logo del Cliente y pantalla final con llamada a la acción.
+
+La entrega se realiza mediante enlace de descarga.
+
+El paquete básico no incluye imágenes de portada individuales, textos de publicación ni hashtags, salvo contratación independiente.
+
+## 5. Plazo y calendario
+
+La producción de los 12 vídeos se realiza en 4 semanas, a razón de 3 vídeos por semana, contadas desde el inicio de la producción.
+
+La producción se inicia tras la aceptación de este contrato y la recepción del pago indicado en la cláusula 9.
+
+Los retrasos del Cliente en las aprobaciones, en la entrega de información o en la respuesta a las consultas desplazan el calendario en la misma medida.
+
+## 6. Proceso de producción y aprobaciones
+
+- Los guiones de cada vídeo requieren la aprobación previa y por escrito del Cliente antes de su producción.
+- La locución se realiza en español de España, conforme a una muestra de voz aprobada previamente y por escrito por el Cliente.
+- El inicio de la producción tiene lugar tras la aceptación del presupuesto.
+
+La locución incluida en el precio se realizará mediante herramientas digitales, conforme a una muestra previamente aprobada por el Cliente.
+
+La contratación de locutores humanos, estudios de grabación, actores, servicios de doblaje o grabaciones externas no está incluida y requerirá un presupuesto adicional previamente aceptado.
+
+## 7. Modificaciones y aceptación del resultado
+
+### 7.1. Modificaciones
+
+Cada vídeo incluye una única ronda de modificaciones sobre la versión entregada.
+
+La ronda de modificaciones incluida consiste en una única comunicación escrita y consolidada de observaciones por parte del Cliente.
+
+Las modificaciones deberán limitarse a ajustes razonables y técnicamente viables dentro del concepto y guion previamente aprobados.
+
+Quedan excluidos los cambios de concepto, personajes, escenarios, locución previamente aprobada, estructura narrativa y regeneración completa del vídeo.
+
+Cualquier modificación adicional será objeto de un presupuesto independiente.
+
+La corrección de defectos objetivos imputables al Proveedor no consumirá la ronda de modificaciones incluida.
+
+### 7.2. Plazo de revisión
+
+El Cliente dispondrá de cinco días hábiles desde la recepción efectiva de cada vídeo para comunicar por escrito sus observaciones de forma concreta y consolidada.
+
+Transcurrido dicho plazo sin respuesta, el Proveedor remitirá un recordatorio concediendo dos días hábiles adicionales.
+
+En ausencia de observaciones tras dicho requerimiento, el vídeo se considerará aceptado a efectos del cierre ordinario de la fase de revisión, sin perjuicio de los derechos legalmente aplicables respecto de defectos no aparentes o incumplimientos contractuales.
+
+### 7.3. Naturaleza creativa y aceptación del resultado
+
+El Cliente reconoce que la producción audiovisual constituye un servicio creativo y tecnológico sujeto a decisiones artísticas y profesionales.
+
+Los materiales se entregarán en su estado creativo y técnico final, una vez completado el alcance contratado y la ronda de modificaciones incluida.
+
+El Proveedor no garantiza la satisfacción estética absoluta del Cliente.
+
+La conformidad se determinará mediante criterios objetivos, atendiendo al guion, concepto y especificaciones previamente aprobados.
+
+La mera manifestación de desagrado no constituirá motivo suficiente para rechazar una entrega conforme, solicitar su repetición íntegra o exigir la devolución del importe abonado.
+
+## 8. Precio
+
+El precio retribuye los servicios profesionales de desarrollo creativo y producción audiovisual (concepto y guion, diseño de personajes y dirección de arte, generación de escenas, locución y música, montaje, color, subtítulos y pantalla final, revisión y entrega) y no únicamente el archivo de vídeo final entregado.
+
+El precio se fija por vídeo terminado según la modalidad elegida por el Cliente en el formulario de contratación (cláusula 13):
+
+- Licencia de uso comercial no exclusiva: 99 € por vídeo, más IVA. Pack de 12 vídeos: 1.188,00 € sin IVA; IVA (21 %): 249,48 €; total: 1.437,48 €.
+- Cesión exclusiva de derechos de explotación: 129 € por vídeo (99 € más un suplemento de 30 € por pieza audiovisual), más IVA. Pack de 12 vídeos: 1.548,00 € sin IVA; IVA (21 %): 325,08 €; total: 1.873,08 €.
+
+Ambas modalidades incluyen una única ronda de modificaciones por vídeo. No incluyen archivos editables ni materiales internos de producción. El precio no incluye la inversión en publicidad pagada en redes sociales (presupuesto de medios), que se define aparte.
+
+## 9. Forma de pago, cancelaciones y devoluciones
+
+### 9.1. Forma de pago
+
+El pago es del 100 % del precio total, por adelantado. Tras la aceptación de este contrato, el Proveedor emitirá la factura correspondiente con las instrucciones de pago. La aceptación del contrato no implica que el pago se haya realizado: el estado del pago consta como pendiente hasta su recepción por el Proveedor.
+
+### 9.2. Cancelaciones y devoluciones
+
+Los importes correspondientes a servicios correctamente prestados, trabajos realizados, recursos consumidos y gastos no recuperables tendrán carácter definitivo y no reembolsable.
+
+El cambio de opinión, la insatisfacción subjetiva, la modificación de preferencias estéticas, la decisión de no publicar los materiales o la ausencia de resultados comerciales no constituirán, por sí solos, causas de devolución.
+
+En caso de cancelación unilateral por parte del Cliente, las cantidades anticipadas se aplicarán a la liquidación de los trabajos realizados, gastos comprometidos y perjuicios indemnizables legalmente procedentes.
+
+Todo ello sin perjuicio de los derechos y obligaciones establecidos por la legislación aplicable.
+
+## 10. Obligaciones del Cliente
+
+- Facilitar la información necesaria y responder a las consultas y aprobaciones en tiempo razonable.
+- Confirmar por escrito las condiciones comerciales que se mencionan en los vídeos (servicios incluidos en la cuota, plazos, precios u otras ofertas). Ningún vídeo mencionará datos que el Cliente no haya validado.
+- Asegurarse de que el uso y la publicación de los vídeos cumplen la normativa aplicable a su actividad y a su publicidad.
+
+## 11. Contenido generado con inteligencia artificial
+
+Las personas, los personajes y las escenas de los vídeos se generan con herramientas de inteligencia artificial y no representan a clientes reales. Las publicaciones deberán llevar la etiqueta de contenido generado con IA que exija cada red social y la normativa aplicable en materia de transparencia.
+
+El Cliente acepta expresamente las características y limitaciones inherentes a las tecnologías de inteligencia artificial generativa, incluyendo posibles variaciones menores en movimientos, expresiones, continuidad visual, iluminación, voces y representación de objetos.
+
+Estas variaciones no constituirán incumplimiento contractual siempre que no afecten sustancialmente al mensaje, al guion ni a las especificaciones previamente aprobadas.
+
+## 12. Materiales de demostración
+
+Los vídeos de demostración preliminares mostrados en la propuesta se facilitan exclusivamente para la evaluación interna del Cliente y no pueden publicarse, distribuirse ni explotarse comercialmente sin autorización expresa de 3DNA.ES.
+
+## 13. Propiedad intelectual y modalidades de explotación
+
+El Cliente podrá elegir entre las siguientes modalidades de contratación:
+
+### 13.1. Licencia de uso comercial no exclusiva
+
+La tarifa de 99 € más IVA por pieza audiovisual incluye una licencia no exclusiva de utilización comercial del vídeo final en los canales digitales, redes sociales y campañas publicitarias propias del Cliente, con ámbito mundial y durante el plazo legal de protección aplicable.
+
+3DNA.ES conservará los derechos de propiedad intelectual y explotación de los que sea titular.
+
+El Cliente no podrá revender, sublicenciar ni ceder dichos materiales a terceros sin autorización expresa del Proveedor.
+
+### 13.2. Cesión exclusiva de derechos de explotación
+
+Mediante el abono de un suplemento de 30 € más IVA por pieza audiovisual, el Cliente podrá adquirir, mediante acuerdo escrito, los derechos exclusivos de reproducción, distribución, comunicación pública y transformación del vídeo final, con ámbito mundial y durante el plazo legal de protección aplicable.
+
+La cesión será efectiva únicamente tras el pago íntegro y la entrega definitiva del material.
+
+La cesión se limitará a los derechos transmisibles de los que 3DNA.ES sea legítimamente titular, respetando las licencias de terceros y las limitaciones legales relativas a los contenidos generados mediante inteligencia artificial.
+
+### 13.3. Materiales excluidos
+
+En ninguna de las modalidades se incluyen los archivos fuente, proyectos editables, prompts, metodologías, configuraciones, personajes digitales reutilizables, herramientas de producción ni materiales preliminares, salvo contratación expresa e independiente.
+
+### 13.4. Materiales de demostración
+
+Las pruebas de concepto y los materiales preliminares no contratados se facilitan exclusivamente para su valoración interna. Su publicación, distribución o explotación comercial requerirá autorización expresa de 3DNA.ES.
+
+## 14. Responsabilidad, suspensión y resolución
+
+### 14.1. Responsabilidad
+
+En la medida permitida por la ley, la responsabilidad del Proveedor derivada de este contrato se limita al importe efectivamente abonado por el Cliente en virtud del mismo, salvo dolo o culpa grave. Ninguna cláusula de este contrato excluye ni limita los derechos o responsabilidades que la legislación aplicable establezca con carácter imperativo. Conforme a la cláusula 2.2, el servicio no incluye ni garantiza resultados de publicación o comerciales.
+
+### 14.2. Suspensión y resolución
+
+El Proveedor podrá suspender la prestación del servicio en caso de incumplimiento contractual, falta de colaboración o comunicaciones objetivamente ofensivas, intimidatorias o abusivas, previa notificación escrita y concesión de un plazo razonable de subsanación cuando proceda.
+
+En caso de resolución del contrato, se realizará la liquidación de los servicios prestados y los gastos comprometidos conforme a la legislación aplicable.
+
+## 15. Protección de datos
+
+El Proveedor trata los datos de identificación del Cliente y de su representante para celebrar y ejecutar este contrato, emitir la factura y conservar la prueba de su aceptación, con base en la ejecución del contrato y en las obligaciones legales aplicables. Los datos se conservan durante la relación contractual y los plazos legales de prescripción y conservación. El Cliente puede ejercer sus derechos escribiendo a andrei@3dna.es. Más información en https://3dna.es/politica-privacidad.html.
+
+## 16. Aceptación electrónica y conservación del contrato
+
+El contrato se celebra por vía electrónica, en español, conforme a la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico. Se acepta mediante el formulario de contratación, marcando las casillas de aceptación y pulsando el botón "Aceptar oferta y contratar".
+
+El Proveedor conserva un registro de cada aceptación con los datos de identificación del Cliente, la versión del contrato, el texto contractual íntegro aceptado y su huella digital SHA-256, las huellas de las copias fijas indicadas en la cláusula 3, la fecha y hora, la referencia de la oferta, la modalidad, el precio aceptado y el estado del pago, y envía al Cliente una confirmación por correo electrónico con la oferta y las condiciones aceptadas. El texto de cada versión del contrato no se modifica una vez publicada; cualquier cambio se publica como una versión nueva.
+
+## 17. Legislación y jurisdicción
+
+Este contrato se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales competentes del territorio español, salvo disposición imperativa en contrario.

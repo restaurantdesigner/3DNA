@@ -628,7 +628,7 @@ ${p.packages.map((k) => {
     const loaded = lib.loadOffer(p.contract.ref);
     if (!loaded) throw new Error(`marketing-projects: unknown contract offer ${p.contract.ref}`);
     if (!loaded.intact) throw new Error(`marketing-projects: ${loaded.offer.file} does not match its pinned SHA-256 (publish a new version instead of editing a published one)`);
-    const { offer, text, hash } = loaded, keys = Object.keys(offer.modalities), first = keys[0];
+    const { offer, text, hash, snapshots } = loaded, keys = Object.keys(offer.modalities), first = keys[0];
     const am = Object.fromEntries(keys.map((x) => [x, lib.amounts(offer, x)]));
     const e2 = (cents) => lib.eur(cents);
     // amounts of every modality on the element; mproject-contract.js swaps them when the modality changes
@@ -649,7 +649,8 @@ ${p.packages.map((k) => {
     const terms = bl.map((b, i) => {
       if (b.t === "li") return `${bl[i - 1]?.t !== "li" ? "<ul>" : ""}<li>${esc(b.s)}</li>${bl[i + 1]?.t !== "li" ? "</ul>" : ""}`;
       const tag = { h1: "h3", h2: "h4", h3: "h5", p: "p" }[b.t];
-      return `<${tag}>${esc(b.s)}</${tag}>`;
+      const n = (b.t === "h2" || b.t === "h3") && b.s.match(/^(\d+(?:\.\d+)*\.?)\s+(.*)$/);
+      return n ? `<${tag}><i>${esc(n[1])}</i> ${esc(n[2])}</${tag}>` : `<${tag}>${esc(b.s)}</${tag}>`;
     }).join("\n");
     const field = (name, label, attrs) => `<label class="mz-field"><span>${esc(label)}</span><input name="${name}" ${attrs} required></label>`;
     const enabled = p.contract.enabled === true;
@@ -673,10 +674,11 @@ ${p.packages.map((k) => {
       </div>
       <details class="mz-terms" data-reveal>
         <summary>${esc(t.termsSummary.replace("{v}", offer.version).replace("{d}", offer.versionDate))}</summary>
-        <div class="mz-terms__body" lang="es">${terms}</div>
+        <div class="mz-terms__body" lang="es"><div class="mz-terms__brand" aria-hidden="true"><img src="/img/logo-3dna.webp" alt="" width="132" height="20"><span>Producción audiovisual · Marketing digital</span></div>${terms}</div>
       </details>
       <p class="mz-pdf" data-reveal><a class="mz-btn" href="/${offer.pdf}" download>${esc(t.pdf)} ${ARROW}</a>
         <span>${esc(t.hashLabel)}: <code>${hash}</code></span></p>
+      ${snapshots.length ? `<ul class="mz-snaps" data-reveal>${snapshots.map((x) => `<li><a href="/${x.file}">${esc(x.label)}</a> <code>SHA-256 ${x.hash}</code></li>`).join("")}</ul>` : ""}
       <form class="mz-cform" id="mz-cform" novalidate data-reveal data-api="${esc(p.contract.api)}" data-ref="${esc(offer.ref)}" data-version="${esc(offer.version)}" data-sha="${hash}"${enabled ? "" : " data-disabled"}>
         <h3 class="mz-h4">${esc(t.formTitle)}</h3>
         <div class="mz-cform__grid">
