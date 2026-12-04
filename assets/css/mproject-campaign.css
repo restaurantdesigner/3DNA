@@ -206,3 +206,10 @@
   .mz-ledger{ font-size: 14px; }
   .mz-bar{ display: none; }
 }
+
+/* 02 · the letter to the addressee */
+.mz-letter__hi{ margin: 0 0 18px; font-family: var(--mz-serif); font-style: italic; font-size: clamp(24px, 2vw, 30px); color: var(--mz-ink); }
+.mz-letter .mz-standfirst{ font-size: clamp(22px, 2vw, 30px); line-height: 1.35; }
+.mz-letter__p{ margin: 20px 0 0; max-width: 38em; font-size: 17px; line-height: 1.65; color: var(--mz-text); }
+.mz-letter__sign{ margin: 30px 0 0; font-size: 15px; line-height: 1.6; color: var(--mz-text); }
+.mz-letter__sign b{ font-weight: 600; color: var(--mz-ink); }

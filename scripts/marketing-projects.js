@@ -415,11 +415,19 @@ ${p.packages.map((k) => {
     // 02 · editorial intro: the lead as a standfirst with a drop cap, the campaign sheet beside it
     const sm = k.summary, hero = c.hero;
     out.push(sec("resumen", `<div class="mz-intro">
-      <div class="mz-intro__text" data-reveal>
+      ${k.letter
+        // a personal letter to the person the proposal is addressed to
+        ? `<div class="mz-intro__text mz-letter" data-reveal>
+        <p class="mz-kicker"><span>02</span>${esc(k.letter.label)}</p>
+        <p class="mz-letter__hi">${esc(k.letter.greeting)}</p>
+        ${k.letter.paragraphs.map((x, i) => `<p class="${i ? "mz-letter__p" : "mz-standfirst"}">${esc(x)}</p>`).join("")}
+        <p class="mz-letter__sign">${esc(k.letter.signoff)}<br><b>${esc(k.letter.sign)}</b></p>
+      </div>`
+        : `<div class="mz-intro__text" data-reveal>
         <p class="mz-kicker"><span>02</span>${esc(sm.label)}</p>
         <p class="mz-standfirst">${esc(hero.lead)}</p>
         <p class="mz-body mz-cols">${esc(k.formats.lead)} ${esc(k.plan.lead)} ${esc(k.stories.lead)}</p>
-      </div>
+      </div>`}
       <aside class="mz-sheet" data-reveal aria-labelledby="resumen-t">
         <h2 class="mz-sheet__t" id="resumen-t">${esc(sm.title)}</h2>
         <dl>${sm.rows.map(([a, v]) => `<div><dt>${esc(a)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>

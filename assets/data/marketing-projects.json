@@ -65,11 +65,6 @@
           "width": 900,
           "height": 900,
           "video": "/images/marketing/projects/todorenting/card-slow-900.mp4"
-        },
-        "logo": {
-          "src": "/images/marketing/projects/todorenting/client-logo-light-680.webp",
-          "width": 680,
-          "height": 120
         }
       },
       "hero": {
@@ -116,7 +111,7 @@
             "alt": "Coche de TodoRenting en una carretera de costa"
           },
           "hero": {
-            "label": "Propuesta de 3DNA · Diciembre 2026",
+            "label": "Propuesta de 3DNA para Daniel · Diciembre 2026",
             "title": "TodoRenting",
             "subtitle": "Tu vida no puede parar",
             "lead": "Campaña de vídeo vertical para redes sociales: 12 vídeos en 12 semanas, con historias de personas reales y un presentador propio que explica todo lo que incluye la cuota.",
@@ -595,6 +590,17 @@
               "whatsapp": "Escribir por WhatsApp",
               "whatsappText": "Hola, he visto la propuesta de campaña de vídeo para TodoRenting",
               "email": "O por correo:"
+            },
+            "letter": {
+              "label": "Para Daniel",
+              "greeting": "Hola, Daniel:",
+              "paragraphs": [
+                "Te hemos preparado esta propuesta para la campaña de vídeo de TodoRenting. Los dos primeros vídeos ya están producidos —una historia y el primer episodio del presentador—, para que veas el estilo antes de decidir nada.",
+                "La idea es sencilla: durante 12 semanas publicamos un vídeo por semana. Las historias muestran a personas con un problema con su coche viejo; el presentador explica, servicio a servicio, todo lo que incluye la cuota. Todos los vídeos terminan igual: pedir presupuesto en TodoRenting.es.",
+                "Cada vídeo cuesta 99 € sin IVA; los 12 vídeos, 1.188 € sin IVA. Más abajo tienes el calendario, los guiones y las fichas de los personajes. Si te encaja, empezamos por el mes 1."
+              ],
+              "signoff": "Un saludo,",
+              "sign": "El equipo de 3DNA"
             }
           }
         }
