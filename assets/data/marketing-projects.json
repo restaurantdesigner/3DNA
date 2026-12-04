@@ -201,12 +201,12 @@
                 [
                   "Imagen",
                   "Mini película con narrador",
-                  "Pantalla dividida: coche en carretera arriba, estudio abajo"
+                  "Presentador que explica, entrevista o conversa"
                 ],
                 [
                   "Audio",
                   "Diálogos de los personajes, narrador que cuenta la historia por encima de los diálogos, y música",
-                  "El presentador habla a cámara"
+                  "El presentador habla a cámara o con su invitado"
                 ],
                 [
                   "Función",
@@ -235,8 +235,8 @@
                 [
                   "Guion del episodio, aprobado por escrito",
                   "Presentador propio generado con IA, el mismo en todos los episodios",
-                  "Pantalla dividida: coche en carretera arriba, estudio abajo",
-                  "Voz del presentador a cámara, digital, en español de España, según muestra aprobada por escrito",
+                  "Presentador en estudio: explica un servicio, entrevista a alguien o conversa con un invitado; según el episodio, con imágenes de apoyo, pantalla dividida o dos personas en plano",
+                  "Voz del presentador (y del invitado, si lo hay), digital, en español de España, según muestra aprobada por escrito",
                   "Música con licencia",
                   "Montaje y corrección de color",
                   "Subtítulos incrustados y archivo .SRT",
@@ -491,7 +491,7 @@
                 ],
                 [
                   "3–15 s",
-                  "Explicación de un servicio; arriba, el coche en carretera."
+                  "Explicación de un servicio, entrevista o conversación, con imágenes de apoyo cuando ayudan."
                 ],
                 [
                   "15–20 s",
