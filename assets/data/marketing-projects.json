@@ -311,7 +311,12 @@
                   "Locución en español de España, previa aprobación.",
                   "Inicio de producción tras la aceptación del presupuesto.",
                   "Materiales de prueba no autorizados para publicación."
-                ]
+                ],
+                "terms": {
+                  "text": "Se aplican además las",
+                  "link": "Condiciones generales (oferta pública)",
+                  "href": "/oferta-publica.html"
+                }
               }
             },
             "plan": {

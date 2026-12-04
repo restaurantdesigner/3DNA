@@ -324,3 +324,5 @@
 .mz-cond ol{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 28px; margin: 14px 0 0; padding: 0; list-style: none; }
 .mz-cond li{ display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--mz-rule); font-size: 15px; line-height: 1.45; color: var(--mz-ink); }
 .mz-cond li span{ flex: none; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--mz-accent); padding-top: 2px; }
+.mz-cond__terms{ margin: 0; padding: 12px 0 0; border-top: 1px solid var(--mz-rule); font-size: 14px; color: var(--mz-text); }
+.mz-cond__terms a{ color: var(--mz-ink); text-decoration: underline; text-decoration-color: var(--mz-accent); text-underline-offset: 3px; }

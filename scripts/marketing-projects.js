@@ -524,7 +524,8 @@ ${p.packages.map((k) => {
       </div>
       ${pk.min ? `<p class="mz-min" data-reveal>${esc(pk.min)}</p>` : ""}
       ${co.conditions ? `<div class="mz-cond" data-reveal><h3 class="mz-h4">${esc(co.conditions.title)}</h3>
-        <ol>${co.conditions.items.map((x, i) => `<li><span>${num(i + 1)}</span>${esc(x)}</li>`).join("")}</ol></div>` : ""}
+        <ol>${co.conditions.items.map((x, i) => `<li><span>${num(i + 1)}</span>${esc(x)}</li>`).join("")}</ol>
+        ${co.conditions.terms ? `<p class="mz-cond__terms">${esc(co.conditions.terms.text)} <a href="${co.conditions.terms.href}">${esc(co.conditions.terms.link)}</a>.</p>` : ""}</div>` : ""}
       <h3 class="mz-h4" data-reveal>${esc(co.splitTitle)}</h3>
       ${ledger(co.splitCols, co.split.map(([t, pc]) => [esc(t), `<span class="mz-bar" style="--w:${pc * 3}%"></span>${pc}&nbsp;%`, eur(per * pc / 100), eur(per * b.videos * pc / 100)])
         .concat([[esc(co.total), "100&nbsp;%", eur(per), eur(per * b.videos)]]), "mz-ledger--num mz-ledger--total")}
