@@ -302,7 +302,17 @@
                   }
                 }
               },
-              "vatSwitch": "Mostrar precios"
+              "vatSwitch": "Mostrar precios",
+              "conditions": {
+                "title": "Condiciones de producción",
+                "items": [
+                  "Aprobación previa de los guiones.",
+                  "Una ronda de modificaciones por vídeo.",
+                  "Locución en español de España, previa aprobación.",
+                  "Inicio de producción tras la aceptación del presupuesto.",
+                  "Materiales de prueba no autorizados para publicación."
+                ]
+              }
             },
             "plan": {
               "label": "Calendario",

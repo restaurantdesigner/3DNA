@@ -317,3 +317,10 @@
 
 /* what each video includes */
 .mz-format .mz-format__inc{ margin: 26px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--mz-ink); }
+
+/* production conditions under the pack */
+.mz-cond{ margin: 0 0 8px; padding: 26px 0 0; border-top: 1px solid var(--mz-ink); }
+.mz-cond .mz-h4{ margin-top: 0; }
+.mz-cond ol{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 28px; margin: 14px 0 0; padding: 0; list-style: none; }
+.mz-cond li{ display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--mz-rule); font-size: 15px; line-height: 1.45; color: var(--mz-ink); }
+.mz-cond li span{ flex: none; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--mz-accent); padding-top: 2px; }
