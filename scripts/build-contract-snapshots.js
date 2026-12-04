@@ -35,7 +35,7 @@ const normalize = (s) => s.replace(/\r\n?/g, "\n").split("\n").map((l) => l.repl
       await page.goto(base + s.url, { waitUntil: "networkidle" });
       const body = await page.evaluate((hide) => {
         if (hide) document.querySelectorAll(hide).forEach((e) => { e.style.display = "none"; });
-        document.querySelectorAll("video, script, style, [aria-hidden='true'], .mz-vat").forEach((e) => { e.style.display = "none"; });
+        document.querySelectorAll("video, script, style, [aria-hidden='true'], .mz-vat, .mz-lic").forEach((e) => { e.style.display = "none"; });
         return (document.querySelector("main") || document.body).innerText;
       }, s.hide || null);
       text = normalize(`${s.title}\nCopia fija tomada de https://3dna.es${s.url} el 04/12/2026.\n\n${body}`);

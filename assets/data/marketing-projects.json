@@ -301,6 +301,15 @@
                 }
               },
               "vatSwitch": "Mostrar precios",
+              "rights": {
+                "switch": "Derechos sobre los vídeos",
+                "labels": ["Licencia", "Exclusiva"],
+                "notes": [
+                  "Licencia de uso comercial no exclusiva: el cliente usa los vídeos en sus canales, redes y campañas propias; 3DNA.ES conserva los derechos y los vídeos no pueden revenderse ni cederse a terceros.",
+                  "Cesión exclusiva de derechos de explotación: el cliente adquiere en exclusiva la reproducción, distribución, comunicación pública y transformación de los vídeos. Suplemento de 30 € por vídeo."
+                ],
+                "supplement": "Suplemento por cesión exclusiva de derechos"
+              },
               "conditions": {
                 "title": "Condiciones de producción",
                 "items": [

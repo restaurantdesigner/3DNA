@@ -407,12 +407,22 @@ ${p.packages.map((k) => {
     };
     // VAT switch (b.vatRate): amounts carry their net value in data-eur, labels in data-vat; mproject-vat.js recalculates them
     const rate = b.vatRate || 0;
-    const eur = (n, bare) => rate ? `<span data-eur="${Math.round(n * 100) / 100}"${bare ? " data-bare" : ""}>${bare ? money(n).replace(" €", "") : money(n)}</span>` : (bare ? money(n).replace(" €", "") : money(n));
+    // rights switch: with an online offer that has both modalities, amounts tied to the per-video price also carry
+    // their value under the exclusive assignment (data-eur-x); the per-video prices come from the offer (contract-lib)
+    const offer = p.contract && require("./contract-lib.js").OFFERS[p.contract.ref], rt = k.cost.rights;
+    const perX = offer && rt && offer.modalities.exclusiva ? offer.modalities.exclusiva.perVideo : null;
+    const xr = perX ? perX / b.perVideo : null;
+    const eur = (n, bare, x) => rate ? `<span data-eur="${Math.round(n * 100) / 100}"${x && xr ? ` data-eur-x="${Math.round(n * xr * 100) / 100}"` : ""}${bare ? " data-bare" : ""}>${bare ? money(n).replace(" €", "") : money(n)}</span>` : (bare ? money(n).replace(" €", "") : money(n));
     const vatL = () => rate ? `<span data-vat>${esc(b.vat)}</span>` : esc(b.vat);
     // text with {pack} / {per} / {vat} placeholders
-    const fill = (s) => esc(s).replace("{pack}", eur(b.perVideo * b.videos)).replace("{per}", eur(b.perVideo)).replace(/\{vat\}/g, vatL());
+    const fill = (s) => esc(s).replace("{pack}", eur(b.perVideo * b.videos, false, true)).replace("{per}", eur(b.perVideo, false, true)).replace(/\{vat\}/g, vatL());
     const vatSwitch = () => rate ? `<div class="mz-vat" role="group" aria-label="${esc(k.cost.vatSwitch || "IVA")}" data-rate="${rate}" data-labels="${esc(JSON.stringify([b.vat, b.vatOn]))}">
         <button type="button" data-on="0" aria-pressed="true">${esc(b.vat)}</button><button type="button" data-on="1" aria-pressed="false">${esc(b.vatOn)}</button>
+      </div>` : "";
+    // "Licencia / Exclusiva": the same choice as the modality in the contracting section (they stay in sync)
+    const licSwitch = () => xr ? `<div class="mz-lic" data-notes="${esc(JSON.stringify(rt.notes))}">
+        <div class="mz-lic__sw" role="group" aria-label="${esc(rt.switch)}"><button type="button" data-x="0" aria-pressed="true">${esc(rt.labels[0])}</button><button type="button" data-x="1" aria-pressed="false">${esc(rt.labels[1])}</button></div>
+        <p class="mz-lic__note" data-lic-note>${esc(rt.notes[0])}</p>
       </div>` : "";
     const head = (n, lb, id, title, lead, raw) => `<header class="mz-head" data-reveal>
       <p class="mz-kicker"><span>${num(n)}</span>${esc(lb)}</p>
@@ -447,6 +457,7 @@ ${p.packages.map((k) => {
         <h2 class="mz-sheet__t" id="resumen-t">${esc(sm.title)}</h2>
         <dl>${sm.rows.map(([a, v]) => `<div><dt>${esc(a)}</dt><dd>${fill(v)}</dd></div>`).join("")}</dl>
         ${vatSwitch()}
+        ${licSwitch()}
       </aside>
     </div>`));
 
@@ -509,15 +520,16 @@ ${p.packages.map((k) => {
     out.push(sec("coste", head(6, co.label, "coste-t", co.title, fill(co.lead), true) + `
       <div class="mz-packs mz-packs--${b.packs.length}">
         <div class="mz-price__fig" data-reveal>
-          <p class="mz-price__v"><b class="mz-price__n">${eur(per, true)}</b><span>€</span></p>
+          <p class="mz-price__v"><b class="mz-price__n">${eur(per, true, true)}</b><span>€</span></p>
           <p class="mz-price__k">${esc(co.perVideo)} · ${vatL()}</p>
           ${vatSwitch()}
+          ${licSwitch()}
         </div>
         ${b.packs.map((x) => { const t = pk.items[String(x.videos)]; return `<article class="mz-pack${x.featured || b.packs.length === 1 ? " mz-pack--on" : ""}" data-reveal>
           <p class="mz-eyebrow">${esc(x.featured ? `${pk.featured} · ${t.when}` : t.when)}</p>
           <h3 class="mz-pack__name">${esc(pk.name.replace("{n}", x.videos))}</h3>
-          <p class="mz-pack__price">${eur(per * x.videos)} <small>${vatL()}</small></p>
-          <p class="mz-pack__eq">${x.videos} × ${eur(per)}</p>
+          <p class="mz-pack__price">${eur(per * x.videos, false, true)} <small>${vatL()}</small></p>
+          <p class="mz-pack__eq">${x.videos} × ${eur(per, false, true)}</p>
           <p class="mz-body">${esc(t.sum)}</p>
           <ul class="mz-pack__list">${t.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>
         </article>`; }).join("")}
@@ -528,7 +540,9 @@ ${p.packages.map((k) => {
         ${co.conditions.terms ? `<p class="mz-cond__terms">${esc(co.conditions.terms.text)} <a href="${co.conditions.terms.href}">${esc(co.conditions.terms.link)}</a>.</p>` : ""}</div>` : ""}
       <h3 class="mz-h4" data-reveal>${esc(co.splitTitle)}</h3>
       ${ledger(co.splitCols, co.split.map(([t, pc]) => [esc(t), `<span class="mz-bar" style="--w:${pc * 3}%"></span>${pc}&nbsp;%`, eur(per * pc / 100), eur(per * b.videos * pc / 100)])
-        .concat([[esc(co.total), "100&nbsp;%", eur(per), eur(per * b.videos)]]), "mz-ledger--num mz-ledger--total")}
+        // the exclusive-assignment supplement: a row shown only when "Exclusiva" is selected
+        .concat(xr ? [[`<span class="mz-x-row">${esc(rt.supplement)}</span>`, "", eur(perX - per), eur((perX - per) * b.videos)]] : [])
+        .concat([[esc(co.total), `<span class="mz-x-hide">100&nbsp;%</span>`, eur(per, false, true), eur(per * b.videos, false, true)]]), "mz-ledger--num mz-ledger--total")}
       <p class="mz-foot" data-reveal>${esc(co.note)}</p>
       ${rate ? `<script src="/assets/js/mproject-vat.js" defer></script>` : ""}`, "mz-sec--paper"));
 

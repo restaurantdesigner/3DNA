@@ -75,8 +75,11 @@
 .mz-format{ display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 28px; padding: 0 3vw; }
 .mz-format:first-child{ padding-left: 0; }
 .mz-format:last-child{ padding-right: 0; }
-.mz-phone{ aspect-ratio: 9 / 16; overflow: hidden; border-radius: 14px; background: #e8eaee; }
-.mz-phone video{ display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the frame takes its 9:16 height from padding (not aspect-ratio + height:100%, which iOS Safari can let the video
+   overflow) and the video is positioned inside it, so it can never be larger than its frame */
+.mz-phone{ position: relative; overflow: hidden; border-radius: 14px; background: #e8eaee; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+.mz-phone::before{ content: ""; display: block; padding-top: 177.7778%; }
+.mz-phone video{ position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 
 /* ---------- 04 price ---------- */
 .mz-price{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; align-items: end; }
@@ -309,6 +312,16 @@
 .mz-vat button[aria-pressed="true"]{ background: var(--mz-accent); color: var(--mz-ink); }
 .mz-vat button:focus-visible{ outline: 2px solid var(--mz-accent); outline-offset: 2px; }
 .mz-sheet .mz-vat{ margin-top: 16px; }
+/* rights switch (Licencia / Exclusiva), under the VAT switch */
+.mz-lic{ display: flex; flex-direction: column; align-items: flex-start; }
+.mz-lic__sw{ display: inline-flex; margin: 10px 0 0; padding: 3px; border: 1px solid var(--mz-rule); border-radius: 999px; background: var(--mz-white); }
+.mz-lic__sw button{ appearance: none; border: 0; background: none; padding: 8px 16px; border-radius: 999px; font: 600 12px/1 inherit; font-family: inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--mz-muted); cursor: pointer; transition: background .2s, color .2s; }
+.mz-lic__sw button[aria-pressed="true"]{ background: var(--mz-accent); color: var(--mz-ink); }
+.mz-lic__sw button:focus-visible{ outline: 2px solid var(--mz-accent); outline-offset: 2px; }
+.mz-lic__note{ max-width: 34em; margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--mz-muted); }
+.mz-ledger tr:has(.mz-x-row){ display: none; }
+.mz-x-on .mz-ledger tr:has(.mz-x-row){ display: table-row; }
+.mz-x-on .mz-x-hide{ visibility: hidden; }
 .mz-price__n{ font-weight: inherit; }
 .mz-vat-on .mz-price__v{ font-size: clamp(64px, 9.5vw, 150px); }
 .mz-packs--1{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
