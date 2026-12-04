@@ -826,7 +826,7 @@
       "contract": {
         "ref": "3DNA-TR-2026-12",
         "api": "https://threedna-site.onrender.com",
-        "enabled": false
+        "enabled": true
       }
     },
     {
