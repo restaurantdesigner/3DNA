@@ -391,3 +391,7 @@
   .mz-cform__grid{ grid-template-columns: minmax(0, 1fr); }
   .mz-legal__sum > div{ grid-template-columns: 110px minmax(0, 1fr); }
 }
+
+/* 03 · formats: the produced videos at a real phone's size (375 CSS px wide, 9:16), the text below */
+.mz-format{ grid-template-columns: minmax(0, 1fr); align-content: start; }
+.mz-format .mz-phone{ width: min(100%, 375px); max-width: none; border-radius: 26px; box-shadow: 0 0 0 1px var(--mz-rule), 0 24px 50px -28px rgba(20, 24, 33, .45); }
