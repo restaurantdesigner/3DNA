@@ -355,34 +355,6 @@
                   "Misma llamada a la acción en todos los vídeos; enlace con UTM por vídeo."
                 ]
               ],
-              "kpiTitle": "Qué medimos",
-              "kpis": [
-                [
-                  "Reproducciones",
-                  "Por vídeo y por red",
-                  "Semanal"
-                ],
-                [
-                  "Retención",
-                  "A los 3 s y al final del vídeo",
-                  "Semanal"
-                ],
-                [
-                  "Clics",
-                  "Visitas a TodoRenting.es con UTM",
-                  "Semanal"
-                ],
-                [
-                  "Solicitudes",
-                  "Presupuestos pedidos desde cada vídeo",
-                  "Al final de la semana 4"
-                ]
-              ],
-              "kpiCols": [
-                "Métrica",
-                "Cómo",
-                "Revisión"
-              ],
               "days": [
                 "Lunes",
                 "Miércoles",

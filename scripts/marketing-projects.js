@@ -551,10 +551,10 @@ ${p.packages.map((k) => {
       </div>`);
     out.push(sec("calendario", head(7, pl.label, "calendario-t", pl.title, pl.lead) + `
       <div class="mz-month" data-reveal>${weeks.join("")}</div>
-      <div class="mz-split">
+      <div class="mz-split${pl.kpis ? "" : " mz-split--one"}">
         <div data-reveal><h3 class="mz-h4">${esc(pl.funnelTitle)}</h3>
           <ol class="mz-steps">${pl.funnel.map(([a, t, x]) => `<li><span class="mz-steps__k">${esc(a)}</span><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join("")}</ol></div>
-        <div><h3 class="mz-h4" data-reveal>${esc(pl.kpiTitle)}</h3>${ledger(pl.kpiCols, pl.kpis.map((r) => r.map(esc)))}</div>
+        ${pl.kpis ? `<div><h3 class="mz-h4" data-reveal>${esc(pl.kpiTitle)}</h3>${ledger(pl.kpiCols, pl.kpis.map((r) => r.map(esc)))}</div>` : ""}
       </div>`));
 
     // 08 · stories: six short articles, each with its pull quote
