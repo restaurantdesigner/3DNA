@@ -200,12 +200,12 @@
                 ],
                 [
                   "Imagen",
-                  "Mini película con diálogos y voz en off",
+                  "Mini película con narrador",
                   "Pantalla dividida: coche en carretera arriba, estudio abajo"
                 ],
                 [
                   "Audio",
-                  "Diálogos de los personajes, voz en off y música",
+                  "Diálogos de los personajes, narrador que cuenta la historia por encima de los diálogos, y música",
                   "El presentador habla a cámara"
                 ],
                 [
@@ -215,7 +215,7 @@
                 ]
               ],
               "videos": [
-                "Historia 01 · Tu vida no puede parar",
+                "Historia 01 · Tu vida no puede parar. Vídeo de ejemplo todavía sin narrador: los vídeos de la campaña lo llevan",
                 "Episodio 01 · ¿Qué incluye la cuota?"
               ],
               "includesTitle": "Qué incluye cada vídeo",
@@ -225,7 +225,7 @@
                   "Personajes generados con IA, una persona distinta en cada vídeo",
                   "Escenas generadas con IA (varias tomas por plano)",
                   "Diálogos entre los personajes",
-                  "Voz en off digital en español de España, según muestra aprobada por escrito",
+                  "Narrador: voz digital que cuenta la historia por encima de los diálogos, en español de España, según muestra aprobada por escrito",
                   "Música con licencia",
                   "Montaje y corrección de color",
                   "Subtítulos incrustados y archivo .SRT",

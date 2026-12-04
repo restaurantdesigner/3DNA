@@ -416,8 +416,8 @@
 .mz-format{ grid-template-columns: minmax(0, 1fr); align-content: start; }
 .mz-format .mz-phone{ width: min(100%, 375px); max-width: none; border-radius: 26px; box-shadow: 0 0 0 1px var(--mz-rule), 0 24px 50px -28px rgba(20, 24, 33, .45); }
 @media (max-width: 600px){
-  /* on a phone the full 375 px frame fills the whole screen: show it smaller and centred */
-  .mz-format .mz-phone{ width: min(68vw, 270px); margin-left: auto; margin-right: auto; border-radius: 20px; }
+  /* on a phone the video spans the screen, 2 px from each edge (out of the section padding) */
+  .mz-format .mz-phone{ width: calc(100vw - 4px); margin-left: calc(50% - 50vw + 2px); margin-right: 0; border-radius: 12px; }
 }
 .mz-split--one{ grid-template-columns: minmax(0, 1fr); }
 .mz-snaps{ margin: 12px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--mz-muted); }

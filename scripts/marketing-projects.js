@@ -12,6 +12,8 @@
  */
 const esc = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const SHARE_SVG = "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"5\" r=\"3\" fill=\"currentColor\"/><circle cx=\"6\" cy=\"12\" r=\"3\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"19\" r=\"3\" fill=\"currentColor\"/><path d=\"M8.6 10.5l6.8-4M8.6 13.5l6.8 4\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/></svg>";
+// a script URL with the hash of its content, so a new deploy is never served from a stale cache
+const jsSrc = (name) => `/assets/js/${name}?v=${require("crypto").createHash("sha1").update(require("fs").readFileSync(require("path").join(__dirname, "..", "assets", "js", name))).digest("hex").slice(0, 8)}`;
 const ARROW = '<span aria-hidden="true">&rarr;</span>';
 
 function createMarketingProjects(data, ui, { marketingSlug, whatsappNumber, email }) {
@@ -109,7 +111,7 @@ ${anyVideo ? MVIDEO_JS : ""}</section>`;
   function mvideo(src, small, poster) {
     return `<video class="mvideo" data-mvideo="${src}"${small ? ` data-mvideo-small="${small}"` : ""} poster="${poster}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>`;
   }
-  const MVIDEO_JS = `<script src="/assets/js/mproject-video.js" defer></script>\n`;
+  const MVIDEO_JS = `<script src="${jsSrc("mproject-video.js")}" defer></script>\n`;
 
   // in-page navigation of the marketing page
   function localNavHtml(lang) {
@@ -385,7 +387,7 @@ ${p.packages.map((k) => {
       </div>
       <p class="mpp-small mpp-small--center">${esc(pv.note)}</p>
     </div>
-    <script src="/assets/js/mproject-preview.js" defer></script>
+    <script src="${jsSrc("mproject-preview.js")}" defer></script>
   </div>
 </section>`);
     }
@@ -544,7 +546,7 @@ ${p.packages.map((k) => {
         .concat(xr ? [[`<span class="mz-x-row">${esc(rt.supplement)}</span>`, "", eur(perX - per), eur((perX - per) * b.videos)]] : [])
         .concat([[esc(co.total), `<span class="mz-x-hide">100&nbsp;%</span>`, eur(per, false, true), eur(per * b.videos, false, true)]]), "mz-ledger--num mz-ledger--total")}
       <p class="mz-foot" data-reveal>${esc(co.note)}</p>
-      ${rate ? `<script src="/assets/js/mproject-vat.js" defer></script>` : ""}`, "mz-sec--paper"));
+      ${rate ? `<script src="${jsSrc("mproject-vat.js")}" defer></script>` : ""}`, "mz-sec--paper"));
 
     // 07 · plan: one month, three videos a week (Mon / Wed / Fri), stories and episodes alternated
     const pl = k.plan, st = k.stories.items, ep = k.presenter.episodes, perWeek = pl.days.length;
@@ -718,7 +720,7 @@ ${p.packages.map((k) => {
         <p class="mz-body mz-accepted__mail"></p>
       </div>
       <script type="application/json" id="mz-cmsg">${JSON.stringify(t.msg).replace(/</g, "\u003c")}</script>
-      <script src="/assets/js/mproject-contract.js" defer></script>`, "mz-sec--legal");
+      <script src="${jsSrc("mproject-contract.js")}" defer></script>`, "mz-sec--legal");
   }
 
 
