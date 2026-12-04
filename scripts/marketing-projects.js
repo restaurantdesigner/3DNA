@@ -41,11 +41,11 @@ function createMarketingProjects(data, ui, { marketingSlug, whatsappNumber, emai
       const noteText = (p.langNote && p.langNote[lang]) || u.gallery.langNote;
       const note = langOf(p, lang) !== lang && noteText ? `<span class="mpg__lang">${esc(noteText)}</span>` : "";
       // featured: the wide card across the grid (dark panel with badge, client logo, name, summary,
-      // button; the feature image on the right)
+      // button; the feature image on the right; a feature video instead covers the whole card)
       if (p.featured && p.feature) {
         const im = p.feature.image, lg = p.feature.logo;
         return `      <li class="mpg__item mpg__item--feature">
-        <a class="mpg__feature" href="${href(lang, p)}" data-track="marketing_project_clicked" data-track-location="${esc(p.id)}"${langOf(p, lang) !== lang ? ` hreflang="${langOf(p, lang)}"` : ""}>
+        <a class="mpg__feature${im.video ? " mpg__feature--cover" : ""}" href="${href(lang, p)}" data-track="marketing_project_clicked" data-track-location="${esc(p.id)}"${langOf(p, lang) !== lang ? ` hreflang="${langOf(p, lang)}"` : ""}>
           <span class="mpg__fpanel">
             <span class="mpg__fbadge">${esc(u.type[p.type])}</span>
             ${lg ? `<img class="mpg__flogo" src="${lg.src}" width="${lg.width}" height="${lg.height}" loading="lazy" decoding="async" alt="">` : ""}
@@ -55,7 +55,7 @@ function createMarketingProjects(data, ui, { marketingSlug, whatsappNumber, emai
             <span class="mpg__fbtn">${esc(u.gallery.viewProposal)} <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </span>
           <span class="mpg__fmedia">
-            <img src="${im.src}" width="${im.width}" height="${im.height}" loading="lazy" decoding="async" alt="${esc(c.card.featureAlt || c.card.alt)}">${im.video ? "\n            " + mvideo(im.video, null, im.src) : ""}
+            <img src="${im.src}" width="${im.width}" height="${im.height}" loading="lazy" decoding="async" alt="${esc(c.card.featureAlt || c.card.alt)}">${im.video ? "\n            " + (im.videoWide ? mvideo(im.videoWide, im.video, im.posterWide || im.src) : mvideo(im.video, null, im.src)) : ""}
             ${im.conceptual ? `<span class="mpg__concept">${esc(u.conceptual)}</span>` : ""}
           </span>
         </a>

@@ -64,7 +64,9 @@
           "src": "/images/marketing/projects/todorenting/card-poster-900.webp",
           "width": 900,
           "height": 900,
-          "video": "/images/marketing/projects/todorenting/card-slow-900.mp4"
+          "video": "/images/marketing/projects/todorenting/card-slow-900.mp4",
+          "videoWide": "/images/marketing/projects/todorenting/card-slow-1280.mp4",
+          "posterWide": "/images/marketing/projects/todorenting/hero-poster-1280.webp"
         }
       },
       "hero": {

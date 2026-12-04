@@ -12645,3 +12645,15 @@ header.topbar .nav-dd-panel a{ border-radius: 8px; }
 .apage .mpp-reelx .mpp-btn--line{ border-color: rgba(255,255,255,.6); color: #fff; }
 .apage .mpp-reelx .mpp-btn--line:hover{ background: #fff; color: #0b0d14; }
 @media (max-width: 760px){ .mpp-reelx{ grid-template-columns: minmax(0, 1fr); } .mpp-reelx__phone{ max-width: 300px; margin: 0 auto; } }
+/* featured cards sit 2px apart; a card with a video: the video covers the whole card, the text lies over it */
+.mpg__features{ gap: 2px; }
+.mpg__feature--cover .mpg__fmedia{ position: absolute; inset: 0; z-index: 0; }
+.mpg__feature--cover .mpg__fmedia::before{ inset: 0; width: auto; height: auto; background: linear-gradient(90deg, rgba(4,8,18,.78) 0%, rgba(4,8,18,.5) 32%, rgba(4,8,18,0) 62%); }
+.mpg__features .mpg__feature--cover .mpg__fmedia img{ object-position: 50% 50%; }
+.mpg__feature--cover .mpg__fpanel{ text-shadow: 0 1px 18px rgba(0,0,0,.35); }
+@media (max-width: 900px){
+  .apage .mpg__features .mpg__feature--cover{ min-height: 82svh; }
+  .mpg__feature--cover .mpg__fpanel{ justify-content: flex-end; }
+  .mpg__feature--cover .mpg__fmedia{ aspect-ratio: auto; }
+  .mpg__feature--cover .mpg__fmedia::before{ background: linear-gradient(0deg, rgba(4,8,18,.85) 0%, rgba(4,8,18,.45) 45%, rgba(4,8,18,0) 72%); }
+}
