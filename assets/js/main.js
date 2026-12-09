@@ -25,7 +25,7 @@ window.saveLanguageChoice = (lang) => {
 // It always fires a "3dna:track" DOM event. Destinations only receive events
 // after the matching cookie consent:
 //   - Google Analytics 4 (Analytics consent; see loadGoogleAnalytics)
-//   - OpenAI Ads pixel   (Advertising consent; see "0b. OPENAI ADS PIXEL")
+//   - OpenAI Ads pixel   (disabled; see "0b. OPENAI ADS PIXEL")
 // Every event carries the page language unless the caller already set one.
 // Elements with data-track="event_name" are tracked on click; data-track-location
 // is sent as "location". Parameters must never contain names, e-mails, phone
@@ -197,8 +197,13 @@ window.saveLanguageChoice = (lang) => {
 })();
 
 // =============================================
-// 0b. OPENAI ADS PIXEL (only after Advertising consent)
+// 0b. OPENAI ADS PIXEL (DISABLED: nothing calls startAdsPixel)
 // =============================================
+// Switched off 2026-12: OpenAI Ads Manager does not allow turning off
+// Automatic Advanced Matching, and the cookie banner has no Advertising
+// category, so the SDK is never requested. Ad results are measured in GA4.
+// To re-enable: add an Advertising consent category (banner, policies,
+// CONSENT_VERSION bump) and call startAdsPixel() only after that consent.
 // Docs: https://developers.openai.com/ads/measurement-pixel
 // The SDK is not requested at all until the visitor allows Advertising cookies.
 // Then: oaiq("consent", true) before oaiq("init"). Withdrawal: oaiq("consent",
@@ -585,14 +590,13 @@ onFormPanelLifecycle(() => {
 // =============================================
 // 4. COOKIE CONSENT (shared banner + preferences; markup in templates/layout/footer.html)
 // =============================================
-// Categories that exist on this site: Essential (always on), Analytics
-// (Google Analytics 4) and Advertising ("marketing": OpenAI Ads measurement
-// pixel). Both optional ones load only after consent; nothing is pre-ticked.
+// Categories that exist on this site: Essential (always on) and Analytics
+// (Google Analytics 4, loaded only after consent). There are no marketing
+// trackers, so "marketing" is stored as false and has no switch.
 // Bump CONSENT_VERSION when the categories change materially: every visitor
-// is then asked again. Version 2 (2026-12) added Advertising; a version 1
-// choice still governs Analytics until the visitor answers the new banner.
+// is then asked again.
 const CONSENT_KEY = "3dna_cookie_consent";
-const CONSENT_VERSION = 2;
+const CONSENT_VERSION = 1;
 const LEGACY_CONSENT_KEY = "cookiesDecision"; // previous banner (2026-05)
 
 function readCookieConsent() {
@@ -601,29 +605,26 @@ function readCookieConsent() {
     if (raw) {
       const c = JSON.parse(raw);
       if (c && c.version === CONSENT_VERSION) return c;
-      if (c && c.version === 1) return Object.assign({}, c, { marketing: false, outdated: true }); // ask again; Analytics choice kept meanwhile
       return null; // older structure: ask again
     }
     // carry over a choice made with the previous banner (same categories)
     const legacy = JSON.parse(localStorage.getItem(LEGACY_CONSENT_KEY) || "null");
     if (legacy && typeof legacy === "object") {
-      // stored as version 1 (Analytics only): the Advertising question is still asked
-      const c = { version: 1, essential: true, analytics: !!legacy.analytics, marketing: false, timestamp: new Date().toISOString(), source: "migrated" };
-      localStorage.setItem(CONSENT_KEY, JSON.stringify(c));
+      const c = writeCookieConsent({ analytics: !!legacy.analytics }, "migrated");
       localStorage.removeItem(LEGACY_CONSENT_KEY);
       document.cookie = "cookie_consent=; path=/; max-age=0; SameSite=Lax";
-      return Object.assign({}, c, { outdated: true });
+      return c;
     }
   } catch (_e) { /* storage blocked: treat as no decision */ }
   return null;
 }
 
-function writeCookieConsent({ analytics, marketing }, source) {
+function writeCookieConsent({ analytics }, source) {
   const payload = {
     version: CONSENT_VERSION,
     essential: true,
     analytics: !!analytics,
-    marketing: !!marketing,
+    marketing: false,
     timestamp: new Date().toISOString(),
     source
   };
@@ -650,24 +651,12 @@ function hasAnalyticsConsent() {
   return !!(c && c.analytics === true);
 }
 
-function hasMarketingConsent() {
-  const c = readCookieConsent();
-  return !!(c && !c.outdated && c.marketing === true);
-}
-
-// a stored choice that answers the current banner
-function consentDecided() {
-  const c = readCookieConsent();
-  return !!(c && !c.outdated);
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   const banner = document.getElementById("cookie-consent");
   const prefs = document.getElementById("cookie-prefs");
   if (!banner || !prefs) return;
   window.__cookieConsentReady = true; // the inline bootstrap in the footer stands down
   const toggle = prefs.querySelector('[data-consent-toggle="analytics"]');
-  const adsToggle = prefs.querySelector('[data-consent-toggle="marketing"]');
   let lastFocus = null;
 
   const showBanner = () => { banner.hidden = false; requestAnimationFrame(() => banner.classList.add("is-visible")); };
@@ -675,13 +664,11 @@ document.addEventListener("DOMContentLoaded", () => {
     banner.classList.remove("is-visible");
     window.setTimeout(() => { if (!banner.classList.contains("is-visible")) banner.hidden = true; }, 320);
   };
-  const setToggle = (on, el = toggle) => el && el.setAttribute("aria-checked", String(!!on));
-  const isOn = (el) => !!el && el.getAttribute("aria-checked") === "true";
+  const setToggle = (on) => toggle && toggle.setAttribute("aria-checked", String(!!on));
 
   function openPrefs() {
     const c = readCookieConsent();
     setToggle(c ? c.analytics : false); // nothing optional is pre-ticked
-    setToggle(c && !c.outdated ? c.marketing : false, adsToggle);
     lastFocus = document.activeElement;
     prefs.hidden = false;
     document.body.classList.add("cookie-prefs-open");
@@ -695,16 +682,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.remove("cookie-prefs-open");
     prefs.hidden = true;
     // no decision yet: back to the banner (closing never accepts anything)
-    if (!consentDecided()) showBanner();
+    if (!readCookieConsent()) showBanner();
     if (lastFocus && document.contains(lastFocus) && !lastFocus.closest("[hidden]")) lastFocus.focus();
     else banner.querySelector('[data-consent="choose"]')?.focus();
   }
-  function decide(analytics, marketing, source) {
-    writeCookieConsent({ analytics, marketing }, source);
+  function decide(analytics, source) {
+    writeCookieConsent({ analytics }, source);
     if (analytics) loadGoogleAnalytics();
     else stopGoogleAnalytics();
-    if (marketing) startAdsPixel();
-    else stopAdsPixel();
     if (!prefs.hidden) { prefs.classList.remove("is-open"); document.body.classList.remove("cookie-prefs-open"); prefs.hidden = true; }
     hideBanner();
     if (lastFocus && document.contains(lastFocus) && !lastFocus.closest("#cookie-consent")) lastFocus.focus();
@@ -714,12 +699,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const el = e.target.closest && e.target.closest("[data-consent], [data-cookie-settings], [data-consent-toggle]");
     if (!el) return;
     if (el.hasAttribute("data-cookie-settings")) { e.preventDefault(); hideBanner(); openPrefs(); return; }
-    if (el.hasAttribute("data-consent-toggle")) { setToggle(!isOn(el), el); return; }
+    if (el.hasAttribute("data-consent-toggle")) { setToggle(el.getAttribute("aria-checked") !== "true"); return; }
     const action = el.dataset.consent;
-    if (action === "accept") decide(true, true, "accept");
-    else if (action === "reject") decide(false, false, "reject");
+    if (action === "accept") decide(true, "accept");
+    else if (action === "reject") decide(false, "reject");
     else if (action === "choose") { banner.classList.remove("is-visible"); banner.hidden = true; openPrefs(); }
-    else if (action === "save") decide(isOn(toggle), isOn(adsToggle), "preferences");
+    else if (action === "save") decide(toggle && toggle.getAttribute("aria-checked") === "true", "preferences");
     else if (action === "close") closePrefs();
   });
 
@@ -735,7 +720,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  if (!consentDecided()) showBanner();
+  if (!readCookieConsent()) showBanner();
 });
 
 
@@ -810,7 +795,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (hasAnalyticsConsent()) {
     loadGoogleAnalytics();
   }
-  if (hasMarketingConsent()) startAdsPixel();
 });
 
 
