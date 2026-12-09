@@ -142,7 +142,7 @@ window.saveLanguageChoice = (lang) => {
 
   // ---- page-level events
   const path = window.location.pathname;
-  const industrial = path.match(/^\/(?:en|es)\/industrial\/(?:([\w-]+)\/)?/);
+  const industrial = path.match(/^\/(?:en|es|ru|uk)\/industrial\/(?:([\w-]+)\/)?/);
   document.addEventListener("DOMContentLoaded", () => {
     window.track("page_view");
     if (industrial) window.track("industrial_page_view", { page: industrial[1] || "overview" });
@@ -266,17 +266,13 @@ function loadAdsPixel() {
     window.oaiq("init", { pixelId: OAI_PIXEL_ID, debug });
   }
   window.__analyticsDestination("ads", (logical, params, def) => {
+    // Calls exactly as given by OpenAI Ads Manager for each conversion; the only
+    // addition is the documented event_id option (deduplication with a future
+    // Conversions API server event that reuses the same id). The page/tool
+    // details stay in GA4 only.
     const eventId = `${logical}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-    const item = params.tool || params.page ? [{ id: String(params.tool || params.page), content_type: params.tool ? "industrial_tool" : "industrial_page" }] : null;
-    if (def.oai) {
-      const data = { type: def.oai[1] };
-      if (item && def.oai[1] === "contents") data.contents = item;
-      window.oaiq("measure", def.oai[0], data, { event_id: eventId });
-    } else {
-      const data = { type: "custom" };
-      if (item) data.contents = item;
-      window.oaiq("measure", "custom", data, { custom_event_name: logical, event_id: eventId });
-    }
+    if (def.oai) window.oaiq("measure", def.oai[0], { type: def.oai[1] }, { event_id: eventId });
+    else window.oaiq("measure", "custom", { type: "custom" }, { custom_event_name: logical, event_id: eventId });
   });
 }
 
