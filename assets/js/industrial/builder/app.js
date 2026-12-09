@@ -248,11 +248,11 @@ export async function mountBuilder(root, ui) {
   function animateGenerate() { const el = side.querySelector("[data-anim-l]"); if (el) animate(el, state.cfg.configuredL, (v) => ML(v), "configured"); }
 
   // ---------------------------------------------------------------- panel events
-  side.addEventListener("submit", (e) => { if (e.target.closest("[data-form]")) { e.preventDefault(); readForm(); generate(); } });
+  side.addEventListener("submit", (e) => { if (e.target.closest("[data-form]")) { e.preventDefault(); readForm(); generate({ user: "generate" }); } });
   side.addEventListener("change", (e) => {
-    if (e.target.matches("[data-measure]")) { measures = { ...measures, [e.target.dataset.measure]: e.target.checked }; generate({ keepNav: true, nav: "energy" }).then(() => go("energy")); return; }
+    if (e.target.matches("[data-measure]")) { measures = { ...measures, [e.target.dataset.measure]: e.target.checked }; generate({ keepNav: true, nav: "energy", user: "energy_measures" }).then(() => go("energy")); return; }
     const f = e.target.closest("[data-form]");
-    if (f && e.target.name === "layout") { const L = LAYOUTS.find((l) => l.id === e.target.value); const sm = f.querySelector(".fb-lay small"); if (sm && L) sm.textContent = L.hint + (L.id === "radial" ? " Four rack spokes from the central junction." : ""); readForm(); generate({ keepNav: true }); return; }
+    if (f && e.target.name === "layout") { const L = LAYOUTS.find((l) => l.id === e.target.value); const sm = f.querySelector(".fb-lay small"); if (sm && L) sm.textContent = L.hint + (L.id === "radial" ? " Four rack spokes from the central junction." : ""); readForm(); generate({ keepNav: true, user: "layout" }); return; }
     if (f && ["period", "currency", "feedstock"].includes(e.target.name)) {
       if (e.target.name === "period") { const t = +f.target.value || 0; input.period = e.target.value; input.target = e.target.value === "day" ? Math.round((t * 1e6) / (+f.days.value || 350)) : +(t * (+f.days.value || 350) / 1e6).toFixed(1); }
       readForm(); render();
@@ -289,7 +289,7 @@ export async function mountBuilder(root, ui) {
     if (b("[data-fin-reset]")) { finOver = {}; rates = Object.fromEntries(Object.entries(CURRENCIES).map(([k, c]) => [k, c.rate])); reinvest(true); return; }
     if (b("[data-pricing]")) { openPricing(); return; }
     const sv = b("[data-save]"); if (sv) { scenarios[+sv.dataset.save] = summary(); saveScenarios(); render(); return; }
-    const sh = b("[data-show]"); if (sh) { const s = scenarios[+sh.dataset.show]; input = { ...DEFAULTS, ...s.input }; finOver = { ...(s.finOver || {}) }; generate(); return; }
+    const sh = b("[data-show]"); if (sh) { const s = scenarios[+sh.dataset.show]; input = { ...DEFAULTS, ...s.input }; finOver = { ...(s.finOver || {}) }; generate({ user: "scenario" }); return; }
     const cl = b("[data-clear]"); if (cl) { scenarios[+cl.dataset.clear] = null; saveScenarios(); render(); return; }
     if (b("[data-examples]")) { runExamples(); return; }
   });
@@ -328,6 +328,9 @@ export async function mountBuilder(root, ui) {
       $("[data-hero]")?.classList.add("is-small");
       updateStrip();
       if (!opts.keepNav) go(opts.nav || "generate");
+      // measurement: only generations the visitor asked for (never the demo plant
+      // built on load); no capacities, prices or other project figures are sent
+      if (opts.user) window.track?.(opts.user === "generate" ? "plant_generated" : "plant_configuration_changed", { tool: "factorybuilder", change: opts.user });
     } catch (e) {
       if (!(e instanceof InputError)) console.error(e);
       const er = side.querySelector("[data-err]"); if (er) { er.textContent = e.message; er.hidden = false; } else alert(e.message);
@@ -420,6 +423,7 @@ export async function mountBuilder(root, ui) {
   async function runExamples() {
     for (const [i, t] of [[0, 10], [1, 25], [2, 50]].map(([i, t]) => [i, t])) { input = { ...input, target: t, period: "year" }; await generate({ keepNav: true }); if (state) scenarios[i] = summary(); }
     saveScenarios(); go("compare");
+    window.track?.("plant_configuration_changed", { tool: "factorybuilder", change: "examples" });
   }
 
   // ---------------------------------------------------------------- lead generation (existing WhatsApp contact)

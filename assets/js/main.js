@@ -19,31 +19,277 @@ window.saveLanguageChoice = (lang) => {
 };
 
 // =============================================
-// 0. ANALYTICS HOOK (no tracking by itself)
+// 0. ANALYTICS HUB (no tracking by itself)
 // =============================================
-// window.track(name, params) always fires a "3dna:track" DOM event. It is only
-// forwarded to Google Analytics when GA was loaded after cookie consent
-// (see loadGoogleAnalytics). Every event carries the page language unless the
-// caller already set one. Elements with data-track="event_name" are tracked
-// on click; data-track-location is sent as "location".
+// One entry point for every measurement on the site: window.track(name, params).
+// It always fires a "3dna:track" DOM event. Destinations only receive events
+// after the matching cookie consent:
+//   - Google Analytics 4 (Analytics consent; see loadGoogleAnalytics)
+//   - OpenAI Ads pixel   (Advertising consent; see "0b. OPENAI ADS PIXEL")
+// Every event carries the page language unless the caller already set one.
+// Elements with data-track="event_name" are tracked on click; data-track-location
+// is sent as "location". Parameters must never contain names, e-mails, phone
+// numbers, message text or project figures typed by the visitor.
+//
+// Conversion events (funnel). Existing GA4 event names are kept so GA4 history
+// continues; they are mapped to the logical names below for the ads pixel.
+//   level 1 awareness:   page_view*, industrial_page_view
+//   level 2 engagement:  digital_twin_open, digital_twin_interaction,
+//                        factorybuilder_open, plant_generated,
+//                        plant_configuration_changed, pricing_view
+//   level 3 intent:      contact_click, email_click, whatsapp_click,
+//                        generate_lead (the main conversion: confirmed form send)
+//   * GA4 records page_view itself; the hub only sends it to the ads pixel.
 (() => {
+  // ga: GA4 event name (false = not sent by the hub). oai: OpenAI pixel standard
+  // event [name, data type]; omitted = OpenAI custom event with the logical name.
+  // once: at most once per page view. gap: minimum ms between two sends.
+  // state: describes the page (not a visitor action), so it is also delivered to
+  // a destination that is switched on later on the same page (consent given late).
+  const EVENTS = {
+    page_view:                   { level: 1, ga: false, oai: ["page_viewed", "contents"], once: true, state: true },
+    industrial_page_view:        { level: 1, oai: ["contents_viewed", "contents"], once: true, state: true },
+    digital_twin_open:           { level: 2, once: true, state: true },
+    factorybuilder_open:         { level: 2, once: true, state: true },
+    digital_twin_interaction:    { level: 2, once: true },
+    plant_generated:             { level: 2, gap: 5000 },
+    plant_configuration_changed: { level: 2, gap: 30000 },
+    pricing_view:                { level: 2, gap: 60000 },
+    contact_click:               { level: 3, gap: 3000 },
+    email_click:                 { level: 3, ga: "email_clicked", gap: 3000 },
+    whatsapp_click:              { level: 3, ga: "whatsapp_clicked", gap: 3000 },
+    generate_lead:               { level: 3, oai: ["lead_created", "customer_action"] }
+  };
+  // names already used on the site -> logical event
+  const ALIASES = {
+    whatsapp_clicked: "whatsapp_click",
+    email_clicked: "email_click",
+    start_project_clicked: "contact_click",
+    naming_opportunity_contact: "contact_click",
+    project_form_submitted: "generate_lead"
+  };
+  const sentAt = {};               // logical name -> last send time (this page view)
+  const stateLog = [];             // page-state events, for destinations switched on later
+  const gaLate = [];               // page-state events GA4 was not loaded for yet
+  const delivered = { ads: new Set() };
+  const destinations = {};         // name -> send(eventName, params, def) while active
+
+  const gaSend = (name, params) => {
+    if (!window.__gaLoaded || !Array.isArray(window.dataLayer)) return false;
+    (function () { window.dataLayer.push(arguments); })("event", name, params); // gtag() expects an Arguments object
+    return true;
+  };
+
+  function deliver(dest, logical, params) {
+    const send = destinations[dest];
+    if (!send) return;
+    if (EVENTS[logical].state) {
+      if (delivered[dest].has(logical)) return;
+      delivered[dest].add(logical);
+    }
+    send(logical, params, EVENTS[logical]);
+  }
+
   window.track = (name, params = {}) => {
     params = Object.assign({ language: document.documentElement.lang || "es" }, params);
-    document.dispatchEvent(new CustomEvent("3dna:track", { detail: { name, params } }));
-    if (window.__gaLoaded && Array.isArray(window.dataLayer)) {
-      // gtag() expects an Arguments object
-      (function () { window.dataLayer.push(arguments); })("event", name, params);
+    const logical = ALIASES[name] || (EVENTS[name] ? name : null);
+    const def = logical && EVENTS[logical];
+    if (def) {
+      const now = Date.now(), last = sentAt[logical];
+      if (last != null && (def.once || now - last < (def.gap || 0))) return; // duplicate (double click, re-render)
+      sentAt[logical] = now;
+      params.funnel_level = def.level;
     }
+    document.dispatchEvent(new CustomEvent("3dna:track", { detail: { name, params } }));
+    // GA4: the site's own name (unchanged history); generate_lead is added for
+    // the form send so it can be marked as the key event.
+    if (!def || logical !== name) gaSend(name, params);
+    else if (def.ga !== false && !gaSend(def.ga || logical, params) && def.state) gaLate.push([def.ga || logical, params]);
+    if (def && logical !== name && logical === "generate_lead") gaSend("generate_lead", params);
+    if (!def) return;
+    if (def.state) stateLog.push([logical, params]);
+    deliver("ads", logical, params);
   };
+
+  // A destination was switched on (consent): it receives the page-state events
+  // recorded so far on this page (never visitor actions from before consent).
+  window.__analyticsDestination = (dest, send) => {
+    if (send) destinations[dest] = send; else delete destinations[dest];
+    if (!send) return;
+    // GA4 was loaded just now: page-state events tracked before consent
+    if (dest === "ga") { gaLate.splice(0).forEach(([name, params]) => gaSend(name, params)); return; }
+    stateLog.forEach(([logical, params]) => deliver(dest, logical, params));
+  };
+
   document.addEventListener("click", (event) => {
     const el = event.target.closest && event.target.closest("[data-track]");
-    if (!el) return;
-    const params = {};
-    if (el.dataset.trackLocation) params.location = el.dataset.trackLocation;
-    if (document.documentElement.lang) params.language = document.documentElement.lang;
-    window.track(el.dataset.track, params);
+    if (el) {
+      const params = {};
+      if (el.dataset.trackLocation) params.location = el.dataset.trackLocation;
+      if (document.documentElement.lang) params.language = document.documentElement.lang;
+      window.track(el.dataset.track, params);
+      return;
+    }
+    // contact links and buttons without their own data-track
+    const a = event.target.closest && event.target.closest("a[href], [data-pricing-send], .open-panel");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const where = a.closest("[data-fb]") ? "factorybuilder" : a.closest("[data-twin]") ? "digital_twin" : a.closest("[data-pc]") ? "plant_configurator" : "page";
+    if (/^mailto:/i.test(href)) window.track("email_clicked", { location: where });
+    else if (/^(https?:\/\/(wa\.me|api\.whatsapp\.com)\/|whatsapp:)/i.test(href) || a.matches("[data-pricing-send]")) window.track("whatsapp_clicked", { location: where });
+    else if (/^tel:/i.test(href) || a.matches(".open-panel")) window.track("contact_click", { location: where });
   }, true); // capture: the proposal-form handler stops propagation
+
+  // ---- page-level events
+  const path = window.location.pathname;
+  const industrial = path.match(/^\/(?:en|es)\/industrial\/(?:([\w-]+)\/)?/);
+  document.addEventListener("DOMContentLoaded", () => {
+    window.track("page_view");
+    if (industrial) window.track("industrial_page_view", { page: industrial[1] || "overview" });
+
+    // pricing_view: a price/package window was opened by the visitor (the
+    // pricing dialogs are hidden until a button opens them; scrolling past
+    // prices on a page does not count)
+    document.querySelectorAll("[data-pricing-modal]").forEach((m) => {
+      new MutationObserver(() => {
+        if (!m.hidden) window.track("pricing_view", { tool: m.closest("[data-fb]") ? "factorybuilder" : m.closest("[data-pc]") ? "plant_configurator" : "digital_twin" });
+      }).observe(m, { attributes: true, attributeFilter: ["hidden"] });
+    });
+
+    // interactive 3D tools: open = the 3D view is on screen (the demo model the
+    // tool builds by itself is not a visitor action); interaction = first
+    // pointer/wheel/key input on the model or the tool's own controls.
+    const app = document.querySelector("[data-twin], [data-fb], [data-pc]");
+    if (!app) return;
+    const tool = app.matches("[data-fb]") ? "factorybuilder" : app.matches("[data-pc]") ? "plant_configurator" : "digital_twin";
+    const opened = () => {
+      if (!app.querySelector("canvas")) return false;
+      window.track("digital_twin_open", { tool });
+      if (tool === "factorybuilder") window.track("factorybuilder_open", { tool });
+      return true;
+    };
+    if (!opened()) {
+      const mo = new MutationObserver(() => { if (opened()) mo.disconnect(); });
+      mo.observe(app, { childList: true, subtree: true });
+    }
+    const IGNORE = "[data-share], [data-pricing], [data-nav-to], [data-pricing-modal], [data-cta-twin], [data-track], a[href]";
+    const first = (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const onModel = t.closest("canvas");
+      const onControl = t.closest("button, input, select, label, [role='button']") && !t.closest(IGNORE);
+      if (!onModel && !(onControl && (e.type === "click" || e.type === "change"))) return;
+      ["pointerdown", "wheel", "click", "change"].forEach((type) => app.removeEventListener(type, first, true));
+      window.track("digital_twin_interaction", { tool, input: onModel ? (e.type === "wheel" ? "wheel" : "pointer") : "control" });
+    };
+    ["pointerdown", "wheel", "click", "change"].forEach((type) => app.addEventListener(type, first, { capture: true, passive: true }));
+
+    // Plant Configurator: a slider released or a preset/compare button = a
+    // configuration change (not every slider step).
+    if (tool === "plant_configurator") {
+      app.addEventListener("change", (e) => { if (e.target.matches("[data-pc-slider], [data-pc-slider-b], input[type=range]")) window.track("plant_configuration_changed", { tool, change: "capacity" }); });
+      app.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-pc-presets] button, [data-pc-compare]");
+        if (b) window.track("plant_configuration_changed", { tool, change: b.matches("[data-pc-compare]") ? "compare" : "preset" });
+      });
+    }
+  });
 })();
+
+// =============================================
+// 0b. OPENAI ADS PIXEL (only after Advertising consent)
+// =============================================
+// Docs: https://developers.openai.com/ads/measurement-pixel
+// The SDK is not requested at all until the visitor allows Advertising cookies.
+// Then: oaiq("consent", true) before oaiq("init"). Withdrawal: oaiq("consent",
+// false), which stops all pings and removes the pixel cookies (__oppref,
+// __obref). No user data is passed (no advanced-matching "user" object).
+// It never runs on pages that are not indexed (client proposals, contracts,
+// drafts, private tools) or outside 3dna.es (except a local test server).
+// debug logs to the console only on a test host or with ?oaiq_debug=1.
+const OAI_PIXEL_ID = "NtTULcs2pweuCBZtmgtLE3";
+const OAI_PIXEL_SRC = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
+const OAI_PROD_HOSTS = ["3dna.es", "www.3dna.es"];
+const OAI_TEST_HOSTS = ["localhost", "127.0.0.1"];
+
+function adsPixelAllowedHere() {
+  const host = window.location.hostname;
+  if (!OAI_PROD_HOSTS.includes(host) && !OAI_TEST_HOSTS.includes(host)) return false;
+  const robots = document.querySelector('meta[name="robots"]');
+  return !(robots && /noindex/i.test(robots.content || ""));
+}
+
+// Automatic Advanced Matching (a switch in OpenAI Ads Manager, not in the
+// code) makes the SDK read e-mail and names typed into the site's forms and
+// send them hashed. The site's consent text and privacy policy promise that no
+// form content is shared, so the pixel is only loaded while the pixel's public
+// configuration says it is off (fail closed: no answer = no pixel).
+const OAI_ALLOW_ADVANCED_MATCHING = false;
+let adsPixelCheck = null;
+
+function adsPixelConfigOk() {
+  if (OAI_ALLOW_ADVANCED_MATCHING) return Promise.resolve(true);
+  if (!adsPixelCheck) {
+    adsPixelCheck = fetch(`https://bzrcdn.openai.com/pixel-config/v1/${OAI_PIXEL_ID}.json`, { credentials: "omit" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((cfg) => {
+        const off = !!cfg && cfg.automatic_advanced_matching_enabled === false;
+        if (!off) console.warn("[3DNA] OpenAI Ads pixel not loaded: Automatic Advanced Matching is enabled (or the pixel configuration could not be read). Turn it off in OpenAI Ads Manager.");
+        return off;
+      })
+      .catch(() => false);
+  }
+  return adsPixelCheck;
+}
+
+function startAdsPixel() {
+  if (window.__adsPixelOn || !adsPixelAllowedHere()) return;
+  window.__adsPixelOn = true;
+  adsPixelConfigOk().then((ok) => { if (ok && window.__adsPixelOn) loadAdsPixel(); else if (!ok) window.__adsPixelOn = false; });
+}
+
+function loadAdsPixel() {
+  if (!window.oaiq) {
+    // official loader (OpenAI Ads Manager), unchanged apart from formatting
+    (function (w, d, s, u) {
+      if (w.oaiq) return;
+      var q = function () { q.q.push(arguments); };
+      q.q = []; w.oaiq = q;
+      var j = d.createElement(s); j.async = 1; j.src = u;
+      var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(j, f);
+    })(window, document, "script", OAI_PIXEL_SRC);
+  }
+  window.oaiq("consent", true);
+  if (!window.__adsPixelInit) {
+    window.__adsPixelInit = true;
+    const debug = !OAI_PROD_HOSTS.includes(window.location.hostname) || /[?&]oaiq_debug=1\b/.test(window.location.search);
+    window.oaiq("init", { pixelId: OAI_PIXEL_ID, debug });
+  }
+  window.__analyticsDestination("ads", (logical, params, def) => {
+    const eventId = `${logical}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    const item = params.tool || params.page ? [{ id: String(params.tool || params.page), content_type: params.tool ? "industrial_tool" : "industrial_page" }] : null;
+    if (def.oai) {
+      const data = { type: def.oai[1] };
+      if (item && def.oai[1] === "contents") data.contents = item;
+      window.oaiq("measure", def.oai[0], data, { event_id: eventId });
+    } else {
+      const data = { type: "custom" };
+      if (item) data.contents = item;
+      window.oaiq("measure", "custom", data, { custom_event_name: logical, event_id: eventId });
+    }
+  });
+}
+
+function stopAdsPixel() {
+  window.__analyticsDestination("ads", null);
+  if (window.oaiq) window.oaiq("consent", false); // stops pings, deletes __oppref / __obref
+  window.__adsPixelOn = false;
+  // belt and braces: the pixel cookies on every domain they could have used
+  const host = window.location.hostname;
+  [ "", host, "." + host, "." + host.split(".").slice(-2).join(".") ].forEach((d) => {
+    ["__oppref", "__obref"].forEach((n) => { document.cookie = `${n}=; path=/; max-age=0${d ? `; domain=${d}` : ""}`; });
+  });
+}
 
 // =============================================
 // 1. SHARED HEADER (behaviour only)
@@ -90,6 +336,15 @@ window.saveLanguageChoice = (lang) => {
       window.saveLanguageChoice(lang);
       if (window.track) window.track("language_selected", { language: lang });
       if (isLocaleHome && window.location.hash) link.setAttribute("href", `/${lang}/${window.location.hash}`);
+      // keep the ad-campaign parameters of the landing URL (utm_*, ids, oppref)
+      // so the page in the other language is attributed to the same click
+      const from = new URLSearchParams(window.location.search);
+      const keep = [...from.keys()].filter((k) => /^(utm_[a-z]+|campaign_id|ad_group_id|ad_id|oppref)$/.test(k));
+      if (keep.length) {
+        const url = new URL(link.getAttribute("href"), window.location.href);
+        keep.forEach((k) => { if (!url.searchParams.has(k)) url.searchParams.set(k, from.get(k)); });
+        link.setAttribute("href", url.pathname + url.search + url.hash);
+      }
     });
   });
 })();
@@ -334,13 +589,14 @@ onFormPanelLifecycle(() => {
 // =============================================
 // 4. COOKIE CONSENT (shared banner + preferences; markup in templates/layout/footer.html)
 // =============================================
-// Categories that exist on this site: Essential (always on) and Analytics
-// (Google Analytics 4, loaded only after consent). There are no marketing
-// trackers, so "marketing" is stored as false and has no switch.
+// Categories that exist on this site: Essential (always on), Analytics
+// (Google Analytics 4) and Advertising ("marketing": OpenAI Ads measurement
+// pixel). Both optional ones load only after consent; nothing is pre-ticked.
 // Bump CONSENT_VERSION when the categories change materially: every visitor
-// is then asked again.
+// is then asked again. Version 2 (2026-12) added Advertising; a version 1
+// choice still governs Analytics until the visitor answers the new banner.
 const CONSENT_KEY = "3dna_cookie_consent";
-const CONSENT_VERSION = 1;
+const CONSENT_VERSION = 2;
 const LEGACY_CONSENT_KEY = "cookiesDecision"; // previous banner (2026-05)
 
 function readCookieConsent() {
@@ -349,26 +605,29 @@ function readCookieConsent() {
     if (raw) {
       const c = JSON.parse(raw);
       if (c && c.version === CONSENT_VERSION) return c;
+      if (c && c.version === 1) return Object.assign({}, c, { marketing: false, outdated: true }); // ask again; Analytics choice kept meanwhile
       return null; // older structure: ask again
     }
     // carry over a choice made with the previous banner (same categories)
     const legacy = JSON.parse(localStorage.getItem(LEGACY_CONSENT_KEY) || "null");
     if (legacy && typeof legacy === "object") {
-      const c = writeCookieConsent({ analytics: !!legacy.analytics }, "migrated");
+      // stored as version 1 (Analytics only): the Advertising question is still asked
+      const c = { version: 1, essential: true, analytics: !!legacy.analytics, marketing: false, timestamp: new Date().toISOString(), source: "migrated" };
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(c));
       localStorage.removeItem(LEGACY_CONSENT_KEY);
       document.cookie = "cookie_consent=; path=/; max-age=0; SameSite=Lax";
-      return c;
+      return Object.assign({}, c, { outdated: true });
     }
   } catch (_e) { /* storage blocked: treat as no decision */ }
   return null;
 }
 
-function writeCookieConsent({ analytics }, source) {
+function writeCookieConsent({ analytics, marketing }, source) {
   const payload = {
     version: CONSENT_VERSION,
     essential: true,
     analytics: !!analytics,
-    marketing: false,
+    marketing: !!marketing,
     timestamp: new Date().toISOString(),
     source
   };
@@ -395,12 +654,24 @@ function hasAnalyticsConsent() {
   return !!(c && c.analytics === true);
 }
 
+function hasMarketingConsent() {
+  const c = readCookieConsent();
+  return !!(c && !c.outdated && c.marketing === true);
+}
+
+// a stored choice that answers the current banner
+function consentDecided() {
+  const c = readCookieConsent();
+  return !!(c && !c.outdated);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const banner = document.getElementById("cookie-consent");
   const prefs = document.getElementById("cookie-prefs");
   if (!banner || !prefs) return;
   window.__cookieConsentReady = true; // the inline bootstrap in the footer stands down
   const toggle = prefs.querySelector('[data-consent-toggle="analytics"]');
+  const adsToggle = prefs.querySelector('[data-consent-toggle="marketing"]');
   let lastFocus = null;
 
   const showBanner = () => { banner.hidden = false; requestAnimationFrame(() => banner.classList.add("is-visible")); };
@@ -408,11 +679,13 @@ document.addEventListener("DOMContentLoaded", () => {
     banner.classList.remove("is-visible");
     window.setTimeout(() => { if (!banner.classList.contains("is-visible")) banner.hidden = true; }, 320);
   };
-  const setToggle = (on) => toggle && toggle.setAttribute("aria-checked", String(!!on));
+  const setToggle = (on, el = toggle) => el && el.setAttribute("aria-checked", String(!!on));
+  const isOn = (el) => !!el && el.getAttribute("aria-checked") === "true";
 
   function openPrefs() {
     const c = readCookieConsent();
     setToggle(c ? c.analytics : false); // nothing optional is pre-ticked
+    setToggle(c && !c.outdated ? c.marketing : false, adsToggle);
     lastFocus = document.activeElement;
     prefs.hidden = false;
     document.body.classList.add("cookie-prefs-open");
@@ -426,14 +699,16 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.remove("cookie-prefs-open");
     prefs.hidden = true;
     // no decision yet: back to the banner (closing never accepts anything)
-    if (!readCookieConsent()) showBanner();
+    if (!consentDecided()) showBanner();
     if (lastFocus && document.contains(lastFocus) && !lastFocus.closest("[hidden]")) lastFocus.focus();
     else banner.querySelector('[data-consent="choose"]')?.focus();
   }
-  function decide(analytics, source) {
-    writeCookieConsent({ analytics }, source);
+  function decide(analytics, marketing, source) {
+    writeCookieConsent({ analytics, marketing }, source);
     if (analytics) loadGoogleAnalytics();
     else stopGoogleAnalytics();
+    if (marketing) startAdsPixel();
+    else stopAdsPixel();
     if (!prefs.hidden) { prefs.classList.remove("is-open"); document.body.classList.remove("cookie-prefs-open"); prefs.hidden = true; }
     hideBanner();
     if (lastFocus && document.contains(lastFocus) && !lastFocus.closest("#cookie-consent")) lastFocus.focus();
@@ -443,12 +718,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const el = e.target.closest && e.target.closest("[data-consent], [data-cookie-settings], [data-consent-toggle]");
     if (!el) return;
     if (el.hasAttribute("data-cookie-settings")) { e.preventDefault(); hideBanner(); openPrefs(); return; }
-    if (el.hasAttribute("data-consent-toggle")) { setToggle(el.getAttribute("aria-checked") !== "true"); return; }
+    if (el.hasAttribute("data-consent-toggle")) { setToggle(!isOn(el), el); return; }
     const action = el.dataset.consent;
-    if (action === "accept") decide(true, "accept");
-    else if (action === "reject") decide(false, "reject");
+    if (action === "accept") decide(true, true, "accept");
+    else if (action === "reject") decide(false, false, "reject");
     else if (action === "choose") { banner.classList.remove("is-visible"); banner.hidden = true; openPrefs(); }
-    else if (action === "save") decide(toggle && toggle.getAttribute("aria-checked") === "true", "preferences");
+    else if (action === "save") decide(isOn(toggle), isOn(adsToggle), "preferences");
     else if (action === "close") closePrefs();
   });
 
@@ -464,7 +739,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  if (!readCookieConsent()) showBanner();
+  if (!consentDecided()) showBanner();
 });
 
 
@@ -527,6 +802,7 @@ function loadGoogleAnalytics() {
   gaPush('consent', 'update', { analytics_storage: 'granted' });
   gaPush('js', new Date());
   gaPush('config', 'G-QGGREKNJDX');
+  window.__analyticsDestination("ga", true); // page-state events tracked before consent
 
   const script = document.createElement('script');
   script.async = true;
@@ -538,6 +814,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (hasAnalyticsConsent()) {
     loadGoogleAnalytics();
   }
+  if (hasMarketingConsent()) startAdsPixel();
 });
 
 

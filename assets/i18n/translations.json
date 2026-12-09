@@ -1726,7 +1726,7 @@
     },
     "cookies": {
       "title": "Your privacy, your choice.",
-      "body": "We use essential cookies to make the website work and, with your permission, additional cookies to understand how the site is used and improve the experience.",
+      "body": "We use essential cookies to make the website work and, with your permission, additional cookies to understand how the site is used and to measure the results of our advertising.",
       "acceptAll": "Accept all",
       "rejectOptional": "Reject optional",
       "choose": "Choose cookies",
@@ -1740,6 +1740,8 @@
       "alwaysOn": "Always active",
       "analyticsTitle": "Analytics",
       "analyticsText": "Help us understand how the website is used (Google Analytics).",
+      "marketingTitle": "Advertising",
+      "marketingText": "Measure whether visits from our ads lead to enquiries (OpenAI Ads pixel). No form content is shared.",
       "save": "Save preferences",
       "close": "Close",
       "footerLink": "Cookie settings"
@@ -4463,7 +4465,7 @@
     },
     "cookies": {
       "title": "Tu privacidad, tus preferencias.",
-      "body": "Utilizamos cookies esenciales para que el sitio funcione y, con tu permiso, cookies adicionales para analizar el uso de la web y mejorar la experiencia.",
+      "body": "Utilizamos cookies esenciales para que el sitio funcione y, con tu permiso, cookies adicionales para analizar el uso de la web y medir los resultados de nuestra publicidad.",
       "acceptAll": "Aceptar todas",
       "rejectOptional": "Rechazar opcionales",
       "choose": "Elegir cookies",
@@ -4477,6 +4479,8 @@
       "alwaysOn": "Siempre activas",
       "analyticsTitle": "Analítica",
       "analyticsText": "Nos ayudan a entender cómo se usa la web (Google Analytics).",
+      "marketingTitle": "Publicidad",
+      "marketingText": "Miden si las visitas que llegan desde nuestros anuncios terminan en una consulta (píxel de OpenAI Ads). No se comparte el contenido de los formularios.",
       "save": "Guardar preferencias",
       "close": "Cerrar",
       "footerLink": "Configurar cookies"
@@ -7200,7 +7204,7 @@
     },
     "cookies": {
       "title": "Ваша конфиденциальность — ваш выбор.",
-      "body": "Мы используем необходимые cookies для работы сайта и, с вашего разрешения, дополнительные cookies для анализа использования сайта и улучшения его работы.",
+      "body": "Мы используем необходимые cookies для работы сайта и, с вашего разрешения, дополнительные cookies для анализа использования сайта и оценки результатов нашей рекламы.",
       "acceptAll": "Принять все",
       "rejectOptional": "Отклонить необязательные",
       "choose": "Настроить cookies",
@@ -7214,6 +7218,8 @@
       "alwaysOn": "Всегда включены",
       "analyticsTitle": "Аналитика",
       "analyticsText": "Помогают понять, как используется сайт (Google Analytics).",
+      "marketingTitle": "Реклама",
+      "marketingText": "Позволяют оценить, приводят ли переходы из нашей рекламы к обращениям (пиксель OpenAI Ads). Содержимое форм не передаётся.",
       "save": "Сохранить настройки",
       "close": "Закрыть",
       "footerLink": "Настройки cookies"
@@ -9937,7 +9943,7 @@
     },
     "cookies": {
       "title": "Ваша конфіденційність — ваш вибір.",
-      "body": "Ми використовуємо необхідні cookies для роботи сайту та, з вашого дозволу, додаткові cookies для аналізу використання сайту й покращення його роботи.",
+      "body": "Ми використовуємо необхідні cookies для роботи сайту та, з вашого дозволу, додаткові cookies для аналізу використання сайту й оцінки результатів нашої реклами.",
       "acceptAll": "Прийняти всі",
       "rejectOptional": "Відхилити необов’язкові",
       "choose": "Налаштувати cookies",
@@ -9951,6 +9957,8 @@
       "alwaysOn": "Завжди активні",
       "analyticsTitle": "Аналітика",
       "analyticsText": "Допомагають зрозуміти, як використовується сайт (Google Analytics).",
+      "marketingTitle": "Реклама",
+      "marketingText": "Дозволяють оцінити, чи приводять переходи з нашої реклами до звернень (піксель OpenAI Ads). Вміст форм не передається.",
       "save": "Зберегти налаштування",
       "close": "Закрити",
       "footerLink": "Налаштування cookies"

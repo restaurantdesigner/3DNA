@@ -82,8 +82,8 @@
 </script>
 
 <!-- Cookie consent (shared; behaviour in assets/js/main.js "COOKIE CONSENT").
-     Hidden until main.js finds no stored choice. Only Google Analytics is
-     optional on this site; it loads only after Analytics consent. -->
+     Hidden until main.js finds no stored choice. Optional: Analytics (Google
+     Analytics 4) and Advertising (OpenAI Ads pixel); each loads only after its consent. -->
 <aside class="cconsent" id="cookie-consent" aria-label="{{cookies.bannerLabel}}" hidden>
   <svg class="cconsent__mark" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false">
     <defs>
@@ -113,7 +113,7 @@
    error); main.js takes over when it loads (window.__cookieConsentReady).
    Keep KEY / VERSION in sync with "4. COOKIE CONSENT" in main.js. */
 (function () {
-  var KEY = '3dna_cookie_consent', VERSION = 1;
+  var KEY = '3dna_cookie_consent', VERSION = 2;
   var banner = document.getElementById('cookie-consent');
   if (!banner) return;
   var decided = false;
@@ -132,7 +132,7 @@
       while (t && t !== banner && !(t.getAttribute && t.getAttribute('data-consent'))) t = t.parentNode;
       var action = t && t.getAttribute ? t.getAttribute('data-consent') : null;
       if (action !== 'accept' && action !== 'reject') return;
-      var payload = { version: VERSION, essential: true, analytics: action === 'accept', marketing: false, timestamp: new Date().toISOString(), source: 'fallback-' + action };
+      var payload = { version: VERSION, essential: true, analytics: action === 'accept', marketing: action === 'accept', timestamp: new Date().toISOString(), source: 'fallback-' + action };
       try { localStorage.setItem(KEY, JSON.stringify(payload)); } catch (err) {}
       document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify(payload)) + '; path=/; max-age=31536000; SameSite=Lax';
       banner.hidden = true;
@@ -161,6 +161,14 @@
       </div>
       <button type="button" class="cprefs__switch" role="switch" aria-checked="false" data-consent-toggle="analytics"
         aria-labelledby="cookie-analytics-label" aria-describedby="cookie-analytics-desc"><span class="cprefs__knob" aria-hidden="true"></span></button>
+    </div>
+    <div class="cprefs__row">
+      <div class="cprefs__label">
+        <h3 class="cprefs__name" id="cookie-marketing-label">{{cookies.marketingTitle}}</h3>
+        <p class="cprefs__desc" id="cookie-marketing-desc">{{cookies.marketingText}}</p>
+      </div>
+      <button type="button" class="cprefs__switch" role="switch" aria-checked="false" data-consent-toggle="marketing"
+        aria-labelledby="cookie-marketing-label" aria-describedby="cookie-marketing-desc"><span class="cprefs__knob" aria-hidden="true"></span></button>
     </div>
     <div class="cprefs__actions">
       <button type="button" class="cconsent__btn" data-consent="save">{{cookies.save}}</button>
