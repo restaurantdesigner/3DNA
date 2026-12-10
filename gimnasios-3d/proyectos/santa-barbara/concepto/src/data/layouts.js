@@ -41,6 +41,11 @@ const FRONT_OF_HOUSE = [
   I('reception-desk', 16.0, 3.75, 0, 'reception'), I('turnstiles', 13.25, 5.6, 0, 'reception'),
   I('office-desk', 19.3, 3.5, 0, 'admin'), I('office-desk', 19.3, 2.2, 180, 'admin'),
   ...changing(false), ...changing(true), I('accessible-suite', 2.2, 12.95, 0, 'accessible'),
+  // staff side of the reception desk, cleaner's room, technical room, drinking water by the changing rooms
+  I('staff-chair', 17.0, 2.6, 90, 'reception'), I('staff-chair', 17.0, 3.3, 90, 'reception'),
+  I('shelving', 3.8, 12.6, -90, 'cleaning'), I('cleaning-sink', 4.6, 11.9, 0, 'cleaning'),
+  I('shelving', 25.75, 21.7, 0, 'storage'), I('shelving', 27.0, 21.7, 0, 'storage'), I('hvac-unit', 26.6, 25.0, 180, 'storage'), I('elec-cabinet', 24.65, 23.5, -90, 'storage'),
+  I('water-station', 9.3, 13.55, 180, 'recovery'),
 ];
 // lounge: the bar against the office wall with its stools in front (clear of the glass screen); a sofa
 // group (sofa, coffee table, two armchairs facing it, side tables) and two café tables by the screen

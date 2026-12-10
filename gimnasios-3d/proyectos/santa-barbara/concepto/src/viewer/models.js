@@ -884,6 +884,39 @@ const B = {
     for (const sx of [-1, 1]) { rbox(g, 0.14, 0.24, s.d, MAT.fabricWarm, sx * (s.w / 2 - 0.07), 0.44, 0, 0.06, 2); for (const sz of [-1, 1]) cyl(g, 0.018, 0.04, MAT.steel, sx * (s.w / 2 - 0.07), 0.02, sz * (s.d / 2 - 0.07), 'y', 8); }
   },
   table(g, s) { rbox(g, s.w, 0.04, s.d, MAT.stone, 0, s.h, 0, 0.015, 2); rbox(g, s.w * 0.5, s.h, s.d * 0.4, MAT.frame, 0, s.h / 2, 0, 0.03, 2); box(g, 0.2, 0.03, 0.14, MAT.woodDark, 0.2, s.h + 0.035, 0); },
+  staffchair(g, s) {
+    rbox(g, 0.42, 0.06, 0.42, MAT.fabric, 0, 0.72, 0, 0.02, 2); rbox(g, 0.4, 0.22, 0.04, MAT.fabric, 0, 0.9, 0.19, 0.02, 2);
+    cyl(g, 0.025, 0.66, MAT.steel, 0, 0.36, 0, 'y', 10); cyl(g, 0.2, 0.015, MAT.steel, 0, 0.008, 0, 'y', 20); tor(g, 0.17, 0.008, MAT.steel, 0, 0.3, 0, 'y', 24);
+  },
+  shelving(g, s) {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.035, s.h, 0.035, MAT.steel, sx * (s.w / 2 - 0.02), s.h / 2, sz * (s.d / 2 - 0.02));
+    for (let i = 0; i < 5; i++) box(g, s.w, 0.02, s.d, MAT.steel, 0, 0.12 + i * ((s.h - 0.2) / 4), 0);
+    const boxes = [[-0.35, 0, 0.3], [0.05, 0, 0.25], [0.4, 1, 0.22], [-0.3, 2, 0.28], [0.2, 2, 0.3], [-0.1, 3, 0.2]];
+    for (const [x, lvl, h] of boxes) rbox(g, 0.32, h, s.d * 0.8, lvl % 2 ? MAT.frame : MAT.woodDark, x, 0.13 + lvl * ((s.h - 0.2) / 4) + h / 2, 0, 0.01);
+  },
+  cleansink(g, s) {
+    rbox(g, s.w, 0.4, s.d, MAT.ceramic, 0, s.h - 0.2, 0, 0.04, 2); box(g, s.w * 0.8, 0.02, s.d * 0.7, MAT.frame, 0, s.h - 0.01, -0.02);
+    for (const sx of [-1, 1]) box(g, 0.04, s.h - 0.4, 0.04, MAT.steel, sx * (s.w / 2 - 0.05), (s.h - 0.4) / 2, s.d / 2 - 0.06);
+    tube(g, [0, s.h + 0.05, s.d / 2 - 0.04], [0, s.h + 0.25, s.d / 2 - 0.04], 0.015, MAT.chrome, 8); tube(g, [0, s.h + 0.25, s.d / 2 - 0.04], [0, s.h + 0.25, s.d / 2 - 0.2], 0.015, MAT.chrome, 8);
+    // mop bucket trolley beside it
+    rbox(g, 0.4, 0.3, 0.3, MAT.accentPaint, s.w / 2 + 0.3, 0.2, -0.05, 0.03, 2); rod(g, [s.w / 2 + 0.3, 0.35, 0.05], [s.w / 2 + 0.3, 1.2, 0.12], 0.012, MAT.steel);
+  },
+  hvac(g, s) {
+    rbox(g, s.w, s.h - 0.1, s.d, MAT.steel, 0, s.h / 2 + 0.05, 0, 0.02);
+    for (const sx of [-1, 1]) box(g, 0.05, 0.1, s.d - 0.1, MAT.frame, sx * (s.w / 2 - 0.1), 0.05, 0);
+    for (let i = 0; i < 6; i++) box(g, s.w * 0.4, 0.015, 0.006, MAT.frame, -s.w * 0.22, 0.5 + i * 0.12, -s.d / 2 - 0.003);
+    rbox(g, 0.36, 0.2, 0.01, MAT.screen, s.w * 0.25, 1.3, -s.d / 2 - 0.006, 0.005);
+    for (const x of [-0.45, 0.45]) box(g, 0.4, (2.8 - s.h), 0.4, MAT.steel, x, s.h + (2.8 - s.h) / 2, 0.1);
+  },
+  elec(g, s) {
+    for (const x of [-s.w / 4, s.w / 4]) { rbox(g, s.w / 2 - 0.02, s.h, s.d, MAT.frame, x, s.h / 2, 0, 0.01); box(g, 0.02, 0.18, 0.02, MAT.steel, x + s.w / 4 - 0.08, 1.1, -s.d / 2 - 0.01); }
+    for (let i = 0; i < 8; i++) box(g, 0.012, 0.012, 0.006, i % 3 ? MAT.accent : MAT.led, s.w / 4 - 0.18 + (i % 4) * 0.04, 1.6 + Math.floor(i / 4) * 0.05, -s.d / 2 - 0.004);
+  },
+  water(g, s) {
+    rbox(g, s.w, s.h, s.d, MAT.steel, 0, s.h / 2, 0, 0.03, 2); rbox(g, s.w * 0.8, 0.5, 0.02, MAT.frame, 0, s.h - 0.3, -s.d / 2 - 0.005, 0.01);
+    rbox(g, s.w * 0.7, 0.03, 0.18, MAT.steel, 0, 0.55, -s.d / 2 - 0.08, 0.01); cyl(g, 0.02, 0.06, MAT.chrome, 0, 0.92, -s.d / 2 - 0.05, 'y', 10);
+    box(g, s.w * 0.5, 0.012, 0.006, MAT.accent, 0, s.h - 0.06, -s.d / 2 - 0.004);
+  },
   sidetable(g, s) { cyl(g, s.w / 2, 0.03, MAT.stone, 0, s.h, 0, 'y', 28); cyl(g, 0.025, s.h, MAT.frame, 0, s.h / 2, 0, 'y', 10); cyl(g, 0.17, 0.02, MAT.frame, 0, 0.01, 0, 'y', 20); },
   bistro(g, s) {
     // round café table (Ø 0.7 m) with a chair on each side, facing it
