@@ -2,7 +2,9 @@
 // clr = operational clearance (front / back / side) after ASTM F2115 (treadmills: 2.0 m behind, 0.5 m sides) and ACSM facility guidance (0.6 m around strength units).
 // price = indicative LIST price, EUR excl. IVA. src 'list' = median of models sampled from the supplier tariffs supplied by the client
 // (American Strength / American Strength Premium / GymDescuento, 2026 — see data/supplier_prices.json). src 'assumed' = 3DNA planning allowance.
-// None of these are quotations.
+// Checked against the three tariffs on 2026-12-10: single-model prices where the tariff has the exact machine
+// (stepmill, upright bike, air bike, ski erg, dual-pulley trainer, pec fly, abductor/adductor, crunch); medians of
+// the matching models otherwise; dumbbells at the GymDescuento rubber-hex rate (2.22 EUR/kg). None of these are quotations.
 
 const E = (key, en, es, cat, w, d, h, clr, price, src, model, extra = {}) => ({ key, name: { en, es }, cat, w, d, h, clr, price, src, model, ...extra });
 const C = (f, b, s) => ({ f, b, s });
@@ -11,14 +13,14 @@ export const CATALOGUE = Object.fromEntries([
   // ── CARDIO
   E('treadmill', 'Commercial treadmill', 'Cinta de correr comercial', 'cardio', 0.9, 2.1, 1.6, C(0.3, 2.0, 0.5), 1523, 'list', 'treadmill'),
   E('elliptical', 'Elliptical cross-trainer', 'Elíptica', 'cardio', 0.75, 2.0, 1.75, C(0.3, 0.6, 0.5), 931.5, 'list', 'elliptical'),
-  E('stair-climber', 'Stair climber (low-step)', 'Escaladora (escalón bajo)', 'cardio', 0.85, 1.5, 2.05, C(0.3, 0.6, 0.5), 1159.5, 'list', 'stair',
+  E('stair-climber', 'Stair climber (low-step)', 'Escaladora (escalón bajo)', 'cardio', 0.85, 1.5, 2.05, C(0.3, 0.6, 0.5), 1325, 'list', 'stair',
     { note: { en: 'Requires ≥2.90 m clear height — conditional on survey', es: 'Requiere ≥2,90 m de altura libre — condicionado a medición' } }),
-  E('upright-bike', 'Upright bike', 'Bicicleta vertical', 'cardio', 0.6, 1.25, 1.4, C(0.3, 0.6, 0.5), 541.5, 'list', 'bike'),
+  E('upright-bike', 'Upright bike', 'Bicicleta vertical', 'cardio', 0.6, 1.25, 1.4, C(0.3, 0.6, 0.5), 663, 'list', 'bike'),
   E('recumbent-bike', 'Recumbent bike', 'Bicicleta reclinada', 'cardio', 0.7, 1.65, 1.3, C(0.3, 0.6, 0.5), 729, 'list', 'recumbent'),
   E('spin-bike', 'Indoor cycle', 'Bicicleta de ciclo indoor', 'cardio', 0.55, 1.2, 1.2, C(0.3, 0.4, 0.3), 541, 'list', 'spin'),
-  E('air-bike', 'Air bike', 'Bicicleta de aire', 'cardio', 0.7, 1.3, 1.3, C(0.3, 0.6, 0.5), 850, 'assumed', 'airbike'),
+  E('air-bike', 'Air bike', 'Bicicleta de aire', 'cardio', 0.7, 1.3, 1.3, C(0.3, 0.6, 0.5), 420, 'list', 'airbike'),
   E('rower', 'Rowing machine', 'Remo', 'cardio', 0.6, 2.45, 0.55, C(0.5, 0.5, 0.5), 414, 'list', 'rower'),
-  E('ski-erg', 'Ski ergometer', 'Ergómetro de esquí', 'cardio', 0.6, 1.3, 2.1, C(0.9, 0.3, 0.5), 1100, 'assumed', 'skierg'),
+  E('ski-erg', 'Ski ergometer', 'Ergómetro de esquí', 'cardio', 0.6, 1.3, 2.1, C(0.9, 0.3, 0.5), 409, 'list', 'skierg'),
   // ── STRENGTH (selectorised / plate-loaded)
   E('chest-press', 'Chest press', 'Press de pecho', 'strength', 1.4, 1.6, 1.6, C(0.6, 0.6, 0.6), 1200, 'list', 'selector'),
   E('shoulder-press', 'Shoulder press', 'Press de hombro', 'strength', 1.4, 1.6, 1.6, C(0.6, 0.6, 0.6), 983, 'list', 'selector'),
@@ -26,20 +28,20 @@ export const CATALOGUE = Object.fromEntries([
   E('seated-row', 'Seated row', 'Remo sentado', 'strength', 1.4, 1.6, 1.6, C(0.6, 0.6, 0.6), 983, 'list', 'selector'),
   E('leg-extension', 'Leg extension', 'Extensión de cuádriceps', 'strength', 1.3, 1.5, 1.5, C(0.6, 0.6, 0.6), 959, 'list', 'selector'),
   E('leg-curl', 'Seated leg curl', 'Curl femoral sentado', 'strength', 1.3, 1.6, 1.5, C(0.6, 0.6, 0.6), 1110, 'list', 'selector'),
-  E('pec-fly', 'Pec fly / rear delt', 'Contractora / deltoide posterior', 'strength', 1.3, 1.5, 2.0, C(0.6, 0.6, 0.6), 1100, 'assumed', 'pulldown'),
-  E('hip-abductor', 'Hip abductor / adductor', 'Abductor / adductor', 'strength', 0.9, 1.7, 1.4, C(0.6, 0.6, 0.6), 1100, 'assumed', 'selector'),
-  E('abdominal', 'Abdominal crunch', 'Abdominal', 'strength', 1.2, 1.3, 1.4, C(0.6, 0.6, 0.6), 950, 'assumed', 'selector'),
+  E('pec-fly', 'Pec fly / rear delt', 'Contractora / deltoide posterior', 'strength', 1.3, 1.5, 2.0, C(0.6, 0.6, 0.6), 983, 'list', 'pulldown'),
+  E('hip-abductor', 'Hip abductor / adductor', 'Abductor / adductor', 'strength', 0.9, 1.7, 1.4, C(0.6, 0.6, 0.6), 1065, 'list', 'selector'),
+  E('abdominal', 'Abdominal crunch', 'Abdominal', 'strength', 1.2, 1.3, 1.4, C(0.6, 0.6, 0.6), 1110, 'list', 'selector'),
   E('leg-press', '45° leg press', 'Prensa de piernas 45°', 'strength', 1.6, 2.3, 1.5, C(0.6, 0.6, 0.6), 1256, 'list', 'legpress'),
   E('hack-squat', 'Hack squat', 'Hack squat', 'strength', 1.4, 2.2, 1.6, C(0.6, 0.6, 0.6), 1256, 'list', 'hack'),
   E('smith', 'Smith machine', 'Máquina Smith', 'strength', 2.2, 1.6, 2.3, C(0.9, 0.6, 0.6), 1175, 'list', 'smith'),
-  E('functional-trainer', 'Functional trainer (dual pulley)', 'Poleas dobles regulables', 'strength', 1.6, 1.0, 2.2, C(1.5, 0.3, 0.6), 1320, 'list', 'cable'),
-  E('cable-crossover', 'Cable crossover', 'Cruce de poleas', 'strength', 3.6, 1.2, 2.3, C(1.2, 0.3, 0.6), 2900, 'assumed', 'crossover'),
+  E('functional-trainer', 'Functional trainer (dual pulley)', 'Poleas dobles regulables', 'strength', 1.6, 1.0, 2.2, C(1.5, 0.3, 0.6), 1269, 'list', 'cable'),
+  E('cable-crossover', 'Cable crossover', 'Cruce de poleas', 'strength', 3.6, 1.2, 2.3, C(1.2, 0.3, 0.6), 1234, 'list', 'crossover'),
   // ── FREE WEIGHTS & PERFORMANCE
   E('power-rack', 'Power rack + Olympic bar & 150 kg bumper set', 'Jaula de potencia + barra olímpica y 150 kg de discos', 'freeweights', 1.4, 1.6, 2.3, C(0.9, 0.9, 0.9), 964 + 162 + 465, 'list', 'rack', { on: 'platform' }),
   E('platform', 'Lifting platform 3.0 × 2.5 m', 'Plataforma de halterofilia 3,0 × 2,5 m', 'floor', 3.0, 2.5, 0.05, C(0, 0, 0), 1100, 'assumed', 'platform'),
   E('adjustable-bench', 'Adjustable bench', 'Banco regulable', 'freeweights', 0.65, 1.45, 0.5, C(0.6, 0.6, 0.6), 298, 'list', 'bench'),
-  E('dumbbell-rack', 'Dumbbell rack 2-tier + 2.5–25 kg pairs', 'Rack mancuernas 2 alturas + pares 2,5–25 kg', 'freeweights', 2.4, 0.75, 0.95, C(0.85, 0, 0), 361 + 800, 'list', 'dbrack'),
-  E('dumbbell-rack-heavy', 'Dumbbell rack + 27.5–40 kg pairs', 'Rack mancuernas + pares 27,5–40 kg', 'freeweights', 1.2, 0.75, 0.95, C(0.85, 0, 0), 361 + 1180, 'list', 'dbrack'),
+  E('dumbbell-rack', 'Dumbbell rack 2-tier + 2.5–25 kg pairs', 'Rack mancuernas 2 alturas + pares 2,5–25 kg', 'freeweights', 2.4, 0.75, 0.95, C(0.85, 0, 0), 361 + 611, 'list', 'dbrack'),
+  E('dumbbell-rack-heavy', 'Dumbbell rack + 27.5–40 kg pairs', 'Rack mancuernas + pares 27,5–40 kg', 'freeweights', 1.2, 0.75, 0.95, C(0.85, 0, 0), 361 + 899, 'list', 'dbrack'),
   E('plate-tree', 'Plate tree', 'Árbol de discos', 'freeweights', 0.7, 0.7, 1.3, C(0.4, 0.4, 0.4), 133, 'list', 'platetree'),
   // ── FUNCTIONAL
   E('rig', 'Functional rig (low-height custom, 2.40 m)', 'Rig funcional (altura reducida, 2,40 m)', 'functional', 4.6, 1.4, 2.4, C(1.2, 1.2, 0.3), 1270, 'list', 'rig',
