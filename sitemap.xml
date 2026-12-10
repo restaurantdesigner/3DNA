@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://3dna.es/en/fitness/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/fitness/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/gimnasios-3d.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/fitness/"/>
@@ -53,6 +53,7 @@
     <image:image><image:loc>https://3dna.es/images/og/og-fitness-en.jpg</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-locura/hero-card-464.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-locura/logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-barbara/card-464.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/hero-after.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/club-interiors/01-reception-960.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/club-interiors/02-cardio-960.webp</image:loc></image:image>
@@ -505,7 +506,7 @@
   </url>
   <url>
     <loc>https://3dna.es/gimnasios-3d.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/fitness/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/gimnasios-3d.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/fitness/"/>
@@ -514,6 +515,7 @@
     <image:image><image:loc>https://3dna.es/images/og/og-fitness-es.jpg</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-locura/hero-card-464.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-locura/logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-barbara/card-464.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/hero-after.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/club-interiors/01-reception-960.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/club-interiors/02-cardio-960.webp</image:loc></image:image>
@@ -533,6 +535,12 @@
     <image:image><image:loc>https://3dna.es/images/fitness/sala-multiusos/vista-interior.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/case-study/model-island.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/cierre/disenador-maqueta-1672.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://3dna.es/gimnasios-3d/proyectos/santa-barbara/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://3dna.es/images/og/og-santa-barbara.jpg</image:loc></image:image>
+    <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-barbara/hero-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://3dna.es/gimnasios-3d/proyectos/santa-locura/</loc>
@@ -774,7 +782,7 @@
   </url>
   <url>
     <loc>https://3dna.es/ru/fitness/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/fitness/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/gimnasios-3d.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/fitness/"/>
@@ -783,6 +791,7 @@
     <image:image><image:loc>https://3dna.es/images/og/og-fitness-ru.jpg</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-locura/hero-card-464.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-locura/logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-barbara/card-464.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/hero-after.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/club-interiors/01-reception-960.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/club-interiors/02-cardio-960.webp</image:loc></image:image>
@@ -1121,7 +1130,7 @@
   </url>
   <url>
     <loc>https://3dna.es/uk/fitness/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://3dna.es/en/fitness/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://3dna.es/gimnasios-3d.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://3dna.es/ru/fitness/"/>
@@ -1130,6 +1139,7 @@
     <image:image><image:loc>https://3dna.es/images/og/og-fitness-uk.jpg</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-locura/hero-card-464.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-locura/logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://3dna.es/images/fitness/projects/santa-barbara/card-464.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/hero-after.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/club-interiors/01-reception-960.webp</image:loc></image:image>
     <image:image><image:loc>https://3dna.es/images/fitness/club-interiors/02-cardio-960.webp</image:loc></image:image>

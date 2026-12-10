@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preliminary investment calculator — Santa Bárbara Urban Fitness Club · 3DNA.ES</title>
+<link rel="stylesheet" href="src/site/site.css">
+<meta name="robots" content="noindex, follow">
+</head>
+<body>
+<nav id="nav"><a class="mark" href="index.html">3DNA<span>.ES</span></a><span class="pname">Santa Bárbara · <span lang="en">Investment calculator</span><span lang="es">Calculadora de inversión</span></span><div class="links"><a href="index.html#investment">← <span lang="en">Presentation</span><span lang="es">Presentación</span></a></div><button class="lang" id="langBtn">ES</button></nav>
+<section style="padding-top:110px;border:0"><div class="wrap">
+  <span class="eyebrow"><span lang="en">Preliminary investment model</span><span lang="es">Modelo de inversión preliminar</span></span>
+  <h2><span lang="en">Investment calculator</span><span lang="es">Calculadora de inversión</span></h2>
+  <p class="lead"><span lang="en">Economy, premium and flagship scenarios for the 717 m² transformation. Every rate and amount is editable and saved in this browser; the equipment line is computed from the chosen layout's equipment schedule.</span><span lang="es">Escenarios económico, premium y flagship para la transformación de 717 m². Todas las tarifas e importes son editables y se guardan en este navegador; la partida de equipamiento se calcula desde el listado de la distribución elegida.</span></p>
+  <div id="calc" style="margin-top:26px"></div>
+</div></section>
+<script type="module">
+import { mountCalculator } from './src/calc/calculator.js';
+let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('sbfc-lang') || 'en';
+const set = () => { document.documentElement.lang = lang; document.getElementById('langBtn').textContent = lang === 'en' ? 'ES' : 'EN'; };
+set();
+const c = mountCalculator(document.getElementById('calc'), { lang });
+document.getElementById('langBtn').onclick = () => { lang = lang === 'en' ? 'es' : 'en'; localStorage.setItem('sbfc-lang', lang); set(); c.setLang(lang); };
+</script>
+</body>
+</html>

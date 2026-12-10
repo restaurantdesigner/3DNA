@@ -1049,6 +1049,22 @@ ${board.bodyHtml(pagePathFor("fitness", data.lang) + "#proyectos")}
   write(`${data.slug}/index.html`, "﻿" + boardHtml);
 }
 
+// Offer pages (a client concept + a "choose your budget" form): templates/offers/*.html, hand-written in
+// one language. The first line names the output file: <!-- 3dna:out <path> -->. The build fills the
+// shared header and footer, the main.css / main.js versions and the structured data (under Fitness).
+for (const file of fs.readdirSync(path.join(root, "templates/offers")).filter((f) => f.endsWith(".html"))) {
+  const src = read(`templates/offers/${file}`).replace(/^﻿/, "");
+  const m = src.match(/^<!-- 3dna:out (\S+) -->\r?\n/);
+  if (!m) throw new Error(`templates/offers/${file}: first line must be <!-- 3dna:out <path> -->`);
+  const html = src.slice(m[0].length)
+    .replace("{{mainCssVersion}}", ASSET_VERSIONS["main.css"])
+    .replace("{{mainJsVersion}}", ASSET_VERSIONS["main.js"]);
+  const lang = (html.match(/<html[^>]*\blang="([a-z]{2})/i) || [])[1] || "es";
+  const out = applyLayout(html, lang).replace(/<\/head>/i, `${legacyStructuredData(html, lang, "fitness")}
+</head>`);
+  write(m[1], "﻿" + out);
+}
+
 const SITEMAP_ENTRIES = sitemapEntries();
 write("sitemap.xml", sitemapXml(SITEMAP_ENTRIES));
 write("robots.txt", robotsTxt());

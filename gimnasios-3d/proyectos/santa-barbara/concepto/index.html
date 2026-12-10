@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Bárbara Urban Fitness Club — Parking transformation · 3DNA.ES</title>
+<meta name="description" content="From private parking to premium urban fitness club — architectural concept, interactive 3D digital twin and preliminary investment model for C/ Acera de Canasteros 1, Granada. By 3DNA.ES.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0e'/%3E%3Cpath d='M7 22 L16 8 L25 22' fill='none' stroke='%23ff7a1a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/site/site.css">
+<meta name="robots" content="noindex, follow">
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav">
+  <a class="mark" href="../" title="3DNA · Presupuesto">3DNA<span>.ES</span></a>
+  <span class="pname">Santa Bárbara · Urban Fitness Club</span>
+  <div class="links">
+    <a href="#existing"><span lang="en">Existing</span><span lang="es">Estado actual</span></a>
+    <a href="#plan"><span lang="en">Plan</span><span lang="es">Planta</span></a>
+    <a href="#twin">3D</a>
+    <a href="#equipment"><span lang="en">Equipment</span><span lang="es">Equipamiento</span></a>
+    <a href="#alternatives"><span lang="en">Options</span><span lang="es">Opciones</span></a>
+    <a href="#investment"><span lang="en">Investment</span><span lang="es">Inversión</span></a>
+    <a href="#docs"><span lang="en">Documents</span><span lang="es">Documentos</span></a>
+    <a href="../#presupuesto"><span lang="en">Next stage</span><span lang="es">Presupuesto</span></a>
+  </div>
+  <button class="lang" id="langBtn" aria-label="Switch language">ES</button>
+</nav>
+
+<!-- 01 HERO -->
+<header id="hero">
+  <svg id="heroSvg" aria-hidden="true"></svg>
+  <div class="wrap">
+    <span class="eyebrow">3DNA.ES · Granada · <span lang="en">Architectural concept 2026</span><span lang="es">Concepto arquitectónico 2026</span></span>
+    <h1>Santa<br>Bárbara<br><em>Urban</em> Fitness</h1>
+    <p class="sub"><span lang="en">717 m² of private parking in the historic centre of Granada, re-imagined as a premium urban fitness club — Industrial Luxury, Urban Performance, Futuristic Fitness.</span><span lang="es">717 m² de parking privado en el centro de Granada, reimaginados como un club de fitness urbano premium — Industrial Luxury, Urban Performance, Futuristic Fitness.</span></p>
+    <div class="ctas">
+      <a class="btn" href="#twin"><span lang="en">Explore the 3D digital twin</span><span lang="es">Explorar el gemelo digital 3D</span> →</a>
+      <a class="btn ghost" href="viewer.html?tour=1" target="_blank" rel="noopener"><span lang="en">▶ 60 s cinematic tour</span><span lang="es">▶ Recorrido cinematográfico 60 s</span></a>
+    </div>
+  </div>
+  <div class="scrollcue">Scroll</div>
+</header>
+
+<!-- 02 EXISTING -->
+<section id="existing">
+  <div class="wrap">
+    <span class="eyebrow"><b>02</b><span lang="en">Existing parking</span><span lang="es">Parking actual</span></span>
+    <div class="grid2" style="align-items:start">
+      <div class="rv">
+        <h2><span lang="en">What is there today</span><span lang="es">Lo que hay hoy</span></h2>
+        <p class="lead"><span lang="en">A private car park for 22 vehicles at C/ Acera de Canasteros 1, on the corner of C/ Santa Bárbara. The geometry was reconstructed from drawing 00.1 (MAXIHOTELES, July 2024) by calibrating its vector stall lines at 1:150 — no dimension has been invented.</span><span lang="es">Un aparcamiento privado de 22 plazas en C/ Acera de Canasteros 1, esquina C/ Santa Bárbara. La geometría se ha reconstruido del plano 00.1 (MAXIHOTELES, julio 2024) calibrando sus líneas vectoriales de plazas a E 1:150 — sin inventar ninguna cota.</span></p>
+        <div class="kpis"><div class="kpi"><b id="kGross"></b><span lang="en">gross area</span><span lang="es">sup. construida</span></div><div class="kpi"><b id="kNet"></b><span lang="en">usable (excl. storage)</span><span lang="es">útil (sin trastero)</span></div><div class="kpi"><b id="kCols"></b><span lang="en">columns — protected</span><span lang="es">pilares — protegidos</span></div><div class="kpi"><b id="kBays"></b><span lang="en">parking places</span><span lang="es">plazas</span></div></div>
+        <h3 style="margin-top:34px"><span lang="en">Confirmed from the drawing</span><span lang="es">Confirmado en el plano</span></h3>
+        <ul id="factsV" style="font-size:14px;color:#cfc9bf"></ul>
+        <h3><span lang="en">Working assumptions (to be verified on site)</span><span lang="es">Hipótesis de trabajo (a verificar in situ)</span></h3>
+        <ul id="factsA" style="font-size:14px;color:var(--sub)"></ul>
+      </div>
+      <div class="plan rv" id="existingPlan"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CONCEPT -->
+<section id="concept" class="alt">
+  <div class="wrap">
+    <span class="eyebrow"><b>03</b><span lang="en">Transformation concept</span><span lang="es">Concepto de transformación</span></span>
+    <h2 class="rv"><span lang="en">Keep the structure.<br>Change everything else.</span><span lang="es">Conservar la estructura.<br>Cambiar todo lo demás.</span></h2>
+    <p class="lead rv"><span lang="en">The column grid, the residential core and its community access stay exactly as they are. The club is planned around them: the vehicle ramp becomes a glazed street entrance, the narrow west corridor becomes the amber-lit “Performance Tunnel” linking the south and north halls, and the two pedestrian exits to C/ Acera de Canasteros remain the evacuation routes.</span><span lang="es">La retícula de pilares, el núcleo residencial y su acceso comunitario se mantienen intactos. El club se proyecta a su alrededor: la rampa de vehículos se convierte en una entrada acristalada, el estrecho pasillo oeste en el “Performance Tunnel” iluminado en ámbar que une las salas sur y norte, y las dos salidas peatonales a C/ Acera de Canasteros siguen siendo las vías de evacuación.</span></p>
+    <div class="grid3" style="margin-top:40px">
+      <div class="card rv"><span class="tag acc">Industrial Luxury</span><h3 style="margin-top:12px"><span lang="en">Raw meets refined</span><span lang="es">Lo crudo y lo refinado</span></h3><p class="muted"><span lang="en">Sealed concrete columns, anthracite surfaces, brushed metal and smoked oak. Exposed black services under a dark acoustic ceiling keep every centimetre of height.</span><span lang="es">Pilares de hormigón sellado, superficies antracita, metal cepillado y roble ahumado. Instalaciones vistas en negro bajo un techo acústico oscuro que conserva cada centímetro de altura.</span></p></div>
+      <div class="card rv"><span class="tag acc">Urban Performance</span><h3 style="margin-top:12px"><span lang="en">Serious training</span><span lang="es">Entrenamiento serio</span></h3><p class="muted"><span lang="en">Three lifting platforms, a full free-weights zone, a selectorised circuit, a functional arena with sled track, and real equipment clearances validated in code.</span><span lang="es">Tres plataformas de halterofilia, zona completa de peso libre, circuito selectorizado, área funcional con pista de trineo y espacios libres reales validados por código.</span></p></div>
+      <div class="card rv"><span class="tag acc">Futuristic Fitness</span><h3 style="margin-top:12px"><span lang="en">Light as architecture</span><span lang="es">La luz como arquitectura</span></h3><p class="muted"><span lang="en">Orange and amber LED lines map the circulation, illuminated typography marks each zone, and a media wall faces the cardio line. Three lighting scenes: Day, Evening, Performance.</span><span lang="es">Líneas LED naranja y ámbar dibujan la circulación, tipografía iluminada marca cada zona y una pantalla gigante preside el cardio. Tres escenas: Día, Tarde, Rendimiento.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 BEFORE / AFTER -->
+<section id="beforeafter">
+  <div class="wrap">
+    <span class="eyebrow"><b>04</b><span lang="en">Before / after</span><span lang="es">Antes / después</span></span>
+    <h2 class="rv"><span lang="en">22 cars → one club</span><span lang="es">22 coches → un club</span></h2>
+    <p class="lead rv"><span lang="en">Drag the handle to compare the existing parking with the selected layout A, drawn on exactly the same calibrated geometry.</span><span lang="es">Arrastra el control para comparar el parking actual con la distribución A seleccionada, dibujadas sobre la misma geometría calibrada.</span></p>
+    <div class="ba rv" id="ba" tabindex="0" role="slider" aria-label="Before / after comparison" style="margin-top:26px">
+      <div class="layer" id="baBefore"></div>
+      <div class="layer after" id="baAfter"></div>
+      <div class="handle"></div>
+      <span class="lbl l"><span lang="en">Existing</span><span lang="es">Actual</span></span><span class="lbl r"><span lang="en">Proposed</span><span lang="es">Propuesta</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 INTERACTIVE PLAN -->
+<section id="plan" class="alt">
+  <div class="wrap">
+    <span class="eyebrow"><b>05</b><span lang="en">Interactive floor plan</span><span lang="es">Planta interactiva</span></span>
+    <h2 class="rv"><span lang="en">Every zone, every machine</span><span lang="es">Cada zona, cada máquina</span></h2>
+    <p class="lead rv"><span lang="en">Hover zones and equipment for areas, sizes and indicative prices; click a machine to see it in 3D. Turn on clearances and routes to see the evacuation and accessible paths that the layout was checked against.</span><span lang="es">Pasa el cursor por zonas y equipos para ver superficies, medidas y precios indicativos; haz clic en una máquina para verla en 3D. Activa espacios libres y recorridos para ver las rutas de evacuación y accesibles con las que se comprobó la distribución.</span></p>
+    <div class="plan-tools">
+      <div class="seg" id="planMode"><button data-v="existing"><span lang="en">Existing</span><span lang="es">Actual</span></button><button data-v="proposed"><span lang="en">Proposed</span><span lang="es">Propuesta</span></button></div>
+      <div class="seg" id="planLayout"><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button></div>
+      <div id="planLayers" style="display:flex;gap:14px;flex-wrap:wrap">
+        <label><input type="checkbox" value="zones"><span lang="en">Zones</span><span lang="es">Zonas</span></label>
+        <label><input type="checkbox" value="equipment"><span lang="en">Equipment</span><span lang="es">Equipos</span></label>
+        <label><input type="checkbox" value="labels"><span lang="en">Labels</span><span lang="es">Rótulos</span></label>
+        <label><input type="checkbox" value="dims"><span lang="en">Dimensions</span><span lang="es">Cotas</span></label>
+        <label><input type="checkbox" value="columns"><span lang="en">Structure</span><span lang="es">Estructura</span></label>
+        <label><input type="checkbox" value="clearances"><span lang="en">Clearances</span><span lang="es">Espacios libres</span></label>
+        <label><input type="checkbox" value="routes"><span lang="en">Routes</span><span lang="es">Recorridos</span></label>
+      </div>
+    </div>
+    <div class="plan" id="mainPlan"></div>
+    <div id="planTip"></div>
+  </div>
+</section>
+
+<!-- 06 3D -->
+<section id="twin">
+  <div class="wrap">
+    <span class="eyebrow"><b>06</b><span lang="en">Interactive 3D digital twin</span><span lang="es">Gemelo digital 3D interactivo</span></span>
+    <h2 class="rv"><span lang="en">Walk the club before it exists</span><span lang="es">Recorre el club antes de que exista</span></h2>
+    <p class="lead rv"><span lang="en">Orbit, top plan, first-person walk (WASD with collisions) and the 60-second cinematic tour. Switch existing / proposed, compare layouts, lift the ceiling, explode the building into systems and change the lighting scene.</span><span lang="es">Órbita, planta, paseo en primera persona (WASD con colisiones) y el recorrido cinematográfico de 60 segundos. Cambia actual / propuesta, compara distribuciones, retira el techo, explosiona el edificio por sistemas y cambia la escena de iluminación.</span></p>
+    <div class="viewer-frame" id="viewerFrame" style="margin-top:26px">
+      <div class="poster"><div><div class="play">▶</div><b><span lang="en">Launch the 3D digital twin</span><span lang="es">Abrir el gemelo digital 3D</span></b><span class="muted"><span lang="en">WebGL · loads on demand</span><span lang="es">WebGL · carga bajo demanda</span></span></div></div>
+    </div>
+    <div class="viewer-ctrl">
+      <div class="seg" id="vcMode"><button data-v="existing"><span lang="en">Existing</span><span lang="es">Actual</span></button><button data-v="proposed" class="on"><span lang="en">Proposed</span><span lang="es">Propuesta</span></button></div>
+      <div class="seg" id="vcLayout"><button data-v="A" class="on">A</button><button data-v="B">B</button><button data-v="C">C</button></div>
+      <div class="seg" id="vcView"><button data-v="orbit" class="on"><span lang="en">Orbit</span><span lang="es">Órbita</span></button><button data-v="top"><span lang="en">Plan</span><span lang="es">Planta</span></button><button data-v="fps"><span lang="en">Walk</span><span lang="es">Paseo</span></button><button data-v="tour"><span lang="en">Tour</span><span lang="es">Recorrido</span></button></div>
+      <div class="seg" id="vcLight"><button data-v="day"><span lang="en">Day</span><span lang="es">Día</span></button><button data-v="evening" class="on"><span lang="en">Evening</span><span lang="es">Tarde</span></button><button data-v="performance"><span lang="en">Performance</span><span lang="es">Rendimiento</span></button></div>
+      <a class="btn ghost" href="viewer.html" target="_blank" rel="noopener" style="margin-left:auto"><span lang="en">Open full screen ↗</span><span lang="es">Pantalla completa ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ZONING -->
+<section id="zoning" class="alt">
+  <div class="wrap grid2" style="align-items:start">
+    <div class="rv">
+      <span class="eyebrow"><b>07</b><span lang="en">Functional zoning</span><span lang="es">Zonificación funcional</span></span>
+      <h2><span lang="en">A loop, not a maze</span><span lang="es">Un circuito, no un laberinto</span></h2>
+      <p class="lead"><span lang="en">Arrival, reception and changing rooms are grouped at the south entrance. Training flows clockwise: cardio and strength in the south hall, the Performance Tunnel north, then free weights, platforms, functional and studio along the north wing. Quiet recovery sits off the main flow.</span><span lang="es">Acceso, recepción y vestuarios se agrupan junto a la entrada sur. El entrenamiento fluye en sentido horario: cardio y fuerza en la sala sur, el Performance Tunnel hacia el norte, y peso libre, plataformas, funcional y estudio en el ala norte. La recuperación tranquila queda fuera del flujo principal.</span></p>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><b id="zTrain"></b><span lang="en">training & wellness</span><span lang="es">entrenamiento y wellness</span></div><div class="kpi"><b id="zTrainPct"></b><span lang="en">of planned area</span><span lang="es">de la sup. planificada</span></div><div class="kpi"><b id="zZones"></b><span lang="en">zones</span><span lang="es">zonas</span></div></div>
+    </div>
+    <div class="zbars" id="zbars"></div>
+  </div>
+</section>
+
+<!-- 08 EQUIPMENT -->
+<section id="equipment">
+  <div class="wrap">
+    <span class="eyebrow"><b>08</b><span lang="en">Equipment catalogue</span><span lang="es">Catálogo de equipamiento</span></span>
+    <h2 class="rv"><span lang="en">Real machines, real clearances</span><span lang="es">Máquinas reales, espacios reales</span></h2>
+    <p class="lead rv"><span lang="en">Layout A equipment schedule. Footprints include manufacturer-typical sizes; the dashed outline shows the clearance envelope used in validation (e.g. 2.0 m behind every treadmill, per ASTM F2115). Prices are supplier list-price medians excluding IVA.</span><span lang="es">Listado de equipamiento de la distribución A. Las huellas usan medidas típicas de fabricante; el contorno discontinuo muestra el espacio libre usado en la validación (p. ej. 2,0 m tras cada cinta, según ASTM F2115). Precios: medianas de tarifa de proveedor sin IVA.</span></p>
+    <div class="filters" id="eqFilters"></div>
+    <div class="eq-grid" id="eqGrid"></div>
+    <p class="eq-total" id="eqTotal"></p>
+  </div>
+</section>
+
+<!-- 09 MATERIALS -->
+<section id="materials" class="alt">
+  <div class="wrap">
+    <span class="eyebrow"><b>09</b><span lang="en">Materials</span><span lang="es">Materiales</span></span>
+    <h2 class="rv"><span lang="en">The palette</span><span lang="es">La paleta</span></h2>
+    <p class="lead rv"><span lang="en">Twelve materials, each chosen for durability and for the dwellings above: impact-isolating floors, absorbent ceilings, fire-rated surfaces. Products are to be confirmed against CTE fire, slip and acoustic requirements.</span><span lang="es">Doce materiales elegidos por durabilidad y por las viviendas superiores: suelos que aíslan impactos, techos absorbentes, superficies con clasificación al fuego. Productos a confirmar según exigencias CTE de incendio, resbaladicidad y acústica.</span></p>
+    <div class="grid4" id="matGrid" style="margin-top:34px"></div>
+  </div>
+</section>
+
+<!-- 10 LIGHTING -->
+<section id="lighting">
+  <div class="wrap">
+    <span class="eyebrow"><b>10</b><span lang="en">Lighting concept</span><span lang="es">Concepto de iluminación</span></span>
+    <h2 class="rv"><span lang="en">Three scenes, one system</span><span lang="es">Tres escenas, un sistema</span></h2>
+    <p class="lead rv"><span lang="en">A DALI-controlled system: high-CRI 4000 K task light over training zones, 2200–2700 K amber accent lines tracing circulation, and RGBW scene lines for classes. Click a scene to apply it to the 3D model.</span><span lang="es">Sistema DALI: luz de trabajo 4000 K alto IRC sobre las zonas de entrenamiento, líneas de acento ámbar 2200–2700 K trazando la circulación y líneas RGBW de escena para clases. Pulsa una escena para aplicarla al modelo 3D.</span></p>
+    <div class="grid3" style="margin-top:34px">
+      <div class="light-card day rv" data-v="day"><span class="tag">06:00–17:00</span><h3 style="margin-top:14px"><span lang="en">Day</span><span lang="es">Día</span></h3><p class="muted"><span lang="en">Bright, neutral and focused. Full task lighting, accents at 30%, media wall in information mode.</span><span lang="es">Luminoso, neutro y concentrado. Luz de trabajo completa, acentos al 30 %, pantalla en modo informativo.</span></p><span class="k">≈ 500 lx · 4000 K · CRI ≥ 90</span></div>
+      <div class="light-card evening rv" data-v="evening"><span class="tag">17:00–23:00</span><h3 style="margin-top:14px"><span lang="en">Evening</span><span lang="es">Tarde</span></h3><p class="muted"><span lang="en">Warm industrial luxury. Task light dimmed, amber lines and typography glow, the façade becomes a lantern on the street.</span><span lang="es">Industrial luxury cálido. Luz de trabajo atenuada, líneas ámbar y tipografía encendidas, la fachada se convierte en un farol urbano.</span></p><span class="k">≈ 300 lx · 3000 K + amber</span></div>
+      <div class="light-card performance rv" data-v="performance"><span class="tag">Classes · events</span><h3 style="margin-top:14px"><span lang="en">Performance</span><span lang="es">Rendimiento</span></h3><p class="muted"><span lang="en">High-contrast, music-synced. Deep orange scene lines and a low ambient level for HIIT, competitions and launch events.</span><span lang="es">Alto contraste, sincronizado con la música. Líneas naranja intenso y ambiente bajo para HIIT, competiciones y eventos.</span></p><span class="k">≈ 150 lx · RGBW scenes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 JOURNEY -->
+<section id="journey" class="alt">
+  <div class="wrap">
+    <span class="eyebrow"><b>11</b><span lang="en">Customer journey</span><span lang="es">Experiencia del cliente</span></span>
+    <h2 class="rv"><span lang="en">From the street to the platform</span><span lang="es">De la calle a la plataforma</span></h2>
+    <div class="journey" id="journeySteps"></div>
+  </div>
+</section>
+
+<!-- 12 ALTERNATIVES -->
+<section id="alternatives">
+  <div class="wrap">
+    <span class="eyebrow"><b>12</b><span lang="en">Alternative layouts</span><span lang="es">Distribuciones alternativas</span></span>
+    <h2 class="rv"><span lang="en">Three strategies, scored</span><span lang="es">Tres estrategias, puntuadas</span></h2>
+    <p class="lead rv"><span lang="en">All three layouts were machine-checked for collisions with the structure, clearances and route widths. They were scored on seven weighted criteria; commercial potential, experience and accessibility carry the most weight.</span><span lang="es">Las tres distribuciones se comprobaron automáticamente frente a colisiones con la estructura, espacios libres y anchos de recorrido. Se puntuaron con siete criterios ponderados; potencial comercial, experiencia y accesibilidad pesan más.</span></p>
+    <div class="grid3" id="altCards" style="margin-top:34px"></div>
+    <div style="overflow-x:auto"><table class="scores" id="scoreTable"></table></div>
+  </div>
+</section>
+
+<!-- 13 INVESTMENT -->
+<section id="investment" class="alt">
+  <div class="wrap">
+    <span class="eyebrow"><b>13</b><span lang="en">Preliminary investment</span><span lang="es">Inversión preliminar</span></span>
+    <h2 class="rv"><span lang="en">What it could cost</span><span lang="es">Lo que podría costar</span></h2>
+    <p class="lead rv"><span lang="en">An editable order-of-magnitude model with three scenarios. Change any rate or amount; edits are kept in your browser and can be exported to CSV. These are planning assumptions, not quotations.</span><span lang="es">Un modelo editable de orden de magnitud con tres escenarios. Modifica cualquier tarifa o importe; los cambios se guardan en tu navegador y pueden exportarse a CSV. Son hipótesis de planificación, no presupuestos.</span></p>
+    <div id="calc" style="margin-top:28px"></div>
+    <p style="margin-top:16px"><a href="calculator.html"><span lang="en">Open the calculator on its own page →</span><span lang="es">Abrir la calculadora en página propia →</span></a></p>
+  </div>
+</section>
+
+<!-- 14 STAGES -->
+<section id="stages">
+  <div class="wrap">
+    <span class="eyebrow"><b>14</b><span lang="en">Implementation stages</span><span lang="es">Fases de implantación</span></span>
+    <h2 class="rv"><span lang="en">From survey to opening</span><span lang="es">Del levantamiento a la apertura</span></h2>
+    <p class="lead rv"><span lang="en">An indicative programme of about 45 weeks. Licensing time depends on the Ayuntamiento de Granada and on the environmental qualification procedure, and is the main schedule risk.</span><span lang="es">Programa indicativo de unas 45 semanas. El plazo de licencias depende del Ayuntamiento de Granada y del procedimiento de calificación ambiental, y es el principal riesgo de plazo.</span></p>
+    <div class="stages" id="stageList"></div>
+    <div class="gantt" id="gantt"></div>
+    <div class="note"><span lang="en">Before any commitment, see the separate feasibility checklist: change of use, fire safety, accessibility, ventilation, acoustics, structural loads and community approval are all <b>unverified</b>.</span><span lang="es">Antes de cualquier compromiso, consulta la lista de viabilidad: cambio de uso, incendios, accesibilidad, ventilación, acústica, cargas estructurales y autorización de la comunidad están <b>sin verificar</b>.</span> <a href="doc.html?f=FEASIBILITY.md">FEASIBILITY →</a></div>
+  </div>
+</section>
+
+<!-- DOCUMENTS -->
+<section id="docs" class="alt">
+  <div class="wrap">
+    <span class="eyebrow"><span lang="en">Deliverables</span><span lang="es">Entregables</span></span>
+    <h2><span lang="en">Documents</span><span lang="es">Documentos</span></h2>
+    <div class="docs">
+      <a href="plans/01_existing_condition_en_light.svg" target="_blank">01 · <span lang="en">Existing condition plan</span><span lang="es">Plano de estado actual</span><small>SVG · 1:150 · EN/ES · dark/light</small></a>
+      <a href="plans/02_proposed_layout_A_selected_en_light.svg" target="_blank">02 · <span lang="en">Proposed plan — Layout A</span><span lang="es">Planta propuesta — Distribución A</span><small>SVG · <span lang="en">selected</span><span lang="es">seleccionada</span></small></a>
+      <a href="plans/03_alternative_B_performance_en_light.svg" target="_blank">03 · <span lang="en">Alternative B — Performance</span><span lang="es">Alternativa B — Rendimiento</span><small>SVG</small></a>
+      <a href="plans/04_alternative_C_boutique_en_light.svg" target="_blank">04 · <span lang="en">Alternative C — Boutique wellness</span><span lang="es">Alternativa C — Boutique wellness</span><small>SVG</small></a>
+      <a href="plans/05_layout_A_clearances_and_routes_en_light.svg" target="_blank">05 · <span lang="en">Clearances & routes</span><span lang="es">Espacios libres y recorridos</span><small>SVG</small></a>
+      <a href="viewer.html" target="_blank">3D · <span lang="en">Digital twin</span><span lang="es">Gemelo digital</span><small>Three.js · WebGL</small></a>
+      <a href="doc.html?f=EXISTING_CONDITIONS.md">📄 <span lang="en">Existing conditions report</span><span lang="es">Informe de estado actual</span><small>EXISTING_CONDITIONS.md</small></a>
+      <a href="doc.html?f=LAYOUT_EVALUATION.md">📄 <span lang="en">Layout evaluation</span><span lang="es">Evaluación de distribuciones</span><small>LAYOUT_EVALUATION.md</small></a>
+      <a href="doc.html?f=EQUIPMENT_SCHEDULE.md">📄 <span lang="en">Equipment schedule</span><span lang="es">Listado de equipamiento</span><small>MD + CSV</small></a>
+      <a href="doc.html?f=MATERIALS.md">📄 <span lang="en">Material catalogue</span><span lang="es">Catálogo de materiales</span><small>MATERIALS.md</small></a>
+      <a href="calculator.html">€ · <span lang="en">Investment calculator</span><span lang="es">Calculadora de inversión</span><small><span lang="en">preliminary</span><span lang="es">preliminar</span></small></a>
+      <a href="doc.html?f=FEASIBILITY.md">⚠ <span lang="en">Feasibility checklist</span><span lang="es">Lista de viabilidad</span><small>FEASIBILITY.md</small></a>
+      <a href="doc.html?f=CINEMATIC_SEQUENCE.md">🎬 <span lang="en">Cinematic sequence</span><span lang="es">Secuencia cinematográfica</span><small>CINEMATIC_SEQUENCE.md</small></a>
+      <a href="doc.html?f=PROMPTS.md">✦ <span lang="en">Image & video prompts</span><span lang="es">Prompts de imagen y vídeo</span><small>Higgsfield & others</small></a>
+      <a href="doc.html?f=VALIDATION_REPORT.md">✓ <span lang="en">Geometry validation report</span><span lang="es">Informe de validación geométrica</span><small>VALIDATION_REPORT.md</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><b style="color:var(--fg)">3DNA<span style="color:var(--acc)">.ES</span></b> · Santa Bárbara Urban Fitness Club · C/ Acera de Canasteros 1, 18001 Granada</div>
+    <div><span lang="en">Concept study. Not a construction project, licence application or quotation. Source drawing: Plano 00.1, MAXIHOTELES GROUP, July 2024.</span><span lang="es">Estudio de concepto. No es un proyecto de ejecución, solicitud de licencia ni presupuesto. Plano de origen: Plano 00.1, MAXIHOTELES GROUP, julio 2024.</span></div>
+  </div>
+</footer>
+<script type="module" src="src/site/site.js"></script>
+</body>
+</html>

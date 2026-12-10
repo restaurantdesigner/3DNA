@@ -1,0 +1,44 @@
+# Preliminary investment summary
+
+Generated on 2026-12-10 from `src/calc/costs.js` (layout A). **Planning assumptions — not quotations.** All amounts in € excluding IVA unless stated. Gross area 717.2 m², net 701.8 m².
+
+| Line | Economy | Premium | Flagship |
+|---|---:|---:|---:|
+| Demolition & strip-out | 11,476 | 15,779 | 21,517 |
+| Architectural works | 84,218 | 122,818 | 182,472 |
+| Flooring systems | 29,476 | 43,513 | 66,673 |
+| Lighting (LED design) | 24,564 | 40,705 | 63,164 |
+| Electrical installation | 35,091 | 49,127 | 66,673 |
+| HVAC & ventilation | 73,691 | 101,763 | 140,363 |
+| Plumbing & drainage | 26,000 | 36,000 | 52,000 |
+| Changing rooms fit-out | 42,000 | 62,000 | 92,000 |
+| Fitness equipment | 60,879 | 71,622 | 100,271 |
+| Access control & security | 8,000 | 14,000 | 22,000 |
+| Digital & AV | 10,000 | 22,000 | 42,000 |
+| Furniture & joinery | 14,000 | 27,000 | 48,000 |
+| Branding & wayfinding | 7,000 | 15,000 | 30,000 |
+| Professional fees & licences | 42,640 | 68,346 | 111,256 |
+| Contingency | 46,904 | 68,967 | 124,607 |
+| **Total excl. IVA** | **515,939** | **758,640** | **1,162,996** |
+| IVA 21 % | 108,347 | 159,314 | 244,229 |
+| **Total incl. IVA** | **624,286** | **917,954** | **1,407,225** |
+| € / m² gross (excl. IVA) | 719 | 1,058 | 1,621 |
+
+### Basis
+- **Demolition & strip-out** — Removal of parking markings, sealing, minor demolition, waste management.
+- **Architectural works** — Partitions, glazed screens, doors, façade storefront, wall finishes, acoustic treatment.
+- **Flooring systems** — Sports rubber (supplier median 23.2 €/m² material), turf track, wood/terrazzo in lounge, levelling.
+- **Lighting (LED design)** — Linear LED, amber accent runs, scenes / DALI control, emergency lighting.
+- **Electrical installation** — Supply upgrade (to be confirmed with utility), distribution boards, power to cardio, data cabling.
+- **HVAC & ventilation** — High-occupancy mechanical ventilation with heat recovery (RITE), cooling / heating, extraction from changing rooms.
+- **Plumbing & drainage** — Water supply, DHW production, shower drainage — a pumping station may be needed if below sewer level (unverified).
+- **Changing rooms fit-out** — Lockers, benches, vanities, sanitaryware, shower finishes, accessible suite.
+- **Fitness equipment** — Bottom-up from the layout equipment schedule at supplier list-price medians; economy assumes part-refurbished, flagship premium brands.
+- **Access control & security** — Turnstiles, app / QR access, CCTV, intrusion alarm (24/7 operation possible).
+- **Digital & AV** — Media wall, zone screens, sound system, Wi-Fi, member app integration.
+- **Furniture & joinery** — Sculptural reception desk, lounge, smoothie bar, office.
+- **Branding & wayfinding** — Illuminated typography, façade sign (subject to municipal licence), wayfinding.
+- **Professional fees & licences** — Architecture, MEP engineering, project & activity licence, health & safety, tax on works (ICIO) — % of works.
+- **Contingency** — Unknowns: structure, existing services, regulatory requirements. Applied to works + fees.
+
+Editable in `calculator.html` (rates and amounts per scenario, IVA toggle, CSV export).

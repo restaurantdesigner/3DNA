@@ -1,0 +1,149 @@
+# Phase 08 — Feasibility checklist (preliminary)
+
+> **This is not a compliance statement.** No claim is made that the proposal complies with any regulation. The checklist only identifies what must be verified, by whom and with what evidence, before the project goes ahead. Every item is classified as **Confirmed** (from the source drawing), **Assumed** (working hypothesis used in this concept) or **Unresolved** (unknown; must be investigated).
+
+Site: C/ Acera de Canasteros 1 / C/ Santa Bárbara, 18001 Granada, in Granada's historic centre. Current use: private parking (garaje). Proposed use: sports facility / gym (uso deportivo / pública concurrencia). Area: 717.2 m² gross.
+
+## Summary
+| # | Topic | Status | Risk | Who verifies |
+|---|---|---|---|---|
+| 1 | Change of use | Unresolved | **High** | Architect + urban-planning lawyer, Ayuntamiento de Granada (Urbanismo) |
+| 2 | Planning / heritage | Unresolved | **High** | Architect; PGOU / historic-centre special plan |
+| 3 | Fire safety | Assumed (layout) / Unresolved (compliance) | High | Fire engineer / architect (CTE DB-SI) |
+| 4 | Evacuation | Assumed | High | Architect (CTE DB-SI 3) |
+| 5 | Accessibility | Assumed | Medium | Architect (CTE DB-SUA 9, Decreto 293/2009 Andalucía) |
+| 6 | Ventilation | Unresolved | **High** | MEP engineer (RITE, IT 1.1.4.2) |
+| 7 | Acoustics | Unresolved | **High** | Acoustic consultant (CTE DB-HR, Decreto 6/2012 Andalucía) |
+| 8 | Structural loads | Unresolved | High | Structural engineer |
+| 9 | Ceiling height | Assumed 2.80 m | Medium | Measured survey |
+| 10 | Water & drainage | Unresolved | Medium | MEP engineer, EMASAGRA |
+| 11 | Community access & statutes | Confirmed (access exists) / Unresolved (consent) | **High** | Lawyer, community of owners |
+| 12 | Noise & vibration | Unresolved | **High** | Acoustic consultant |
+
+## 1. Change of use
+- **Confirmed:** the drawing describes the premises as a *parking privado*.
+- **Assumed:** the premises are a separate registered unit (*finca registral*) whose use can be changed.
+- **Unresolved:**
+  - Whether the urban-planning rules (PGOU de Granada and any special plan for the historic centre) allow sports or public use on this floor and in this zone.
+  - Whether the building's original licence ties these parking places to dwellings. Parking provision linked to the dwellings (*plazas vinculadas*) can make losing the spaces impossible or require replacing them.
+  - The environmental procedure, probably *calificación ambiental* under GICA (Ley 7/2007, Andalucía) for gyms; to be confirmed for the category and size.
+- **Evidence needed:**
+  - A nota simple from the land registry.
+  - A certificate of urban-planning compatibility (*informe de compatibilidad urbanística*) from the Ayuntamiento.
+  - The building's original licence.
+
+## 2. Planning / heritage
+- **Unresolved:**
+  - Possible historic-centre protection: control of façades, signs and storefront alterations.
+  - Licensing of the illuminated façade sign.
+  - Opening the garage door into a glazed storefront may need specific approval.
+- **Design response (reversible):**
+  - The storefront sits inside the existing opening.
+  - The sign is minimal and can be removed.
+  - No change to the building volume.
+
+## 3. Fire safety (CTE DB-SI)
+- **Assumed:**
+  - Use classified as *Pública concurrencia*.
+  - Occupancy density for gym areas taken as the CTE value for sports areas without spectators. **To be calculated by the project architect.** Fixed-equipment areas and circulation are treated per DB-SI 3, table 2.1.
+- **Unresolved:**
+  - Compartmentation from the residential building and the garage remnants: EI ratings of the separating elements and fire-door requirements.
+  - Reaction-to-fire class of finishes (rubber floors, acoustic baffles, timber).
+  - Smoke control, which depends on the height below ground and the occupancy.
+  - Detection, alarm, extinguishers, BIEs (fire-hose cabinets) and emergency lighting.
+- **Design response:**
+  - Materials are specified to target classes (MATERIALS.md).
+  - The layout keeps all exits and routes clear; machine-checked.
+
+## 4. Evacuation
+- **Confirmed:** three street-level openings: the vehicle access (≈ 3.0 m), Exit 1 (≈ 1.5 m) and Exit 2 (≈ 1.0 m).
+- **Assumed:**
+  - All three can serve as exits.
+  - The main entrance and Exit 1 serve the south hall; Exit 2 serves the north wing, via route R9.
+  - The Performance Tunnel (2.9 m) links the wings.
+- **Unresolved:**
+  - Evacuation lengths: CTE limits must be measured on the final layout (approximate path lengths from the far north-west corner should be checked first).
+  - Required exit widths for the calculated occupancy.
+  - Door swing direction.
+  - Whether Exit 2 (≈ 1.0 m) is wide enough, or must be widened. Widening affects the façade and structure.
+  - Whether exits pass through community areas.
+
+## 5. Accessibility (CTE DB-SUA 9; Decreto 293/2009 Andalucía)
+- **Assumed:**
+  - Step-free entry at the main entrance, to be confirmed by the level survey.
+  - Accessible route R2 at ≥ 1.20 m.
+  - Turning circles of Ø 1.50 m in the reception and the accessible WC suite.
+  - The accessible changing/WC suite is next to reception.
+- **Unresolved:**
+  - The level difference at the former vehicle ramp. A ramp or lift may be required.
+  - Counter heights.
+  - Accessible equipment provision.
+  - Signage contrast and induction loops.
+
+## 6. Ventilation (RITE)
+- **Unresolved:** a gym needs high outdoor-air flow rates (IDA 2 or similar, per occupancy) with heat recovery.
+  - The existing garage extraction, if any, is not suitable as it stands.
+  - Routes for supply and exhaust ducts to the façade or roof through a residential building are a **critical unknown**: shafts, the community's agreement and the position of the discharge.
+- **Design response:** the ceiling shows exposed ducts and the investment model includes a significant HVAC line. Both must be confirmed by an MEP feasibility study.
+
+## 7. Acoustics (CTE DB-HR; Decreto 6/2012 Andalucía, noise and vibration regulation)
+- **Unresolved:**
+  - Airborne and impact sound insulation to the dwellings above.
+  - Limits on noise sent into homes, especially at night.
+  - Music levels; the limiter required for activity licences.
+  - Vibration from dropped weights and treadmills.
+- **Design response:**
+  - Floating floors and isolation pads under the free-weight, platform and functional zones.
+  - Acoustic ceiling baffles.
+  - Music limiter and zoning.
+  - Platforms placed under the north wing, to be checked against the dwelling layout above.
+  - An acoustic study is required before licensing.
+
+## 8. Structural loads
+- **Unresolved:**
+  - Slab type and live-load capacity. Garage slabs are often designed for 4–5 kN/m²; gyms typically need 5 kN/m² plus concentrated loads (dumbbell racks of 1–2 t, platforms, stacked plates).
+  - Cold plunge or sauna loads (layout C).
+- **Design response:**
+  - No structural member is altered.
+  - Heavy items sit near columns where possible.
+  - A structural engineer must verify before procurement.
+
+## 9. Ceiling height
+- **Assumed:** 2.80 m clear. It is not shown on the drawing.
+- **Unresolved:**
+  - Beam soffits and services below the slab.
+  - Whether the clear height allows overhead pressing, the stair climber (≥ 2.90 m needed) and ducts.
+- **Design response:**
+  - The 3D twin has a ceiling-height slider (2.4–3.6 m).
+  - Equipment flags a warning when a unit comes within 0.35 m of the ceiling.
+  - The stair climber can be swapped for an elliptical if the height is short.
+
+## 10. Water & drainage
+- **Unresolved:**
+  - Water supply capacity.
+  - The sewer connection level: if the premises are below the sewer, a **pumping station** is needed.
+  - Grease or sand interceptors, if required.
+  - Domestic hot water production for showers (solar contribution under CTE DB-HE 4).
+
+## 11. Community access & statutes
+- **Confirmed:** the residential portal and community access corridor run through the site and are **preserved and excluded** from the premises.
+- **Unresolved:**
+  - Whether the community statutes allow a gym.
+  - Whether owners' consent is needed for works, shafts, façade changes and signage.
+  - Existing easements (*servidumbres*) over the parking, such as rights of way to the community vado or the storage room.
+
+## 12. Noise & vibration in operation
+- **Unresolved:** opening hours (24/7 access is common for gyms), class music, and the dropping of free weights.
+- **Mitigation options:**
+  - Operating rules.
+  - Drop pads.
+  - Restricting heavy drops to the isolated platforms.
+  - Vibration isolation under treadmills.
+  - Acoustic monitoring after opening.
+
+## Recommended next steps (in order)
+1. Nota simple, the original licence and the community statutes, checked by a lawyer.
+2. A preliminary urban-planning consultation with the Ayuntamiento de Granada.
+3. A measured survey plus a structural and MEP inspection.
+4. MEP ventilation feasibility (shafts and discharge) and an acoustic pre-study.
+5. Only then: the basic project, the activity licence and contractor tenders.

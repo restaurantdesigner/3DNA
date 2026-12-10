@@ -1,0 +1,210 @@
+// Presentation website controller — SANTA BÁRBARA URBAN FITNESS CLUB · 3DNA.ES
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js';
+import { CATEGORY_META } from '../data/equipment.js';
+import { MATERIALS } from '../data/materials.js';
+import { spec } from '../data/spec.js';
+import { area } from '../data/geom.js';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js';
+import { mountCalculator } from '../calc/calculator.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const qs = new URLSearchParams(location.search);
+let lang = qs.get('lang') || localStorage.getItem('sbfc-lang') || ((navigator.language || 'en').startsWith('es') ? 'es' : 'en');
+if (!['en', 'es'].includes(lang)) lang = 'en';
+const L = (o) => (o && typeof o === 'object' ? o[lang] ?? o.en : o ?? '');
+const fmt = (n, d = 0) => Number(n).toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB', { maximumFractionDigits: d, minimumFractionDigits: d });
+
+const ZCAT = {
+  arrival: { en: 'Arrival & reception', es: 'Acceso y recepción' }, staff: { en: 'Staff & storage', es: 'Personal y almacén' }, wet: { en: 'Changing & WC', es: 'Vestuarios y aseos' },
+  circulation: { en: 'Circulation', es: 'Circulación' }, cardio: { en: 'Cardio', es: 'Cardio' }, strength: { en: 'Strength machines', es: 'Máquinas de fuerza' },
+  freeweights: { en: 'Free weights & powerlifting', es: 'Peso libre y powerlifting' }, functional: { en: 'Functional training', es: 'Entrenamiento funcional' },
+  studio: { en: 'Studio', es: 'Estudio' }, recovery: { en: 'Recovery & lounge', es: 'Recuperación y lounge' }, mobility: { en: 'Mobility & PT', es: 'Movilidad y PT' },
+};
+const JOURNEY = [
+  { en: ['Arrive', 'A glowing glass storefront on the Santa Bárbara corner replaces the garage door.'], es: ['Llegar', 'Un escaparate de vidrio iluminado en la esquina de Santa Bárbara sustituye a la puerta de garaje.'] },
+  { en: ['Access', 'App / QR turnstiles beside a sculptural reception monolith, staff with full sight-lines.'], es: ['Acceder', 'Tornos con app / QR junto a un monolito de recepción escultórico, con control visual total.'] },
+  { en: ['Change', 'Women’s and men’s changing rooms plus an accessible suite, straight off the reception.'], es: ['Cambiarse', 'Vestuarios femenino y masculino y aseo accesible, junto a la recepción.'] },
+  { en: ['Warm up', 'Cardio wall facing the media wall; the amber-lit Performance Tunnel leads north.'], es: ['Calentar', 'Muro de cardio frente a la pantalla gigante; el Performance Tunnel ámbar conduce al norte.'] },
+  { en: ['Train', 'Strength circuit, free weights, three lifting platforms and the functional arena with sled track.'], es: ['Entrenar', 'Circuito de fuerza, peso libre, tres plataformas y área funcional con pista de trineo.'] },
+  { en: ['Recover', 'Recovery & mobility lounge with stretching, foam rolling and compression recliners.'], es: ['Recuperar', 'Lounge de recuperación y movilidad con estiramientos, foam roller y presoterapia.'] },
+  { en: ['Stay', 'Premium lounge & smoothie bar behind the façade — the club’s social window to the street.'], es: ['Quedarse', 'Lounge premium y barra de smoothies tras la fachada — el escaparate social del club.'] },
+];
+const STAGES = [
+  { w: [0, 6], en: ['Due diligence & surveys', 'Measured & laser survey, structural inspection (columns, slab capacity), MEP survey, community statutes, preliminary planning consultation with the Ayuntamiento.'], es: ['Due diligence y levantamientos', 'Levantamiento láser, inspección estructural (pilares, capacidad del forjado), instalaciones, estatutos de la comunidad, consulta urbanística previa con el Ayuntamiento.'] },
+  { w: [4, 20], en: ['Design & licensing', 'Basic & execution project, activity licence / environmental qualification (GICA), acoustic study, fire-safety and accessibility justification.'], es: ['Proyecto y licencias', 'Proyecto básico y de ejecución, licencia de actividad / calificación ambiental (GICA), estudio acústico, justificación de incendios y accesibilidad.'] },
+  { w: [16, 24], en: ['Procurement', 'Contractor tender, equipment orders (typical 8–12 week lead time), long-lead MEP plant.'], es: ['Contratación', 'Licitación de contratista, pedidos de equipamiento (8–12 semanas habituales), equipos de instalaciones de largo plazo.'] },
+  { w: [22, 31], en: ['Strip-out & first fix', 'Parking strip-out, drainage & supply runs, HVAC ductwork, electrical distribution, acoustic isolation bases.'], es: ['Desmontaje y primeras instalaciones', 'Desmontaje del parking, saneamiento y acometidas, conductos de climatización, distribución eléctrica, bases de aislamiento acústico.'] },
+  { w: [29, 39], en: ['Fit-out & finishes', 'Partitions, glazing, changing rooms, flooring systems, LED design, joinery, branding.'], es: ['Acabados', 'Tabiquería, vidrios, vestuarios, pavimentos, diseño LED, carpintería, branding.'] },
+  { w: [38, 42], en: ['Equipment & commissioning', 'Equipment installation, AV & access control, commissioning, acoustic / ventilation testing, final inspections.'], es: ['Equipamiento y puesta en marcha', 'Instalación de equipamiento, audiovisual y accesos, puesta en marcha, pruebas acústicas / de ventilación, inspecciones finales.'] },
+  { w: [41, 45], en: ['Pre-opening & launch', 'Staff training, pre-sale campaign, soft opening, public launch.'], es: ['Preapertura y lanzamiento', 'Formación de personal, campaña de preventa, apertura suave, lanzamiento.'] },
+];
+
+// ── plan helpers
+const PLAN_CROP_W = (34.4 + 1.5) * 100; // drop title-block column for embedded plans
+const crop = (svg) => svg.replace(/viewBox="0 0 ([\d.]+) ([\d.]+)"/, (m, w, h) => `viewBox="0 0 ${PLAN_CROP_W} ${h}"`);
+
+// ── hero line drawing
+function hero() {
+  const svg = $('#heroSvg'); const s = 100, X = (x) => (x + 1) * s, Y = (y) => (37.5 - y) * s;
+  svg.setAttribute('viewBox', '0 0 3300 3900');
+  const d = 'M' + PERIMETER.map(([x, y]) => `${X(x).toFixed(0)},${Y(y).toFixed(0)}`).join('L') + 'Z';
+  let html = `<path class="draw glow" d="${d}"/>`;
+  COLUMNS.forEach((c, i) => { html += `<rect class="col" style="animation-delay:${1.6 + i * 0.04}s" x="${X(c.c[0] - c.w / 2)}" y="${Y(c.c[1] + c.d / 2)}" width="${c.w * s}" height="${c.d * s}"/>`; });
+  for (const z of LAYOUTS.A.zones) if (!['circulation'].includes(z.cat)) html += `<path class="draw" style="stroke-width:4;opacity:.45;animation-delay:2.2s;animation-duration:2.6s" d="M${z.poly.map(([x, y]) => `${X(x).toFixed(0)},${Y(y).toFixed(0)}`).join('L')}Z"/>`;
+  svg.innerHTML = html;
+  $$('.draw', svg).forEach((p) => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+}
+
+// ── existing
+function existing() {
+  $('#existingPlan').innerHTML = crop(renderPlan({ mode: 'existing', lang, idPrefix: 'ex', show: { titleblock: false } }));
+  $('#factsV').innerHTML = FACTS.verified.map((f) => `<li>${L(f)}</li>`).join('');
+  $('#factsA').innerHTML = FACTS.assumed.map((f) => `<li>${L(f)}</li>`).join('');
+  $('#kGross').textContent = fmt(GROSS_AREA) + ' m²'; $('#kNet').textContent = fmt(NET_AREA) + ' m²';
+  $('#kCols').textContent = COLUMNS.filter((c) => c.kind === 'column').length; $('#kBays').textContent = 22;
+}
+
+// ── before / after
+function beforeAfter() {
+  const opts = { titleblock: false, dims: false };
+  $('#baBefore').innerHTML = crop(renderPlan({ mode: 'existing', lang, idPrefix: 'bb', show: { ...opts, labels: false } }));
+  $('#baAfter').innerHTML = crop(renderPlan({ mode: 'proposed', layout: SELECTED, lang, idPrefix: 'ba', show: { ...opts, labels: true } }));
+}
+function initBA() {
+  const ba = $('#ba'), set = (x) => { const r = ba.getBoundingClientRect(); ba.style.setProperty('--pos', `${Math.max(0, Math.min(100, ((x - r.left) / r.width) * 100))}%`); };
+  let drag = false;
+  ba.addEventListener('pointerdown', (e) => { drag = true; ba.setPointerCapture(e.pointerId); set(e.clientX); });
+  ba.addEventListener('pointermove', (e) => drag && set(e.clientX));
+  ba.addEventListener('pointerup', () => { drag = false; });
+  ba.addEventListener('keydown', (e) => { const cur = parseFloat(getComputedStyle(ba).getPropertyValue('--pos')) || 50; if (e.key === 'ArrowLeft') ba.style.setProperty('--pos', `${Math.max(0, cur - 5)}%`); if (e.key === 'ArrowRight') ba.style.setProperty('--pos', `${Math.min(100, cur + 5)}%`); });
+}
+
+// ── interactive plan
+const planState = { layout: SELECTED, mode: 'proposed', show: { zones: true, equipment: true, labels: true, dims: true, routes: false, clearances: false, columns: true } };
+function plan() {
+  $('#mainPlan').innerHTML = renderPlan({ mode: planState.mode, layout: planState.layout, lang, idPrefix: 'mp', show: planState.show });
+  $$('#planLayout button').forEach((b) => b.classList.toggle('on', b.dataset.v === planState.layout));
+  $$('#planMode button').forEach((b) => b.classList.toggle('on', b.dataset.v === planState.mode));
+  $('#planLayout').style.opacity = planState.mode === 'existing' ? 0.4 : 1;
+}
+function initPlan() {
+  $$('#planLayout button').forEach((b) => (b.onclick = () => { planState.layout = b.dataset.v; planState.mode = 'proposed'; plan(); }));
+  $$('#planMode button').forEach((b) => (b.onclick = () => { planState.mode = b.dataset.v; plan(); }));
+  $$('#planLayers input').forEach((inp) => { inp.checked = planState.show[inp.value]; inp.onchange = () => { planState.show[inp.value] = inp.checked; plan(); }; });
+  const tip = $('#planTip'), host = $('#mainPlan');
+  host.addEventListener('mousemove', (e) => {
+    const it = e.target.closest('.item'), z = e.target.closest('.zone');
+    if (!it && !z) { tip.style.display = 'none'; return; }
+    const lay = LAYOUTS[planState.layout];
+    if (it) { const s = spec(it.dataset.key); tip.innerHTML = `<b>${L(s.name)}</b>${s.w.toFixed(2)} × ${s.d.toFixed(2)} × ${s.h.toFixed(2)} m${s.price ? `<br>≈ ${fmt(s.price)} € ${lang === 'es' ? 'sin IVA' : 'excl. IVA'}` : ''}<br><span class="muted">${lang === 'es' ? 'Clic: ver en 3D' : 'Click: view in 3D'}</span>`; }
+    else { const zz = lay.zones.find((q) => q.id === z.dataset.zone); if (!zz) return; tip.innerHTML = `<b>${L(zz.name)}</b>${fmt(area(zz.poly), 1)} m²`; }
+    tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = e.clientY + 14 + 'px';
+  });
+  host.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  host.addEventListener('click', (e) => { const it = e.target.closest('.item'); if (it && planState.mode === 'proposed') { send({ type: 'sbfc:layout', value: planState.layout }); focus3D(it.dataset.key); } });
+}
+
+// ── 3D viewer embed (lazy)
+let frame = null, ready = false; const queue = [];
+addEventListener('message', (e) => { if (frame && e.source === frame.contentWindow && e.data?.type === 'sbfc:ready') { ready = true; while (queue.length) frame.contentWindow.postMessage(queue.shift(), '*'); } });
+function loadViewer() {
+  if (frame) return; const wrap = $('#viewerFrame');
+  frame = document.createElement('iframe'); frame.title = 'Santa Bárbara Urban Fitness Club — 3D digital twin';
+  frame.allow = 'fullscreen; xr-spatial-tracking'; frame.src = `viewer.html?embed=1&lang=${lang}`;
+  wrap.appendChild(frame); $('.poster', wrap)?.remove();
+}
+function send(msg) { if (!frame) loadViewer(); if (!ready) { queue.push(msg); return; } frame.contentWindow.postMessage(msg, '*'); }
+function focus3D(key) { $('#twin').scrollIntoView({ behavior: 'smooth' }); send({ type: 'sbfc:focusItem', key }); }
+function initViewerCtrl() {
+  $('#viewerFrame .poster').onclick = loadViewer;
+  $$('#vcLayout button').forEach((b) => (b.onclick = () => { send({ type: 'sbfc:layout', value: b.dataset.v }); $$('#vcLayout button').forEach((x) => x.classList.toggle('on', x === b)); }));
+  $$('#vcMode button').forEach((b) => (b.onclick = () => { send({ type: 'sbfc:mode', value: b.dataset.v }); $$('#vcMode button').forEach((x) => x.classList.toggle('on', x === b)); }));
+  $$('#vcView button').forEach((b) => (b.onclick = () => { send({ type: 'sbfc:view', value: b.dataset.v }); $$('#vcView button').forEach((x) => x.classList.toggle('on', x === b)); }));
+  $$('#vcLight button').forEach((b) => (b.onclick = () => setLight(b.dataset.v)));
+  $$('.light-card').forEach((c) => (c.onclick = () => { setLight(c.dataset.v); $('#twin').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function setLight(v) { send({ type: 'sbfc:lighting', value: v }); $$('#vcLight button').forEach((x) => x.classList.toggle('on', x.dataset.v === v)); }
+
+// ── zoning
+function zoning() {
+  const lay = LAYOUTS[SELECTED], by = {};
+  for (const z of lay.zones) by[z.cat] = (by[z.cat] || 0) + area(z.poly);
+  const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), max = rows[0][1], tot = rows.reduce((s, r) => s + r[1], 0);
+  $('#zbars').innerHTML = rows.map(([c, a]) => `<div class="row"><span>${L(ZCAT[c])}</span><div class="bar" style="width:${(a / max) * 100}%;background:${ZONE_COLORS[c]}"></div><span>${fmt(a)} m² · ${fmt((a / tot) * 100)}%</span></div>`).join('');
+  const train = ['cardio', 'strength', 'freeweights', 'functional', 'studio', 'recovery', 'mobility'].reduce((s, c) => s + (by[c] || 0), 0);
+  $('#zTrain').textContent = fmt(train) + ' m²'; $('#zTrainPct').textContent = fmt((train / tot) * 100) + '%';
+  $('#zZones').textContent = lay.zones.length;
+}
+
+// ── equipment catalogue
+let eqFilter = 'all';
+function equipment() {
+  const lay = LAYOUTS[SELECTED], agg = new Map();
+  for (const it of lay.items) { const s = spec(it.k); if (s.cat === 'fixture') continue; if (!agg.has(it.k)) agg.set(it.k, { s, n: 0 }); agg.get(it.k).n++; }
+  const cats = [...new Set([...agg.values()].map((a) => a.s.cat))];
+  $('#eqFilters').innerHTML = `<button data-f="all" class="${eqFilter === 'all' ? 'on' : ''}">${lang === 'es' ? 'Todo' : 'All'} (${[...agg.values()].reduce((s, a) => s + a.n, 0)})</button>` +
+    cats.map((c) => `<button data-f="${c}" class="${eqFilter === c ? 'on' : ''}"><i style="background:${CATEGORY_META[c].color}"></i>${L(CATEGORY_META[c])}</button>`).join('');
+  $$('#eqFilters button').forEach((b) => (b.onclick = () => { eqFilter = b.dataset.f; equipment(); }));
+  let total = 0;
+  const cards = [...agg.entries()].filter(([, a]) => eqFilter === 'all' || a.s.cat === eqFilter).map(([k, { s, n }]) => {
+    total += (s.price || 0) * n;
+    const sc = 50 / Math.max(s.w + (s.clr?.s || 0) * 2, s.d + (s.clr?.f || 0) + (s.clr?.b || 0), 1);
+    const cw = (s.w + (s.clr?.s || 0) * 2) * sc, cd = (s.d + (s.clr?.f || 0) + (s.clr?.b || 0)) * sc;
+    const icon = `<svg viewBox="-40 -32 80 64"><rect x="${-cw / 2}" y="${-cd / 2}" width="${cw}" height="${cd}" fill="none" stroke="#ffffff30" stroke-dasharray="2 2"/><rect x="${-s.w * sc / 2}" y="${-cd / 2 + (s.clr?.b || 0) * sc}" width="${s.w * sc}" height="${s.d * sc}" rx="1.5" fill="${CATEGORY_META[s.cat].color}" fill-opacity=".85"/></svg>`;
+    return `<div class="eq"><div class="top"><h4>${L(s.name)}</h4><span class="n">×${n}</span></div><div class="icon">${icon}</div>
+      <div class="meta">${s.w.toFixed(2)} × ${s.d.toFixed(2)} × ${s.h.toFixed(2)} m${s.clr ? ` · ${lang === 'es' ? 'libre' : 'clear'} ${s.clr.f}/${s.clr.b}/${s.clr.s} m` : ''}</div>
+      <div class="meta">${s.price ? `≈ ${fmt(s.price)} € ${lang === 'es' ? 'ud.' : 'ea.'} · <span title="${s.src === 'list' ? 'supplier list-price median' : 'planning allowance'}">${s.src === 'list' ? (lang === 'es' ? 'tarifa' : 'list') : (lang === 'es' ? 'supuesto' : 'assumed')}</span>` : '—'}</div>
+      <button data-k="${k}">${lang === 'es' ? 'Ver en 3D →' : 'View in 3D →'}</button></div>`;
+  });
+  $('#eqGrid').innerHTML = cards.join('');
+  $$('#eqGrid button').forEach((b) => (b.onclick = () => focus3D(b.dataset.k)));
+  $('#eqTotal').innerHTML = `${lang === 'es' ? 'Subtotal indicativo de la selección' : 'Indicative subtotal of selection'}: <b>${fmt(total)} €</b> ${lang === 'es' ? 'sin IVA (medianas de tarifa de proveedor; no es un presupuesto)' : 'excl. IVA (supplier list-price medians; not a quotation)'}`;
+}
+
+// ── materials
+function materials() {
+  $('#matGrid').innerHTML = MATERIALS.map((m) => `<div class="mat rv in"><div class="sw" style="background:${m.swatch}"></div><div class="body"><span class="tag">${L(m.zone)}</span><h4 style="margin-top:8px">${L(m.name)}</h4><p>${L(m.spec)}</p><small>${L(m.perf)}</small></div></div>`).join('');
+}
+
+// ── journey & stages
+function journey() { $('#journeySteps').innerHTML = JOURNEY.map((j, i) => `<div class="st"><div class="dot">${i + 1}</div><div><h4>${L(j)[0]}</h4><p>${L(j)[1]}</p></div></div>`).join(''); }
+function stages() {
+  $('#stageList').innerHTML = STAGES.map((s, i) => `<div class="stage"><div class="num">${String(i + 1).padStart(2, '0')}</div><h4>${L(s)[0]}</h4><p>${L(s)[1]}</p><div class="dur">${lang === 'es' ? 'Semanas' : 'Weeks'} ${s.w[0]}–${s.w[1]}</div></div>`).join('');
+  const T = 46;
+  $('#gantt').innerHTML = STAGES.map((s) => `<div class="g"><span>${L(s)[0]}</span><div class="track"><i style="left:${(s.w[0] / T) * 100}%;width:${((s.w[1] - s.w[0]) / T) * 100}%"></i></div></div>`).join('') +
+    `<div class="axis"><div></div><div style="position:relative;height:16px">${[0, 8, 16, 24, 32, 40, 46].map((w) => `<span style="position:absolute;left:${(w / T) * 100}%;transform:translateX(${w === T ? '-100%' : w ? '-50%' : '0'})">${w}</span>`).join('')}</div></div>`;
+}
+
+// ── alternatives
+function alternatives() {
+  $('#altCards').innerHTML = Object.values(LAYOUTS).map((lay) => {
+    const eq = lay.items.filter((i) => spec(i.k).cat !== 'fixture').length;
+    return `<div class="alt-card ${lay.selected ? 'sel' : ''}"><div class="plan">${crop(renderPlan({ mode: 'proposed', layout: lay.id, lang, idPrefix: 'alt' + lay.id, show: { titleblock: false, labels: false, dims: false, streets: false } }))}</div>
+      <div class="body">${lay.selected ? `<span class="tag acc">${lang === 'es' ? 'Seleccionada' : 'Selected'}</span>` : `<span class="tag">${lang === 'es' ? 'Alternativa' : 'Alternative'}</span>`}
+      <h3 style="margin-top:10px">${L(lay.name)}</h3><p class="muted" style="font-size:14px">${L(lay.summary)}</p>
+      <div style="display:flex;justify-content:space-between;align-items:end"><div><div class="score">${weightedScore(lay.id)}</div><small class="muted">/100 ${lang === 'es' ? 'puntuación ponderada' : 'weighted score'}</small></div><small class="muted">${eq} ${lang === 'es' ? 'equipos' : 'units'}</small></div></div></div>`;
+  }).join('');
+  const ids = Object.keys(LAYOUTS);
+  $('#scoreTable').innerHTML = `<thead><tr><th>${lang === 'es' ? 'Criterio (peso)' : 'Criterion (weight)'}</th>${ids.map((i) => `<th>${i}</th>`).join('')}</tr></thead><tbody>` +
+    CRITERIA.map((c, ci) => `<tr><td>${L(c)} <span class="muted">×${WEIGHTS[c.id]}</span></td>${ids.map((i) => `<td class="dots">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= SCORES[i][c.id] ? 'f' : ''}"></i>`).join('')}</td>`).join('')}</tr>`).join('') +
+    `<tr class="total"><td>${lang === 'es' ? 'Total ponderado' : 'Weighted total'}</td>${ids.map((i) => `<td style="color:${LAYOUTS[i].selected ? 'var(--acc)' : 'inherit'}">${weightedScore(i)}</td>`).join('')}</tr></tbody>`;
+}
+
+// ── i18n & boot
+let calc;
+function renderAll() {
+  document.documentElement.lang = lang; $('#langBtn').textContent = lang === 'en' ? 'ES' : 'EN';
+  document.title = lang === 'es' ? 'Santa Bárbara Urban Fitness Club — Transformación de parking · 3DNA.ES' : 'Santa Bárbara Urban Fitness Club — Parking transformation · 3DNA.ES';
+  existing(); beforeAfter(); plan(); zoning(); equipment(); materials(); journey(); stages(); alternatives();
+  if (calc) calc.setLang(lang);
+}
+$('#langBtn').onclick = () => { lang = lang === 'en' ? 'es' : 'en'; localStorage.setItem('sbfc-lang', lang); renderAll(); if (frame) send({ type: 'sbfc:lang', value: lang }); };
+hero(); renderAll(); initBA(); initPlan(); initViewerCtrl();
+calc = mountCalculator($('#calc'), { lang });
+// reveal & zoning animation
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+$$('.rv, .zbars').forEach((el) => io.observe(el));
+addEventListener('scroll', () => { const h = document.documentElement; $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%'; }, { passive: true });
+window.__site = { LAYOUTS, BAYS, EXCLUDED };

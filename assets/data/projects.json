@@ -150,6 +150,26 @@
         },
         "statusKey": "statusLine"
       }
+    },
+    {
+      "id": "santa-barbara",
+      "name": "Santa Bárbara Urban Fitness Club",
+      "sector": "fitness",
+      "status": "development",
+      "category": "clubConversion",
+      "link": "/gimnasios-3d/proyectos/santa-barbara/",
+      "linkLang": "es",
+      "summaryKey": "cardSummary",
+      "cover": {
+        "base": "/images/fitness/projects/santa-barbara/card",
+        "widths": [
+          464
+        ],
+        "width": 464,
+        "height": 832,
+        "altKey": "cardCover",
+        "portrait": true
+      }
     }
   ]
 }

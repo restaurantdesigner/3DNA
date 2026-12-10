@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santa Bárbara Urban Fitness Club — Interactive Digital Twin · 3DNA.ES</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0d0f'/%3E%3Cpath d='M14 44V20h8l10 14 10-14h8v24h-7V31l-11 15-11-15v13z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/viewer/viewer.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<meta name="robots" content="noindex, follow">
+</head>
+<body>
+<div id="app">
+  <canvas id="c3d" aria-label="3D model of the Santa Bárbara Urban Fitness Club"></canvas>
+  <div id="labels"></div>
+
+  <header id="topbar">
+    <div class="brand"><span class="mark">3DNA<span>.ES</span></span><span class="sep"></span><span class="pname"><b>SANTA BÁRBARA</b> URBAN FITNESS CLUB</span></div>
+    <div class="top-actions">
+      <button class="chip" id="btnPanel" data-t="panel">Controls</button>
+      <button class="chip" id="btnLang">ES</button>
+      <button class="chip" id="btnFull" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <aside id="panel" class="glass">
+    <section>
+      <h4 data-t="condition">Condition</h4>
+      <div class="seg" id="segMode">
+        <button data-v="existing" data-t="existing">Existing parking</button>
+        <button data-v="proposed" data-t="proposed">Proposed club</button>
+      </div>
+    </section>
+    <section id="secLayout">
+      <h4 data-t="layout">Layout alternative</h4>
+      <div class="seg" id="segLayout"><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button></div>
+      <p class="hint" id="layoutName"></p>
+    </section>
+    <section>
+      <h4 data-t="view">View</h4>
+      <div class="seg wrap" id="segView">
+        <button data-v="orbit" data-t="orbit">3D orbit</button>
+        <button data-v="top" data-t="top">Top plan</button>
+        <button data-v="fps" data-t="fps">First person</button>
+        <button data-v="tour" data-t="tour">Cinematic tour</button>
+      </div>
+    </section>
+    <section>
+      <h4 data-t="lighting">Lighting scenario</h4>
+      <div class="seg" id="segLight">
+        <button data-v="day" data-t="day">Day</button>
+        <button data-v="evening" data-t="evening">Evening</button>
+        <button data-v="performance" data-t="performance">Performance</button>
+      </div>
+    </section>
+    <section>
+      <h4 data-t="display">Display</h4>
+      <label class="tog"><input type="checkbox" id="tWalls" checked><span data-t="walls">Walls</span></label>
+      <label class="tog"><input type="checkbox" id="tCeiling"><span data-t="ceiling">Ceiling</span></label>
+      <label class="tog"><input type="checkbox" id="tLabels" checked><span data-t="labels">Labels</span></label>
+      <label class="tog"><input type="checkbox" id="tAbove"><span data-t="above">Building above (indicative)</span></label>
+      <label class="slider"><span data-t="explode">Exploded view</span><input type="range" id="rExplode" min="0" max="1" step="0.01" value="0"></label>
+      <label class="slider"><span><span data-t="height">Ceiling height</span> <b id="hVal">2.80 m</b> <em data-t="assumed">assumed</em></span><input type="range" id="rHeight" min="2.5" max="3.5" step="0.05" value="2.8"></label>
+    </section>
+    <section>
+      <h4 data-t="zones">Zones</h4>
+      <div id="zoneList" class="zone-list"></div>
+    </section>
+  </aside>
+
+  <aside id="info" class="glass">
+    <div id="infoBody"></div>
+  </aside>
+
+  <div id="tourbar" class="glass hidden">
+    <button id="tourPlay" class="chip">❚❚</button>
+    <div class="tl"><div id="tourProg"></div></div>
+    <span id="tourTime">00:00</span>
+    <button id="tourStop" class="chip" data-t="exit">Exit</button>
+  </div>
+  <div id="caption" class="hidden"></div>
+  <div id="branding" class="hidden"><div class="b1">SANTA BÁRBARA</div><div class="b2">URBAN FITNESS CLUB</div><div class="b3">3DNA.ES</div></div>
+
+  <div id="fpsHelp" class="glass hidden"></div>
+  <div id="joy" class="hidden"><div class="knob"></div></div>
+  <div id="loader"><div class="ring"></div><div id="loadMsg">Building digital twin…</div></div>
+  <div id="stats" class="hidden"></div>
+</div>
+<script type="module" src="src/viewer/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# Image & video generation prompts
+
+These are English prompts for external generators (Higgsfield, Midjourney, Runway, Kling, Veo and similar). They describe the **design intent** of the Santa Bárbara Urban Fitness Club. Keep the structural truths in every prompt: a **low ceiling of about 2.8 m**, **square concrete columns on a grid**, **no windows except the street storefront**, and **dwellings above**. That way the renders do not oversell the space.
+
+> Renders produced from these prompts are **concept visualisations**, not photographs of a built project. Label them that way when you use them.
+
+## Global style block (append to every prompt)
+`industrial luxury fitness club interior, low 2.8 m ceiling with exposed black ducts and dark acoustic baffles, raw sealed grey concrete square columns on a regular grid, anthracite walls, black rubber floor, thin orange and warm amber linear LED lines, brushed metal details, smoked oak accents, premium commercial gym equipment, cinematic lighting, shallow depth of field, photoreal architectural photography, 24 mm lens, high dynamic range, no people faces visible, no text artefacts`
+
+Negative / avoid: `high ceilings, skylights, windows, daylight from above, wooden beams, cartoon, oversaturated neon, distorted equipment, extra limbs, warped text, logos of real brands`
+
+## Stills (one per zone)
+
+1. **Façade at dusk.** `Corner of a narrow historic street in Granada, Spain at blue hour. A former garage entrance is transformed into a frameless glass storefront glowing warm amber; inside, a sculptural black reception desk and an orange LED line. Above the glass, a slim illuminated sign "SANTA BÁRBARA URBAN FITNESS CLUB". Whitewashed residential building above with wrought-iron balconies, cobbled pavement, wet reflections` + style block, 35 mm.
+2. **Reception.** `Compact premium gym reception, monolithic blackened-steel desk with amber under-glow, glass turnstiles with app scanners, dark terrazzo floor with amber aggregate, illuminated wall typography, view through glass screen to a cardio line facing a large media wall` + style block.
+3. **Cardio wall.** `Row of six commercial treadmills and ellipticals in a tight line facing a wide LED media wall showing abstract orange motion graphics, concrete columns between machines, low ceiling with linear amber lights following the row` + style block.
+4. **Strength circuit.** `Selectorised strength machines (chest press, lat pulldown, leg extension) arranged between concrete columns, black frames with orange upholstery stitching, mirrors on the side wall, rubber floor` + style block.
+5. **Free weights & platforms.** `Three oak-and-rubber Olympic lifting platforms with black power racks and bumper plates, dumbbell rack along a mirror wall, chalk dust in the air lit by amber light, dramatic low-angle shot` + style block.
+6. **Performance Tunnel.** `A long narrow corridor (2.9 m wide) inside a gym, walls lined with vertical orange LED fins in rhythm, dark floor with a glowing amber edge line, vanishing-point perspective, a large word "PERFORM" in illuminated letters on the end wall` + style block.
+7. **Functional arena.** `Functional training area with a black steel rig along a concrete wall, graphite turf sled track with white lane markings, push sled, kettlebell rack, plyo boxes, low ceiling with exposed ducts` + style block.
+8. **Recovery lounge.** `Calm recovery and mobility lounge, smoked oak slat wall, two black leather compression recliners, foam rollers on a wall rack, stretching mats, warm 2700 K light, dimmer than the gym floor` + style block.
+9. **Premium lounge & smoothie bar.** `Small social lounge behind a street-facing glass facade, terrazzo bar counter with amber under-light, leather lounge chairs, a screen showing class schedules, view out to a narrow Granada street at night` + style block.
+10. **Axonometric overview.** `Exploded architectural axonometric of an L-shaped underground-level fitness club, dark floor plates with orange zone outlines, columns as grey prisms, ceiling layer floating above, clean studio background, diagrammatic yet photoreal materials` — no style block; use `isometric, 3D architectural diagram, soft studio light`.
+
+## Video prompts (Higgsfield / Kling / Runway: 5–10 s clips matching the 60 s sequence)
+
+| Clip | Prompt | Camera move |
+|---|---|---|
+| 00–05 | Still 1 + `slow dolly-in across the cobbled street toward the glowing glass storefront, light rain, a passer-by silhouette crosses the frame` | Dolly in, eye level |
+| 05–10 | Still 2 + `camera glides through a sliding glass door, pans right to the reception desk, turnstile lights turn green` | Steadicam glide + pan |
+| 10–20 | Still 4 + `lateral tracking shot along the machines, weight stacks moving, then a match cut to a leg press in action` | Truck left, low |
+| 20–30 | Still 5 + `a lifter sets a loaded barbell down on the platform, chalk puff hangs in amber light, slow motion 120 fps` | Slow orbit 90° |
+| 30–40 | Still 7 + `a push sled drives along the turf track toward the camera, ground-level shot, then a crane up to the rig` | Ground dolly then crane |
+| 40–50 | Stills 3 → 8 + `cardio wall with runners in silhouette, media wall pulsing; transition to the recovery lounge as the lights soften` | Push in, then crossfade |
+| 50–60 | Still 10 + `the camera rises through the ceiling into an exploded axonometric of the club; orange outlines draw the zones; end on the text "SANTA BÁRBARA · URBAN FITNESS CLUB · 3DNA.ES"` | Vertical crane to top-down |
+
+### Higgsfield-specific tips
+- Use **image-to-video** with a still from the 3D twin (screenshot from `viewer.html`, Evening lighting) as the start frame. That keeps the generated motion faithful to the real column grid and ceiling height.
+- Keep motion presets subtle ("dolly in", "orbit", "crane up"). Aggressive presets distort the low ceiling.
+- Generate at 16:9 for the website and 9:16 for social media. For vertical crops, frame on the Performance Tunnel and the platforms.
+
+## Screenshot workflow from the digital twin
+1. Open `viewer.html?lighting=evening`, switch on **Ceiling**, choose **First person**, and walk to the vantage point.
+2. Hide the UI from the browser console: `document.querySelectorAll('#panel,#info,#topbar,#fpsHelp').forEach(e => e.style.display = 'none')`.
+3. Take a screenshot (Win + Shift + S). Use it as the reference or start frame for image-to-image or image-to-video, at a strength of about 0.35–0.5.

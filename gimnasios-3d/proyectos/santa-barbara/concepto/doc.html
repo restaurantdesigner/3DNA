@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document — Santa Bárbara Urban Fitness Club · 3DNA.ES</title>
+<link rel="stylesheet" href="src/site/site.css">
+<style>
+  .md { max-width: 920px; margin: 0 auto; padding: 100px 24px 80px; }
+  .md h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; text-transform: uppercase; } .md h2 { font-size: 24px; text-transform: none; margin-top: 1.8em; border-bottom: 1px solid var(--line); padding-bottom: 6px; } .md h3 { margin-top: 1.4em; color: var(--acc2); }
+  .md table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 14px 0; display: block; overflow-x: auto; }
+  .md th, .md td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; } .md th { background: #ffffff08; }
+  .md code { background: #ffffff10; padding: 1px 5px; border-radius: 4px; font-size: .92em; } .md pre { background: #0e0f12; border: 1px solid var(--line); padding: 14px; border-radius: 10px; overflow-x: auto; } .md pre code { background: none; padding: 0; }
+  .md blockquote { border-left: 3px solid var(--acc); margin: 14px 0; padding: 6px 16px; color: #d6cfc4; background: #ff7a1a0a; }
+  .md li { margin: 3px 0; } .md hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+</style>
+<meta name="robots" content="noindex, follow">
+</head>
+<body>
+<nav id="nav"><a class="mark" href="index.html">3DNA<span>.ES</span></a><span class="pname" id="docName"></span><div class="links"><a href="index.html#docs">← Documents</a></div></nav>
+<article class="md" id="md">Loading…</article>
+<script type="module">
+const f = new URLSearchParams(location.search).get('f') || 'EXISTING_CONDITIONS.md';
+if (!/^[A-Z0-9_]+\.md$/i.test(f)) throw new Error('bad file');
+if (f === 'README.md' || f === 'PROGRESS.md') throw new Error('not published');
+const path = 'docs/' + f.replace(/\.md$/, '.txt');
+document.getElementById('docName').textContent = f;
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${/^(https?:|\.\.?\/|[\w-]+\.(svg|html|csv|json|md))/.test(u) ? (u.endsWith('.md') && !u.includes('/') ? 'doc.html?f=' + u : u) : '#'}">${t}</a>`);
+function md(src) {
+  const lines = src.replace(/\r/g, '').split('\n'), out = []; let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^```/.test(l)) { const buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(esc(lines[i++])); i++; out.push(`<pre><code>${buf.join('\n')}</code></pre>`); continue; }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
+    if (/^\s*---+\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
+    if (/^\|/.test(l) && i + 1 < lines.length && /^\|[\s:|-]+\|?\s*$/.test(lines[i + 1])) {
+      const row = (r) => r.replace(/^\||\|\s*$/g, '').split('|').map((c) => c.trim());
+      let h = `<table><thead><tr>${row(l).map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>`; i += 2;
+      while (i < lines.length && /^\|/.test(lines[i])) h += `<tr>${row(lines[i++]).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`;
+      out.push(h + '</tbody></table>'); continue;
+    }
+    if (/^>\s?/.test(l)) { const buf = []; while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, '')); out.push(`<blockquote>${md(buf.join('\n'))}</blockquote>`); continue; }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
+      const ord = /^\s*\d+\./.test(l), buf = [];
+      while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) { let item = lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''); while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*([-*]|\d+\.)\s+/.test(lines[i])) item += ' ' + lines[i++].trim(); buf.push(`<li>${inline(item.replace(/^\[( |x)\]\s*/, (mm, c) => (c === 'x' ? '☑ ' : '☐ ')))}</li>`); }
+      out.push(ord ? `<ol>${buf.join('')}</ol>` : `<ul>${buf.join('')}</ul>`); continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    const buf = []; while (i < lines.length && lines[i].trim() && !/^(#|```|\||>|\s*([-*]|\d+\.)\s)/.test(lines[i])) buf.push(lines[i++]);
+    out.push(`<p>${inline(buf.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+fetch(path).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => { document.getElementById('md').innerHTML = md(t); document.title = f + ' — Santa Bárbara Urban Fitness Club'; })
+  .catch((e) => { document.getElementById('md').textContent = 'Could not load ' + path + ' (' + e.message + ')'; });
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@
     "category": {
       "restaurantInterior": "Diseño de interiores de restaurante",
       "receptionRenovation": "Reforma de recepción y acceso",
+      "clubConversion": "Conversión de parking en club de fitness",
       "venueBranding": "Diseño de local y branding"
     },
     "status": {
@@ -79,6 +80,12 @@
           "modelShareAlt": "Modelo 3D de los aseos del restaurante TVIT"
         }
       },
+      "santa-barbara": {
+        "text": {
+          "cardSummary": "Un parking de 717 m² en Granada convertido en club de fitness urbano: tres distribuciones, gemelo digital 3D, equipamiento y calculadora de inversión. Elige el presupuesto de la siguiente fase.",
+          "cardCover": "Modelo 3D del Santa Bárbara Urban Fitness Club"
+        }
+      },
       "santa-locura": {
         "text": {
           "cardSummary": "Propuesta visual de reforma en tres opciones de acceso: puerta de vidrio, torno de altura completa o dos tornos trípode. Focos, tira LED, neón, grafito, pavimento y zona de espera.",
@@ -110,6 +117,7 @@
     "category": {
       "restaurantInterior": "Restaurant interior design",
       "receptionRenovation": "Reception and entrance renovation",
+      "clubConversion": "Parking-to-fitness-club conversion",
       "venueBranding": "Venue design and branding"
     },
     "status": {
@@ -178,6 +186,12 @@
           "modelShareAlt": "3D model of the TVIT restaurant washrooms"
         }
       },
+      "santa-barbara": {
+        "text": {
+          "cardSummary": "A 717 m² car park in Granada turned into an urban fitness club: three layouts, a 3D digital twin, equipment and an investment calculator. Choose the budget for the next stage.",
+          "cardCover": "3D model of the Santa Bárbara Urban Fitness Club"
+        }
+      },
       "santa-locura": {
         "text": {
           "cardSummary": "Visual renovation proposal with three access options: glass door, full-height turnstile or two tripod turnstiles. Spotlights, LED strip, neon sign, graphite finish, floor and waiting area.",
@@ -211,6 +225,7 @@
     "category": {
       "restaurantInterior": "Дизайн интерьера ресторана",
       "receptionRenovation": "Реконструкция ресепшена и входа",
+      "clubConversion": "Переоборудование паркинга в фитнес-клуб",
       "venueBranding": "Дизайн заведения и брендинг"
     },
     "status": {
@@ -279,6 +294,12 @@
           "modelShareAlt": "3D-модель санузлов ресторана TVIT"
         }
       },
+      "santa-barbara": {
+        "text": {
+          "cardSummary": "Паркинг 717 м² в Гранаде превращается в городской фитнес-клуб: три планировки, цифровой 3D-двойник, оборудование и калькулятор инвестиций. Выберите бюджет следующего этапа.",
+          "cardCover": "3D-модель Santa Bárbara Urban Fitness Club"
+        }
+      },
       "santa-locura": {
         "text": {
           "cardSummary": "Визуальное предложение по реконструкции с тремя вариантами входа: стеклянная дверь, турникет в полный рост или два турникета-трипода. Светильники, LED-лента, неон, графит, пол и зона ожидания.",
@@ -312,6 +333,7 @@
     "category": {
       "restaurantInterior": "Дизайн інтер'єру ресторану",
       "receptionRenovation": "Реконструкція рецепції та входу",
+      "clubConversion": "Перетворення паркінгу на фітнес-клуб",
       "venueBranding": "Дизайн закладу та брендинг"
     },
     "status": {
@@ -378,6 +400,12 @@
           "modelShareTitle": "TVIT · Санвузли в 3D",
           "modelShareText": "Перегляньте санвузли ресторану TVIT у 3D: обертайте вигляд, змінюйте оздоблення й колір підсвічування, вмикайте електрику, воду й каналізацію, дивіться специфікацію.",
           "modelShareAlt": "3D-модель санвузлів ресторану TVIT"
+        }
+      },
+      "santa-barbara": {
+        "text": {
+          "cardSummary": "Паркінг 717 м² у Гранаді перетворюється на міський фітнес-клуб: три планування, цифровий 3D-двійник, обладнання та калькулятор інвестицій. Оберіть бюджет наступного етапу.",
+          "cardCover": "3D-модель Santa Bárbara Urban Fitness Club"
         }
       },
       "santa-locura": {
