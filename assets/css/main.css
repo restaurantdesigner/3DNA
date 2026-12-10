@@ -12669,11 +12669,12 @@ header.topbar .nav-dd-panel a{ border-radius: 8px; }
 .fproj__actions{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .fproj__actions .fproj__cta{ margin-top: 0; }
 .fproj__overlay .fproj__actions{ margin-top: 28px; pointer-events: auto; }
-.fproj__share{ position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; flex: none;
-  border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background .2s ease, color .2s ease; }
-.fproj--full .fproj__share{ color: #fff; border-color: rgba(255,255,255,.7); }
-.fproj__share:hover, .fproj__share:focus-visible{ background: #fff; color: #161513; }
-.fproj__share:focus-visible{ outline: 2px solid #f0b13a; outline-offset: 2px; }
+.fproj__share{ position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; flex: none;
+  border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; opacity: .85; transition: opacity .2s ease, transform .2s ease; }
+.fproj--full .fproj__share{ color: #fff; }
+.fproj__share svg{ width: 20px; height: 20px; filter: drop-shadow(0 1px 4px rgba(0,0,0,.45)); }
+.fproj__share:hover, .fproj__share:focus-visible{ opacity: 1; transform: scale(1.08); }
+.fproj__share:focus-visible{ outline: 2px solid #f0b13a; outline-offset: 2px; border-radius: 4px; }
 .fproj__share-toast{ position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px;
   background: #fff; color: #161513; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; animation: fprojToast 1.8s ease forwards; }
 @keyframes fprojToast{ 0%{ opacity: 0; transform: translate(-50%, 4px); } 12%, 80%{ opacity: 1; transform: translate(-50%, 0); } 100%{ opacity: 0; } }
