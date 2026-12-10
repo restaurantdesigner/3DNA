@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Built by scripts/build-i18n.js from templates/offers/santa-barbara.html (offer page: the concept + pay-what-you-choose budget) -->
+  <!-- Built by scripts/build-i18n.js from templates/offers/santa-barbara.html (offer page: the concept + fixed-price phase 2) -->
   <title>Santa Bárbara Urban Fitness Club · Concepto y presupuesto | 3DNA</title>
-  <meta name="description" content="De parking a club de fitness urbano en Granada: 717 m², tres distribuciones, gemelo digital 3D y calculadora de inversión. Elige cuánto quieres invertir en la siguiente fase.">
+  <meta name="description" content="De parking a club de fitness urbano en Granada: 717 m², tres distribuciones, gemelo digital 3D y calculadora de inversión. Fase 2: proyecto de interiorismo completo en 30 días, precio cerrado.">
   <link rel="canonical" href="https://3dna.es/gimnasios-3d/proyectos/santa-barbara/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="3DNA">
@@ -45,12 +45,14 @@
     /* hero: the 3D model, edge to edge */
     .sbo-hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; color: #fff; background: #0b0c0e; overflow: hidden; }
     .sbo-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sbo-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; background: #0b0c0e; }
     .sbo-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.05) 35%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.85) 100%); }
     .sbo-hero__text { position: relative; padding: 140px 0 56px; }
     .sbo-crumbs { position: absolute; top: 96px; left: 0; right: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
     .sbo-crumbs a { color: rgba(255,255,255,.8); text-decoration: none; } .sbo-crumbs a:hover { color: #fff; }
     .sbo-hero__eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #ffb36b; margin: 0 0 14px; }
-    .sbo-hero h1 { margin: 0 0 14px; font-size: clamp(36px, 5.6vw, 76px) !important; font-weight: 600 !important; line-height: 1.0 !important; color: #fff; max-width: 15ch; }
+    .sbo-hero h1 { margin: 0 0 18px; font-size: clamp(46px, 8.5vw, 124px) !important; font-weight: 900 !important; line-height: .9 !important; letter-spacing: -.03em; text-transform: uppercase; color: #f1ece4; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+    .sbo-hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--orange); text-shadow: none; }
     .sbo-hero__lead { max-width: 640px; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.55; color: rgba(255,255,255,.88); margin: 0 0 18px; }
     .sbo-hero__status { display: inline-block; padding: 6px 12px; border: 1px solid rgba(255,179,107,.55); border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #ffcf9e; margin: 0 0 26px; }
     .sbo-btns { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -82,33 +84,77 @@
     .sbo-done span { font-size: 14px; line-height: 1.5; color: var(--muted); }
     .sbo-note { margin: 26px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); max-width: 860px; }
 
-    /* budget: pay what you choose */
-    .sbo-budget { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+    /* phase 2: fixed-price 30-day project */
+    .sbo-p2-values { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .sbo-p2-values li { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--rule); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+    .sbo-p2-values li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); margin-right: 8px; vertical-align: 1px; }
+    .sbo-price { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); background: var(--ink); color: #fff; border-radius: 16px; overflow: hidden; margin: 0 0 clamp(40px, 6vw, 72px); }
+    .sbo-price__main { padding: clamp(24px, 4vw, 44px); }
+    .sbo-price__kicker { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #ffb36b; margin: 0 0 12px; }
+    .sbo-price__amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+    .sbo-price__amount b { font-size: clamp(52px, 8vw, 96px); font-weight: 600; letter-spacing: -.04em; line-height: .95; }
+    .sbo-price__amount span { font-size: clamp(16px, 1.6vw, 20px); color: rgba(255,255,255,.7); font-weight: 500; }
+    .sbo-price__lines { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; color: rgba(255,255,255,.86); }
+    .sbo-price__lines li::before { content: "✓"; color: var(--orange); font-weight: 700; margin-right: 10px; }
+    .sbo-price__note { margin: 18px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.6); max-width: 46ch; }
+    .sbo-price__days { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 4vw, 44px); background: var(--orange); color: #111; }
+    .sbo-price__days b { font-size: clamp(88px, 12vw, 150px); font-weight: 700; letter-spacing: -.05em; line-height: .85; }
+    .sbo-price__days span { font-size: clamp(20px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.01em; margin-top: 6px; }
+    .sbo-price__days small { font-size: 13.5px; line-height: 1.45; margin-top: 14px; max-width: 30ch; color: rgba(17,17,17,.78); }
+
+    .sbo-p2-h { margin: 0 0 6px; font-size: clamp(22px, 2.4vw, 30px) !important; font-weight: 600 !important; line-height: 1.15 !important; }
+    .sbo-p2-sub { margin: 0 0 26px; font-size: 15px; color: var(--muted); }
+
+    /* development roadmap: one programme, three connected stages */
+    .sbo-road { list-style: none; margin: 0 0 clamp(40px, 6vw, 72px); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; counter-reset: none; }
+    .sbo-road__step { position: relative; padding: 34px clamp(16px, 2vw, 28px) 0 0; }
+    .sbo-road__step::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 3px; background: var(--orange); opacity: var(--o, 1); }
+    .sbo-road__step:nth-child(1) { --o: .45; } .sbo-road__step:nth-child(2) { --o: .72; } .sbo-road__step:nth-child(3) { --o: 1; }
+    .sbo-road__dot { position: absolute; top: 2px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 3px solid var(--orange); }
+    .sbo-road__step:last-child::after { content: ""; position: absolute; top: 2px; right: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--orange); }
+    .sbo-road__card { height: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 20px 20px 18px; }
+    .sbo-road__meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 10px; }
+    .sbo-road__num { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--amber-ink); }
+    .sbo-road__days { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fff3e8; color: #9a4b0c; white-space: nowrap; }
+    .sbo-road__card h3 { margin: 0 0 12px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+    .sbo-road__card ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: #3a3631; }
+    .sbo-road__card li + li { margin-top: 4px; }
+
+    /* payment timeline: three fixed instalments of the same project */
+    .sbo-pay { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; margin: 0 0 28px; }
+    .sbo-pay__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; position: relative; }
+    .sbo-pay__list::before { content: ""; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: repeating-linear-gradient(90deg, var(--orange) 0 8px, transparent 8px 14px); }
+    .sbo-pay__item { position: relative; }
+    .sbo-pay__mark { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; margin-bottom: 14px; box-shadow: 0 0 0 6px #f6f4f1; }
+    .sbo-pay__when { display: block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--amber-ink); margin-bottom: 6px; }
+    .sbo-pay__item h3 { margin: 0 0 4px; font-size: 16px !important; font-weight: 600 !important; }
+    .sbo-pay__amt { display: block; font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.02em; margin-bottom: 8px; }
+    .sbo-pay__amt small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .sbo-pay__item p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .sbo-sum { background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; }
+    .sbo-sum h3 { margin: 0 0 12px; font-size: 15px !important; font-weight: 600 !important; }
+    .sbo-sum dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 14.5px; }
+    .sbo-sum dt { color: var(--muted); } .sbo-sum dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+    .sbo-sum .is-total { padding-top: 10px; border-top: 1px solid var(--rule); font-weight: 700; color: var(--ink); }
+    .sbo-sum .is-each { color: var(--amber-ink); font-weight: 600; }
+    .sbo-sum p { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+    .sbo-cond { margin: 0 0 clamp(40px, 6vw, 72px); border: 1px solid var(--rule); border-radius: 12px; background: #fff; }
+    .sbo-cond summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; font-weight: 600; font-size: 15px; }
+    .sbo-cond summary::-webkit-details-marker { display: none; }
+    .sbo-cond summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--amber-ink); line-height: 1; }
+    .sbo-cond[open] summary::after { content: "−"; }
+    .sbo-cond ul { margin: 0; padding: 0 20px 18px 38px; font-size: 14px; line-height: 1.6; color: #3a3631; }
+
+    /* call to action */
+    .sbo-cta { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+    .sbo-cta h2 { margin-bottom: 12px; }
+    .sbo-cta__text p { font-size: 16px; line-height: 1.6; color: #3a3631; margin: 0 0 22px; max-width: 48ch; }
+    .sbo-btn--wa { border-color: var(--rule); color: var(--ink) !important; background: #fff; }
+    .sbo-btn--wa:hover { background: #f4f2ef; }
+    .sbo-btn--wa svg { color: #25d366; }
+    .sbo-cta__legal { margin: 18px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 52ch; }
     .sbo-card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: clamp(20px, 3vw, 34px); }
-    .sbo-amount { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
-    .sbo-amount output { font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
-    .sbo-amount small { font-size: 14px; color: var(--muted); }
-    .sbo-vat { font-size: 13.5px; color: var(--muted); margin: 0 0 22px; }
-    .sbo-range { width: 100%; margin: 6px 0 8px; accent-color: var(--orange); height: 28px; cursor: pointer; }
-    .sbo-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 18px; }
-    .sbo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-    .sbo-chips button { appearance: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: #fff; font: 600 13px/1 "Inter", system-ui, sans-serif; color: var(--ink); cursor: pointer; }
-    .sbo-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .sbo-chips button:hover:not([aria-pressed="true"]) { background: #f4f2ef; }
-    .sbo-custom { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
-    .sbo-custom input { width: 150px; min-height: 44px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; font: 500 16px "Inter", system-ui, sans-serif; color: var(--ink); }
-    .sbo-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .sbo-tier { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; background: #fff; opacity: .55; transition: opacity .25s, border-color .25s, box-shadow .25s; cursor: pointer; }
-    .sbo-tier.is-in { opacity: 1; }
-    .sbo-tier.is-current { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,122,26,.14); }
-    .sbo-tier__head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-    .sbo-tier h3 { margin: 0; font-size: 16.5px !important; font-weight: 600 !important; }
-    .sbo-tier__range { font-size: 13px; font-weight: 600; color: var(--amber-ink); white-space: nowrap; }
-    .sbo-tier p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-    .sbo-tier ul { margin: 10px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: #3a3631; display: none; }
-    .sbo-tier.is-current ul { display: block; }
-    .sbo-tier__check { display: inline-block; width: 16px; height: 16px; margin-right: 6px; border-radius: 50%; border: 1.5px solid var(--rule); vertical-align: -2px; }
-    .sbo-tier.is-in .sbo-tier__check { background: var(--orange); border-color: var(--orange); }
 
     .sbo-form { margin-top: 26px; display: grid; gap: 14px; }
     .sbo-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #3a3631; }
@@ -128,14 +174,27 @@
     .sbo .sbo-btn:focus-visible, .sbo button:focus-visible, .sbo input:focus-visible, .sbo a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
     @media (max-width: 900px) {
-      .sbo-budget { grid-template-columns: 1fr; }
+      .sbo-price, .sbo-pay, .sbo-cta { grid-template-columns: 1fr; }
+      .sbo-price__days { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+      .sbo-price__days small { flex-basis: 100%; margin-top: 6px; }
+      /* timelines become vertical */
+      .sbo-road { grid-template-columns: 1fr; gap: 14px; }
+      .sbo-road__step { padding: 0 0 0 34px; }
+      .sbo-road__step::before { top: 0; bottom: -14px; left: 7px; right: auto; width: 3px; height: auto; }
+      .sbo-road__step:last-child::before { bottom: 0; }
+      .sbo-road__dot { top: 18px; }
+      .sbo-road__step:last-child::after { display: none; }
+      .sbo-pay__list { grid-template-columns: 1fr; gap: 18px; }
+      .sbo-pay__list::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--orange) 0 8px, transparent 8px 14px); }
+      .sbo-pay__item { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; }
+      .sbo-pay__mark { grid-row: span 5; margin: 0; }
       .sbo-form__row { grid-template-columns: 1fr; }
       .sbo-hero { min-height: 88vh; }
       .sbo-crumbs { top: 84px; }
     }
   </style>
 <script src="/gimnasios-3d/proyectos/santa-barbara/concepto/protect.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://3dna.es/#organization","name":"3DNA","url":"https://3dna.es/","logo":{"@type":"ImageObject","url":"https://3dna.es/img/logo-3dna.png","width":1932,"height":295},"description":"Estudio de diseño de interiores comerciales para restaurantes, espacios fitness, entornos sanitarios y oficinas.","email":"andrei@3dna.es","address":{"@type":"PostalAddress","addressLocality":"Salobreña","addressRegion":"Granada","addressCountry":"ES"},"founder":{"@id":"https://3dna.es/#founder"},"knowsLanguage":["en","es","ru","uk"]},{"@type":"WebSite","@id":"https://3dna.es/#website","url":"https://3dna.es/","name":"3DNA","inLanguage":["en","es","ru","uk"],"publisher":{"@id":"https://3dna.es/#organization"}},{"@type":"Person","@id":"https://3dna.es/#founder","name":"Andrei Yafimenka","url":"https://3dna.es/es/nosotros/","worksFor":{"@id":"https://3dna.es/#organization"}},{"@type":"WebPage","@id":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/#webpage","url":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/","name":"Santa Bárbara Urban Fitness Club · Concepto y presupuesto | 3DNA","description":"De parking a club de fitness urbano en Granada: 717 m², tres distribuciones, gemelo digital 3D y calculadora de inversión. Elige cuánto quieres invertir en la siguiente fase.","inLanguage":"es","isPartOf":{"@id":"https://3dna.es/#website"},"about":{"@id":"https://3dna.es/#organization"},"breadcrumb":{"@id":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://3dna.es/es/"},{"@type":"ListItem","position":2,"name":"Diseño de gimnasios y centros deportivos","item":"https://3dna.es/gimnasios-3d.html"},{"@type":"ListItem","position":3,"name":"Santa Bárbara Urban Fitness Club · Concepto y presupuesto","item":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://3dna.es/#organization","name":"3DNA","url":"https://3dna.es/","logo":{"@type":"ImageObject","url":"https://3dna.es/img/logo-3dna.png","width":1932,"height":295},"description":"Estudio de diseño de interiores comerciales para restaurantes, espacios fitness, entornos sanitarios y oficinas.","email":"andrei@3dna.es","address":{"@type":"PostalAddress","addressLocality":"Salobreña","addressRegion":"Granada","addressCountry":"ES"},"founder":{"@id":"https://3dna.es/#founder"},"knowsLanguage":["en","es","ru","uk"]},{"@type":"WebSite","@id":"https://3dna.es/#website","url":"https://3dna.es/","name":"3DNA","inLanguage":["en","es","ru","uk"],"publisher":{"@id":"https://3dna.es/#organization"}},{"@type":"Person","@id":"https://3dna.es/#founder","name":"Andrei Yafimenka","url":"https://3dna.es/es/nosotros/","worksFor":{"@id":"https://3dna.es/#organization"}},{"@type":"WebPage","@id":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/#webpage","url":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/","name":"Santa Bárbara Urban Fitness Club · Concepto y presupuesto | 3DNA","description":"De parking a club de fitness urbano en Granada: 717 m², tres distribuciones, gemelo digital 3D y calculadora de inversión. Fase 2: proyecto de interiorismo completo en 30 días, precio cerrado.","inLanguage":"es","isPartOf":{"@id":"https://3dna.es/#website"},"about":{"@id":"https://3dna.es/#organization"},"breadcrumb":{"@id":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://3dna.es/es/"},{"@type":"ListItem","position":2,"name":"Diseño de gimnasios y centros deportivos","item":"https://3dna.es/gimnasios-3d.html"},{"@type":"ListItem","position":3,"name":"Santa Bárbara Urban Fitness Club · Concepto y presupuesto","item":"https://3dna.es/gimnasios-3d/proyectos/santa-barbara/"}]}]}</script>
 </head>
 <body>
 <!-- 3dna:header -->
@@ -228,17 +287,18 @@
     <img class="sbo-hero__img" src="/images/fitness/projects/santa-barbara/hero-1600.webp"
       srcset="/images/fitness/projects/santa-barbara/hero-900.webp 900w, /images/fitness/projects/santa-barbara/hero-1600.webp 1600w, /images/fitness/projects/santa-barbara/hero-1920.webp 1920w"
       sizes="100vw" width="1600" height="900" fetchpriority="high" decoding="async" alt="Modelo 3D del Santa Bárbara Urban Fitness Club: distribución A con zonas de cardio, fuerza y entrenamiento funcional">
+    <video class="sbo-hero__video" muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback width="720" height="1280" poster="/images/fitness/projects/santa-barbara/hero-1600.webp" aria-hidden="true" tabindex="-1" data-sbo-hero-video data-src="/videos/fitness/projects/santa-barbara/hero-slow.mp4"></video>
     <div class="sbo-hero__shade" aria-hidden="true"></div>
     <nav class="sbo-crumbs" aria-label="Ruta de navegación"><div class="sbo__wrap"><a href="/gimnasios-3d.html#proyectos"><span aria-hidden="true">&larr;</span> Gimnasios</a></div></nav>
     <div class="sbo__wrap sbo-hero__text">
       <p class="sbo-hero__eyebrow">Proyecto de cliente · Granada</p>
-      <h1 id="sbo-title">Santa Bárbara Urban Fitness Club</h1>
+      <h1 id="sbo-title" aria-label="Santa Bárbara Urban Fitness Club"><span aria-hidden="true">Santa<br>Bárbara<br><em>Urban</em> Fitness</span></h1>
       <p class="sbo-hero__lead">Un parking de 717 m² en la calle Santa Bárbara convertido en un club de fitness urbano premium. La primera fase ya está hecha: estado actual, tres distribuciones, gemelo digital 3D, equipamiento y calculadora de inversión.</p>
       <p class="sbo-hero__status">Concepto preliminar · Pendiente de medición en obra y verificación técnica</p>
       <div class="sbo-btns">
         <a class="sbo-btn sbo-btn--primary" href="concepto/?lang=es" data-track="offer_concept_opened" data-track-location="hero">Ver el concepto completo <span aria-hidden="true">&rarr;</span></a>
         <a class="sbo-btn sbo-btn--ghost" href="concepto/viewer.html?lang=es" data-track="offer_3d_opened" data-track-location="hero">Abrir el modelo 3D</a>
-        <a class="sbo-btn sbo-btn--ghost" href="#presupuesto">Elegir presupuesto</a>
+        <a class="sbo-btn sbo-btn--ghost" href="#presupuesto">Ver la Fase 2 · 30 días</a>
       </div>
     </div>
   </section>
@@ -267,102 +327,151 @@
     </div>
   </section>
 
-  <section class="sbo-sec sbo-sec--tint" id="presupuesto" aria-labelledby="sbo-budget-title">
+  <section class="sbo-sec sbo-sec--tint" id="presupuesto" aria-labelledby="sbo-p2-title">
     <div class="sbo__wrap">
-      <p class="sbo-label">Fase 2 · Tú decides</p>
-      <h2 id="sbo-budget-title">¿Cuánto quieres invertir en la siguiente fase?</h2>
-      <p class="sbo-intro">Elige el importe con el que te sientes cómodo. En la lista de niveles ves qué incluye: cuanto más alto, más completo es el trabajo. Enviarlo no te compromete a nada: en 48 horas te respondemos con el alcance exacto y un presupuesto cerrado para ese importe.</p>
+      <p class="sbo-label">Fase 2 · Desarrollo integral del proyecto</p>
+      <h2 id="sbo-p2-title">De la idea a la realidad en 30 días.</h2>
+      <p class="sbo-intro">La primera fase conceptual ya está desarrollada. El siguiente paso consiste en transformar esta propuesta en un proyecto de interiorismo detallado, funcional y preparado para avanzar hacia su ejecución.</p>
+      <ul class="sbo-p2-values" aria-label="La propuesta en tres puntos">
+        <li>30 días</li><li>Precio cerrado</li><li>Tres pagos</li>
+      </ul>
 
-      <div class="sbo-budget" data-offer>
-        <div class="sbo-card">
-          <p class="sbo-amount"><output id="sbo-out" for="sbo-range" aria-live="polite">2.500 €</output><small>+ IVA</small></p>
-          <p class="sbo-vat" id="sbo-vat">3.025 € con IVA (21 %)</p>
-          <label class="sr-only" for="sbo-range" style="position:absolute;left:-9999px">Importe para la siguiente fase, en euros sin IVA</label>
-          <input class="sbo-range" id="sbo-range" type="range" min="500" max="15000" step="250" value="2500" aria-describedby="sbo-vat">
-          <div class="sbo-scale" aria-hidden="true"><span>500 €</span><span>15.000 €</span></div>
-          <div class="sbo-chips" role="group" aria-label="Importes rápidos">
-            <button type="button" data-amount="900" aria-pressed="false">900 €</button>
-            <button type="button" data-amount="2500" aria-pressed="true">2.500 €</button>
-            <button type="button" data-amount="5500" aria-pressed="false">5.500 €</button>
-            <button type="button" data-amount="9500" aria-pressed="false">9.500 €</button>
+      <div class="sbo-price">
+        <div class="sbo-price__main">
+          <p class="sbo-price__kicker">Precio cerrado del proyecto</p>
+          <p class="sbo-price__amount"><b>4.575 €</b><span>+ IVA</span></p>
+          <ul class="sbo-price__lines">
+            <li>Precio cerrado del proyecto.</li>
+            <li>Plazo de desarrollo: 30 días.</li>
+            <li>Tres pagos de 1.525 € + IVA.</li>
+          </ul>
+          <p class="sbo-price__note">Un único proyecto profesional, desarrollado y entregado en un mes. No es una suscripción ni un servicio mensual.</p>
+        </div>
+        <div class="sbo-price__days" aria-label="Plazo de desarrollo: 30 días">
+          <b aria-hidden="true">30</b><span aria-hidden="true">días</span>
+          <small>Desde la idea hasta la documentación y la presentación 3D definitivas.</small>
+        </div>
+      </div>
+
+      <h3 class="sbo-p2-h">Programa de desarrollo</h3>
+      <p class="sbo-p2-sub">Un solo programa de 30 días, en tres etapas encadenadas.</p>
+      <ol class="sbo-road">
+        <li class="sbo-road__step"><span class="sbo-road__dot" aria-hidden="true"></span>
+          <div class="sbo-road__card">
+            <div class="sbo-road__meta"><span class="sbo-road__num">FASE 01</span><span class="sbo-road__days">Días 1–10</span></div>
+            <h3>Definición y planificación</h3>
+            <ul>
+              <li>Revisión de las condiciones reales del local.</li>
+              <li>Verificación de dimensiones y condicionantes del espacio.</li>
+              <li>Desarrollo de la distribución definitiva.</li>
+              <li>Optimización de circulaciones y zonas funcionales.</li>
+              <li>Actualización del modelo 3D interactivo.</li>
+            </ul>
           </div>
-          <label class="sbo-custom">Otro importe: <input type="text" inputmode="numeric" id="sbo-custom" placeholder="p. ej. 3200" aria-label="Otro importe en euros sin IVA"> €</label>
+        </li>
+        <li class="sbo-road__step"><span class="sbo-road__dot" aria-hidden="true"></span>
+          <div class="sbo-road__card">
+            <div class="sbo-road__meta"><span class="sbo-road__num">FASE 02</span><span class="sbo-road__days">Días 11–20</span></div>
+            <h3>Diseño y desarrollo</h3>
+            <ul>
+              <li>Desarrollo integral del diseño interior.</li>
+              <li>Definición de materiales, acabados e iluminación.</li>
+              <li>Selección y distribución del equipamiento.</li>
+              <li>Visualizaciones 3D fotorrealistas.</li>
+              <li>Desarrollo detallado de las principales zonas del proyecto.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="sbo-road__step"><span class="sbo-road__dot" aria-hidden="true"></span>
+          <div class="sbo-road__card">
+            <div class="sbo-road__meta"><span class="sbo-road__num">FASE 03</span><span class="sbo-road__days">Días 21–30</span></div>
+            <h3>Documentación y entrega</h3>
+            <ul>
+              <li>Finalización del diseño.</li>
+              <li>Elaboración de planos de diseño y distribución.</li>
+              <li>Especificaciones de materiales y equipamiento.</li>
+              <li>Documentación de diseño para solicitar presupuestos de ejecución.</li>
+              <li>Entrega de la presentación 3D interactiva definitiva.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
 
+      <h3 class="sbo-p2-h">Calendario de pagos</h3>
+      <p class="sbo-p2-sub">Tres pagos fijos de un único proyecto que se completa en 30 días.</p>
+      <div class="sbo-pay">
+        <ol class="sbo-pay__list">
+          <li class="sbo-pay__item"><span class="sbo-pay__mark" aria-hidden="true">1</span>
+            <span class="sbo-pay__when">Inicio</span>
+            <h3>Primer pago</h3>
+            <span class="sbo-pay__amt">1.525 € <small>+ IVA</small></span>
+            <p>A la aceptación del presupuesto y al inicio del proyecto.</p>
+          </li>
+          <li class="sbo-pay__item"><span class="sbo-pay__mark" aria-hidden="true">2</span>
+            <span class="sbo-pay__when">Día 15</span>
+            <h3>Segundo pago</h3>
+            <span class="sbo-pay__amt">1.525 € <small>+ IVA</small></span>
+            <p>En el día 15, con la presentación de los avances del proyecto.</p>
+          </li>
+          <li class="sbo-pay__item"><span class="sbo-pay__mark" aria-hidden="true">3</span>
+            <span class="sbo-pay__when">Día 30</span>
+            <h3>Tercer pago</h3>
+            <span class="sbo-pay__amt">1.525 € <small>+ IVA</small></span>
+            <p>A la finalización del proyecto y antes de la entrega definitiva de la documentación.</p>
+          </li>
+        </ol>
+        <div class="sbo-sum">
+          <h3>Resumen económico</h3>
+          <dl>
+            <dt>Base imponible</dt><dd>4.575,00 €</dd>
+            <dt>IVA (21 %)</dt><dd>960,75 €</dd>
+            <dt class="is-total">Total</dt><dd class="is-total">5.535,75 €</dd>
+            <dt class="is-each">Cada pago con IVA</dt><dd class="is-each">1.845,25 €</dd>
+          </dl>
+          <p>Los tres pagos corresponden a un único proyecto completado en 30 días.</p>
+        </div>
+      </div>
+
+      <details class="sbo-cond">
+        <summary>Condiciones profesionales</summary>
+        <ul>
+          <li>Precio cerrado para el alcance de trabajo descrito.</li>
+          <li>Dos rondas de ajustes incluidas.</li>
+          <li>Plazo de ejecución de 30 días desde la aceptación del presupuesto, la recepción del primer pago y la disponibilidad de la información necesaria.</li>
+          <li>El cumplimiento del plazo requiere la colaboración del cliente y la validación de las propuestas dentro de los plazos acordados.</li>
+          <li>Los proyectos técnicos de ingeniería, licencias, dirección de obra y servicios de terceros no están incluidos.</li>
+          <li>Los trabajos adicionales fuera del alcance acordado se presupuestarán por separado.</li>
+        </ul>
+      </details>
+
+      <div class="sbo-cta" id="empezar" data-offer>
+        <div class="sbo-cta__text">
+          <h2>¿Empezamos?</h2>
+          <p>En solo 30 días, transformaremos la propuesta conceptual que ya conoces en un proyecto de interiorismo detallado, funcional y visualmente definido.</p>
+          <a class="sbo-btn sbo-btn--wa" href="https://wa.me/34722878642" data-offer-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>Consultar por WhatsApp</a>
+          <p class="sbo-cta__legal">Enviar el formulario expresa tu interés en continuar y solicita la confirmación formal del acuerdo profesional. No genera automáticamente un contrato vinculante.</p>
+        </div>
+        <div class="sbo-card">
           <div data-offer-form-state>
             <form class="sbo-form" data-offer-form novalidate>
-              <div class="sbo-form__summary" id="sbo-summary" aria-live="polite"></div>
+              <div class="sbo-form__summary">Fase 2 · Desarrollo integral del proyecto: <b>4.575 € + IVA</b> · 30 días · tres pagos de 1.525 € + IVA</div>
               <div class="sbo-form__row">
                 <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
                 <label>Email o teléfono<input type="text" name="contacto" autocomplete="email" required></label>
               </div>
-              <label>Forma de pago preferida
-                <select name="pago">
-                  <option value="50 % al empezar y 50 % a la entrega">50 % al empezar y 50 % a la entrega</option>
-                  <option value="Por fases (pago por cada entrega)">Por fases (pago por cada entrega)</option>
-                  <option value="Pago único al empezar">Pago único al empezar</option>
-                  <option value="Prefiero hablarlo">Prefiero hablarlo</option>
-                </select>
-              </label>
-              <label>Comentario (opcional)<textarea name="comentario" placeholder="Qué es lo más importante para ti en la siguiente fase, plazos, dudas…"></textarea></label>
+              <label>Comentarios (opcional)<textarea name="comentario" placeholder="Fecha de inicio deseada, dudas, información del local…"></textarea></label>
               <div class="sbo-hp" aria-hidden="true"><label>Web<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
               <p class="sbo-form__error" data-offer-error hidden></p>
-              <button type="submit" class="sbo-btn sbo-btn--dark" data-offer-submit><span data-offer-submit-label>Enviar mi propuesta</span> <span aria-hidden="true">&rarr;</span></button>
+              <button type="submit" class="sbo-btn sbo-btn--primary" data-offer-submit><span data-offer-submit-label>Confirmar interés e iniciar la Fase 2</span> <span aria-hidden="true">&rarr;</span></button>
               <p class="sbo-form__privacy">Al enviar aceptas la <a href="/politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. Usamos tus datos solo para responder a esta propuesta.</p>
             </form>
-            <p class="sbo-alt">¿Prefieres hablarlo? <a href="#" data-offer-wa target="_blank" rel="noopener">Envíalo por WhatsApp</a> o escribe a <a href="mailto:andrei@3dna.es">andrei@3dna.es</a>.</p>
           </div>
           <div class="sbo-done-msg" data-offer-done tabindex="-1" hidden>
-            <h3>¡Recibido, gracias!</h3>
-            <p>Te respondemos en 48 horas con el alcance exacto y el presupuesto cerrado para <b data-offer-done-amount></b>. Hasta entonces, nada está contratado.</p>
+            <h3>¡Gracias! Hemos recibido tu confirmación de interés.</h3>
+            <p>Te enviaremos la confirmación formal del acuerdo profesional para iniciar la Fase 2. Hasta que ambas partes la firmen, nada está contratado.</p>
           </div>
         </div>
-
-        <ol class="sbo-tiers" aria-label="Qué incluye cada importe">
-          <li class="sbo-tier" data-min="500" data-max="1499">
-            <div class="sbo-tier__head"><h3><span class="sbo-tier__check" aria-hidden="true"></span>Ajuste del concepto</h3><span class="sbo-tier__range">500–1.499 €</span></div>
-            <p>Afinamos la distribución elegida con tus comentarios.</p>
-            <ul>
-              <li>Una ronda de cambios sobre la distribución A (o la que elijas)</li>
-              <li>Planos y modelo 3D actualizados</li>
-              <li>Dossier PDF para socios, banco o propietario</li>
-              <li>Videollamada de presentación · plazo orientativo: 1 semana</li>
-            </ul>
-          </li>
-          <li class="sbo-tier" data-min="1500" data-max="3999">
-            <div class="sbo-tier__head"><h3><span class="sbo-tier__check" aria-hidden="true"></span>Concepto verificado en obra</h3><span class="sbo-tier__range">1.500–3.999 €</span></div>
-            <p>Todo lo anterior, con medidas reales del local.</p>
-            <ul>
-              <li>Toma de datos en el parking: altura libre real, pilares, instalaciones visibles, accesos</li>
-              <li>Modelo 3D y planos rehechos con las medidas reales</li>
-              <li>6 imágenes fotorrealistas de las zonas clave</li>
-              <li>Equipamiento con ofertas reales de 2–3 proveedores</li>
-              <li>Dos rondas de cambios · plazo orientativo: 2–3 semanas</li>
-            </ul>
-          </li>
-          <li class="sbo-tier" data-min="4000" data-max="7999">
-            <div class="sbo-tier__head"><h3><span class="sbo-tier__check" aria-hidden="true"></span>Proyecto de interiorismo</h3><span class="sbo-tier__range">4.000–7.999 €</span></div>
-            <p>Todo lo anterior, documentado para pedir presupuestos de obra.</p>
-            <ul>
-              <li>Plantas de acabados, techos e iluminación</li>
-              <li>Alzados de recepción, vestuarios y zonas principales</li>
-              <li>Mobiliario a medida y señalética</li>
-              <li>Vídeo del recorrido de 60 s renderizado</li>
-              <li>Paquete para pedir ofertas a constructoras · plazo orientativo: 4–6 semanas</li>
-            </ul>
-          </li>
-          <li class="sbo-tier" data-min="8000" data-max="1000000">
-            <div class="sbo-tier__head"><h3><span class="sbo-tier__check" aria-hidden="true"></span>Desarrollo completo y acompañamiento</h3><span class="sbo-tier__range">8.000 € o más</span></div>
-            <p>Todo lo anterior, y te acompañamos hasta la apertura.</p>
-            <ul>
-              <li>Coordinación con el arquitecto o ingeniero que firma la licencia (sus honorarios no están incluidos)</li>
-              <li>Comparativa de ofertas de obra y de equipamiento</li>
-              <li>Visitas de seguimiento durante la obra</li>
-              <li>Kit de lanzamiento: web del club, vídeos para redes e imágenes de preventa</li>
-            </ul>
-          </li>
-        </ol>
       </div>
-      <p class="sbo-note">Importes sin IVA. Son una propuesta tuya, no un precio cerrado: el presupuesto definitivo se acuerda por escrito antes de empezar. No incluyen proyecto técnico ni licencias, tasas, obra ni equipamiento.</p>
     </div>
   </section>
 
@@ -542,48 +651,28 @@
 <script src="/assets/js/main.js?v=20261209b"></script>
 <script>
 (() => {
+  const v = document.querySelector('[data-sbo-hero-video]');
+  if (!v) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
+  v.src = v.dataset.src;
+  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  play();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); else play(); });
+})();
+</script>
+<script>
+(() => {
   const root = document.querySelector('[data-offer]');
   if (!root) return;
   const API = 'https://threedna-site.onrender.com/api/lead';
   const WA = '34722878642';
-  const MIN = 500, MAX = 15000;
-  const range = document.getElementById('sbo-range');
-  const out = document.getElementById('sbo-out');
-  const vat = document.getElementById('sbo-vat');
-  const custom = document.getElementById('sbo-custom');
-  const chips = [...root.querySelectorAll('[data-amount]')];
-  const tiers = [...root.querySelectorAll('.sbo-tier')];
-  const summary = document.getElementById('sbo-summary');
+  // fixed price (not editable): 4.575 € + IVA in three equal instalments
+  const BASE = 4575, VAT = 0.21, PAYMENTS = 3;
+  const PRICE = 'Fase 2 · Desarrollo integral del proyecto: 4.575 € + IVA (5.535,75 € con IVA), 30 días, tres pagos de 1.525 € + IVA (1.845,25 € con IVA)';
   const form = root.querySelector('[data-offer-form]');
   const errorEl = root.querySelector('[data-offer-error]');
   const wa = root.querySelector('[data-offer-wa]');
-  const eur = (n) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0, useGrouping: 'always' }).format(n) + ' €';
-  let amount = Number(range.value);
-
-  const tierOf = (a) => tiers.find((t) => a >= +t.dataset.min && a <= +t.dataset.max) || tiers[0];
-  const tierName = (t) => t.querySelector('h3').textContent.trim();
-
-  function set(a, from) {
-    amount = Math.max(MIN, Math.round(a));
-    out.textContent = eur(amount);
-    vat.textContent = `${eur(Math.round(amount * 1.21))} con IVA (21 %)`;
-    if (from !== 'range') range.value = Math.min(MAX, amount);
-    if (from !== 'custom') custom.value = '';
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.amount === amount)));
-    const cur = tierOf(amount);
-    tiers.forEach((t) => { t.classList.toggle('is-in', +t.dataset.min <= amount); t.classList.toggle('is-current', t === cur); });
-    summary.innerHTML = `Tu propuesta: <b>${eur(amount)} + IVA</b> · nivel <b>${tierName(cur)}</b>`;
-    const text = `Hola, he visto el concepto del Santa Bárbara Urban Fitness Club. Para la siguiente fase propongo ${eur(amount)} + IVA (${tierName(cur)}).`;
-    wa.href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
-  }
-  range.addEventListener('input', () => set(+range.value, 'range'));
-  chips.forEach((c) => c.addEventListener('click', () => set(+c.dataset.amount)));
-  tiers.forEach((t) => t.addEventListener('click', () => { if (tierOf(amount) !== t) set(+t.dataset.min === 500 ? 900 : +t.dataset.min); }));
-  custom.addEventListener('input', () => {
-    const n = Number(custom.value.replace(/[^\d]/g, ''));
-    if (n >= MIN) set(n, 'custom');
-  });
-  set(amount);
+  wa.href = `https://wa.me/${WA}?text=${encodeURIComponent('Hola, he visto la propuesta de la Fase 2 del Santa Bárbara Urban Fitness Club (4.575 € + IVA, 30 días, tres pagos). Me gustaría consultar algunos detalles.')}`;
 
   const fields = { nombre: form.elements.nombre, contacto: form.elements.contacto };
   const contactKind = (v) => {
@@ -609,14 +698,12 @@
     busy = true;
     const btn = form.querySelector('[data-offer-submit]'), label = form.querySelector('[data-offer-submit-label]');
     btn.disabled = true; const old = label.textContent; label.textContent = 'Enviando…';
-    const cur = tierOf(amount);
     const now = new Date();
     const mensaje = [
-      'PRESUPUESTO · Santa Bárbara Urban Fitness Club (fase 2)',
-      `Importe propuesto: ${eur(amount)} + IVA (${eur(Math.round(amount * 1.21))} con IVA)`,
-      `Nivel: ${tierName(cur)}`,
-      `Forma de pago preferida: ${form.elements.pago.value}`,
-      `Comentario: ${form.elements.comentario.value.trim() || '-'}`
+      'CONFIRMACIÓN DE INTERÉS · Santa Bárbara Urban Fitness Club (fase 2)',
+      PRICE,
+      'El cliente solicita la confirmación formal del acuerdo profesional (no es un contrato).',
+      `Comentarios: ${form.elements.comentario.value.trim() || '-'}`
     ].join('\n');
     const payload = {
       nombre, contacto,
@@ -625,15 +712,14 @@
       company_website: form.elements.company_website.value,
       fecha_envio_iso: now.toISOString(),
       fecha_envio_local: now.toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'medium', hour12: false, timeZone: 'Europe/Madrid' }),
-      version_formulario: '3dna-offer-santa-barbara-v1'
+      version_formulario: '3dna-offer-santa-barbara-v2'
     };
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ payload }) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       root.querySelector('[data-offer-form-state]').hidden = true;
-      root.querySelector('[data-offer-done-amount]').textContent = `${eur(amount)} + IVA`;
       const done = root.querySelector('[data-offer-done]'); done.hidden = false; done.focus();
-      if (window.track && !payload.company_website) window.track('offer_budget_submitted', { offer: 'santa-barbara', tier: cur.dataset.min, contact_method: kind });
+      if (window.track && !payload.company_website) window.track('offer_phase2_confirmed', { offer: 'santa-barbara', value: BASE, contact_method: kind });
     } catch (err) {
       console.error('Offer form failed:', err);
       showError('No se ha podido enviar. Inténtalo de nuevo o escríbenos por WhatsApp.');
@@ -641,6 +727,9 @@
       busy = false; btn.disabled = false; label.textContent = old;
     }
   });
+  // self-check of the published figures
+  const total = Math.round(BASE * (1 + VAT) * 100) / 100, each = Math.round(BASE / PAYMENTS * (1 + VAT) * 100) / 100;
+  if (total !== 5535.75 || each !== 1845.25 || BASE / PAYMENTS !== 1525) console.warn('[3DNA] Phase 2 price figures do not add up');
 })();
 </script>
 </body>
