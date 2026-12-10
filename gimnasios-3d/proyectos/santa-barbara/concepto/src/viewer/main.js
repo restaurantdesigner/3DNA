@@ -62,6 +62,8 @@ const ortho = new THREE.OrthographicCamera(-20, 20, 20, -20, 0.1, 300);
 ortho.position.set(0, 120, 0.001); ortho.up.set(0, 0, -1); ortho.lookAt(0, 0, 0);
 let activeCam = camera;
 const labelRenderer = new CSS2DRenderer({ element: $('#labels') });
+// a zone dot is clickable: it selects its zone (the name stays shown while selected)
+$('#labels').addEventListener('click', (e) => { const p = e.target.closest('.pin[data-zone]'); if (p) { e.stopPropagation(); selectZone(p.dataset.zone, false); } });
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 2; controls.maxDistance = 110; controls.target.set(0, 0, 0);
 const orthoControls = new OrbitControls(ortho, canvas);
@@ -223,6 +225,7 @@ function selectItem(o) {
   parent !== window && parent.postMessage({ type: 'sbfc:selected', key: it.k }, '*');
 }
 function highlightZone(id) {
+  document.querySelectorAll('#labels .pin[data-zone]').forEach((p) => p.classList.toggle('is-on', p.dataset.zone === id));
   for (const d of Object.values(layoutGroups())) d.hi.children.forEach((m) => { m.material.opacity = m.userData.zoneId === id ? 0.28 : 0; m.visible = m.userData.zoneId === id; });
 }
 function selectZone(id, fly) {

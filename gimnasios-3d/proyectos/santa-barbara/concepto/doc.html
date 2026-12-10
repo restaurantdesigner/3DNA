@@ -17,7 +17,7 @@
 <meta name="robots" content="noindex, follow">
 </head>
 <body>
-<nav id="nav"><a class="mark" href="index.html">3DNA<span>.ES</span></a><span class="pname" id="docName"></span><div class="links"><a href="index.html#docs">← Documents</a></div></nav>
+<nav id="nav"><a class="mark" href="index.html"><img class="logo3dna" src="assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"></a><span class="pname" id="docName"></span><div class="links"><a href="index.html#docs">← Documents</a></div></nav>
 <article class="md" id="md">Loading…</article>
 <script type="module">
 const f = new URLSearchParams(location.search).get('f') || 'EXISTING_CONDITIONS.md';
@@ -28,6 +28,9 @@ document.getElementById('docName').textContent = f;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${/^(https?:|\.\.?\/|[\w-]+\.(svg|html|csv|json|md))/.test(u) ? (u.endsWith('.md') && !u.includes('/') ? 'doc.html?f=' + u : u) : '#'}">${t}</a>`);
+// the brand name in running text becomes the 3DNA.ES wordmark (never inside code: prompts stay copyable text)
+const LOGO = '<img class="logo3dna logo3dna--inline" src="assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES">';
+const brand = (html) => html.split(/(<code>[\s\S]*?<\/code>|<pre>[\s\S]*?<\/pre>)/).map((part, i) => (i % 2 ? part : part.replace(/3DNA\.ES/g, LOGO))).join('');
 function md(src) {
   const lines = src.replace(/\r/g, '').split('\n'), out = []; let i = 0;
   while (i < lines.length) {
@@ -54,7 +57,7 @@ function md(src) {
   }
   return out.join('\n');
 }
-fetch(path).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => { document.getElementById('md').innerHTML = md(t); document.title = f + ' — Santa Bárbara Urban Fitness Club'; })
+fetch(path).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => { document.getElementById('md').innerHTML = brand(md(t)); document.title = f + ' — Santa Bárbara Urban Fitness Club'; })
   .catch((e) => { document.getElementById('md').textContent = 'Could not load ' + path + ' (' + e.message + ')'; });
 </script>
 </body>

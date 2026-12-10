@@ -230,3 +230,8 @@ footer { padding: 50px 0; border-top: 1px solid var(--line); color: var(--sub); 
   .viewer-frame { aspect-ratio: 3/4; }
 }
 @media (max-width: 560px) { #nav .pname { display: none; } #nav .lang { margin-left: auto; } .grid3, .grid4 { grid-template-columns: 1fr; } .calc-actions { margin-left: 0; } }
+
+/* 3DNA.ES wordmark (assets/brand): everywhere the brand appears */
+.logo3dna { display: block; height: 17px; width: auto; }
+.logo3dna--inline { display: inline-block; height: .95em; vertical-align: -0.08em; }
+.logo3dna--foot { display: inline-block; height: 13px; vertical-align: -1px; }

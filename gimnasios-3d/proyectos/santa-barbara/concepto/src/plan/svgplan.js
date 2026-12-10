@@ -1,4 +1,5 @@
 // SVG plan renderer (browser + Node). Produces existing-condition and proposed plans from the shared data.
+import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H } from '../data/brand.js';
 import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STALL_LINES, STREETS, TEXT_LABELS, GROSS_AREA } from '../data/site.js';
 import { LAYOUTS } from '../data/layouts.js';
 import { PARTITIONS, FEATURES } from '../data/architecture.js';
@@ -186,7 +187,8 @@ export function renderPlan(o = {}) {
     const X0 = tx(34.6); let y = ty(37.2);
     const T = (txt, size, fill, weight = 400, dy = size * 1.35) => { y += dy; return `<text x="${X0}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}">${esc(txt)}</text>`; };
     let g = `<g class="titleblock"><rect x="${X0 - 40}" y="${ty(37.6)}" width="${tx(45.6) - X0 + 40}" height="${ty(-1.8) - ty(37.6)}" fill="none" stroke="${th.sub}" stroke-opacity="0.4" stroke-width="3"/>`;
-    g += T('3DNA.ES', 46, th.accent, 800, 0);
+    // 3DNA.ES wordmark (white on the dark theme, ink on the light one), 44 px high, baseline where the text was
+    g += `<image x="${X0}" y="${y - 40}" height="44" width="${(44 * LOGO_W / LOGO_H).toFixed(1)}" href="${th === THEMES.light ? LOGO_DARK : LOGO_WHITE}"/>`;
     g += T('SANTA BÁRBARA', 78, th.text, 800, 110) + T('URBAN FITNESS CLUB', 52, th.text, 300);
     g += T(L(lay, lang).toUpperCase(), 34, th.accent, 700, 90);
     g += T('C/ Acera de Canasteros 1 · C/ Santa Bárbara · Granada', 28, th.sub, 400, 60);

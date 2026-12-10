@@ -28,7 +28,7 @@ export const SHOTS = [
       K(43.01, [24.6, 9.1, 1.7], [28.6, 11.8, 1.0]), K(46, [25.0, 13.8, 1.8], [28.0, 9.6, 1.0]),
       K(46.01, [11.0, 12.5, 1.7], [7.0, 15.8, 0.7]), K(50, [6.4, 12.4, 1.6], [9.6, 16.5, 0.8])] },
   { from: 50, to: 60, ceiling: false, above: false, overview: true, branding: true,
-    caption: { en: '50–60 · Architectural overview — Santa Bárbara Urban Fitness Club · 3DNA.ES', es: '50–60 · Vista arquitectónica — Santa Bárbara Urban Fitness Club · 3DNA.ES' },
+    caption: { en: '50–60 · Architectural overview — Santa Bárbara Urban Fitness Club', es: '50–60 · Vista arquitectónica — Santa Bárbara Urban Fitness Club' },
     keys: [K(50, [15, -12, 20], [15, 17, 0], 45), K(54, [38, 4, 24], [15, 18, 0], 45), K(57, [36, 34, 30], [15, 18, 0], 45), K(60, [15, 18.1, 46], [15, 18, 0], 45)] },
 ];
 export const DURATION = 60;

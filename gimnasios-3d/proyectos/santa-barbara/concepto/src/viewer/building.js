@@ -34,8 +34,12 @@ function segBox(a, b, thick, y0, y1, mat, offset = 0) {
   m.rotation.y = ang;
   return m;
 }
+// A label is a small glowing dot; its name shows on hover, or while its zone is selected (viewer.css .pin).
 function label(text, cls = 'zlabel') {
-  const d = document.createElement('div'); d.className = cls; d.textContent = text; return new CSS2DObject(d);
+  const d = document.createElement('div'); d.className = `pin pin--${cls}`;
+  const dot = document.createElement('i'), name = document.createElement('span');
+  name.textContent = text; dot.setAttribute('aria-label', text); d.append(dot, name);
+  return new CSS2DObject(d);
 }
 
 export function buildWorld({ H, lang }) {
@@ -296,7 +300,7 @@ export function buildWorld({ H, lang }) {
       // label
       if (!['gallery', 'exit2-lobby', 'cleaning'].includes(z.id)) {
         const c = z.id === 'tunnel' ? [2.6, 21] : centroid(z.poly);
-        const lb = label(L(z.short || z.name, lang).split(/[(—]/)[0].trim()); lb.position.copy(V(c[0], c[1], 2.0)); lb.userData.zoneId = z.id; labels.add(lb);
+        const lb = label(L(z.short || z.name, lang).split(/[(—]/)[0].trim()); lb.position.copy(V(c[0], c[1], 2.0)); lb.userData.zoneId = z.id; lb.element.dataset.zone = z.id; labels.add(lb);
       }
     }
     if (ledWhite.length) { const m = new THREE.Mesh(mergeGeometries(ledWhite), MAT.ledWhite); m.userData.ledRun = 'white'; fit.add(m); }
