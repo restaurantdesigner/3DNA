@@ -161,14 +161,22 @@
       "linkLang": "es",
       "summaryKey": "cardSummary",
       "cover": {
-        "base": "/images/fitness/projects/santa-barbara/card",
+        "base": "/images/fitness/projects/santa-barbara/hero-card",
         "widths": [
           464
         ],
         "width": 464,
         "height": 832,
         "altKey": "cardCover",
-        "portrait": true
+        "video": "/videos/fitness/projects/santa-barbara/hero-slow.mp4",
+        "portrait": true,
+        "mode": "hero",
+        "logo": {
+          "src": "/images/fitness/projects/santa-barbara/logo.webp",
+          "width": 1200,
+          "height": 301
+        },
+        "statusKey": "statusLine"
       }
     }
   ]

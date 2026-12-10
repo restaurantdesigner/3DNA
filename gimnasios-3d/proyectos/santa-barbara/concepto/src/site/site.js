@@ -138,29 +138,49 @@ function zoning() {
   $('#zZones').textContent = lay.zones.length;
 }
 
-// ── equipment catalogue
-let eqFilter = 'all';
+// ── equipment catalogue: a spreadsheet (sortable columns, category filter, totals row)
+let eqFilter = 'all', eqSort = { key: 'cat', dir: 1 };
 function equipment() {
-  const lay = LAYOUTS[SELECTED], agg = new Map();
-  for (const it of lay.items) { const s = spec(it.k); if (s.cat === 'fixture') continue; if (!agg.has(it.k)) agg.set(it.k, { s, n: 0 }); agg.get(it.k).n++; }
-  const cats = [...new Set([...agg.values()].map((a) => a.s.cat))];
-  $('#eqFilters').innerHTML = `<button data-f="all" class="${eqFilter === 'all' ? 'on' : ''}">${lang === 'es' ? 'Todo' : 'All'} (${[...agg.values()].reduce((s, a) => s + a.n, 0)})</button>` +
+  const es = lang === 'es', lay = LAYOUTS[SELECTED], agg = new Map();
+  for (const it of lay.items) { const s = spec(it.k); if (s.cat === 'fixture') continue; if (!agg.has(it.k)) agg.set(it.k, { k: it.k, s, n: 0 }); agg.get(it.k).n++; }
+  const all = [...agg.values()];
+  const cats = [...new Set(all.map((a) => a.s.cat))];
+  $('#eqFilters').innerHTML = `<button data-f="all" class="${eqFilter === 'all' ? 'on' : ''}">${es ? 'Todo' : 'All'} (${all.reduce((t, a) => t + a.n, 0)})</button>` +
     cats.map((c) => `<button data-f="${c}" class="${eqFilter === c ? 'on' : ''}"><i style="background:${CATEGORY_META[c].color}"></i>${L(CATEGORY_META[c])}</button>`).join('');
   $$('#eqFilters button').forEach((b) => (b.onclick = () => { eqFilter = b.dataset.f; equipment(); }));
-  let total = 0;
-  const cards = [...agg.entries()].filter(([, a]) => eqFilter === 'all' || a.s.cat === eqFilter).map(([k, { s, n }]) => {
-    total += (s.price || 0) * n;
-    const sc = 50 / Math.max(s.w + (s.clr?.s || 0) * 2, s.d + (s.clr?.f || 0) + (s.clr?.b || 0), 1);
-    const cw = (s.w + (s.clr?.s || 0) * 2) * sc, cd = (s.d + (s.clr?.f || 0) + (s.clr?.b || 0)) * sc;
-    const icon = `<svg viewBox="-40 -32 80 64"><rect x="${-cw / 2}" y="${-cd / 2}" width="${cw}" height="${cd}" fill="none" stroke="#ffffff30" stroke-dasharray="2 2"/><rect x="${-s.w * sc / 2}" y="${-cd / 2 + (s.clr?.b || 0) * sc}" width="${s.w * sc}" height="${s.d * sc}" rx="1.5" fill="${CATEGORY_META[s.cat].color}" fill-opacity=".85"/></svg>`;
-    return `<div class="eq"><div class="top"><h4>${L(s.name)}</h4><span class="n">×${n}</span></div><div class="icon">${icon}</div>
-      <div class="meta">${s.w.toFixed(2)} × ${s.d.toFixed(2)} × ${s.h.toFixed(2)} m${s.clr ? ` · ${lang === 'es' ? 'libre' : 'clear'} ${s.clr.f}/${s.clr.b}/${s.clr.s} m` : ''}</div>
-      <div class="meta">${s.price ? `≈ ${fmt(s.price)} € ${lang === 'es' ? 'ud.' : 'ea.'} · <span title="${s.src === 'list' ? 'supplier list-price median' : 'planning allowance'}">${s.src === 'list' ? (lang === 'es' ? 'tarifa' : 'list') : (lang === 'es' ? 'supuesto' : 'assumed')}</span>` : '—'}</div>
-      <button data-k="${k}">${lang === 'es' ? 'Ver en 3D →' : 'View in 3D →'}</button></div>`;
+  const COLS = [
+    { key: 'name', label: es ? 'Equipo' : 'Item', v: (a) => L(a.s.name) },
+    { key: 'cat', label: es ? 'Categoría' : 'Category', v: (a) => cats.indexOf(a.s.cat), txt: (a) => L(CATEGORY_META[a.s.cat]) },
+    { key: 'w', label: es ? 'Ancho' : 'Width', num: 1, unit: 'm', v: (a) => a.s.w },
+    { key: 'd', label: es ? 'Fondo' : 'Depth', num: 1, unit: 'm', v: (a) => a.s.d },
+    { key: 'h', label: es ? 'Alto' : 'Height', num: 1, unit: 'm', v: (a) => a.s.h },
+    { key: 'clr', label: es ? 'Libre del. / tras. / lat.' : 'Clear front / back / side', num: 1, unit: 'm', v: (a) => (a.s.clr ? a.s.clr.f + a.s.clr.b + a.s.clr.s : -1), txt: (a) => (a.s.clr ? `${a.s.clr.f} / ${a.s.clr.b} / ${a.s.clr.s}` : '—') },
+    { key: 'n', label: es ? 'Uds.' : 'Qty', num: 1, v: (a) => a.n },
+    { key: 'price', label: es ? 'Precio ud.' : 'Unit price', num: 1, unit: '€', v: (a) => a.s.price || 0, txt: (a) => (a.s.price ? fmt(a.s.price) : '—') },
+    { key: 'total', label: 'Total', num: 1, unit: '€', v: (a) => (a.s.price || 0) * a.n, txt: (a) => (a.s.price ? fmt(a.s.price * a.n) : '—') },
+    { key: 'src', label: es ? 'Fuente' : 'Source', v: (a) => a.s.src || '', txt: (a) => (a.s.src === 'list' ? (es ? 'tarifa' : 'list') : (es ? 'supuesto' : 'assumed')) }
+  ];
+  const col = COLS.find((c) => c.key === eqSort.key) || COLS[1];
+  const rows = all.filter((a) => eqFilter === 'all' || a.s.cat === eqFilter).sort((a, b) => {
+    const x = col.v(a), y = col.v(b);
+    const r = typeof x === 'string' ? x.localeCompare(y, lang) : x - y;
+    return (r * eqSort.dir) || L(a.s.name).localeCompare(L(b.s.name), lang);
   });
-  $('#eqGrid').innerHTML = cards.join('');
-  $$('#eqGrid button').forEach((b) => (b.onclick = () => focus3D(b.dataset.k)));
-  $('#eqTotal').innerHTML = `${lang === 'es' ? 'Subtotal indicativo de la selección' : 'Indicative subtotal of selection'}: <b>${fmt(total)} €</b> ${lang === 'es' ? 'sin IVA (medianas de tarifa de proveedor; no es un presupuesto)' : 'excl. IVA (supplier list-price medians; not a quotation)'}`;
+  const total = rows.reduce((t, a) => t + (a.s.price || 0) * a.n, 0), units = rows.reduce((t, a) => t + a.n, 0);
+  const cell = (c, a) => {
+    if (c.key === 'name') return `<td class="nm"><i style="background:${CATEGORY_META[a.s.cat].color}"></i>${L(a.s.name)}</td>`;
+    const t = c.txt ? c.txt(a) : (c.unit === 'm' ? c.v(a).toFixed(2) : c.v(a));
+    return `<td class="${c.num ? 'num' : ''}${c.key === 'src' || c.key === 'cat' ? ' sub' : ''}${c.key === 'total' ? ' tot' : ''}">${t}</td>`;
+  };
+  const arrow = (k) => (eqSort.key === k ? (eqSort.dir > 0 ? '▲' : '▼') : '↕');
+  $('#eqGrid').innerHTML = `<div class="sheet"><table>
+    <thead><tr><th class="rn">#</th>${COLS.map((c) => `<th class="${c.num ? 'num' : ''}${eqSort.key === c.key ? ' sorted' : ''}" data-key="${c.key}" aria-sort="${eqSort.key === c.key ? (eqSort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button">${c.label}${c.unit ? ` <small>${c.unit}</small>` : ''}<span class="ar">${arrow(c.key)}</span></button></th>`).join('')}<th class="act"></th></tr></thead>
+    <tbody>${rows.map((a, i) => `<tr><td class="rn">${i + 1}</td>${COLS.map((c) => cell(c, a)).join('')}<td class="act"><button data-k="${a.k}" title="${es ? 'Ver en 3D' : 'View in 3D'}">3D →</button></td></tr>`).join('')}</tbody>
+    <tfoot><tr><td class="rn"></td><td colspan="6">${es ? 'Total de la selección' : 'Selection total'}</td><td class="num">${units}</td><td></td><td class="num tot">${fmt(total)}</td><td colspan="2"></td></tr></tfoot>
+  </table></div>`;
+  $$('#eqGrid th[data-key] button').forEach((b) => (b.onclick = () => { const k = b.parentElement.dataset.key; const c = COLS.find((x) => x.key === k); eqSort = { key: k, dir: eqSort.key === k ? -eqSort.dir : (c.num ? -1 : 1) }; equipment(); }));
+  $$('#eqGrid td.act button').forEach((b) => (b.onclick = () => focus3D(b.dataset.k)));
+  $('#eqTotal').innerHTML = `${es ? 'Importes en euros sin IVA (medianas de tarifa de proveedor; no es un presupuesto). Pulsa un encabezado para ordenar.' : 'Amounts in euros excl. IVA (supplier list-price medians; not a quotation). Click a header to sort.'} <a href="docs/equipment_schedule_${SELECTED}.csv" download>${es ? 'Descargar CSV' : 'Download CSV'}</a>`;
 }
 
 // ── materials

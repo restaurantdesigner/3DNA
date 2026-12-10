@@ -235,3 +235,34 @@ footer { padding: 50px 0; border-top: 1px solid var(--line); color: var(--sub); 
 .logo3dna { display: block; height: 17px; width: auto; }
 .logo3dna--inline { display: inline-block; height: .95em; vertical-align: -0.08em; }
 .logo3dna--foot { display: inline-block; height: 13px; vertical-align: -1px; }
+
+/* equipment catalogue as a spreadsheet */
+.eq-grid:has(.sheet) { display: block; }
+.sheet { overflow: auto; max-height: 72vh; border: 1px solid var(--line); border-radius: 10px; background: #0d0e10; }
+.sheet table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sheet th, .sheet td { padding: 7px 10px; border-bottom: 1px solid #ffffff10; border-right: 1px solid #ffffff0a; text-align: left; white-space: nowrap; }
+.sheet thead th { position: sticky; top: 0; z-index: 2; background: #17181b; border-bottom: 1px solid var(--line); font-weight: 600; color: var(--fg); }
+.sheet th button { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; display: inline-flex; gap: 5px; align-items: baseline; }
+.sheet th button small { color: var(--sub); font-weight: 400; }
+.sheet th .ar { font-size: 9px; color: #ffffff40; }
+.sheet th.sorted .ar { color: var(--acc); }
+.sheet .num { text-align: right; }
+.sheet .rn { width: 1%; text-align: right; color: #ffffff45; background: #121316; position: sticky; left: 0; z-index: 1; }
+.sheet thead .rn { z-index: 3; background: #17181b; }
+.sheet tbody tr:nth-child(even) td { background: #ffffff04; }
+.sheet tbody tr:hover td { background: #ff7a1a12; }
+.sheet td.nm { color: var(--fg); font-weight: 500; }
+.sheet td.nm i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; }
+.sheet td.sub { color: var(--sub); font-size: 12px; }
+.sheet td.tot { color: var(--fg); font-weight: 600; }
+.sheet tfoot td { position: sticky; bottom: 0; background: #17181b; border-top: 1px solid var(--line); font-weight: 700; color: var(--fg); }
+.sheet tfoot td.tot { color: var(--acc); }
+.sheet td.act { width: 1%; }
+.sheet td.act button { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.sheet td.act button:hover { border-color: var(--acc); color: var(--acc); }
+.eq-total a { color: var(--acc); margin-left: 6px; }
+.sheet .rn { min-width: 36px; box-sizing: border-box; }
+.sheet td.nm, .sheet thead th[data-key="name"] { position: sticky; left: 36px; z-index: 1; white-space: normal; min-width: 190px; background: #0f1012; box-shadow: 1px 0 0 #ffffff14; }
+.sheet thead th[data-key="name"] { z-index: 3; background: #17181b; }
+.sheet tbody tr:hover td.nm { background: #23180f; }
+.sheet th, .sheet td { padding: 7px 9px; }
