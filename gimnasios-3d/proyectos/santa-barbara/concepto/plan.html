@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Plano — Santa Bárbara Urban Fitness Club · 3DNA.ES</title>
+<script src="protect.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0c0e; color: #e9e6df; font: 14px/1.4 ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { position: fixed; inset: 0 0 auto 0; z-index: 5; display: flex; gap: 14px; align-items: center; padding: 12px 18px; background: #0b0c0ee6; border-bottom: 1px solid #ffffff14; }
+  header a { color: #e9e6df; text-decoration: none; }
+  header img { height: 15px; width: auto; display: block; }
+  header .t { flex: 1; color: #a9a59c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header button { background: none; border: 1px solid #ffffff26; color: #e9e6df; border-radius: 7px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  header button.on { border-color: #ff7a1a; color: #ff7a1a; }
+  main { position: relative; padding: 64px 16px 16px; min-height: 100%; box-sizing: border-box; display: grid; place-items: center; }
+  .frame { position: relative; width: min(100%, 1500px); }
+  .frame img { display: block; width: 100%; height: auto; pointer-events: none; }
+  .shield { position: absolute; inset: 0; z-index: 2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='20' y='130' transform='rotate(-24 180 110)' font-family='Arial' font-size='22' font-weight='700' fill='%23ff7a1a' fill-opacity='.13'%3E3DNA.ES · VISTA PREVIA%3C/text%3E%3C/svg%3E"); }
+  .msg { color: #a9a59c; }
+</style>
+</head>
+<body>
+<header>
+  <a href="./#docs" title="Volver"><img src="assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"></a>
+  <span class="t" id="t">Plano</span>
+  <button data-l="es">ES</button><button data-l="en">EN</button>
+  <button data-th="light">☀</button><button data-th="dark">☾</button>
+</header>
+<main><div class="frame" id="frame"><p class="msg">Cargando…</p></div></main>
+<script>
+const q = new URLSearchParams(location.search);
+let p = (q.get('p') || '02_proposed_layout_A_selected_es_light').replace(/[^\w]/g, '');
+let url = null;
+function show() {
+  document.querySelectorAll('[data-l]').forEach((b) => b.classList.toggle('on', p.includes('_' + b.dataset.l + '_')));
+  document.querySelectorAll('[data-th]').forEach((b) => b.classList.toggle('on', p.endsWith('_' + b.dataset.th)));
+  document.getElementById('t').textContent = p.replace(/^(\d+)_/, '$1 · ').replace(/_(en|es)_(light|dark)$/, '').replace(/_/g, ' ');
+  fetch('plans/' + p + '.bin').then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => {
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(new Blob([SBP.bytes(b)], { type: 'image/svg+xml' }));
+    document.getElementById('frame').innerHTML = `<img src="${url}" alt="" draggable="false"><div class="shield"></div>`;
+  }).catch(() => { document.getElementById('frame').innerHTML = '<p class="msg">Plano no disponible.</p>'; });
+  history.replaceState(null, '', '?p=' + p);
+}
+document.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => { p = p.replace(/_(en|es)_/, '_' + b.dataset.l + '_'); show(); }));
+document.querySelectorAll('[data-th]').forEach((b) => (b.onclick = () => { p = p.replace(/_(light|dark)$/, '_' + b.dataset.th); show(); }));
+show();
+</script>
+</body>
+</html>
