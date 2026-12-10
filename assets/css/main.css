@@ -12078,6 +12078,7 @@ header.topbar .nav-desktop > a{ white-space: nowrap; }
    viewport edge to edge on a dark ground (no beige band), everything else over it, bottom-left */
 section.fproj--full{ position: relative; display: flex !important; align-items: flex-end; min-height: 100vh !important; min-height: 100svh !important; height: auto !important; padding: 0 !important; overflow: hidden; background: #0e0c0a; color: #fff; }
 .fproj--full .fproj__media{ position: absolute; inset: 0; display: block; }
+section.fproj--full + section.fproj--full{ margin-top: 4px !important; }   /* thin gap between the stacked full-screen project films (Santa Locura / Santa Bárbara) */
 .fproj--full .rproj__media{ position: absolute; inset: 0; height: auto; background: #0e0c0a; }
 .fproj--full .rproj__media img, .fproj--full .rproj__video{ object-position: 50% 40%; }
 .fproj__shade{ position: absolute; inset: 0; z-index: 1; pointer-events: none;
