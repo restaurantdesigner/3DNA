@@ -56,7 +56,8 @@ renderer.info.autoReset = false;
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 400);
+// near / far kept tight: a 0.05–400 m range left too little depth precision on phones (floor layers flickered)
+const camera = new THREE.PerspectiveCamera(50, 1, 0.2, 240);
 camera.position.set(22, 30, 34);
 const ortho = new THREE.OrthographicCamera(-20, 20, 20, -20, 0.1, 300);
 ortho.position.set(0, 120, 0.001); ortho.up.set(0, 0, -1); ortho.lookAt(0, 0, 0);
@@ -70,7 +71,7 @@ const orthoControls = new OrbitControls(ortho, canvas);
 orthoControls.enableRotate = false; orthoControls.enabled = false; orthoControls.screenSpacePanning = true; orthoControls.zoomToCursor = true;
 const plc = new PointerLockControls(camera, canvas);
 
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: isTouch ? 0 : 4 }));
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 })  /* MSAA on phones too: without it thin lit edges shimmered under bloom */);
 const renderPass = new RenderPass(scene, camera);
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.45, 0.82);
 composer.addPass(renderPass); composer.addPass(bloom); composer.addPass(new OutputPass());

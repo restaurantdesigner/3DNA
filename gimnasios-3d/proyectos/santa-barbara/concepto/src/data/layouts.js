@@ -29,8 +29,12 @@ const changing = (mirror) => {
   const m = (x) => (mirror ? 5.6 + 11.5 - x : x);
   const z = mirror ? 'changing-m' : 'changing-f';
   return [
-    I('lockers', m(5.85), 8.75, 0, z), I('lockers-s', m(5.85), 5.1, 0, z), I('changing-bench', m(6.65), 7.6, 0, z), I('vanity', m(6.4), 3.2, 0, z), I('wc', m(7.9), 3.5, 0, z),
-    I('shower', m(6.1), 2.15, 0, z), I('shower', m(7.0), 2.15, 0, z), I('shower', m(7.9), 2.15, 0, z),
+    // wet end (south): three showers in a row against the south wall, each its own cubicle with a glass door;
+    // the WC an enclosed cubicle against the split wall, door facing the room; the vanity on the outer wall,
+    // leaving ≈0.9 m clear in front of the showers
+    I('lockers', m(5.85), 8.75, 0, z), I('lockers-s', m(5.85), 5.1, 0, z), I('changing-bench', m(6.65), 7.6, 0, z),
+    I('vanity', m(5.856), 3.6, mirror ? 90 : -90, z), I('wc', m(7.694), 4.0, mirror ? -90 : 90, z),
+    I('shower', m(6.075), 2.1, 0, z), I('shower', m(7.025), 2.1, 0, z), I('shower', m(7.975), 2.1, 0, z),
   ];
 };
 const FRONT_OF_HOUSE = [
@@ -38,9 +42,13 @@ const FRONT_OF_HOUSE = [
   I('office-desk', 19.3, 3.5, 0, 'admin'), I('office-desk', 19.3, 2.2, 180, 'admin'),
   ...changing(false), ...changing(true), I('accessible-suite', 2.2, 12.95, 0, 'accessible'),
 ];
+// lounge: the bar against the office wall with its stools in front (clear of the glass screen); a sofa
+// group (sofa, coffee table, two armchairs facing it, side tables) and two café tables by the screen
+const BAR = I('bar', 19.35, 5.05, 0, 'lounge');
 const LOUNGE_ITEMS = [
-  I('sofa', 22.6, 2.1, 0, 'lounge'), I('lounge-table', 22.6, 3.2, 0, 'lounge'), I('armchair', 24.4, 3.7, -40, 'lounge'),
-  I('armchair', 25.5, 4.8, -40, 'lounge'), I('bar', 19.4, 5.45, 0, 'lounge'),
+  I('sofa', 22.6, 2.1, 0, 'lounge'), I('side-table', 24.1, 2.05, 0, 'lounge'),
+  I('lounge-table', 22.6, 3.05, 0, 'lounge'), I('armchair', 22.0, 4.05, 180, 'lounge'), I('armchair', 23.2, 4.05, 180, 'lounge'),
+  I('bistro', 24.5, 5.35, 0, 'lounge'), I('bistro', 26.3, 5.35, 0, 'lounge'), BAR,
 ];
 
 // ── LAYOUT A — PREMIUM URBAN FITNESS CLUB (selected)
@@ -134,7 +142,7 @@ const B = {
     { id: 'studio', cat: 'studio', poly: box(15.4, 21.35, 24.3, 25.35), name: { en: 'Combat & conditioning studio', es: 'Estudio de combate y acondicionamiento' } },
   ],
   items: [
-    ...FRONT_OF_HOUSE, I('bar', 19.4, 5.45, 0, 'lounge'), I('sofa', 22.6, 2.1, 0, 'lounge'),
+    ...FRONT_OF_HOUSE, BAR, I('sofa', 22.6, 2.1, 0, 'lounge'), I('lounge-table', 22.6, 3.05, 0, 'lounge'), I('bistro', 24.5, 5.35, 0, 'lounge'),
     ...[0, 1, 2, 3].map((i) => I('treadmill', 12.6 + i * 1.45, 16.0, 0, 'cardio')),
     ...[18.3, 19.3, 20.3, 21.3].map((x) => I('rower', x, 15.75, 0, 'cardio')), I('ski-erg', 22.4, 16.4, 0, 'cardio'),
     I('air-bike', 27.8, 9.4, -90, 'conditioning'), I('air-bike', 27.8, 10.6, -90, 'conditioning'), I('air-bike', 27.8, 11.8, -90, 'conditioning'),
@@ -177,7 +185,7 @@ const C = {
     { id: 'studio', cat: 'studio', poly: box(15.4, 21.35, 24.3, 25.35), name: { en: 'Ride studio (12 bikes)', es: 'Estudio de ciclo (12 bicis)' } },
   ],
   items: [
-    ...FRONT_OF_HOUSE, ...LOUNGE_ITEMS, I('armchair', 23.4, 5.4, 0, 'lounge'),
+    ...FRONT_OF_HOUSE, ...LOUNGE_ITEMS,
     ...[0, 1, 2, 3, 4].map((i) => I('treadmill', 12.6 + i * 1.45, 16.0, 0, 'cardio')),
     I('upright-bike', 19.9, 16.4, 0, 'cardio'), I('upright-bike', 20.8, 16.4, 0, 'cardio'), I('recumbent-bike', 21.9, 16.2, 0, 'cardio'),
     I('sauna', 28.2, 10.0, -90, 'wellness'), I('cold-plunge', 27.9, 12.6, 90, 'wellness'),

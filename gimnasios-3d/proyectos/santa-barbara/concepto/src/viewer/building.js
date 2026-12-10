@@ -63,6 +63,7 @@ export function buildWorld({ H, lang }) {
   const solidWall = new THREE.MeshStandardMaterial({ color: 0x2b2c30, roughness: 0.8 });
   const wetWall = new THREE.MeshStandardMaterial({ color: 0x3b2c22, map: getTexture('wood'), roughness: 0.6 });
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x0d0d0f, metalness: 0.7, roughness: 0.35 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x3b2a1f, roughness: 0.55 });
   const mirrorMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.02 });
   const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x17181b, roughness: 0.95, side: THREE.DoubleSide });
   const ceilingExisting = new THREE.MeshStandardMaterial({ color: 0xb5b2ab, map: getTexture('concrete', false), roughness: 0.9, side: THREE.DoubleSide });
@@ -161,7 +162,7 @@ export function buildWorld({ H, lang }) {
   for (const e of EXCLUDED) {
     if (e.id === 'vado') {
       const m = new THREE.Mesh(shapeGeo(e.poly), new THREE.MeshStandardMaterial({ color: 0xffffff, map: getTexture('paving'), roughness: 0.9 }));
-      m.position.y = 0.002; groups.excluded.add(m);
+      m.position.y = 0.01; groups.excluded.add(m);
       continue;
     }
     const m = new THREE.Mesh(prism(e.poly, 0, H), exclMat); m.userData.excluded = e; groups.excluded.add(m);
@@ -175,7 +176,7 @@ export function buildWorld({ H, lang }) {
   groups.walls.add(segBox([st[0][0], 21.9], [st[0][0], 22.9], 0.15, 2.1, H, concreteDark, 0));
 
   // ── EXISTING condition: stall lines, cars, fluorescent battens
-  for (const s of STALL_LINES) { const m = new THREE.Mesh(shapeGeo(s), new THREE.MeshBasicMaterial({ color: 0xf5d33c })); m.position.y = 0.006; groups.existing.add(m); }
+  for (const s of STALL_LINES) { const m = new THREE.Mesh(shapeGeo(s), new THREE.MeshBasicMaterial({ color: 0xf5d33c })); m.position.y = 0.02; groups.existing.add(m); }
   const carCols = [0x2b2f36, 0x9aa1a9, 0x7a1f1f, 0x1f2f45, 0xd8d8d4, 0x3b3f2a];
   BAYS.forEach((b, i) => {
     const [len, wid] = { S: [3.9, 1.75], M: [4.4, 1.8], L: [4.8, 1.95] }[b.size];
@@ -186,7 +187,7 @@ export function buildWorld({ H, lang }) {
   const tubeGeos = [];
   for (let X = 2; X < 29; X += 3.2) for (let Y = 3; Y < 35; Y += 4.2) if (pointInPolygon([X, Y], PERIMETER) && !EXCLUDED.some((e) => pointInPolygon([X, Y], e.poly))) { const g = new THREE.BoxGeometry(1.5, 0.05, 0.08); g.translate(X - CX, H - 0.06, -(Y - CY)); tubeGeos.push(g); }
   groups.existing.add(new THREE.Mesh(mergeGeometries(tubeGeos), MAT.ledWhite));
-  const existingCeiling = new THREE.Mesh(shapeGeo(PERIMETER), ceilingExisting); existingCeiling.position.y = H - 0.001; existingCeiling.userData.isCeiling = true; groups.existing.add(existingCeiling);
+  const existingCeiling = new THREE.Mesh(shapeGeo(PERIMETER), ceilingExisting); existingCeiling.position.y = H - 0.012; existingCeiling.userData.isCeiling = true; groups.existing.add(existingCeiling);
 
   // ── PROPOSED: partitions
   const partMat = { solid: solidWall, wet: wetWall, acoustic: solidWall };
@@ -207,6 +208,16 @@ export function buildWorld({ H, lang }) {
       for (const [s, e, d] of cuts) {
         seg(t0, s, 0, H); seg(s, e, 2.15, H);
         if (p.type === 'glass') groups.partitions.add(segBox(P(s + 0.02), P(e - 0.02), 0.03, 0.05, 2.1, MAT.glass));
+        else {
+          // hinged door leaf, left a little open so the opening reads as a door; frame on both jambs
+          const wd = e - s - 0.06, hinge = P(s + 0.03), ang = Math.atan2(uy, ux), open = 0.35;
+          const leaf = new THREE.Mesh(new THREE.BoxGeometry(wd, 2.1, 0.045), leafMat);
+          leaf.geometry.translate(wd / 2, 1.05, 0);
+          leaf.position.copy(V(hinge[0], hinge[1], 0)); leaf.rotation.y = ang + open; groups.partitions.add(leaf);
+          const handle = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.025, 0.12), frameMat);
+          handle.geometry.translate(wd - 0.1, 1.02, 0); handle.position.copy(leaf.position); handle.rotation.y = leaf.rotation.y; groups.partitions.add(handle);
+          for (const q of [s, e]) groups.partitions.add(segBox(P(q - 0.03), P(q + 0.03), (p.type === 'wet' ? 0.15 : 0.12) + 0.02, 0, 2.15, frameMat));
+        }
         t0 = e;
       }
       seg(t0, len, 0, H);
@@ -239,7 +250,7 @@ export function buildWorld({ H, lang }) {
   }
 
   // ── PROPOSED: ceiling + acoustic baffles + linear LEDs + exposed ducts
-  const ceiling = new THREE.Mesh(shapeGeo(PERIMETER), ceilingMat); ceiling.position.y = H - 0.001; ceiling.userData.isCeiling = true; groups.ceiling.add(ceiling);
+  const ceiling = new THREE.Mesh(shapeGeo(PERIMETER), ceilingMat); ceiling.position.y = H - 0.012; ceiling.userData.isCeiling = true; groups.ceiling.add(ceiling);
   const baffleMat = new THREE.MeshStandardMaterial({ color: 0x222326, roughness: 1 });
   const ductMat = new THREE.MeshStandardMaterial({ color: 0x9a9da3, metalness: 0.9, roughness: 0.35 });
   const ductGeo = [];
@@ -259,7 +270,7 @@ export function buildWorld({ H, lang }) {
       if (fin !== 'polished' && z.id !== 'storage') {
         const texName = fin === 'rubber-heavy' ? ['rubber', true] : [fin === 'rubber' ? 'rubber' : fin];
         const m = new THREE.Mesh(shapeGeo(z.poly), new THREE.MeshStandardMaterial({ color: 0xffffff, map: getTexture(...texName), roughness: fin === 'terrazzo' ? 0.25 : fin.startsWith('rubber') ? 0.95 : 0.55 }));
-        m.position.y = 0.004; floors.add(m);
+        m.position.y = 0.012; floors.add(m);
       }
       const hm = new THREE.Mesh(shapeGeo(z.poly), new THREE.MeshBasicMaterial({ color: ZONE_COLORS[z.cat] || 0xffffff, transparent: true, opacity: 0.0, depthWrite: false }));
       hm.position.y = 0.03; hm.userData.zoneId = z.id; hi.add(hm);

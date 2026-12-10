@@ -884,6 +884,16 @@ const B = {
     for (const sx of [-1, 1]) { rbox(g, 0.14, 0.24, s.d, MAT.fabricWarm, sx * (s.w / 2 - 0.07), 0.44, 0, 0.06, 2); for (const sz of [-1, 1]) cyl(g, 0.018, 0.04, MAT.steel, sx * (s.w / 2 - 0.07), 0.02, sz * (s.d / 2 - 0.07), 'y', 8); }
   },
   table(g, s) { rbox(g, s.w, 0.04, s.d, MAT.stone, 0, s.h, 0, 0.015, 2); rbox(g, s.w * 0.5, s.h, s.d * 0.4, MAT.frame, 0, s.h / 2, 0, 0.03, 2); box(g, 0.2, 0.03, 0.14, MAT.woodDark, 0.2, s.h + 0.035, 0); },
+  sidetable(g, s) { cyl(g, s.w / 2, 0.03, MAT.stone, 0, s.h, 0, 'y', 28); cyl(g, 0.025, s.h, MAT.frame, 0, s.h / 2, 0, 'y', 10); cyl(g, 0.17, 0.02, MAT.frame, 0, 0.01, 0, 'y', 20); },
+  bistro(g, s) {
+    // round café table (Ø 0.7 m) with a chair on each side, facing it
+    cyl(g, 0.35, 0.03, MAT.stone, 0, 0.74, 0, 'y', 32); cyl(g, 0.03, 0.72, MAT.frame, 0, 0.37, 0, 'y', 10); cyl(g, 0.24, 0.025, MAT.frame, 0, 0.012, 0, 'y', 24);
+    for (const sx of [-1, 1]) {
+      const c = grp(g, sx * 0.62, 0, 0); c.rotation.y = sx * Math.PI / 2;
+      rbox(c, 0.42, 0.05, 0.42, MAT.fabricWarm, 0, 0.46, 0, 0.02, 2); rbox(c, 0.42, 0.36, 0.04, MAT.fabricWarm, 0, 0.7, 0.2, 0.02, 2);
+      for (const lx of [-1, 1]) for (const lz of [-1, 1]) cyl(c, 0.014, 0.44, MAT.frame, lx * 0.18, 0.22, lz * 0.18, 'y', 8);
+    }
+  },
   bar(g, s) {
     rbox(g, s.w, s.h - 0.05, s.d, MAT.woodDark, 0, (s.h - 0.05) / 2, 0, 0.02);
     for (let i = 0; i < Math.round(s.w / 0.1); i++) box(g, 0.006, s.h - 0.15, 0.004, MAT.frame, -s.w / 2 + 0.05 + i * 0.1, (s.h - 0.05) / 2, -s.d / 2 - 0.001);
@@ -922,14 +932,24 @@ const B = {
     box(g, 0.01, 0.01, s.d * 0.88, MAT.led, 0, 0.03, -0.0).position.x = -s.w * 0.25 - 0.006;
   },
   shower(g, s) {
+    // an enclosed bay: tiled back wall, solid HPL side panels, a glass door at the front
     box(g, s.w, 0.05, s.d, MAT.stone, 0, 0.025, 0); box(g, s.w * 0.15, 0.052, 0.04, MAT.steel, 0, 0.026, 0);
-    box(g, 0.02, s.h, s.d, MAT.glass, s.w / 2, s.h / 2, 0); box(g, 0.025, s.h, 0.03, MAT.steel, s.w / 2, s.h / 2, -s.d / 2 + 0.015);
     box(g, s.w, s.h, 0.04, MAT.stone, 0, s.h / 2, s.d / 2);
+    for (const sx of [-1, 1]) box(g, 0.03, s.h, s.d, MAT.frame, sx * (s.w / 2 - 0.02), s.h / 2, 0);
+    box(g, s.w - 0.08, s.h - 0.15, 0.012, MAT.glass, 0, (s.h - 0.15) / 2 + 0.06, -s.d / 2 + 0.02);
+    box(g, s.w - 0.06, 0.025, 0.04, MAT.steel, 0, s.h - 0.08, -s.d / 2 + 0.02);
+    rod(g, [s.w / 2 - 0.15, 0.95, -s.d / 2 - 0.01], [s.w / 2 - 0.15, 1.25, -s.d / 2 - 0.01], 0.012, MAT.chrome);
     cyl(g, 0.12, 0.02, MAT.chrome, 0, s.h - 0.15, s.d / 2 - 0.2); tube(g, [0, s.h - 0.14, s.d / 2 - 0.2], [0, s.h - 0.14, s.d / 2 - 0.02], 0.012, MAT.chrome, 8);
     rbox(g, 0.1, 0.16, 0.04, MAT.chrome, 0.15, 1.1, s.d / 2 - 0.04, 0.01); rbox(g, 0.3, 0.12, 0.08, MAT.stone, -0.2, 1.3, s.d / 2 - 0.06, 0.01);
   },
   wc(g, s) {
-    box(g, s.w, s.h, 0.04, MAT.woodDark, 0, s.h / 2, -s.d / 2); rbox(g, 0.05, 0.12, 0.02, MAT.steel, s.w * 0.35, 1.0, -s.d / 2 - 0.03, 0.006);
+    // an enclosed cubicle: HPL side and back panels (raised 0.12 m), the door at the front, left ajar
+    for (const sx of [-1, 1]) box(g, 0.03, s.h - 0.12, s.d, MAT.woodDark, sx * (s.w / 2 - 0.015), (s.h + 0.12) / 2, 0);
+    box(g, s.w, s.h - 0.12, 0.03, MAT.woodDark, 0, (s.h + 0.12) / 2, s.d / 2 - 0.015);
+    for (const sx of [-1, 1]) cyl(g, 0.012, 0.12, MAT.steel, sx * (s.w / 2 - 0.015), 0.06, 0, 'y', 8);
+    const door = grp(g, -s.w / 2 + 0.04, 0, -s.d / 2 + 0.015); door.rotation.y = 0.45;
+    box(door, s.w - 0.1, s.h - 0.12, 0.03, MAT.woodDark, (s.w - 0.1) / 2, (s.h + 0.12) / 2, 0);
+    rbox(door, 0.05, 0.12, 0.02, MAT.steel, s.w - 0.2, 1.0, -0.03, 0.006); box(door, 0.04, 0.02, 0.006, MAT.accent, s.w - 0.2, 1.08, -0.02);
     rbox(g, 0.36, 0.38, 0.5, MAT.ceramic, 0, 0.2, s.d / 2 - 0.33, 0.12, 2); rbox(g, 0.38, 0.03, 0.46, MAT.ceramic, 0, 0.41, s.d / 2 - 0.33, 0.012, 2);
     rbox(g, 0.45, 0.12, 0.12, MAT.ceramic, 0, 0.9, s.d / 2 - 0.06, 0.02, 2); rbox(g, 0.12, 0.08, 0.008, MAT.chrome, 0, 1.0, s.d / 2 - 0.125, 0.003);
   },
