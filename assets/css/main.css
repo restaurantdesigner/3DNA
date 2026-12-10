@@ -12659,3 +12659,21 @@ header.topbar .nav-dd-panel a{ border-radius: 8px; }
 }
 /* burger: a 48 × 48 tap target around the 20 × 16 icon; the negative margins keep the icon where it was */
 .burger{ min-width: 48px; min-height: 48px; margin: -16px -14px; }
+
+/* hero-mode film: its colour is set every frame by assets/js/project-cards.js, so no filter / zoom
+   transition here (a transition restarted on every frame made the film stutter) */
+.rproj__card[data-mode="hero"] .rproj__media img, .rproj__card[data-mode="hero"] .rproj__video{ transition: opacity .8s ease; transform: none !important; }
+.rproj__card[data-mode="hero"] .rproj__video{ will-change: filter; backface-visibility: hidden; }
+/* fitness project card: link to the card (share icon) next to the main link */
+.fproj__anchor{ position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
+.fproj__actions{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fproj__actions .fproj__cta{ margin-top: 0; }
+.fproj__overlay .fproj__actions{ margin-top: 28px; pointer-events: auto; }
+.fproj__share{ position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; flex: none;
+  border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.fproj--full .fproj__share{ color: #fff; border-color: rgba(255,255,255,.7); }
+.fproj__share:hover, .fproj__share:focus-visible{ background: #fff; color: #161513; }
+.fproj__share:focus-visible{ outline: 2px solid #f0b13a; outline-offset: 2px; }
+.fproj__share-toast{ position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px;
+  background: #fff; color: #161513; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; animation: fprojToast 1.8s ease forwards; }
+@keyframes fprojToast{ 0%{ opacity: 0; transform: translate(-50%, 4px); } 12%, 80%{ opacity: 1; transform: translate(-50%, 0); } 100%{ opacity: 0; } }

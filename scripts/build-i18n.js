@@ -154,7 +154,9 @@ const restaurantsPage = require("./restaurants-page.js").createRestaurantsPage(
 // client projects: card section on the Restaurants page + one page per project
 const projects = require("./projects.js").createProjects(
   JSON.parse(read("assets/data/projects.json")), JSON.parse(read("assets/i18n/projects.json")),
-  { restaurantsSlug: (lang) => translations[lang].restaurantsPage.slug });
+  { restaurantsSlug: (lang) => translations[lang].restaurantsPage.slug,
+    // a fitness project card is shared as /<fitness page>/c/<id>/ (its own link preview, then the card)
+    cardSharePath: (lang, id) => `${pagePathFor("fitness", lang).replace(/\.html$/, "/")}c/${id}/` });
 const restaurantPlanData = JSON.parse(read("assets/data/restaurant-plan.json"));
 // FF&E / lighting / equipment / finishes specification (also tags the plan's objects with their references)
 const restaurantSpec = require("./restaurant-spec.js").createRestaurantSpec(
@@ -941,6 +943,48 @@ for (const cs of CALC_SHARES) for (const lang of SUPPORTED) {
 </head>
 <body>
   <p><a href="${e(target)}#calculadora">${e(sh.open)}</a></p>
+</body>
+</html>
+`);
+}
+
+// Project card share pages (Fitness): /<fitness page>/c/<id>/ — the card's own link preview (title, marketing
+// description, 1200 × 630 image) for WhatsApp, Telegram, Facebook, X, LinkedIn…; people are sent straight on to
+// the card on the fitness page. noindex; canonical = the fitness page.
+for (const lang of SUPPORTED) for (const c of projects.shareCards(lang)) {
+  const target = pagePathFor("fitness", lang), e = escapeHtml, img = absolute(c.image);
+  write(`${c.path.replace(/^\//, "")}index.html`, `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${e(c.title)}</title>
+  <meta name="description" content="${e(c.description)}">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="${e(absolute(target))}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="3DNA">
+  <meta property="og:locale" content="${e(translations[lang].meta.ogLocale)}">
+  <meta property="og:title" content="${e(c.title)}">
+  <meta property="og:description" content="${e(c.description)}">
+  <meta property="og:url" content="${e(absolute(c.path))}">
+  <meta property="og:image" content="${e(img)}">
+  <meta property="og:image:secure_url" content="${e(img)}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="${c.width}">
+  <meta property="og:image:height" content="${c.height}">
+  <meta property="og:image:alt" content="${e(c.imageAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${e(c.title)}">
+  <meta name="twitter:description" content="${e(c.description)}">
+  <meta name="twitter:image" content="${e(img)}">
+  <meta name="twitter:image:alt" content="${e(c.imageAlt)}">
+  <link rel="icon" type="image/png" href="/img/favicon_32x322.png">
+  <script>location.replace(${JSON.stringify(target)} + "#" + ${JSON.stringify(c.anchor)});</script>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e0c0a;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#fff}a{color:inherit}</style>
+</head>
+<body>
+  <p><a href="${e(target)}#${e(c.anchor)}">${e(c.open)}</a></p>
 </body>
 </html>
 `);

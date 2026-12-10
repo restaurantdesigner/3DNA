@@ -149,6 +149,11 @@
           "height": 295
         },
         "statusKey": "statusLine"
+      },
+      "share": {
+        "image": "/images/og/og-santa-locura-v2.jpg",
+        "width": 1200,
+        "height": 630
       }
     },
     {
@@ -177,6 +182,11 @@
           "height": 301
         },
         "statusKey": "statusLine"
+      },
+      "share": {
+        "image": "/images/og/og-santa-barbara-card.jpg",
+        "width": 1200,
+        "height": 630
       }
     }
   ]

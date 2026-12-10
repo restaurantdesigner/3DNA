@@ -37,9 +37,9 @@
   Array.prototype.forEach.call(document.querySelectorAll('.rproj__card[data-mode="hero"]'), function (card) {
     var v = card.querySelector(".rproj__video");
     if (!v) return;
-    var raf = 0;
+    var raf = 0, last = "";
     var tick = function () {
-      if (v.duration) v.style.filter = "grayscale(" + grey(v.currentTime / v.duration).toFixed(3) + ")";
+      if (v.duration) { var g = grey(v.currentTime / v.duration).toFixed(2); if (g !== last) { last = g; v.style.filter = "grayscale(" + g + ")"; } }
       raf = v.paused ? 0 : requestAnimationFrame(tick);
     };
     v.addEventListener("playing", function () { card.classList.add("is-playing"); if (!raf) raf = requestAnimationFrame(tick); });
@@ -71,4 +71,37 @@
   }
   // a hidden tab never keeps a film running
   document.addEventListener("visibilitychange", function () { if (document.hidden) players.forEach(function (p) { p[1].stop(); }); });
+})();
+
+/*
+ * Share icon on a fitness project card (.fproj__share, scripts/projects.js): shares the card's own page
+ * (/<fitness page>/c/<id>/: link preview with the card's image and text, then straight on to the card).
+ * Phones and other systems with a share sheet: the share sheet (WhatsApp, Telegram…). Elsewhere: the text
+ * and the link are copied, with a short "copied" note.
+ */
+(function () {
+  "use strict";
+  function note(btn, msg) {
+    var old = btn.querySelector(".fproj__share-toast"); if (old) old.remove();
+    var t = document.createElement("span"); t.className = "fproj__share-toast"; t.setAttribute("role", "status"); t.textContent = msg;
+    btn.appendChild(t); setTimeout(function () { t.remove(); }, 1900);
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(a); a.select(); var done = false; try { done = document.execCommand("copy"); } catch (e) {} a.remove(); done ? ok() : fail();
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".fproj__share");
+    if (!btn) return;
+    e.preventDefault(); e.stopPropagation();
+    var url = new URL(btn.getAttribute("data-share-url"), location.origin).href;
+    var title = btn.getAttribute("data-share-title") || document.title, text = btn.getAttribute("data-share-text") || "";
+    var fallback = function () { copy(text + "\n" + url).then(function () { note(btn, btn.getAttribute("data-share-copied") || "OK"); }, function () { window.prompt("", url); }); };
+    if (navigator.share) navigator.share({ title: title, text: text, url: url }).catch(function (err) { if (!err || err.name !== "AbortError") fallback(); });
+    else fallback();
+    if (window.gtag) try { window.gtag("event", "share", { method: navigator.share ? "share_sheet" : "copy", content_type: "project_card", item_id: btn.getAttribute("data-share-url") }); } catch (x) {}
+  });
 })();

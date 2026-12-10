@@ -12,7 +12,7 @@
 const escapeHtml = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function createProjects(data, texts, { restaurantsSlug }) {
+function createProjects(data, texts, { restaurantsSlug, cardSharePath }) {
   const t = (lang) => {
     if (!texts[lang]) throw new Error(`projects texts missing for "${lang}"`);
     return texts[lang];
@@ -31,6 +31,17 @@ function createProjects(data, texts, { restaurantsSlug }) {
   const pagePath = (lang, id) => `/${lang}/${subPath(lang, id)}`;
 
   const NL = String.fromCharCode(10);
+  // share icon on a fitness project card: shares /<fitness page>/c/<id>/, a small page with the card's own
+  // link preview that forwards to the card (assets/js/project-cards.js: Web Share, else copy the link)
+  const SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8.4 10.8l7.2-4.1M8.4 13.2l7.2 4.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="5.5" r="2.6" fill="currentColor"/><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="18.5" r="2.6" fill="currentColor"/></svg>';
+  const shareBtn = (lang, p) => {
+    if (!cardSharePath || !p.share) return "";
+    const s = t(lang).share;
+    return `<button type="button" class="fproj__share" data-share-url="${cardSharePath(lang, p.id)}"` +
+      ` data-share-title="${escapeHtml(text(lang, p.id, "shareTitle"))}" data-share-text="${escapeHtml(text(lang, p.id, "shareText"))}"` +
+      ` data-share-copied="${escapeHtml(s.copied)}" aria-label="${escapeHtml(s.label)}" title="${escapeHtml(s.label)}">${SHARE_ICON}</button>`;
+  };
+  const anchorOf = (p, i) => (i === 0 ? `<span class="fproj__anchor" id="proyecto-${p.id}" aria-hidden="true"></span>` : "");
   const fill2 = (s, n) => String(s).replace("{n}", String(n).padStart(2, "0"));
   const picture = (img, alt, { sizes, eager = false, cls = "" }) => {
     const srcset = img.widths.map((w) => `${img.base}-${w}.webp ${w}w`).join(", ");
@@ -62,7 +73,7 @@ function createProjects(data, texts, { restaurantsSlug }) {
       // (like the project page hero): label, logo, category, status line, summary, link
       if (logo) return [
         `  <!-- Client project in development (assets/data/projects.json, scripts/projects.js): full-screen film -->`,
-        `  <section class="fscene fproj fproj--full" id="${i === 0 ? "proyectos" : `proyecto-${p.id}`}" aria-labelledby="${titleId}">`,
+        `  <section class="fscene fproj fproj--full" id="${i === 0 ? "proyectos" : `proyecto-${p.id}`}" aria-labelledby="${titleId}">${anchorOf(p, i)}`,
         `    <a class="fproj__media rproj__card" href="${href}"${p.cover.mode ? ` data-mode="${p.cover.mode}"` : ""} tabindex="-1" aria-hidden="true">${filmHtml}<span class="fproj__shade"></span></a>`,
         `    <div class="fproj__overlay">`,
         `      <p class="fscene__label fproj__label">${escapeHtml(fill2(L.section.chapter, i + 2))}</p>`,
@@ -72,13 +83,13 @@ function createProjects(data, texts, { restaurantsSlug }) {
         ...(p.cover.statusKey ? [`      <p class="fproj__state">${escapeHtml(text(lang, p.id, p.cover.statusKey))}</p>`] : []),
         ...(p.summaryKey ? [`      <p class="fproj__summary">${escapeHtml(text(lang, p.id, p.summaryKey))}</p>`] : []),
         ...(p.link && p.linkLang && p.linkLang !== lang && L.linkLangNote ? [`      <p class="fproj__langnote">${escapeHtml(L.linkLangNote)}</p>`] : []),
-        `      <a class="fproj__cta fproj__cta--light" href="${href}">${escapeHtml(L.cta)} <span aria-hidden="true">&rarr;</span></a>`,
+        `      <div class="fproj__actions"><a class="fproj__cta fproj__cta--light" href="${href}">${escapeHtml(L.cta)} <span aria-hidden="true">&rarr;</span></a>${shareBtn(lang, p)}</div>`,
         `    </div>`,
         `  </section>`
       ].join(NL);
       return [
         `  <!-- Client project in development (assets/data/projects.json, scripts/projects.js) -->`,
-        `  <section class="fscene faccess fproj" id="${i === 0 ? "proyectos" : `proyecto-${p.id}`}" aria-labelledby="${titleId}">`,
+        `  <section class="fscene faccess fproj" id="${i === 0 ? "proyectos" : `proyecto-${p.id}`}" aria-labelledby="${titleId}">${anchorOf(p, i)}`,
         `    <div class="faccess__inner">`,
         `      <a class="faccess__media fproj__media rproj__card${logo ? " fproj__media--logo" : ""}" href="${href}"${p.cover.mode ? ` data-mode="${p.cover.mode}"` : ""} tabindex="-1" aria-hidden="true">`,
         `        <span class="rproj__media">${picture(p.cover, text(lang, p.id, p.cover.altKey), { sizes: "(max-width: 900px) 92vw, 400px" })}` +
@@ -97,7 +108,7 @@ function createProjects(data, texts, { restaurantsSlug }) {
         ...(logo ? [] : [`        <p class="fproj__meta"><span>${escapeHtml(L.category[p.category])}</span><span class="rproj__status">${escapeHtml(L.status[p.status])}</span></p>`]),
         ...(p.summaryKey ? [`        <p class="fscene__body">${escapeHtml(text(lang, p.id, p.summaryKey))}</p>`] : []),
         ...(p.link && p.linkLang && p.linkLang !== lang && L.linkLangNote ? [`        <p class="fproj__langnote">${escapeHtml(L.linkLangNote)}</p>`] : []),
-        `        <a class="fproj__cta" href="${href}">${escapeHtml(L.cta)} <span aria-hidden="true">&rarr;</span></a>`,
+        `        <div class="fproj__actions"><a class="fproj__cta" href="${href}">${escapeHtml(L.cta)} <span aria-hidden="true">&rarr;</span></a>${shareBtn(lang, p)}</div>`,
         `      </div>`,
         `    </div>`,
         `  </section>`
@@ -290,6 +301,11 @@ function createProjects(data, texts, { restaurantsSlug }) {
     name: (id) => project(id).name,
     ogImage: (id) => project(id).ogImage,
     subPath, pagePath, sectionHtml, pageBodyHtml, heroHtml, directModels, meta,
+    // fitness cards with a share preview: one small share page per language
+    shareCards: (lang) => (cardSharePath ? data.projects.filter((p) => p.share && sectorOf(p) === "fitness").map((p) => ({
+      id: p.id, path: cardSharePath(lang, p.id), anchor: `proyecto-${p.id}`, image: p.share.image, width: p.share.width, height: p.share.height,
+      title: text(lang, p.id, "shareTitle"), description: text(lang, p.id, "shareText"), imageAlt: text(lang, p.id, "shareImageAlt"), open: t(lang).share.open
+    })) : []),
     back: (lang) => t(lang).back,
     contextLabel: (lang) => t(lang).contextLabel
   };

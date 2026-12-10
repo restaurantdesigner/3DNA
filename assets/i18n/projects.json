@@ -84,14 +84,20 @@
         "text": {
           "cardSummary": "Un parking de 717 m² en Granada convertido en club de fitness urbano: tres distribuciones, gemelo digital 3D, equipamiento y calculadora de inversión. Elige el presupuesto de la siguiente fase.",
           "cardCover": "Modelo 3D del Santa Bárbara Urban Fitness Club",
-          "statusLine": "Concepto preliminar · Pendiente de medición y verificación en obra"
+          "statusLine": "Concepto preliminar · Pendiente de medición y verificación en obra",
+          "shareTitle": "Santa Bárbara Urban Fitness — de parking a club de fitness | 3DNA",
+          "shareText": "Un parking de 717 m² en el centro de Granada convertido en club de fitness urbano. Recórrelo en 3D: tres distribuciones, 69 equipos reales e inversión calculada.",
+          "shareImageAlt": "Santa Bárbara Urban Fitness: un parking de 717 m² convertido en club de fitness, en 3D"
         }
       },
       "santa-locura": {
         "text": {
           "cardSummary": "Propuesta visual de reforma en tres opciones de acceso: puerta de vidrio, torno de altura completa o dos tornos trípode. Focos, tira LED, neón, grafito, pavimento y zona de espera.",
           "cardCover": "Recepción de Santa Locura Fitness: estado actual y propuesta",
-          "statusLine": "Propuesta visual · Pendiente de medición y validación en obra"
+          "statusLine": "Propuesta visual · Pendiente de medición y validación en obra",
+          "shareTitle": "Santa Locura Fitness — nueva recepción en 3 versiones | 3DNA",
+          "shareText": "Así puede cambiar la entrada de Santa Locura Fitness: puerta de vidrio, torno completo o tornos trípode. Míralo en vídeo y en 3D, con focos, neón y LED.",
+          "shareImageAlt": "Santa Locura Fitness: tres propuestas para la nueva recepción"
         }
       },
       "bubble-tea": {
@@ -104,7 +110,12 @@
     "panoHint": "Arrastra para mirar alrededor · rueda o pellizca para ampliar",
     "panoFull": "Pantalla completa",
     "panoExit": "Salir de pantalla completa",
-    "panoLoading": "Cargando panorámica"
+    "panoLoading": "Cargando panorámica",
+    "share": {
+      "label": "Compartir",
+      "copied": "Enlace copiado",
+      "open": "Abrir el proyecto"
+    }
   },
   "en": {
     "slug": "projects",
@@ -191,14 +202,20 @@
         "text": {
           "cardSummary": "A 717 m² car park in Granada turned into an urban fitness club: three layouts, a 3D digital twin, equipment and an investment calculator. Choose the budget for the next stage.",
           "cardCover": "3D model of the Santa Bárbara Urban Fitness Club",
-          "statusLine": "Preliminary concept · Pending on-site measurement and verification"
+          "statusLine": "Preliminary concept · Pending on-site measurement and verification",
+          "shareTitle": "Santa Bárbara Urban Fitness — from car park to fitness club | 3DNA",
+          "shareText": "A 717 m² car park in central Granada turned into an urban fitness club. Walk through it in 3D: three layouts, 69 real machines and the investment worked out.",
+          "shareImageAlt": "Santa Bárbara Urban Fitness: a 717 m² car park turned into a fitness club, in 3D"
         }
       },
       "santa-locura": {
         "text": {
           "cardSummary": "Visual renovation proposal with three access options: glass door, full-height turnstile or two tripod turnstiles. Spotlights, LED strip, neon sign, graphite finish, floor and waiting area.",
           "cardCover": "Santa Locura Fitness reception: current state and proposal",
-          "statusLine": "Visual proposal · Pending on-site measurement and validation"
+          "statusLine": "Visual proposal · Pending on-site measurement and validation",
+          "shareTitle": "Santa Locura Fitness — a new reception in 3 versions | 3DNA",
+          "shareText": "How the entrance of Santa Locura Fitness could change: glass door, full-height turnstile or tripod turnstiles. See it on video and in 3D, with spotlights, neon and LED.",
+          "shareImageAlt": "Santa Locura Fitness: three proposals for the new reception"
         }
       },
       "bubble-tea": {
@@ -213,7 +230,12 @@
     "panoExit": "Exit full screen",
     "panoLoading": "Loading panorama",
     "linkLangNote": "Proposal board in Spanish",
-    "pageInSpanish": "Page in Spanish"
+    "pageInSpanish": "Page in Spanish",
+    "share": {
+      "label": "Share",
+      "copied": "Link copied",
+      "open": "Open the project"
+    }
   },
   "ru": {
     "slug": "projects",
@@ -300,14 +322,20 @@
         "text": {
           "cardSummary": "Паркинг 717 м² в Гранаде превращается в городской фитнес-клуб: три планировки, цифровой 3D-двойник, оборудование и калькулятор инвестиций. Выберите бюджет следующего этапа.",
           "cardCover": "3D-модель Santa Bárbara Urban Fitness Club",
-          "statusLine": "Предварительная концепция · Ожидает замеров и проверки на объекте"
+          "statusLine": "Предварительная концепция · Ожидает замеров и проверки на объекте",
+          "shareTitle": "Santa Bárbara Urban Fitness — из паркинга в фитнес-клуб | 3DNA",
+          "shareText": "Паркинг 717 м² в центре Гранады превращается в городской фитнес-клуб. Пройдитесь по нему в 3D: три планировки, 69 реальных тренажёров и расчёт инвестиций.",
+          "shareImageAlt": "Santa Bárbara Urban Fitness: паркинг 717 м², превращённый в фитнес-клуб, в 3D"
         }
       },
       "santa-locura": {
         "text": {
           "cardSummary": "Визуальное предложение по реконструкции с тремя вариантами входа: стеклянная дверь, турникет в полный рост или два турникета-трипода. Светильники, LED-лента, неон, графит, пол и зона ожидания.",
           "cardCover": "Ресепшен Santa Locura Fitness: текущее состояние и предложение",
-          "statusLine": "Визуальное предложение · Ожидает замеров и проверки на объекте"
+          "statusLine": "Визуальное предложение · Ожидает замеров и проверки на объекте",
+          "shareTitle": "Santa Locura Fitness — новая рецепция в 3 вариантах | 3DNA",
+          "shareText": "Как может измениться вход в Santa Locura Fitness: стеклянная дверь, полноростовой турникет или трипод-турникеты. Смотрите в видео и 3D — со светом, неоном и LED.",
+          "shareImageAlt": "Santa Locura Fitness: три варианта новой рецепции"
         }
       },
       "bubble-tea": {
@@ -322,7 +350,12 @@
     "panoExit": "Выйти из полноэкранного режима",
     "panoLoading": "Загрузка панорамы",
     "linkLangNote": "Доска проекта на испанском",
-    "pageInSpanish": "Страница на испанском"
+    "pageInSpanish": "Страница на испанском",
+    "share": {
+      "label": "Поделиться",
+      "copied": "Ссылка скопирована",
+      "open": "Открыть проект"
+    }
   },
   "uk": {
     "slug": "projects",
@@ -409,14 +442,20 @@
         "text": {
           "cardSummary": "Паркінг 717 м² у Гранаді перетворюється на міський фітнес-клуб: три планування, цифровий 3D-двійник, обладнання та калькулятор інвестицій. Оберіть бюджет наступного етапу.",
           "cardCover": "3D-модель Santa Bárbara Urban Fitness Club",
-          "statusLine": "Попередня концепція · Очікує замірів і перевірки на об’єкті"
+          "statusLine": "Попередня концепція · Очікує замірів і перевірки на об’єкті",
+          "shareTitle": "Santa Bárbara Urban Fitness — з паркінгу у фітнес-клуб | 3DNA",
+          "shareText": "Паркінг 717 м² у центрі Гранади перетворюється на міський фітнес-клуб. Пройдіться ним у 3D: три планування, 69 реальних тренажерів і розрахунок інвестицій.",
+          "shareImageAlt": "Santa Bárbara Urban Fitness: паркінг 717 м², перетворений на фітнес-клуб, у 3D"
         }
       },
       "santa-locura": {
         "text": {
           "cardSummary": "Візуальна пропозиція реконструкції з трьома варіантами входу: скляні двері, турнікет у повний зріст або два турнікети-триподи. Світильники, LED-стрічка, неон, графіт, підлога та зона очікування.",
           "cardCover": "Рецепція Santa Locura Fitness: поточний стан і пропозиція",
-          "statusLine": "Візуальна пропозиція · Очікує замірів і перевірки на об’єкті"
+          "statusLine": "Візуальна пропозиція · Очікує замірів і перевірки на об’єкті",
+          "shareTitle": "Santa Locura Fitness — нова рецепція у 3 варіантах | 3DNA",
+          "shareText": "Як може змінитися вхід до Santa Locura Fitness: скляні двері, повнорослий турнікет або турнікети-триподи. Дивіться у відео та 3D — зі світлом, неоном і LED.",
+          "shareImageAlt": "Santa Locura Fitness: три варіанти нової рецепції"
         }
       },
       "bubble-tea": {
@@ -431,6 +470,11 @@
     "panoExit": "Вийти з повноекранного режиму",
     "panoLoading": "Завантаження панорами",
     "linkLangNote": "Дошка проєкту іспанською",
-    "pageInSpanish": "Сторінка іспанською"
+    "pageInSpanish": "Сторінка іспанською",
+    "share": {
+      "label": "Поділитися",
+      "copied": "Посилання скопійовано",
+      "open": "Відкрити проєкт"
+    }
   }
 }
