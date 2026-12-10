@@ -43,17 +43,23 @@
     .sbo__wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
 
     /* hero: the 3D model, edge to edge */
-    .sbo-hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; color: #fff; background: #0b0c0e; overflow: hidden; }
-    .sbo-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .sbo-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; background: #0b0c0e; }
-    .sbo-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.05) 35%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.85) 100%); }
-    .sbo-hero__text { position: relative; padding: 140px 0 56px; }
+    .sbo-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; color: #fff; overflow: hidden; background: radial-gradient(ellipse at 70% 40%, #2a160a 0%, #0b0c0e 55%); }
+    /* the car-park outline draws itself, then the columns and the new layout appear (data of the concept presentation) */
+    .sbo-hero__plan { position: absolute; right: -4vw; top: 50%; transform: translateY(-50%); width: min(62vw, 900px); opacity: .9; z-index: 0; pointer-events: none; }
+    .sbo-hero__plan path, .sbo-hero__plan rect { fill: none; stroke: var(--orange); stroke-width: 12; stroke-linejoin: round; }
+    .sbo-hero__plan .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: sboDraw 3.2s cubic-bezier(.6,.1,.2,1) forwards; }
+    .sbo-hero__plan .col { fill: var(--orange); stroke: none; opacity: 0; animation: sboFade .6s forwards; }
+    .sbo-hero__plan .glow { filter: drop-shadow(0 0 14px var(--orange)); }
+    @keyframes sboDraw { to { stroke-dashoffset: 0; } }
+    @keyframes sboFade { to { opacity: .8; } }
+    @media (prefers-reduced-motion: reduce) { .sbo-hero__plan .draw, .sbo-hero__plan .col { animation: none; stroke-dashoffset: 0; } .sbo-hero__plan .col { opacity: .8; } }
+    .sbo-hero__text { position: relative; z-index: 1; padding: 150px 0 72px; }
     .sbo-crumbs { position: absolute; top: 96px; left: 0; right: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
     .sbo-crumbs a { color: rgba(255,255,255,.8); text-decoration: none; } .sbo-crumbs a:hover { color: #fff; }
     .sbo-hero__eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #ffb36b; margin: 0 0 14px; }
-    .sbo-hero h1 { margin: 0 0 18px; font-size: clamp(46px, 8.5vw, 124px) !important; font-weight: 900 !important; line-height: .9 !important; letter-spacing: -.03em; text-transform: uppercase; color: #f1ece4; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
-    .sbo-hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--orange); text-shadow: none; }
-    .sbo-hero__lead { max-width: 640px; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.55; color: rgba(255,255,255,.88); margin: 0 0 18px; }
+    .sbo-hero h1 { margin: 0 0 18px; font-size: clamp(46px, 8.5vw, 124px) !important; font-weight: 900 !important; line-height: .9 !important; letter-spacing: -.03em; text-transform: uppercase; color: #ece6dc; }
+    .sbo-hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--orange); }
+    .sbo-hero__lead { max-width: 640px; font-size: clamp(16px, 1.6vw, 21px); line-height: 1.55; color: #cfc9bf; margin: 0 0 18px; }
     .sbo-hero__status { display: inline-block; padding: 6px 12px; border: 1px solid rgba(255,179,107,.55); border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #ffcf9e; margin: 0 0 26px; }
     .sbo-btns { display: flex; flex-wrap: wrap; gap: 10px; }
     .sbo-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 14px/1 "Inter", system-ui, sans-serif; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
@@ -189,7 +195,8 @@
       .sbo-pay__item { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; }
       .sbo-pay__mark { grid-row: span 5; margin: 0; }
       .sbo-form__row { grid-template-columns: 1fr; }
-      .sbo-hero { min-height: 88vh; }
+      .sbo-hero { min-height: 92svh; align-items: flex-end; }
+      .sbo-hero__plan { width: 120vw; right: -38vw; top: 34%; opacity: .55; }
       .sbo-crumbs { top: 84px; }
     }
   </style>
@@ -284,11 +291,7 @@
 <main id="main" class="sbo">
 
   <section class="sbo-hero" aria-labelledby="sbo-title">
-    <img class="sbo-hero__img" src="/images/fitness/projects/santa-barbara/hero-1600.webp"
-      srcset="/images/fitness/projects/santa-barbara/hero-900.webp 900w, /images/fitness/projects/santa-barbara/hero-1600.webp 1600w, /images/fitness/projects/santa-barbara/hero-1920.webp 1920w"
-      sizes="100vw" width="1600" height="900" fetchpriority="high" decoding="async" alt="Modelo 3D del Santa Bárbara Urban Fitness Club: distribución A con zonas de cardio, fuerza y entrenamiento funcional">
-    <video class="sbo-hero__video" muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback width="720" height="1280" poster="/images/fitness/projects/santa-barbara/hero-1600.webp" aria-hidden="true" tabindex="-1" data-sbo-hero-video data-src="/videos/fitness/projects/santa-barbara/hero-slow.mp4"></video>
-    <div class="sbo-hero__shade" aria-hidden="true"></div>
+    <svg class="sbo-hero__plan" data-sbo-plan viewBox="0 0 3300 3900" aria-hidden="true" focusable="false"></svg>
     <nav class="sbo-crumbs" aria-label="Ruta de navegación"><div class="sbo__wrap"><a href="/gimnasios-3d.html#proyectos"><span aria-hidden="true">&larr;</span> Gimnasios</a></div></nav>
     <div class="sbo__wrap sbo-hero__text">
       <p class="sbo-hero__eyebrow">Proyecto de cliente · Granada</p>
@@ -649,16 +652,21 @@
 </div>
 <!-- /3dna:footer -->
 <script src="/assets/js/main.js?v=20261209b"></script>
-<script>
-(() => {
-  const v = document.querySelector('[data-sbo-hero-video]');
-  if (!v) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
-  v.src = v.dataset.src;
-  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  play();
-  document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); else play(); });
-})();
+<script type="module">
+// Hero: the same line drawing as the concept presentation (concepto/src/site/site.js, hero()):
+// car-park perimeter, then the columns, then the zones of the selected layout A.
+import { PERIMETER, COLUMNS } from '/gimnasios-3d/proyectos/santa-barbara/concepto/src/data/site.js';
+import { LAYOUTS } from '/gimnasios-3d/proyectos/santa-barbara/concepto/src/data/layouts.js';
+const svg = document.querySelector('[data-sbo-plan]');
+if (svg) {
+  const s = 100, X = (x) => (x + 1) * s, Y = (y) => (37.5 - y) * s;
+  const poly = (pts) => 'M' + pts.map(([x, y]) => `${X(x).toFixed(0)},${Y(y).toFixed(0)}`).join('L') + 'Z';
+  let html = `<path class="draw glow" d="${poly(PERIMETER)}"/>`;
+  COLUMNS.forEach((c, i) => { html += `<rect class="col" style="animation-delay:${(1.6 + i * 0.04).toFixed(2)}s" x="${X(c.c[0] - c.w / 2)}" y="${Y(c.c[1] + c.d / 2)}" width="${c.w * s}" height="${c.d * s}"/>`; });
+  for (const z of LAYOUTS.A.zones) if (z.cat !== 'circulation') html += `<path class="draw" style="stroke-width:4;opacity:.45;animation-delay:2.2s;animation-duration:2.6s" d="${poly(z.poly)}"/>`;
+  svg.innerHTML = html;
+  svg.querySelectorAll('.draw').forEach((p) => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+}
 </script>
 <script>
 (() => {
