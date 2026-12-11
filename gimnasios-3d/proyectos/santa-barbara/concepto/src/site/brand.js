@@ -1,8 +1,8 @@
 // MAXI X brand-identity section of the presentation website: animated curved X, the four visual directions,
 // palette + materials, architectural applications, day / night, full-screen presentation, live link to the 3D twin.
-import { BRAND, CONCEPTS, DEFAULT_CONCEPT, X_APPLICATIONS, xPathD } from '../data/brand.js?v=mxjdgfzb';
-import { ARCH } from '../data/architecture.js?v=mxjdgfzb';
-import { COLUMNS } from '../data/site.js?v=mxjdgfzb';
+import { BRAND, CONCEPTS, DEFAULT_CONCEPT, X_APPLICATIONS, xPathD } from '../data/brand.js?v=mxjdit6s';
+import { ARCH } from '../data/architecture.js?v=mxjdit6s';
+import { COLUMNS } from '../data/site.js?v=mxjdit6s';
 
 const $ = (s, r = document) => r.querySelector(s);
 const sec = $('#brand');
