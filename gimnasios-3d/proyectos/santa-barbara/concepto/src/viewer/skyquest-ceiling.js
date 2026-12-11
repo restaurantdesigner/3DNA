@@ -7,7 +7,7 @@
 // When the Quest is hidden again, the originals come back.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SQ from '../data/skyquest.js?v=mxje08s0';
+import * as SQ from '../data/skyquest.js?v=mxji8k5q';
 
 const CX = 15, CY = 18.5;
 

@@ -8,20 +8,20 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxje08s0';
-import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxje08s0';
-import { archFor, archKey } from '../data/architecture.js?v=mxje08s0';
-import { CATEGORY_META } from '../data/equipment.js?v=mxje08s0';
-import { spec, footprint } from '../data/spec.js?v=mxje08s0';
-import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxje08s0';
-import { ZONE_COLORS } from '../plan/svgplan.js?v=mxje08s0';
-import { initMaterials, MAT, batchStatic } from './models.js?v=mxje08s0';
-import { buildWorld, V, CX, CY } from './building.js?v=mxje08s0';
-import { SHOTS, DURATION, poseAt } from './tour.js?v=mxje08s0';
-import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxje08s0';
-import { Heartbeat } from './heartbeat.js?v=mxje08s0';
-import { applyInteriorTheme } from './theme.js?v=mxje08s0';
-import { initTechnical } from './technical.js?v=mxje08s0';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxji8k5q';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxji8k5q';
+import { archFor, archKey } from '../data/architecture.js?v=mxji8k5q';
+import { CATEGORY_META } from '../data/equipment.js?v=mxji8k5q';
+import { spec, footprint } from '../data/spec.js?v=mxji8k5q';
+import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxji8k5q';
+import { ZONE_COLORS } from '../plan/svgplan.js?v=mxji8k5q';
+import { initMaterials, MAT, batchStatic } from './models.js?v=mxji8k5q';
+import { buildWorld, V, CX, CY } from './building.js?v=mxji8k5q';
+import { SHOTS, DURATION, poseAt } from './tour.js?v=mxji8k5q';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxji8k5q';
+import { Heartbeat } from './heartbeat.js?v=mxji8k5q';
+import { applyInteriorTheme } from './theme.js?v=mxji8k5q';
+import { initTechnical } from './technical.js?v=mxji8k5q';
 
 // ── i18n
 const UI = {

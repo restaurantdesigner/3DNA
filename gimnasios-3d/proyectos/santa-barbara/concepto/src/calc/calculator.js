@@ -1,6 +1,6 @@
 // Editable investment calculator component (used by calculator.html and the presentation website).
-import { SCENARIOS, LINES, compute, IVA } from './costs.js?v=mxje08s0';
-import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxje08s0';
+import { SCENARIOS, LINES, compute, IVA } from './costs.js?v=mxji8k5q';
+import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxji8k5q';
 
 const T = {
   en: { scenario: 'Scenario', layout: 'Layout', iva: 'Show IVA (21%)', line: 'Budget line', basis: 'Basis', rate: 'Rate', amount: 'Amount (€)', works: 'Works & supply subtotal', net: 'Total excl. IVA', ivaL: 'IVA 21%', gross: 'Total incl. IVA', perm2: '€/m² gross (excl. IVA)', csv: 'Export CSV', reset: 'Reset edits', compare: 'Scenario comparison (excl. IVA)', eqUnits: 'equipment units',

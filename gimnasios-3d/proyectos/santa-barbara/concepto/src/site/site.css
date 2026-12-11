@@ -558,3 +558,8 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
 .cta3d:hover .cta3d__go { background: #4bb8ff22; }
 
 @media (max-width: 600px) { .ctas { flex-wrap: nowrap; align-items: center; } .ctas .cta3d { width: auto; flex: 1; min-width: 0; } .ctas .shr { flex: none; } }
+
+/* full screen: a small overlay button in the corner of the 3D frame, so the control row stays on one line */
+.vf-full { position: absolute; top: 12px; right: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px; background: #07090cb3; border: 1px solid #ffffff26; color: var(--fg) !important; font-size: 13px; font-weight: 600; text-decoration: none !important; backdrop-filter: blur(6px); transition: border-color .2s, color .2s; }
+.vf-full:hover { border-color: #4bb8ff; color: #bfe6ff !important; }
+.viewer-ctrl .shr { margin-left: auto; }

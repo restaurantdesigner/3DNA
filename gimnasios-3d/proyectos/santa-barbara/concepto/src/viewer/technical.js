@@ -5,12 +5,12 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as T from '../data/technical.js?v=mxje08s0';
-import { PERIMETER } from '../data/site.js?v=mxje08s0';
-import { LAYOUTS } from '../data/layouts.js?v=mxje08s0';
-import { ledRuns, CEILING, RIG } from '../data/skyquest.js?v=mxje08s0';
-import { pointInPolygon, centroid } from '../data/geom.js?v=mxje08s0';
-import { V } from './building.js?v=mxje08s0';
+import * as T from '../data/technical.js?v=mxji8k5q';
+import { PERIMETER } from '../data/site.js?v=mxji8k5q';
+import { LAYOUTS } from '../data/layouts.js?v=mxji8k5q';
+import { ledRuns, CEILING, RIG } from '../data/skyquest.js?v=mxji8k5q';
+import { pointInPolygon, centroid } from '../data/geom.js?v=mxji8k5q';
+import { V } from './building.js?v=mxji8k5q';
 
 const H = T.H;
 const LAY = LAYOUTS.B;
