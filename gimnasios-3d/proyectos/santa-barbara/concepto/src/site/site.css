@@ -417,6 +417,8 @@ footer { padding: 50px 0; border-top: 1px solid var(--line); color: var(--sub); 
 @media (max-width: 900px) { .sm-grid { grid-template-columns: 1fr; } .sm-hud b { font-size: 17px; } }
 
 /* Sky Monkey Quest: key illustration above the animated plan */
-.sm-hero { margin: 30px 0 0; }
+.sm-hero { margin: 0 0 26px; }
+/* the illustration carries the eyebrow and title: keep them for search and screen readers only, unless the image is missing */
+.sm-hero:not([hidden]) + .sm-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sm-hero img { display: block; width: 100%; height: auto; aspect-ratio: 1672 / 941; object-fit: cover; border-radius: 16px; border: 1px solid #2a2a2e; box-shadow: 0 30px 80px -30px rgba(255, 140, 40, .35); }
 .sm-hero figcaption { margin-top: 10px; font-size: 12px; color: #8b857c; }

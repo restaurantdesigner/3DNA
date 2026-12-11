@@ -1,12 +1,12 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj24ptr';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj24ptr';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj24ptr';
-import { MATERIALS } from '../data/materials.js?v=mxj24ptr';
-import { spec } from '../data/spec.js?v=mxj24ptr';
-import { area } from '../data/geom.js?v=mxj24ptr';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj24ptr';
-import { mountCalculator } from '../calc/calculator.js?v=mxj24ptr';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj2hu9n';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj2hu9n';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj2hu9n';
+import { MATERIALS } from '../data/materials.js?v=mxj2hu9n';
+import { spec } from '../data/spec.js?v=mxj2hu9n';
+import { area } from '../data/geom.js?v=mxj2hu9n';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj2hu9n';
+import { mountCalculator } from '../calc/calculator.js?v=mxj2hu9n';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

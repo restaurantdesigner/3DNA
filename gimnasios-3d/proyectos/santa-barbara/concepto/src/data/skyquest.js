@@ -6,7 +6,7 @@
 // Pure data + a pure clash checker: runs in the browser and in Node (`node tools/…` or a one-off import).
 // The ceiling-service geometry below MIRRORS src/viewer/building.js (ducts, LED runs, track rails, slats, downlights):
 // if that file changes, update CEILING here and re-run checkSkyQuest().
-import { pointInPolygon } from './geom.js?v=mxj24ptr';
+import { pointInPolygon } from './geom.js?v=mxj2hu9n';
 
 export const H = 2.8;
 
