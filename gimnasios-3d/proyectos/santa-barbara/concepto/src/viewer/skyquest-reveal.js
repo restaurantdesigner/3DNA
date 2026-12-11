@@ -3,8 +3,8 @@
 // orbit view), so every recorded frame is exactly the posed frame. The HUD is HTML on screen and is also painted into
 // the recording canvas (a 2D canvas that copies the WebGL frame right after the viewer renders it).
 import * as THREE from 'three';
-import * as SQ from '../data/skyquest.js?v=mxj2hu9n';
-import { COLUMNS } from '../data/site.js?v=mxj2hu9n';
+import * as SQ from '../data/skyquest.js?v=mxj3in59';
+import { COLUMNS } from '../data/site.js?v=mxj3in59';
 
 export const TXT = {
   en: { title: 'SKY MONKEY QUEST', sub: 'MAXI X · hands-only ceiling route', c1: 'A black grid on the ceiling. Just design…?', c2: 'Look closer.', c3: (m) => `It is a route. ${m} m. Hands only.`, c4: 'Rolling rungs · leaps · cannonballs · chains · ropes', fin: 'FINISH · GOLD', est: 'est. athlete time', dist: 'distance', seg: 'segment', cp: 'CHECKPOINT', pacer: 'gold light = record pace', end: 'Sky Monkey Hour — when the club is yours.' },
@@ -69,7 +69,6 @@ export function createReveal(sbfc, sq, ui = {}) {
     if (S.finish && !seq.lbDone && t > RUN.t1 + 1) { sq.setLeaderboard(seq.lang, 1); seq.lbDone = true; }
     if (S.finish) sq.ringBell(Math.max(0, t - RUN.t1)); else sq.ringBell(0);
     // ghost pacer: record run ≈6 % faster than the climber, shown during the ride-along
-    sq.setSession(t >= 10.5); // Sky Monkey Hour: the club is closed, mats go down for the run
     sq.setPacer(S.follow != null ? Math.min(total, S.follow * 1.06 + 0.8) : null);
     sq.setCheckpoints(S.figure != null ? S.figure : null);
     let pos, look;

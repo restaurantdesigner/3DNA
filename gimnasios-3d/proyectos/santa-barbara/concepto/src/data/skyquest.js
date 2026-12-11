@@ -6,7 +6,7 @@
 // Pure data + a pure clash checker: runs in the browser and in Node (`node tools/…` or a one-off import).
 // The ceiling-service geometry below MIRRORS src/viewer/building.js (ducts, LED runs, track rails, slats, downlights):
 // if that file changes, update CEILING here and re-run checkSkyQuest().
-import { pointInPolygon } from './geom.js?v=mxj2hu9n';
+import { pointInPolygon } from './geom.js?v=mxj3in59';
 
 export const H = 2.8;
 
@@ -346,7 +346,7 @@ export const SESSION = {
   capacity: { en: 'Max. 8 climbers · 1 coach + 1 spotter · wave starts every 45 s, one climber per segment', es: 'Máx. 8 escaladores · 1 entrenador + 1 ayudante · salidas en oleadas cada 45 s, un escalador por tramo' },
   // 60-minute format (minutes)
   plan: [
-    { min: 15, en: 'Set-up (staff, before the session): park the movable kit, lay crash mats along the whole route, Quest light scene, timing on', es: 'Montaje (personal, antes de la sesión): apartar el material móvil, colchonetas en todo el recorrido, escena de luz Quest, cronometraje activo' },
+    { min: 15, en: 'Set-up (staff, before the session): park the movable kit, Quest light scene, timing on', es: 'Montaje (personal, antes de la sesión): apartar el material móvil, escena de luz Quest, cronometraje activo' },
     { min: 10, en: 'Warm-up and grip prep: dead hangs and scap pulls on the rest slings, chalk', es: 'Calentamiento y agarre: colgadas pasivas y activas en las cinchas de descanso, magnesio' },
     { min: 15, en: 'Technique: one station per element — rolling rungs, lache leap, cannonballs, chains', es: 'Técnica: una estación por elemento — barras giratorias, salto lache, bolas, cadenas' },
     { min: 30, en: 'Runs: level attempts (Bronze → Black X), relay and ghost race', es: 'Intentos: niveles (Bronce → Black X), relevos y carrera contra el fantasma' },
@@ -369,34 +369,19 @@ export const SESSION = {
 /** Kit that staff wheel / lift off the lane before a session (light or castored). */
 export const SESSION_PARK = ['plyo-boxes', 'adjustable-bench', 'flat-bench', 'sled', 'foam-rack', 'mat', 'stability-ball', 'med-ball-rack'];
 /**
- * Session set-up for layout B: items to park (within 0.6 m of the rig centre line) and 1.2 × 1.0 m crash mats laid
- * along the whole route wherever the floor is free. Returns { park: [{ k, x, y }], mats: [{ c:[x,y], dir:[dx,dy], seg }] }.
+ * Session set-up for layout B: movable items to park before a session (within 0.65 m of the rig centre line).
+ * Returns { park: [{ k, x, y }] }.
  */
-export function sessionSetup(layout, catalogue, columns = []) {
-  const segs = [...SEGMENTS, LOOP_CLOSE], park = [], blockers = [];
+export function sessionSetup(layout, catalogue) {
+  const segs = [...SEGMENTS, LOOP_CLOSE], park = [];
   const dRoute = (p) => Math.min(...segs.flatMap((g) => g.pts.slice(1).map((b, i) => segDist(p, g.pts[i], b))));
   for (const it of layout.items) {
     const sp = catalogue[it.k]; if (!sp || sp.cat === 'floor') continue;
     const fp = rect(it.x, it.y, sp.w, sp.d, it.r);
     const near = Math.min(...fp.map(dRoute), dRoute([it.x, it.y])) < 0.65;
     if (near && SESSION_PARK.includes(it.k)) park.push({ k: it.k, x: it.x, y: it.y });
-    else blockers.push(fp);
   }
-  for (const c of columns) blockers.push(rect(c.c[0], c.c[1], c.w + 0.1, c.d + 0.1));
-  for (const z of layout.zones) if (NO_FLY_CATS.includes(z.cat)) blockers.push(z.poly);
-  const mats = [];
-  for (const g of segs) for (let i = 0; i < g.pts.length - 1; i++) {
-    const a = g.pts[i], b = g.pts[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
-    for (let s = 0.5; s < L; s += 1.0) {
-      const c = [a[0] + d[0] * s, a[1] + d[1] * s];
-      if (mats.some((m) => Math.hypot(m.c[0] - c[0], m.c[1] - c[1]) < 0.9)) continue; // shared lanes (loop return side)
-      const m = rect(c[0], c[1], d[0] ? 1.0 : 1.2, d[0] ? 1.2 : 1.0);
-      const probe = [...m, c, ...m.map((q) => [(q[0] + c[0]) / 2, (q[1] + c[1]) / 2])];
-      const hit = blockers.some((bp) => probe.some((q) => pointInPolygon(q, bp)) || bp.some((q) => pointInPolygon(q, m)));
-      if (!hit) mats.push({ c, dir: d, seg: g.id, poly: m });
-    }
-  }
-  return { park, mats };
+  return { park };
 }
 
 /** Indicative cost model (EUR, ex VAT) — ESTIMATE ONLY, see docs/SKY_QUEST.md. */
@@ -406,7 +391,7 @@ export const COST = {
   extras: [
     { en: 'Structural survey + anchor pull-out tests', es: 'Estudio estructural + ensayos de arranque', low: 3500, high: 6000 },
     { en: 'Start / finish / checkpoint timing (sensor pads, posts, display)', es: 'Cronometraje salida / meta / controles', low: 4000, high: 9000 },
-    { en: 'Impact tiles + ≈45 folding crash mats (full-route session set-up) + trolley', es: 'Losetas de impacto + ≈45 colchonetas plegables (montaje de sesión en todo el recorrido) + carro', low: 5000, high: 9000 },
+    { en: 'Flush impact tiles at start and finish', es: 'Losetas de impacto enrasadas en salida y meta', low: 2000, high: 4000 },
     { en: 'SkyCam (3 cameras + auto-clip software) and NFC wristbands', es: 'SkyCam (3 cámaras + software de clips) y pulseras NFC', low: 3000, high: 7000 },
     { en: 'Duct transitions, LED / track-rail changes, ceiling cut-outs', es: 'Transiciones de conductos, cambios de LED / carriles', low: 2500, high: 6000 },
   ],

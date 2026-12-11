@@ -2,7 +2,7 @@
 // Source coordinates are kept in PDF points (pt) so every vertex is traceable back to the drawing; pt() converts to metres.
 // Scale calibration: vector stall lines in the PDF measure 2.50–2.55 m x 5.00 m at 1 pt = 0.0529 m (standard Spanish bays) → 1:150 confirmed.
 // Wall geometry comes from the raster underlay of the PDF (≈0.06 m/px) cross-checked with the vector aisle outline → tolerance ±0.15 m.
-import { pt, ptLen, area, box } from './geom.js?v=mxj2hu9n';
+import { pt, ptLen, area, box } from './geom.js?v=mxj3in59';
 
 const P = (arr) => arr.map(pt);
 

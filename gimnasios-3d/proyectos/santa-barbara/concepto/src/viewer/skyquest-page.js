@@ -1,18 +1,18 @@
 // quest.html glue: waits for the viewer (window.__sbfc), adds the SKY MONKEY QUEST overlay, the side panel and the reveal.
-import { addSkyQuest } from './skyquest.js?v=mxj2hu9n';
-import { createReveal } from './skyquest-reveal.js?v=mxj2hu9n';
-import * as SQ from '../data/skyquest.js?v=mxj2hu9n';
-import { CATALOGUE } from '../data/equipment.js?v=mxj2hu9n';
-import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj2hu9n';
-import { COLUMNS, OPENINGS } from '../data/site.js?v=mxj2hu9n';
-import { FEATURES_EAST } from '../data/architecture.js?v=mxj2hu9n';
-import { renderSkyQuestPlan } from '../plan/skyquest-plan.js?v=mxj2hu9n';
+import { addSkyQuest } from './skyquest.js?v=mxj3in59';
+import { createReveal } from './skyquest-reveal.js?v=mxj3in59';
+import * as SQ from '../data/skyquest.js?v=mxj3in59';
+import { CATALOGUE } from '../data/equipment.js?v=mxj3in59';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj3in59';
+import { COLUMNS, OPENINGS } from '../data/site.js?v=mxj3in59';
+import { FEATURES_EAST } from '../data/architecture.js?v=mxj3in59';
+import { renderSkyQuestPlan } from '../plan/skyquest-plan.js?v=mxj3in59';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const UI = {
-  en: { on: 'Sky Monkey Quest: on', sub: 'MAXI X · hands-only ceiling route · layout B', len: 'one-way', ta: 'athlete', tm: 'member', play: '▶ Reveal', rec: '● Record WebM', recOn: '● Recording…', show: 'Show the route highlight', fig: 'Demo climber (loops the route)', clash: 'Clash check', block: 'block', clashS: 'clash', advisory: 'advisory', loop: 'Turf Loop lap', levels: 'Levels', laps: 'laps', coord: 'Ceiling coordination (applied)', session: 'Session mode: club closed, crash mats laid', planBtn: '▦ Plan sheet', hour: 'Sky Monkey Hour — a session of its own', formats: 'Formats', extras: 'Extras', planTitle: 'General plan · variant B · route, session set-up and explanation' },
-  es: { on: 'Sky Monkey Quest: activado', sub: 'MAXI X · recorrido por el techo solo con las manos · distribución B', len: 'ida', ta: 'atleta', tm: 'socio', play: '▶ Revelar', rec: '● Grabar WebM', recOn: '● Grabando…', show: 'Mostrar el recorrido', fig: 'Escalador de demostración', clash: 'Control de interferencias', block: 'bloqueo', clashS: 'interferencia', advisory: 'aviso', loop: 'Vuelta al bucle', levels: 'Niveles', laps: 'vueltas', coord: 'Coordinación del techo (aplicada)', session: 'Modo sesión: club cerrado, colchonetas puestas', planBtn: '▦ Plano', hour: 'Sky Monkey Hour — una sesión propia', formats: 'Formatos', extras: 'Extras', planTitle: 'Plano general · variante B · recorrido, montaje de sesión y explicación' },
+  en: { on: 'Sky Monkey Quest: on', sub: 'MAXI X · hands-only ceiling route · layout B', len: 'one-way', ta: 'athlete', tm: 'member', play: '▶ Reveal', rec: '● Record WebM', recOn: '● Recording…', show: 'Show the route highlight', fig: 'Demo climber (loops the route)', clash: 'Clash check', block: 'block', clashS: 'clash', advisory: 'advisory', loop: 'Turf Loop lap', levels: 'Levels', laps: 'laps', coord: 'Ceiling coordination (applied)', session: 'Session mode: club closed, Quest light scene', planBtn: '▦ Plan sheet', hour: 'Sky Monkey Hour — a session of its own', formats: 'Formats', extras: 'Extras', planTitle: 'General plan · variant B · route, session set-up and explanation' },
+  es: { on: 'Sky Monkey Quest: activado', sub: 'MAXI X · recorrido por el techo solo con las manos · distribución B', len: 'ida', ta: 'atleta', tm: 'socio', play: '▶ Revelar', rec: '● Grabar WebM', recOn: '● Grabando…', show: 'Mostrar el recorrido', fig: 'Escalador de demostración', clash: 'Control de interferencias', block: 'bloqueo', clashS: 'interferencia', advisory: 'aviso', loop: 'Vuelta al bucle', levels: 'Niveles', laps: 'vueltas', coord: 'Coordinación del techo (aplicada)', session: 'Modo sesión: club cerrado, luz Quest', planBtn: '▦ Plano', hour: 'Sky Monkey Hour — una sesión propia', formats: 'Formatos', extras: 'Extras', planTitle: 'Plano general · variante B · recorrido, montaje de sesión y explicación' },
 };
 const L = (o, lang) => (o && typeof o === 'object' ? o[lang] ?? o.en : o);
 
@@ -28,8 +28,7 @@ let demo = { on: params.has('demo'), s: 0, last: 0 };
 const reveal = createReveal(sbfc, sq, {
   hud: $('#sqHud'), caption: $('#sqCaption'), lang,
   keepFigure: () => demo.on,
-  keepRoute: () => document.querySelector('#sqShow')?.checked,
-  onEnd: () => { sq.setSession($('#sqSession').checked); document.body.classList.remove('sq-rec'); },
+  onEnd: () => { document.body.classList.remove('sq-rec'); },
   download: params.get('download') !== '0',
   onRecorded: (blob) => { window.__sqLastRecording = blob; },
 });
@@ -80,8 +79,6 @@ $('#sqOn').onchange = (e) => { sbfc.state.skyquest = e.target.checked; document.
 reveal.setLang(lang);
 $('#sqPlay').onclick = () => reveal.start();
 $('#sqStop').onclick = () => reveal.stop();
-$('#sqShow').onchange = (e) => sq.setReveal(e.target.checked ? 1 : 0);
-$('#sqShow').checked = false;
 $('#sqFig').checked = demo.on;
 $('#sqFig').onchange = (e) => { demo.on = e.target.checked; sq.figure.visible = demo.on; };
 
@@ -107,11 +104,10 @@ function focusSeg(i) {
 
 if (params.has('reveal')) reveal.start();
 
-// ── session mode (club closed, mats along the route)
+// ── session mode (club closed)
 // session mode also switches the viewer to the dark "Performance" light scene (the Quest light scene) and back
 let lightBefore = null;
 function setSessionMode(on) {
-  sq.setSession(on);
   if (on && lightBefore === null) { lightBefore = sbfc.state.lighting; sbfc.state.lighting = 'performance'; sbfc.applyState(); }
   if (!on && lightBefore !== null) { sbfc.state.lighting = lightBefore; lightBefore = null; sbfc.applyState(); }
 }

@@ -1,12 +1,12 @@
 // SKY MONKEY QUEST — plan sheet: the general plan of variant B (svgplan.js, unchanged) with the Quest overlaid and
 // explained in its own side panel. Browser + Node.  renderSkyQuestPlan({ lang: 'es' | 'en', theme: 'light' | 'dark' })
-import { renderPlan } from './svgplan.js?v=mxj2hu9n';
-import { LAYOUTS, EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj2hu9n';
-import { COLUMNS } from '../data/site.js?v=mxj2hu9n';
-import { CATALOGUE } from '../data/equipment.js?v=mxj2hu9n';
-import { FEATURES_EAST } from '../data/architecture.js?v=mxj2hu9n';
-import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H } from '../data/brand.js?v=mxj2hu9n';
-import * as SQ from '../data/skyquest.js?v=mxj2hu9n';
+import { renderPlan } from './svgplan.js?v=mxj3in59';
+import { LAYOUTS, EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj3in59';
+import { COLUMNS } from '../data/site.js?v=mxj3in59';
+import { CATALOGUE } from '../data/equipment.js?v=mxj3in59';
+import { FEATURES_EAST } from '../data/architecture.js?v=mxj3in59';
+import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H } from '../data/brand.js?v=mxj3in59';
+import * as SQ from '../data/skyquest.js?v=mxj3in59';
 
 // plan transform — must match svgplan.js (checked against the base viewBox below)
 const VB = { x0: -1.5, y0: -2.2, x1: 46, y1: 38.2 }, S = 100;
@@ -31,15 +31,14 @@ export function renderSkyQuestPlan(o = {}) {
   const layout = LAYOUTS.B, catalogue = { ...CATALOGUE };
   for (const [k, v] of Object.entries(EXTRA_CATALOGUE || {})) catalogue[k] = { ...CATALOGUE[v.base], ...v };
   const segs = [...SQ.SEGMENTS, SQ.LOOP_CLOSE], half = SQ.RIG.width / 2;
-  const setup = SQ.sessionSetup(layout, catalogue, COLUMNS);
+  const setup = SQ.sessionSetup(layout, catalogue);
   const coord = SQ.coordinateCeiling(layout);
   const out = [];
 
   // 1 — veil: the general plan stays readable but steps back
   out.push(`<rect x="0" y="0" width="${tx(30.9)}" height="${Hh}" fill="${th.bg}" fill-opacity="${th.veil}"/>`);
 
-  // 2 — session crash mats + kit parked before the session
-  out.push(`<g class="sq-mats">${setup.mats.map((m) => `<polygon points="${pl(m.poly)}" fill="${MAT}" fill-opacity="0.32" stroke="${MAT}" stroke-width="2"/>`).join('')}</g>`);
+  // 2 — kit parked before the session
   for (const p of setup.park) {
     const sp = catalogue[p.k]; if (!sp) continue;
     out.push(`<rect x="${tx(p.x - sp.w / 2)}" y="${ty(p.y + sp.d / 2)}" width="${sp.w * S}" height="${sp.d * S}" fill="none" stroke="${MAT}" stroke-width="4" stroke-dasharray="10 7"/><text x="${tx(p.x)}" y="${ty(p.y) + 10}" font-size="30" font-weight="800" fill="${MAT}" text-anchor="middle">P</text>`);
@@ -147,7 +146,6 @@ export function renderSkyQuestPlan(o = {}) {
     [`<line x1="0" y1="0" x2="60" y2="0" stroke="${th.steel}" stroke-width="40"/><line x1="15" y1="-14" x2="15" y2="14" stroke="${GOLD}" stroke-width="9"/><line x1="45" y1="-18" x2="45" y2="18" stroke="#fff1d6" stroke-width="7"/>`, T('Rolling rungs · lache leap bars (0.85 m apart)', 'Barras giratorias · barras de salto lache (a 0,85 m)')],
     [`<line x1="0" y1="0" x2="60" y2="0" stroke="#7a7a7a" stroke-width="30"/>`, T('Rest platform with elbow slings + chalk', 'Descanso con cinchas de codo + magnesio')],
     [`<line x1="0" y1="0" x2="60" y2="0" stroke="${GOLD}" stroke-opacity="0.25" stroke-width="40"/>`, T('Fall zone: 0.7 m from the rig edge', 'Zona de caída: 0,7 m desde el borde del rig')],
-    [`<rect x="2" y="-18" width="56" height="36" fill="${MAT}" fill-opacity="0.32" stroke="${MAT}" stroke-width="2"/>`, T(`Session crash mats 1.2 × 1.0 m (${setup.mats.length}); gaps = spotter positions`, `Colchonetas de sesión 1,2 × 1,0 m (${setup.mats.length}); huecos = puestos del ayudante`)],
     [`<rect x="6" y="-16" width="48" height="32" fill="none" stroke="${MAT}" stroke-width="4" stroke-dasharray="10 7"/><text x="30" y="10" font-size="24" font-weight="800" fill="${MAT}" text-anchor="middle">P</text>`, T(`Kit parked before the session (${setup.park.length})`, `Material apartado antes de la sesión (${setup.park.length})`)],
     [`<circle cx="14" cy="0" r="16" fill="#1f8a4c"/><rect x="34" y="-12" width="24" height="24" transform="rotate(45 46 0)" fill="none" stroke="${GOLD}" stroke-width="5"/>`, T('Start · checkpoint tap pad (1–3) · finish bell', 'Salida · control con pulsador (1–3) · campana de meta')],
     [`<line x1="0" y1="0" x2="60" y2="0" stroke="#7fa7c9" stroke-width="30" stroke-opacity="0.55"/>`, T('Duct raised over the rig (flat-oval 600×200, bottom 2.50 m)', 'Conducto elevado sobre el rig (ovalado 600×200, cara inf. 2,50 m)')],

@@ -1,6 +1,12 @@
 /* SKY MONKEY QUEST overlay (quest.html only) */
 :root { --sq:#f3c98b; --sq2:#d6a35c; }
 body.quest #info { display: none; }
+/* the viewer's right-hand tab handle (#tgRight) collapses the Sky Monkey panel in quest.html */
+#sqPanel { transition: transform .35s ease, opacity .3s; }
+body.quest #tgRight { right: calc(14px + 318px); }
+body.quest.hide-right #sqPanel { transform: translateX(calc(100% + 20px)); opacity: 0; pointer-events: none; }
+body.quest.hide-right #tgRight { right: 0; }
+body.sq-playing .ptog { display: none; }
 #sqPanel { position: absolute; top: 64px; right: 14px; width: 318px; max-height: calc(100% - 80px); overflow: auto; padding: 12px 14px 14px; z-index: 5; scrollbar-width: thin; }
 #sqPanel h3 { margin: 0; font-size: 17px; letter-spacing: .14em; color: var(--sq); } #sqPanel .sub { color: var(--sub); font-size: 11.5px; margin: 2px 0 10px; }
 #sqPanel .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }

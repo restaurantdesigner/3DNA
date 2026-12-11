@@ -1,8 +1,8 @@
 // LAYOUT ALTERNATIVES A / B / C — zones (polygons, metres) and equipment placements.
 // Item: { k: catalogue key, x, y: centre (m), r: rotation in degrees CCW (0 = user faces north / +Y), z: zone id }.
 // Every placement is machine-checked by tools/validate.mjs (inside envelope, no column / equipment overlap, clearances, evacuation routes).
-import { box, area } from './geom.js?v=mxj2hu9n';
-import { STORAGE } from './site.js?v=mxj2hu9n';
+import { box, area } from './geom.js?v=mxj3in59';
+import { STORAGE } from './site.js?v=mxj3in59';
 
 const I = (k, x, y, r = 0, z = '') => ({ k, x, y, r, z });
 const Yn = (X) => 32.65 + (X - 0.741) * 0.13304; // inner face of the sloped north wall (from PDF vectors)
@@ -101,7 +101,7 @@ const A = {
     I('rig', 7.2, 32.1, 0, 'functional'), I('turf', 8.0, 26.6, 0, 'functional'), I('sled', 5.4, 26.6, 90, 'functional'),
     I('kb-rack', 10.6, 31.4, 180, 'functional'), I('storage', 10.68, 32.9, 180, 'functional'), I('plyo-boxes', 5.3, 28.2, 0, 'functional'),
     // Free weights
-    I('dumbbell-rack', 12.92, 26.0, 0, 'freeweights'), I('dumbbell-rack-heavy', 14.75, 26.0, 0, 'freeweights'),
+    I('dumbbell-rack', 12.92, 26.0, 180, 'freeweights'), I('dumbbell-rack-heavy', 14.75, 26.0, 180, 'freeweights'), // tall back against the mirror, low tier facing the room
     I('adjustable-bench', 12.3, 28.0, 0, 'freeweights'), I('adjustable-bench', 13.5, 28.0, 0, 'freeweights'), I('adjustable-bench', 14.7, 28.0, 0, 'freeweights'),
     // Powerlifting platforms (rack sits on platform)
     ...[13.55, 16.7, 19.85].flatMap((x) => [I('platform', x, 32.75, 180, 'powerlifting'), I('power-rack', x, 32.95, 180, 'powerlifting')]),

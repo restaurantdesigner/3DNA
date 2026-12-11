@@ -8,18 +8,18 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj2hu9n';
-import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj2hu9n';
-import { archFor, archKey } from '../data/architecture.js?v=mxj2hu9n';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj2hu9n';
-import { spec, footprint } from '../data/spec.js?v=mxj2hu9n';
-import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj2hu9n';
-import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj2hu9n';
-import { initMaterials, MAT, batchStatic } from './models.js?v=mxj2hu9n';
-import { buildWorld, V, CX, CY } from './building.js?v=mxj2hu9n';
-import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj2hu9n';
-import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj2hu9n';
-import { Heartbeat } from './heartbeat.js?v=mxj2hu9n';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj3in59';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj3in59';
+import { archFor, archKey } from '../data/architecture.js?v=mxj3in59';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj3in59';
+import { spec, footprint } from '../data/spec.js?v=mxj3in59';
+import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj3in59';
+import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj3in59';
+import { initMaterials, MAT, batchStatic } from './models.js?v=mxj3in59';
+import { buildWorld, V, CX, CY } from './building.js?v=mxj3in59';
+import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj3in59';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj3in59';
+import { Heartbeat } from './heartbeat.js?v=mxj3in59';
 
 // ── i18n
 const UI = {
@@ -76,7 +76,7 @@ const plc = new PointerLockControls(camera, canvas);
 
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 })  /* MSAA on phones too: without it thin lit edges shimmered under bloom */);
 const renderPass = new RenderPass(scene, camera);
-const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.45, 0.82);
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.28, 0.22, 0.9);
 composer.addPass(renderPass); composer.addPass(bloom); composer.addPass(new OutputPass());
 
 // ── lights
@@ -86,9 +86,9 @@ const accentPts = [[13.4, 3.2], [16.0, 4.5], [23.5, 3.5], [2.6, 21], [8.0, 30.5]
   const p = new THREE.PointLight(0xffa050, 1, 9, 1.6); p.position.copy(V(x, y, 2.3)); scene.add(p); return p;
 });
 const LIGHTING = {
-  day: { bg: 0xaab6c2, env: 1.0, hemi: 1.6, sun: 2.4, exposure: 1.0, white: [1.6, 1.5, 1.35], amber: [1.6, 1.15, 0.7], pts: 0.25, ptCol: 0xfff0dd, bloom: [0.25, 0.4, 0.92] },
-  evening: { bg: 0x0b0e14, env: 0.42, hemi: 0.55, sun: 0.05, exposure: 1.05, white: [2.2, 1.85, 1.45], amber: [3.0, 1.55, 0.45], pts: 5, ptCol: 0xffa050, bloom: [0.75, 0.5, 0.78] },
-  performance: { bg: 0x040405, env: 0.22, hemi: 0.22, sun: 0.0, exposure: 1.15, white: [1.3, 1.3, 1.45], amber: [4.0, 1.0, 0.15], pts: 8, ptCol: 0xff5a1a, bloom: [1.15, 0.6, 0.7] },
+  day: { bg: 0xaab6c2, env: 1.0, hemi: 1.6, sun: 2.4, exposure: 1.0, white: [1.6, 1.5, 1.35], amber: [1.6, 1.15, 0.7], pts: 0.25, ptCol: 0xfff0dd, bloom: [0.1, 0.2, 0.95] },
+  evening: { bg: 0x0b0e14, env: 0.42, hemi: 0.55, sun: 0.05, exposure: 1.05, white: [2.2, 1.85, 1.45], amber: [3.0, 1.55, 0.45], pts: 5, ptCol: 0xffa050, bloom: [0.28, 0.22, 0.9] },
+  performance: { bg: 0x040405, env: 0.22, hemi: 0.22, sun: 0.0, exposure: 1.15, white: [1.3, 1.3, 1.45], amber: [4.0, 1.0, 0.15], pts: 8, ptCol: 0xff5a1a, bloom: [0.42, 0.28, 0.86] },
 };
 
 // ── world
@@ -155,7 +155,7 @@ function applyLighting() {
   MAT.ledWhite.color.setRGB(...c.white); MAT.led.color.setRGB(...c.amber);
   MAT.accent.emissiveIntensity = state.lighting === 'day' ? 0.6 : state.lighting === 'evening' ? 1.6 : 2.6;
   MAT.screen.emissiveIntensity = state.lighting === 'day' ? 0.3 : 0.7;
-  if (world) { const L = state.lighting, ms = world.matSwap; ms.beamMat.opacity = L === 'day' ? 0.07 : L === 'evening' ? 0.2 : 0.28; ms.poolMat.opacity = L === 'day' ? 0.3 : 0.5; ms.upMat.opacity = L === 'day' ? 0.6 : 1.0; }
+  if (world) { const L = state.lighting, ms = world.matSwap; ms.beamMat.opacity = L === 'day' ? 0.04 : L === 'evening' ? 0.1 : 0.14; ms.poolMat.opacity = L === 'day' ? 0.3 : 0.5; ms.upMat.opacity = L === 'day' ? 0.6 : 1.0; }
   for (const p of accentPts) { p.intensity = state.mode === 'existing' ? c.pts * 0.25 : c.pts; p.color.set(c.ptCol); }
   bloom.strength = c.bloom[0]; bloom.radius = c.bloom[1]; bloom.threshold = c.bloom[2];
   applyConcept();
@@ -531,7 +531,7 @@ requestAnimationFrame(() => {
     $('#loader').style.opacity = 0; setTimeout(() => $('#loader').remove(), 700);
     if (params.get('view')) setView(params.get('view'));
     if (params.has('tour')) setView('tour');
-    window.__sbfc = { state, scene, renderer, setView, applyState, LAYOUTS, walkable, camera, controls };
+    window.__sbfc = { state, scene, renderer, setView, applyState, LAYOUTS, walkable, camera, controls, bloom, getWorld: () => world };
     loop();
     if (parent !== window) parent.postMessage({ type: 'sbfc:ready' }, '*');
   } catch (err) { $('#loadMsg').textContent = 'Error: ' + err.message; console.error(err); }

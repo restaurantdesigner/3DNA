@@ -3,11 +3,11 @@
 // here and from quest.html. Coordinates: plan metres (X east, Y north) → three.js via V().
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SQ from '../data/skyquest.js?v=mxj2hu9n';
-import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj2hu9n';
-import { CATALOGUE } from '../data/equipment.js?v=mxj2hu9n';
-import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj2hu9n';
-import { COLUMNS } from '../data/site.js?v=mxj2hu9n';
+import * as SQ from '../data/skyquest.js?v=mxj3in59';
+import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj3in59';
+import { CATALOGUE } from '../data/equipment.js?v=mxj3in59';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj3in59';
+import { COLUMNS } from '../data/site.js?v=mxj3in59';
 
 const CX = 15, CY = 18.5;
 const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));
@@ -195,7 +195,7 @@ export function addSkyQuest(sbfc, opts = {}) {
     const path = new THREE.CurvePath();
     for (let i = 0; i < seg.pts.length - 1; i++) path.add(new THREE.LineCurve3(V(seg.pts[i][0], seg.pts[i][1], SQ.RIG.top - 0.1), V(seg.pts[i + 1][0], seg.pts[i + 1][1], SQ.RIG.top - 0.1)));
     const L = SQ.polyLength(seg.pts), tubeSeg = Math.max(4, Math.round(L * 10));
-    const geo = new THREE.TubeGeometry(path, tubeSeg, 0.055, 8, false);
+    const geo = new THREE.TubeGeometry(path, tubeSeg, 0.025, 8, false); // thin: only drawn while ▶ Reveal runs, never left on
     const mat = M.glow.clone(); const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 6; group.add(mesh);
     // wide version for the overview shots (reads at 30 m)
     const wide = new THREE.Mesh(new THREE.TubeGeometry(path, tubeSeg, 0.14, 8, false), wideMat); wide.renderOrder = 7; group.add(wide);
@@ -332,21 +332,9 @@ export function addSkyQuest(sbfc, opts = {}) {
   }
   setLeaderboard(opts.lang || 'en');
 
-  // ── Sky Monkey Hour session set-up: folding crash mats along the whole route (club closed to everyone else)
+  // ── Sky Monkey Hour session set-up: movable kit parked off the lane (no floor mats)
   const catalogue = { ...CATALOGUE }; for (const [k, v] of Object.entries(EXTRA_CATALOGUE || {})) catalogue[k] = { ...CATALOGUE[v.base], ...v };
-  const setup = SQ.sessionSetup(sbfc.LAYOUTS.B, catalogue, COLUMNS);
-  const matGeo = [], seamGeo = [];
-  for (const m of setup.mats) {
-    const along = m.dir[0] ? 'x' : 'y', w = along === 'x' ? 0.98 : 1.2, d = along === 'x' ? 1.2 : 0.98, c = V(m.c[0], m.c[1], 0.06);
-    const g = new THREE.BoxGeometry(w, 0.1, d); g.translate(c.x, c.y, c.z); matGeo.push(g);
-    const sg = new THREE.BoxGeometry(along === 'x' ? 0.012 : 1.21, 0.004, along === 'x' ? 1.21 : 0.012); sg.translate(c.x, 0.112, c.z); seamGeo.push(sg); // fold seam
-  }
-  const session = new THREE.Group(); session.name = 'sq-session'; session.visible = false; group.add(session);
-  if (matGeo.length) {
-    session.add(new THREE.Mesh(mergeGeometries(matGeo), new THREE.MeshStandardMaterial({ color: 0x1f3b48, roughness: 0.85 })));
-    session.add(new THREE.Mesh(mergeGeometries(seamGeo), new THREE.MeshBasicMaterial({ color: 0x0c1418 })));
-  }
-  function setSession(on) { session.visible = !!on; }
+  const setup = SQ.sessionSetup(sbfc.LAYOUTS.B, catalogue);
 
   setReveal(0); setDecor(0.15); setCheckpoints(null);
 
@@ -357,5 +345,5 @@ export function addSkyQuest(sbfc, opts = {}) {
   const sync = () => { const v = sbfc.state.skyquest !== false && sbfc.state.mode === 'proposed' && sbfc.state.layout === 'B'; group.visible = v; if (coord) coord.setActive(v); };
   const tick = () => { sync(); requestAnimationFrame(tick); };
   tick(); setInterval(sync, 250); // rAF does not run in hidden tabs
-  return { group, coord, setSession, sessionSetup: setup, figure: fig, poseFigure, setReveal, setDecor, ringBell, setPacer, setCheckpoints, setLeaderboard, highlights: hl, materials: M, V, totalLength: SQ.TOTAL_LENGTH, data: SQ };
+  return { group, coord, sessionSetup: setup, figure: fig, poseFigure, setReveal, setDecor, ringBell, setPacer, setCheckpoints, setLeaderboard, highlights: hl, materials: M, V, totalLength: SQ.TOTAL_LENGTH, data: SQ };
 }
