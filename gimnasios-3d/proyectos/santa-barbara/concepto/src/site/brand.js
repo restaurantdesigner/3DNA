@@ -1,14 +1,15 @@
 // MAXI X brand-identity section of the presentation website: animated curved X, the four visual directions,
 // palette + materials, architectural applications, day / night, full-screen presentation, live link to the 3D twin.
-import { BRAND, CONCEPTS, DEFAULT_CONCEPT, X_APPLICATIONS, xPathD } from '../data/brand.js?v=mxjdit6s';
-import { ARCH } from '../data/architecture.js?v=mxjdit6s';
-import { COLUMNS } from '../data/site.js?v=mxjdit6s';
+import { BRAND, CONCEPTS, DEFAULT_CONCEPT, X_APPLICATIONS, xPathD } from '../data/brand.js?v=mxje08s0';
+import { ARCH } from '../data/architecture.js?v=mxje08s0';
+import { COLUMNS } from '../data/site.js?v=mxje08s0';
 
 const $ = (s, r = document) => r.querySelector(s);
 const sec = $('#brand');
 const bi = (o) => `<span lang="en">${o.en}</span><span lang="es">${o.es}</span>`;
 const send = (msg) => dispatchEvent(new CustomEvent('sbfc-send', { detail: msg }));
-let concept = DEFAULT_CONCEPT, night = true;
+let concept = new URLSearchParams(location.search).get('concept') || document.querySelector('#vcConcept button.on')?.dataset.v || DEFAULT_CONCEPT, night = true; // the twin's default style (markup) or a shared link
+if (!CONCEPTS[concept]) concept = DEFAULT_CONCEPT;
 
 function xSvg(cls, h = 260) {
   const d = xPathD(150, 150, h);

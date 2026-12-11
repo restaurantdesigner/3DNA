@@ -536,3 +536,25 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
 @keyframes ctaCube { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
 @media (max-width: 600px) { .cta3d { width: 100%; } .cta3d__txt b { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .cta3d::before, .cta3d__cube { animation: none; } .cta3d__cube { transform: rotateX(-24deg) rotateY(35deg); } }
+
+/* share: three dots, nothing else */
+.shr { background: none; border: 0; padding: 4px 6px; color: var(--fg); font: 700 24px/1 Inter, system-ui, sans-serif; letter-spacing: 1px; cursor: pointer; opacity: .75; transition: opacity .2s, color .2s; }
+.shr:hover, .shr:focus-visible { opacity: 1; color: #4bb8ff; }
+.ctas .shr { align-self: center; }
+.viewer-ctrl .shr { margin-left: auto; } .viewer-ctrl .shr + #vcFull { margin-left: 0 !important; }
+#skymonkey .wrap { position: relative; } .shr--corner { position: absolute; right: 0; top: -6px; z-index: 2; }
+.shr-menu { position: absolute; z-index: 2147483000; min-width: 210px; padding: 6px; border-radius: 12px; background: #121418; border: 1px solid #2a3440; box-shadow: 0 18px 50px #000a; display: grid; }
+.shr-menu a, .shr-menu button { display: block; text-align: left; padding: 9px 12px; border-radius: 8px; color: var(--fg) !important; background: none; border: 0; font: 500 14px/1.2 Inter, system-ui, sans-serif; text-decoration: none !important; cursor: pointer; }
+.shr-menu a:hover, .shr-menu button:hover { background: #4bb8ff1f; color: #bfe6ff !important; }
+
+/* hero call to action, X PERFORMANCE style: outline only, electric blue */
+.cta3d { background: #07090cb3; color: #eaf6ff !important; border: 1.5px solid #4bb8ff; box-shadow: 0 0 0 1px #4bb8ff26, 0 0 28px #2a9dff40, inset 0 0 22px #2a9dff1f; backdrop-filter: blur(4px); }
+.cta3d::before { background: conic-gradient(from var(--cta-a), transparent 0 72%, #bfe6ff 84%, #fff 87%, transparent 93%); }
+.cta3d::after { background: #07090c; }
+.cta3d:hover { box-shadow: 0 0 0 1px #4bb8ff55, 0 0 44px #2a9dff70, inset 0 0 28px #2a9dff33; }
+.cta3d__cube i { border-color: #4bb8ff; background: #4bb8ff12; box-shadow: 0 0 8px #4bb8ff66; }
+.cta3d__txt small { color: #8cc8ff; opacity: 1; }
+.cta3d__go { background: none; border: 1.5px solid #4bb8ff; color: #4bb8ff; }
+.cta3d:hover .cta3d__go { background: #4bb8ff22; }
+
+@media (max-width: 600px) { .ctas { flex-wrap: nowrap; align-items: center; } .ctas .cta3d { width: auto; flex: 1; min-width: 0; } .ctas .shr { flex: none; } }

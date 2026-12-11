@@ -1,12 +1,12 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxjdit6s';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxjdit6s';
-import { CATEGORY_META } from '../data/equipment.js?v=mxjdit6s';
-import { MATERIALS } from '../data/materials.js?v=mxjdit6s';
-import { spec } from '../data/spec.js?v=mxjdit6s';
-import { area } from '../data/geom.js?v=mxjdit6s';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxjdit6s';
-import { mountCalculator } from '../calc/calculator.js?v=mxjdit6s';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxje08s0';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxje08s0';
+import { CATEGORY_META } from '../data/equipment.js?v=mxje08s0';
+import { MATERIALS } from '../data/materials.js?v=mxje08s0';
+import { spec } from '../data/spec.js?v=mxje08s0';
+import { area } from '../data/geom.js?v=mxje08s0';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxje08s0';
+import { mountCalculator } from '../calc/calculator.js?v=mxje08s0';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -113,7 +113,7 @@ addEventListener('message', (e) => { if (frame && e.source === frame.contentWind
 function loadViewer() {
   if (frame) return; const wrap = $('#viewerFrame');
   frame = document.createElement('iframe'); frame.title = 'MAXI X Santa Bárbara — 3D digital twin';
-  frame.allow = 'fullscreen; xr-spatial-tracking'; frame.src = new URL(`../../viewer.html?embed=1&lang=${lang}`, import.meta.url).href; // module-relative: works on the project page (../) and in concepto/
+  frame.allow = 'fullscreen; xr-spatial-tracking'; frame.src = new URL(`../../viewer.html?embed=1&lang=${lang}&${new URLSearchParams(twinState())}`, import.meta.url).href; // module-relative: works on the project page (../) and in concepto/
   wrap.appendChild(frame); $('.poster', wrap)?.remove();
 }
 addEventListener('sbfc-send', (e) => { if (e.detail.soft && !frame) return; const { soft, ...m } = e.detail; send(m); }); // from the brand section (src/site/brand.js)
@@ -134,7 +134,60 @@ function posterPlan() {
     .forEach((el, i) => { el.classList.add('pp-in'); el.style.animationDelay = `${(i % 60) * 0.06}s`; });
   const scan = document.createElement('div'); scan.className = 'poster-scan'; po.prepend(scan);
 }
+// current twin setting, read from the control buttons (defaults in the markup: proposed · B · orbit · performance · X PERFORMANCE)
+const TWIN_KEYS = { mode: '#vcMode', layout: '#vcLayout', view: '#vcView', lighting: '#vcLight', concept: '#vcConcept' };
+function twinState() { const s = {}; for (const [k, sel] of Object.entries(TWIN_KEYS)) { const b = $(sel + ' button.on'); if (b) s[k] = b.dataset.v; } return s; }
+// a shared link (?layout=…&view=…#twin) opens the twin with that setting
+function twinFromUrl() {
+  let any = false;
+  for (const [k, sel] of Object.entries(TWIN_KEYS)) { const v = qs.get(k); const btn = v && $(sel + ` button[data-v="${v}"]`); if (btn) { any = true; $$(sel + ' button').forEach((x) => x.classList.toggle('on', x === btn)); } }
+  if (any && location.hash === '#twin') setTimeout(loadViewer, 600);
+}
+
+// ── share (⋯): the phone's own share sheet (WhatsApp, Instagram, Facebook, Telegram…), otherwise a small menu
+const SHARE_TXT = {
+  page: { es: 'MAXI X Granada: de parking a club de fitness urbano, en 3D', en: 'MAXI X Granada: from car park to urban fitness club, in 3D' },
+  twin: { es: 'Recorre MAXI X Granada en 3D', en: 'Walk through MAXI X Granada in 3D' },
+  skymonkey: { es: 'Sky Monkey Quest: el recorrido por el techo de MAXI X Granada', en: 'Sky Monkey Quest: the ceiling route of MAXI X Granada' },
+};
+function shareUrl(what) {
+  const u = new URL(location.href.split('#')[0].split('?')[0]);
+  if (what === 'twin') { for (const [k, v] of Object.entries(twinState())) u.searchParams.set(k, v); u.hash = 'twin'; }
+  else if (what === 'skymonkey') u.hash = 'skymonkey';
+  return u.href;
+}
+function shareMenu(btn, url, text) {
+  $('.shr-menu')?.remove();
+  const e = encodeURIComponent, links = [
+    ['WhatsApp', `https://wa.me/?text=${e(text + ' ' + url)}`], ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`],
+    ['X', `https://twitter.com/intent/tweet?text=${e(text)}&url=${e(url)}`], ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`],
+    ['Telegram', `https://t.me/share/url?url=${e(url)}&text=${e(text)}`], ['Email', `mailto:?subject=${e(text)}&body=${e(url)}`]];
+  const m = document.createElement('div'); m.className = 'shr-menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = links.map(([n, href]) => `<a role="menuitem" href="${href}" target="_blank" rel="noopener" data-m="${n}">${n}</a>`).join('') +
+    `<button type="button" role="menuitem" data-m="copy">${lang === 'es' ? 'Copiar enlace (Instagram…)' : 'Copy link (Instagram…)'}</button>`;
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect(), w = m.offsetWidth;
+  m.style.top = `${r.bottom + scrollY + 6}px`; m.style.left = `${Math.max(8, Math.min(r.right + scrollX - w, scrollX + innerWidth - w - 8))}px`;
+  m.onclick = async (ev) => {
+    const it = ev.target.closest('[data-m]'); if (!it) return;
+    window.track?.('share', { method: it.dataset.m.toLowerCase(), content_type: btn.dataset.share });
+    if (it.dataset.m === 'copy') { try { await navigator.clipboard.writeText(url); it.textContent = lang === 'es' ? 'Enlace copiado ✓' : 'Link copied ✓'; } catch (_) { prompt('', url); } setTimeout(() => m.remove(), 900); return; }
+    m.remove();
+  };
+  setTimeout(() => addEventListener('click', function off(ev) { if (!m.contains(ev.target)) { m.remove(); removeEventListener('click', off); } }), 0);
+}
+$$('.shr').forEach((btn) => (btn.onclick = async () => {
+  const what = btn.dataset.share, url = shareUrl(what), text = L(SHARE_TXT[what]) || document.title;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: document.title, text, url }); window.track?.('share', { method: 'native', content_type: what }); } catch (_) {}
+    return;
+  }
+  shareMenu(btn, url, text);
+}));
+
 function initViewerCtrl() {
+  twinFromUrl();
+  $('#vcFull')?.addEventListener('click', (ev) => { ev.currentTarget.href = new URL('../../viewer.html?' + new URLSearchParams({ lang, ...twinState() }), import.meta.url).href; });
   posterPlan();
   $('#viewerFrame .poster').onclick = loadViewer;
   $$('#vcLayout button').forEach((b) => (b.onclick = () => { send({ type: 'sbfc:layout', value: b.dataset.v }); $$('#vcLayout button').forEach((x) => x.classList.toggle('on', x === b)); }));

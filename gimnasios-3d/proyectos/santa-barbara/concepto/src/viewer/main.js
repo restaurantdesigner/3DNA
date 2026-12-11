@@ -8,20 +8,20 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxjdit6s';
-import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxjdit6s';
-import { archFor, archKey } from '../data/architecture.js?v=mxjdit6s';
-import { CATEGORY_META } from '../data/equipment.js?v=mxjdit6s';
-import { spec, footprint } from '../data/spec.js?v=mxjdit6s';
-import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxjdit6s';
-import { ZONE_COLORS } from '../plan/svgplan.js?v=mxjdit6s';
-import { initMaterials, MAT, batchStatic } from './models.js?v=mxjdit6s';
-import { buildWorld, V, CX, CY } from './building.js?v=mxjdit6s';
-import { SHOTS, DURATION, poseAt } from './tour.js?v=mxjdit6s';
-import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxjdit6s';
-import { Heartbeat } from './heartbeat.js?v=mxjdit6s';
-import { applyInteriorTheme } from './theme.js?v=mxjdit6s';
-import { initTechnical } from './technical.js?v=mxjdit6s';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxje08s0';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxje08s0';
+import { archFor, archKey } from '../data/architecture.js?v=mxje08s0';
+import { CATEGORY_META } from '../data/equipment.js?v=mxje08s0';
+import { spec, footprint } from '../data/spec.js?v=mxje08s0';
+import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxje08s0';
+import { ZONE_COLORS } from '../plan/svgplan.js?v=mxje08s0';
+import { initMaterials, MAT, batchStatic } from './models.js?v=mxje08s0';
+import { buildWorld, V, CX, CY } from './building.js?v=mxje08s0';
+import { SHOTS, DURATION, poseAt } from './tour.js?v=mxje08s0';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxje08s0';
+import { Heartbeat } from './heartbeat.js?v=mxje08s0';
+import { applyInteriorTheme } from './theme.js?v=mxje08s0';
+import { initTechnical } from './technical.js?v=mxje08s0';
 
 // ── i18n
 const UI = {
@@ -43,6 +43,7 @@ const state = {
   view: 'orbit', lighting: ['day', 'evening', 'performance'].includes(params.get('lighting')) ? params.get('lighting') : 'evening',
   walls: true, ceiling: false, labels: !matchMedia('(max-width: 900px)').matches, above: false, explode: 0, H: DEFAULT_CEILING_HEIGHT, zone: null, selected: null,
 };
+let lightChosen = params.has('lighting');
 const t = (k) => UI[state.lang][k] ?? k;
 const L = (o) => (o && typeof o === 'object' ? o[state.lang] ?? o.en : o);
 const $ = (s) => document.querySelector(s);
@@ -422,7 +423,7 @@ function updateTour(dt) {
   camera.position.copy(p.pos); camera.lookAt(p.target); camera.fov = p.fov; camera.updateProjectionMatrix();
   if (p.shot !== lastShot) {
     lastShot = p.shot; state.ceiling = p.shot.ceiling; state.above = p.shot.above;
-    if (p.shot.lighting) state.lighting = p.shot.lighting;
+    if (p.shot.lighting && !lightChosen) state.lighting = p.shot.lighting; // a lighting chosen by the visitor or the link wins over the tour's
     applyState();
   }
   $('#caption').textContent = L(p.sub ? p.shot.caption2 : p.shot.caption);
@@ -442,7 +443,7 @@ function applyI18n() {
 document.querySelectorAll('#segMode button').forEach((b) => (b.onclick = () => { state.mode = b.dataset.v; clearSelection(); applyState(); }));
 document.querySelectorAll('#segLayout button').forEach((b) => (b.onclick = () => { state.layout = b.dataset.v; clearSelection(); applyState(); }));
 document.querySelectorAll('#segView button').forEach((b) => (b.onclick = () => setView(b.dataset.v)));
-document.querySelectorAll('#segLight button').forEach((b) => (b.onclick = () => { state.lighting = b.dataset.v; applyState(); }));
+document.querySelectorAll('#segLight button').forEach((b) => (b.onclick = () => { lightChosen = true; state.lighting = b.dataset.v; applyState(); }));
 document.querySelectorAll('#segConcept button').forEach((b) => (b.onclick = () => { state.concept = b.dataset.v; setSeg('segConcept', state.concept); applyConcept(); }));
 $('#tWalls').onchange = (e) => { state.walls = e.target.checked; applyState(); };
 $('#tCeiling').onchange = (e) => { state.ceiling = e.target.checked; applyState(); };
@@ -481,7 +482,7 @@ for (const side of ['left', 'right']) {
 // postMessage API for the presentation website
 addEventListener('message', (e) => {
   const m = e.data || {}; if (typeof m !== 'object' || !String(m.type || '').startsWith('sbfc:') || !world) return;
-  if (m.type === 'sbfc:lighting' && LIGHTING[m.value]) { state.lighting = m.value; applyState(); }
+  if (m.type === 'sbfc:lighting' && LIGHTING[m.value]) { lightChosen = true; state.lighting = m.value; applyState(); }
   if (m.type === 'sbfc:concept' && CONCEPTS[m.value]) { state.concept = m.value; setSeg('segConcept', state.concept); applyConcept(); }
   if (m.type === 'sbfc:layout' && LAYOUTS[m.value]) { state.mode = 'proposed'; state.layout = m.value; applyState(); }
   if (m.type === 'sbfc:mode') { state.mode = m.value === 'existing' ? 'existing' : 'proposed'; applyState(); }
