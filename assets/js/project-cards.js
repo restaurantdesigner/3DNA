@@ -37,9 +37,9 @@
   Array.prototype.forEach.call(document.querySelectorAll('.rproj__card[data-mode="hero"]'), function (card) {
     var v = card.querySelector(".rproj__video");
     if (!v) return;
-    var raf = 0, last = "";
+    var raf = 0, last = "", hoverColour = card.getAttribute("data-hover") === "colour"; // colour comes from CSS on hover instead
     var tick = function () {
-      if (v.duration) { var g = grey(v.currentTime / v.duration).toFixed(2); if (g !== last) { last = g; v.style.filter = "grayscale(" + g + ")"; } }
+      if (v.duration && !hoverColour) { var g = grey(v.currentTime / v.duration).toFixed(2); if (g !== last) { last = g; v.style.filter = "grayscale(" + g + ")"; } }
       raf = v.paused ? 0 : requestAnimationFrame(tick);
     };
     v.addEventListener("playing", function () { card.classList.add("is-playing"); if (!raf) raf = requestAnimationFrame(tick); });

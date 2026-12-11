@@ -54,7 +54,8 @@ function createProjects(data, texts, { restaurantsSlug, cardSharePath }) {
   // A project's cover may add "video" (mp4) and "poster": the card then shows the film in black and white,
   // playing while the pointer is over the card (on touch screens: while the card is in view).
   // sector: "restaurants" (default) or "fitness"; a project with "link" opens that page (e.g. a scope board)
-  // instead of a generated project page; "portrait": a vertical cover beside the text
+  // instead of a generated project page; "portrait": a vertical cover beside the text;
+  // "hover": "colour" keeps a hero film black and white until the card is hovered (no timed colour cycle)
   const sectorOf = (p) => p.sector || "restaurants";
   const hrefOf = (lang, p) => (p.link ? p.link : pagePath(lang, p.id));
   function sectionHtml(lang, sector = "restaurants") {
@@ -74,7 +75,7 @@ function createProjects(data, texts, { restaurantsSlug, cardSharePath }) {
       if (logo) return [
         `  <!-- Client project in development (assets/data/projects.json, scripts/projects.js): full-screen film -->`,
         `  <section class="fscene fproj fproj--full" id="${i === 0 ? "proyectos" : `proyecto-${p.id}`}" aria-labelledby="${titleId}">${anchorOf(p, i)}`,
-        `    <a class="fproj__media rproj__card" href="${href}"${p.cover.mode ? ` data-mode="${p.cover.mode}"` : ""} tabindex="-1" aria-hidden="true">${filmHtml}<span class="fproj__shade"></span></a>`,
+        `    <a class="fproj__media rproj__card" href="${href}"${p.cover.mode ? ` data-mode="${p.cover.mode}"` : ""}${p.cover.hover ? ` data-hover="${p.cover.hover}"` : ""} tabindex="-1" aria-hidden="true">${filmHtml}<span class="fproj__shade"></span></a>`,
         `    <div class="fproj__overlay">`,
         `      <p class="fscene__label fproj__label">${escapeHtml(fill2(L.section.chapter, i + 2))}</p>`,
         `      <h2 class="fproj__title--sr" id="${titleId}">${escapeHtml(p.name)}</h2>`,
@@ -91,7 +92,7 @@ function createProjects(data, texts, { restaurantsSlug, cardSharePath }) {
         `  <!-- Client project in development (assets/data/projects.json, scripts/projects.js) -->`,
         `  <section class="fscene faccess fproj" id="${i === 0 ? "proyectos" : `proyecto-${p.id}`}" aria-labelledby="${titleId}">${anchorOf(p, i)}`,
         `    <div class="faccess__inner">`,
-        `      <a class="faccess__media fproj__media rproj__card${logo ? " fproj__media--logo" : ""}" href="${href}"${p.cover.mode ? ` data-mode="${p.cover.mode}"` : ""} tabindex="-1" aria-hidden="true">`,
+        `      <a class="faccess__media fproj__media rproj__card${logo ? " fproj__media--logo" : ""}" href="${href}"${p.cover.mode ? ` data-mode="${p.cover.mode}"` : ""}${p.cover.hover ? ` data-hover="${p.cover.hover}"` : ""} tabindex="-1" aria-hidden="true">`,
         `        <span class="rproj__media">${picture(p.cover, text(lang, p.id, p.cover.altKey), { sizes: "(max-width: 900px) 92vw, 400px" })}` +
           (p.cover.video ? `<video class="rproj__video" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-src="${p.cover.video}"${p.cover.poster ? ` poster="${p.cover.poster}"` : ""}></video>` : "") + `</span>`,
         // the project's own logo over the film, like its page hero: logo, category, status line
@@ -116,7 +117,7 @@ function createProjects(data, texts, { restaurantsSlug, cardSharePath }) {
     }).join(NL);
     const cards = list.map((p) => [
       `      <li class="rproj__item">`,
-      `        <a class="rproj__card${p.cover.portrait ? " rproj__card--portrait" : ""}" href="${hrefOf(lang, p)}"${p.cover.mode ? ` data-mode="${p.cover.mode}"` : ""}>`,
+      `        <a class="rproj__card${p.cover.portrait ? " rproj__card--portrait" : ""}" href="${hrefOf(lang, p)}"${p.cover.mode ? ` data-mode="${p.cover.mode}"` : ""}${p.cover.hover ? ` data-hover="${p.cover.hover}"` : ""}>`,
       `          <span class="rproj__media">${picture(p.cover, text(lang, p.id, p.cover.altKey), { sizes: p.cover.portrait ? "(max-width: 760px) 92vw, 360px" : "(max-width: 760px) 92vw, 1320px" })}` +
         // optional cover film: black and white, loaded and played on hover (assets/js/project-cards.js)
         (p.cover.video ? `<video class="rproj__video" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback` +

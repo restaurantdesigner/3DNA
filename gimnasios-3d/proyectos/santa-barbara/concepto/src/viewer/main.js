@@ -8,18 +8,18 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj3in59';
-import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj3in59';
-import { archFor, archKey } from '../data/architecture.js?v=mxj3in59';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj3in59';
-import { spec, footprint } from '../data/spec.js?v=mxj3in59';
-import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj3in59';
-import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj3in59';
-import { initMaterials, MAT, batchStatic } from './models.js?v=mxj3in59';
-import { buildWorld, V, CX, CY } from './building.js?v=mxj3in59';
-import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj3in59';
-import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj3in59';
-import { Heartbeat } from './heartbeat.js?v=mxj3in59';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj48hp1';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj48hp1';
+import { archFor, archKey } from '../data/architecture.js?v=mxj48hp1';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj48hp1';
+import { spec, footprint } from '../data/spec.js?v=mxj48hp1';
+import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj48hp1';
+import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj48hp1';
+import { initMaterials, MAT, batchStatic } from './models.js?v=mxj48hp1';
+import { buildWorld, V, CX, CY } from './building.js?v=mxj48hp1';
+import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj48hp1';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj48hp1';
+import { Heartbeat } from './heartbeat.js?v=mxj48hp1';
 
 // ── i18n
 const UI = {

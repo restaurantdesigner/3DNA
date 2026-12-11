@@ -422,3 +422,22 @@ footer { padding: 50px 0; border-top: 1px solid var(--line); color: var(--sub); 
 .sm-hero:not([hidden]) + .sm-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sm-hero img { display: block; width: 100%; height: auto; aspect-ratio: 1672 / 941; object-fit: cover; border-radius: 16px; border: 1px solid #2a2a2e; box-shadow: 0 30px 80px -30px rgba(255, 140, 40, .35); }
 .sm-hero figcaption { margin-top: 10px; font-size: 12px; color: #8b857c; }
+
+/* ── Servicios e instalaciones: a deliberately light, MAXI HOTELES-style section (white, black type, gold line icons).
+   Everything is scoped to #servicios so the dark site around it is untouched. */
+@font-face { font-family: 'DM Serif Text'; font-style: normal; font-weight: 400; font-display: swap; src: url(../../assets/fonts/dmseriftext-latin-WyWfSFXQ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'DM Serif Text'; font-style: normal; font-weight: 400; font-display: swap; src: url(../../assets/fonts/dmseriftext-latin-ext-WfqFXUIJ.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../../assets/fonts/inter-latin-SjIa1ZL7.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../../assets/fonts/inter-latin-ext-a25L7SUc.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+#servicios { --sv-gold: #94805A; background: #FFFFFF; background-image: none; color: #000000; border: 0; box-shadow: none; padding: 150px 0 160px; isolation: isolate; }
+#servicios::before, #servicios::after, #servicios .wrap::before, #servicios .wrap::after { content: none !important; display: none !important; }
+#servicios .sv-title { font-family: 'DM Serif Text', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 72px); line-height: 1.05; letter-spacing: 0; text-transform: none; color: #000000; margin: 0 0 96px; text-shadow: none; }
+#servicios .sv-group + .sv-group { margin-top: 104px; }
+#servicios .sv-label { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #000000; margin: 0 0 48px; line-height: 1.5; }
+#servicios .sv-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 72px; row-gap: 40px; }
+#servicios .sv-list li { display: flex; align-items: center; gap: 22px; min-height: 36px; margin: 0; padding: 0; background: none; border: 0; }
+#servicios .sv-list li::before, #servicios .sv-list li::marker { content: none; }
+#servicios .sv-list svg { flex: 0 0 36px; width: 36px; height: 36px; fill: none; stroke: var(--sv-gold); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; overflow: visible; filter: none; }
+#servicios .sv-list span { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 16.5px; font-weight: 400; line-height: 1.35; letter-spacing: .005em; color: #000000; }
+@media (max-width: 1024px) { #servicios { padding: 120px 0 130px; } #servicios .sv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; } #servicios .sv-title { margin-bottom: 72px; } }
+@media (max-width: 600px) { #servicios { padding: 88px 0 96px; } #servicios .sv-list { grid-template-columns: 1fr; row-gap: 28px; } #servicios .sv-title { margin-bottom: 56px; } #servicios .sv-group + .sv-group { margin-top: 72px; } #servicios .sv-label { margin-bottom: 32px; } #servicios .sv-list svg { flex-basis: 32px; width: 32px; height: 32px; } }

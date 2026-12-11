@@ -12686,3 +12686,11 @@ header.topbar .nav-dd-panel a{ border-radius: 8px; }
 .fproj--full:not(:has(.rproj__video)):hover .rproj__card[data-mode="hero"] .rproj__media img,
 .fproj--full:not(:has(.rproj__video)):focus-within .rproj__card[data-mode="hero"] .rproj__media img{ filter: none; transform: scale(1.02) !important; }
 @media (hover: none){ .fproj--full:not(:has(.rproj__video)) .rproj__card[data-mode="hero"] .rproj__media img{ filter: none; } }
+
+/* Project cards with cover.hover = "colour" (MAXI X Santa Bárbara): the film plays black and white and turns to colour on hover / focus; touch screens show it in colour */
+.rproj__card[data-hover="colour"] .rproj__media img, .rproj__card[data-hover="colour"] .rproj__video{ filter: grayscale(1) !important; transition: filter .6s ease, opacity .8s ease !important; }
+.fproj--full:hover .rproj__card[data-hover="colour"] .rproj__media img, .fproj--full:hover .rproj__card[data-hover="colour"] .rproj__video,
+.fproj--full:focus-within .rproj__card[data-hover="colour"] .rproj__media img, .fproj--full:focus-within .rproj__card[data-hover="colour"] .rproj__video,
+.rproj__card[data-hover="colour"]:hover .rproj__media img, .rproj__card[data-hover="colour"]:hover .rproj__video,
+.rproj__card[data-hover="colour"]:focus-visible .rproj__media img, .rproj__card[data-hover="colour"]:focus-visible .rproj__video{ filter: none !important; }
+@media (hover: none){ .rproj__card[data-hover="colour"] .rproj__media img, .rproj__card[data-hover="colour"] .rproj__video{ filter: none !important; } }

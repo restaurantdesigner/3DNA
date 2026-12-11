@@ -166,7 +166,7 @@
       "linkLang": "es",
       "summaryKey": "cardSummary",
       "cover": {
-        "base": "/images/fitness/projects/santa-barbara/hero-card",
+        "base": "/images/fitness/projects/santa-barbara/hero-card", "video": "/videos/fitness/projects/santa-barbara/card-film-854.mp4", "hover": "colour",
         "widths": [
           464,
           928,

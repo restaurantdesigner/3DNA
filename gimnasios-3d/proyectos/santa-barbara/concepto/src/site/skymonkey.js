@@ -1,8 +1,8 @@
 // SKY MONKEY QUEST — animated presentation on the website: the plan of the main layout appears, the ceiling route
 // drops onto it section by section, then a climber travels along it with the distance and the race clock running.
-import { renderPlan } from '../plan/svgplan.js?v=mxj3in59';
-import { SELECTED } from '../data/layouts.js?v=mxj3in59';
-import * as SQ from '../data/skyquest.js?v=mxj3in59';
+import { renderPlan } from '../plan/svgplan.js?v=mxj48hp1';
+import { SELECTED } from '../data/layouts.js?v=mxj48hp1';
+import * as SQ from '../data/skyquest.js?v=mxj48hp1';
 
 const $ = (s, r = document) => r.querySelector(s);
 const sec = $('#skymonkey');
