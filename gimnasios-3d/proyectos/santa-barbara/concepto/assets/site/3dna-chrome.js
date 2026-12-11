@@ -234,6 +234,90 @@ onFormPanelLifecycle(() => {
 
 
 // =============================================
+// 7. OFERTA MODAL
+// =============================================
+onFormPanelLifecycle(() => {
+  const ofertaLinks = document.querySelectorAll('.open-oferta');
+  const modalOferta = document.getElementById('modal-oferta');
+  const closeOferta = document.getElementById('close-oferta');
+  const panel = document.getElementById('side-panel');
+  const panelBackdrop = document.getElementById('panel-backdrop');
+  const cookieModal = document.getElementById('cookie-modal');
+  const cookieOverlay = document.getElementById('cookie-overlay');
+  let blockBackdropClose = false;
+
+  if (!modalOferta) return;
+  if (modalOferta.dataset.ofertaInit === '1') return;
+  modalOferta.dataset.ofertaInit = '1';
+
+  // Keep oferta modal outside side-panel DOM to avoid nested modal stacking bugs on iOS.
+  if (modalOferta.parentElement !== document.body) {
+    document.body.appendChild(modalOferta);
+  }
+
+  const openOferta = () => {
+    // Force-reset other full-screen layers so oferta cannot inherit stale blockers.
+    panel?.classList.remove('open');
+    panelBackdrop?.classList.remove('visible');
+    cookieModal?.classList.remove('show');
+    cookieOverlay?.classList.remove('show');
+    document.body.classList.remove('panel-open');
+    document.body.classList.remove('mobile-open');
+
+    modalOferta.classList.add('is-open');
+    modalOferta.style.display = '';
+    document.body.classList.add('modal-open');
+
+    blockBackdropClose = true;
+    window.setTimeout(() => {
+      blockBackdropClose = false;
+    }, 220);
+  };
+
+  const hideOferta = () => {
+    modalOferta.classList.remove('is-open');
+    modalOferta.style.display = 'none';
+
+    // Keep lock only if another layer is actually open.
+    const hasActiveLayer = Boolean(
+      panel?.classList.contains('open') ||
+      cookieModal?.classList.contains('show') ||
+      document.body.classList.contains('mobile-open')
+    );
+
+    if (!hasActiveLayer) {
+      document.body.classList.remove('modal-open');
+    }
+  };
+
+  ofertaLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openOferta();
+    });
+  });
+
+  closeOferta?.addEventListener('click', () => {
+    hideOferta();
+  });
+
+  modalOferta?.addEventListener('click', (e) => {
+    if (blockBackdropClose) return;
+    if (e.target === modalOferta) {
+      hideOferta();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOferta.classList.contains('is-open')) {
+      hideOferta();
+    }
+  });
+});
+
+
+// =============================================
 // 8. PROJECT FORM (name · contact · message)
 // =============================================
 // Strings come from the localized partial (data-msg-* on the form), so this

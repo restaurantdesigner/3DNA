@@ -2,7 +2,7 @@
 // light oak instead of B's dark industrial palette. The swap is done on the built world's interior materials at
 // runtime, so one model serves both: equipment (and any material it uses) is never touched, and the original
 // colour / map of every changed material is kept in userData.themeOrig to restore the dark look.
-import { getTexture } from './textures.js?v=mxj5nr2q';
+import { getTexture } from './textures.js?v=mxj6l5km';
 
 const LIGHT = {
   ceiling: 0xf1ede6, // warm white ceiling

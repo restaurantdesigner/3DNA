@@ -3,9 +3,9 @@
 // existing slab, structure and façade openings reused; HVAC sized to the minimum RITE scheme). Equipment stays at supplier list medians.
 // Unit rates are order-of-magnitude allowances for Spanish (Granada) fit-out works, to be replaced by contractor
 // and supplier quotations. Equipment is computed bottom-up from the layout's equipment list using supplier tariff medians.
-import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxj5nr2q';
-import { spec } from '../data/spec.js?v=mxj5nr2q';
-import { GROSS_AREA, NET_AREA } from '../data/site.js?v=mxj5nr2q';
+import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxj6l5km';
+import { spec } from '../data/spec.js?v=mxj6l5km';
+import { GROSS_AREA, NET_AREA } from '../data/site.js?v=mxj6l5km';
 
 export const IVA = 0.21;
 export const SCENARIOS = {
