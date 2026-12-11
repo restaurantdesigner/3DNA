@@ -1,6 +1,6 @@
 // Procedural canvas textures — no external image assets (no licensing dependencies).
 import * as THREE from 'three';
-import { X_STROKES, X_STROKE } from '../data/brand.js?v=mxj48hp1';
+import { X_STROKES, X_STROKE } from '../data/brand.js?v=mxj5cth2';
 
 let seed = 7;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -74,6 +74,39 @@ const makers = {
       const off = rnd() * 512; x.strokeStyle = 'rgba(30,15,5,.5)'; x.beginPath(); x.moveTo(off, i * 32); x.lineTo(off, i * 32 + 32); x.stroke();
     }
     return tex(c, 2.4);
+  },
+  woodLight() { // blond / light oak (layout C light interior)
+    const [c, x] = canvas(512); seed = 11;
+    for (let i = 0; i < 16; i++) {
+      const g = 205 + Math.floor(rnd() * 18);
+      x.fillStyle = `rgb(${g + 22},${g + 2},${g - 34})`; x.fillRect(0, i * 32, 512, 32);
+      x.strokeStyle = 'rgba(120,85,45,.22)'; x.beginPath(); x.moveTo(0, i * 32); x.lineTo(512, i * 32); x.stroke();
+      for (let k = 0; k < 26; k++) { x.strokeStyle = `rgba(150,105,55,${0.04 + rnd() * 0.08})`; x.beginPath(); const y = i * 32 + rnd() * 32; x.moveTo(0, y); x.bezierCurveTo(170, y + rnd() * 4 - 2, 340, y + rnd() * 4 - 2, 512, y + rnd() * 3 - 1.5); x.stroke(); }
+      const off = rnd() * 512; x.strokeStyle = 'rgba(110,75,40,.25)'; x.beginPath(); x.moveTo(off, i * 32); x.lineTo(off, i * 32 + 32); x.stroke();
+    }
+    return tex(c, 2.4);
+  },
+  rubberLight(heavy = false) { // light-grey speckled sports rubber (layout C light interior)
+    const [c, x] = canvas(512); seed = heavy ? 23 : 17;
+    x.fillStyle = heavy ? '#b9b5ae' : '#cfcbc4'; x.fillRect(0, 0, 512, 512);
+    noise(x, 512, 24000, ['#e2ded8', '#aeaaa3', '#c3bfb8'], 0.6, 1.8, 0.75);
+    noise(x, 512, 700, ['#6e6a64', '#d8b48a'], 0.6, 1.6, 0.6);
+    x.strokeStyle = 'rgba(80,76,70,.35)'; x.lineWidth = 2;
+    if (heavy) for (let i = 0; i <= 512; i += 256) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 512); x.moveTo(0, i); x.lineTo(512, i); x.stroke(); }
+    return tex(c, heavy ? 2 : 1.6);
+  },
+  lightOf(name, arg) { // light version of a dark texture (layout C light interior): same pattern, re-levelled around a warm light tone
+    const src = getTexture(name, ...(arg === undefined ? [] : [arg])), img = src.image, n = img.width;
+    const [c, x] = canvas(n); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, n, n), p = d.data; let sum = 0;
+    for (let i = 0; i < p.length; i += 4) sum += 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2];
+    const avg = sum / (p.length / 4), base = [232, 227, 218];
+    for (let i = 0; i < p.length; i += 4) {
+      const v = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2], k = 1 + (v - avg) / 255 * 0.9;
+      for (let ch = 0; ch < 3; ch++) p[i + ch] = Math.max(0, Math.min(255, base[ch] * k + (p[i + ch] - v) * 0.25));
+    }
+    x.putImageData(d, 0, 0);
+    const t = tex(c, 1); t.repeat.copy(src.repeat); t.colorSpace = src.colorSpace; return t;
   },
   terrazzo() {
     const [c, x] = canvas(512); seed = 13;

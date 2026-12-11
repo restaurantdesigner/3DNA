@@ -8,18 +8,20 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj48hp1';
-import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj48hp1';
-import { archFor, archKey } from '../data/architecture.js?v=mxj48hp1';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj48hp1';
-import { spec, footprint } from '../data/spec.js?v=mxj48hp1';
-import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj48hp1';
-import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj48hp1';
-import { initMaterials, MAT, batchStatic } from './models.js?v=mxj48hp1';
-import { buildWorld, V, CX, CY } from './building.js?v=mxj48hp1';
-import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj48hp1';
-import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj48hp1';
-import { Heartbeat } from './heartbeat.js?v=mxj48hp1';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj5cth2';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj5cth2';
+import { archFor, archKey } from '../data/architecture.js?v=mxj5cth2';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj5cth2';
+import { spec, footprint } from '../data/spec.js?v=mxj5cth2';
+import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj5cth2';
+import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj5cth2';
+import { initMaterials, MAT, batchStatic } from './models.js?v=mxj5cth2';
+import { buildWorld, V, CX, CY } from './building.js?v=mxj5cth2';
+import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj5cth2';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj5cth2';
+import { Heartbeat } from './heartbeat.js?v=mxj5cth2';
+import { applyInteriorTheme } from './theme.js?v=mxj5cth2';
+import { initTechnical } from './technical.js?v=mxj5cth2';
 
 // ── i18n
 const UI = {
@@ -130,6 +132,7 @@ function applyState() {
   for (const m of world.wallMeshes) m.material = world.matSwap.walls[state.mode];
   world.matSwap.floorMesh.material = world.matSwap.floor[state.mode];
   world.matSwap.colMat.color.setHex(world.matSwap.colFinish[state.mode].color); // pink micro-cement in the proposal
+  applyInteriorTheme(world, prop && LAYOUTS[state.layout].theme === 'light' ? 'light' : 'dark'); // layout C: B in light tones + light oak
   const store = G.partitions.getObjectByName('storefront'); if (store) store.visible = prop;
   // architecture set of the current layout (partitions, features, façade signage, Exit 1 door)
   const ak = archKey(LAYOUTS[state.layout]);
@@ -229,6 +232,7 @@ const selBox = new THREE.BoxHelper(undefined, 0xff7a1a); selBox.visible = false;
 let downAt = null;
 canvas.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', (e) => {
+  if (state.tech) return; // MODO TÉCNICO handles its own picking (technical.js)
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5 || state.view === 'fps' || state.view === 'tour') return;
   const r = canvas.getBoundingClientRect();
   pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -473,6 +477,7 @@ addEventListener('message', (e) => {
   if (m.type === 'sbfc:layout' && LAYOUTS[m.value]) { state.mode = 'proposed'; state.layout = m.value; applyState(); }
   if (m.type === 'sbfc:mode') { state.mode = m.value === 'existing' ? 'existing' : 'proposed'; applyState(); }
   if (m.type === 'sbfc:view') setView(m.value);
+  if (m.type === 'sbfc:tech') window.__sbfc?.tech?.[m.value === 'off' ? 'close' : 'open'](m.value || 'all');
   if (m.type === 'sbfc:lang' && UI[m.value]) { state.lang = m.value; applyI18n(); build(); }
   if (m.type === 'sbfc:focusItem') {
     if (state.view !== 'orbit') setView('orbit');
@@ -532,6 +537,8 @@ requestAnimationFrame(() => {
     if (params.get('view')) setView(params.get('view'));
     if (params.has('tour')) setView('tour');
     window.__sbfc = { state, scene, renderer, setView, applyState, LAYOUTS, walkable, camera, controls, bloom, getWorld: () => world };
+    window.__sbfc.tech = initTechnical({ scene, camera, controls, renderer, canvas, state, getWorld: () => world, applyState, layoutGroups, setView });
+    if (params.has('tech')) window.__sbfc.tech?.open(params.get('tech') || 'all');
     loop();
     if (parent !== window) parent.postMessage({ type: 'sbfc:ready' }, '*');
   } catch (err) { $('#loadMsg').textContent = 'Error: ' + err.message; console.error(err); }

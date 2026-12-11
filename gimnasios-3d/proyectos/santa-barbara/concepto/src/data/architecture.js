@@ -111,11 +111,17 @@ export const FEATURES_EAST = [
 ];
 /** Architecture set used by a layout: 'default' (entrance on C/ Santa Bárbara) or 'east' (entrance on C/ Acera de Canasteros). */
 // layout C: the east entrance of B without the almacén opening and the new technical room
-const DROP_EASTC = new Set(['studio-front-e', 'tech-west', 'tech-south', 'tech-east']);
+// Layout C (light variant of B): the same walls, plus more greenery — living walls on the lounge side of the
+// office and on the warm-up side of the tech room (preserved moss + plants, oak frame, as in the café).
+const GREEN_C = [
+  { id: 'lounge-greenwall-n', kind: 'greenwall', a: [21.0, 4.66], b: [17.6, 4.66], z0: 0.1, z1: 2.55, name: { en: 'Living green wall — lounge side of the office', es: 'Jardín vertical — lado salón de la oficina' } },
+  { id: 'lounge-greenwall-e', kind: 'greenwall', a: [21.11, 1.6], b: [21.11, 4.55], z0: 0.1, z1: 2.55, name: { en: 'Living green wall — lounge, office east wall', es: 'Jardín vertical — salón, muro este de la oficina' } },
+  { id: 'warmup-greenwall', kind: 'greenwall', a: [9.49, 17.3], b: [9.49, 14.85], z0: 0.1, z1: 2.55, name: { en: 'Living green wall — warm-up area', es: 'Jardín vertical — zona de calentamiento' } },
+];
 export const ARCH = {
   default: { partitions: PARTITIONS, features: FEATURES },
   east: { partitions: PARTITIONS_EAST, features: FEATURES_EAST },
-  eastc: { partitions: PARTITIONS_EAST.filter((p) => !DROP_EASTC.has(p.id)), features: FEATURES_EAST },
+  eastc: { partitions: PARTITIONS_EAST, features: [...FEATURES_EAST, ...GREEN_C] },
 };
 export const archKey = (layout) => (layout && layout.arch) || 'default';
 export const archFor = (layout) => ARCH[archKey(layout)];

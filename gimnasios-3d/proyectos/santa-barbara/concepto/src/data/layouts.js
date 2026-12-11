@@ -1,8 +1,8 @@
 // LAYOUT ALTERNATIVES A / B / C — zones (polygons, metres) and equipment placements.
 // Item: { k: catalogue key, x, y: centre (m), r: rotation in degrees CCW (0 = user faces north / +Y), z: zone id }.
 // Every placement is machine-checked by tools/validate.mjs (inside envelope, no column / equipment overlap, clearances, evacuation routes).
-import { box, area } from './geom.js?v=mxj48hp1';
-import { STORAGE } from './site.js?v=mxj48hp1';
+import { box, area } from './geom.js?v=mxj5cth2';
+import { STORAGE } from './site.js?v=mxj5cth2';
 
 const I = (k, x, y, r = 0, z = '') => ({ k, x, y, r, z });
 const Yn = (X) => 32.65 + (X - 0.741) * 0.13304; // inner face of the sloped north wall (from PDF vectors)
@@ -228,35 +228,24 @@ const B = {
   ],
 };
 
-// Layout C — a variant between A and B for the client to choose from: B's level entrance on C/ Acera de Canasteros
-// (arrival hall, speed gates, MAXI café, content studio), but without the interventions that need approval:
-// the almacén keeps its walls (storage / tech as in A, no owner or structural sign-off), the group studio and the
-// recovery lounge stay as in A, and the ramp is kept as the secondary exit (no levelling deck).
-const STUDIO_B = new Set(['studio', 'tech', 'warmup', 'ride-deck']);
+// Layout C — B's plan and equipment unchanged (same zones, machines, routes and architecture), finished in light
+// tones with light (blond oak) wood instead of B's dark industrial palette. The light finishes are applied at runtime
+// by src/viewer/theme.js (theme: 'light'); plans, equipment schedule and costs are those of B.
 const C = {
-  id: 'C', arch: 'eastc',
-  name: { en: 'C · Variant A + B — entrance on C/ Acera de Canasteros, no structural changes', es: 'C · Variante A + B — entrada por C/ Acera de Canasteros, sin cambios estructurales' },
-  brand: 'MAXI X',
+  ...B, id: 'C', arch: 'eastc', selected: false, theme: 'light',
+  // more greenery than B: planters through the club (living walls in ARCH.eastc)
+  items: [...B.items,
+    I('planter-s', 24.65, 5.9, 0, 'lounge'), I('planter-s', 27.35, 5.9, 0, 'lounge'), I('planter', 29.25, 13.25, 0, 'reception'),
+    I('planter', 11.95, 11.05, 0, 'gallery'), I('planter', 15.75, 21.7, 0, 'studio'), I('planter-s', 11.4, 33.55, 0, 'functional'),
+    I('planter-s', 11.1, 27.85, 0, 'functional'), I('planter', 4.07, 30.85, 0, 'pt'), I('planter', 26.05, 25.95, 0, 'exit2-lobby'),
+    I('planter-s', 26.15, 31.25, 0, 'exit2-lobby'), I('planter', 21.25, 13.45, 0, 'cardio'), I('planter', 23.9, 6.9, 0, 'strength'),
+    I('planter', 22.45, 30.85, 0, 'powerlifting'), I('planter', 22.45, 34.75, 0, 'powerlifting'), I('planter', 29.05, 9.15, 0, 'cafe'),
+  ],
+  name: { en: 'C · Light variant — layout B in light tones and light wood', es: 'C · Variante clara — distribución B en tonos claros y madera clara' },
   summary: {
-    en: 'A choice between A and B: the level main entrance, arrival hall, speed gates, MAXI café and content studio of B, with the group studio, recovery lounge and storage room of A. No walls are removed and the ramp stays as the secondary exit, so nothing needs structural or owner approval; a few units less than B.',
-    es: 'Una opción entre A y B: la entrada principal a nivel, el hall, los tornos, el MAXI café y el estudio de contenido de B, con el estudio colectivo, la zona de recuperación y el almacén de A. No se derriba ningún muro y la rampa sigue como salida secundaria, por lo que no requiere aprobación estructural ni de la propiedad; algunas máquinas menos que B.',
+    en: 'The same plan, equipment and circulation as B (main option), with a light interior: warm white walls and ceiling, light oak cladding, doors and column finish, light-grey sports flooring and more greenery (living walls and planters). A brighter, softer alternative to B\'s dark industrial palette for the client to compare; the training equipment and capacity are unchanged.',
+    es: 'La misma planta, equipamiento y circulación que B (opción principal), con un interior claro: paredes y techo en blanco cálido, revestimientos, puertas y columnas en roble claro, pavimento deportivo gris claro y más vegetación (jardines verticales y maceteros). Una alternativa más luminosa y suave frente a la paleta industrial oscura de B para que el cliente compare; el equipamiento deportivo y el aforo no cambian.',
   },
-  openingNames: B.openingNames, textLabels: B.textLabels, entry: B.entry,
-  zones: [
-    ...B.zones.filter((z) => !STUDIO_B.has(z.id) && z.id !== 'south-exit'),
-    SHARED_ZONES.find((z) => z.id === 'storage'),
-    ...A.zones.filter((z) => ['studio', 'recovery'].includes(z.id)),
-    { id: 'south-exit', cat: 'circulation', poly: box(11.75, 1.5, 14.98, 6.3), name: { en: 'Ramp — secondary exit to C/ Santa Bárbara (kept clear)', es: 'Rampa — salida secundaria a C/ Santa Bárbara (libre)' } },
-  ].filter(Boolean),
-  items: [
-    ...B.items.filter((it) => !STUDIO_B.has(it.z)),
-    ...FRONT_OF_HOUSE.filter((it) => it.z === 'storage'),
-    ...A.items.filter((it) => ['studio', 'recovery'].includes(it.z)),
-  ],
-  routes: [
-    { id: 'R1', name: { en: 'Member gallery → ramp → secondary exit (C/ Santa Bárbara)', es: 'Galería → rampa → salida secundaria (C/ Santa Bárbara)' }, poly: box(13.65, 1.5, 14.85, 13.0) },
-    ...B.routes.filter((r) => r.id !== 'R1'),
-  ],
 };
 
 // Larger-format variants (kept for the catalogue)
@@ -286,7 +275,7 @@ export const CRITERIA = [
 export const SCORES = {
   A: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 3, experience: 5, construction: 4, commercial: 5 },
   B: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 5, experience: 5, construction: 4, commercial: 5 },
-  C: { circulation: 4, capacity: 3, efficiency: 4, accessibility: 5, experience: 4, construction: 5, commercial: 4 },
+  C: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 5, experience: 5, construction: 4, commercial: 5 }, // same plan as B; only the finishes differ
 };
 export const WEIGHTS = { circulation: 1, capacity: 1, efficiency: 1, accessibility: 1.2, experience: 1.2, construction: 0.8, commercial: 1.4 };
 export function weightedScore(id) {

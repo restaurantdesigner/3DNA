@@ -1,12 +1,12 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj48hp1';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj48hp1';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj48hp1';
-import { MATERIALS } from '../data/materials.js?v=mxj48hp1';
-import { spec } from '../data/spec.js?v=mxj48hp1';
-import { area } from '../data/geom.js?v=mxj48hp1';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj48hp1';
-import { mountCalculator } from '../calc/calculator.js?v=mxj48hp1';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj5cth2';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj5cth2';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj5cth2';
+import { MATERIALS } from '../data/materials.js?v=mxj5cth2';
+import { spec } from '../data/spec.js?v=mxj5cth2';
+import { area } from '../data/geom.js?v=mxj5cth2';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj5cth2';
+import { mountCalculator } from '../calc/calculator.js?v=mxj5cth2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -118,6 +118,8 @@ function loadViewer() {
 }
 addEventListener('sbfc-send', (e) => { if (e.detail.soft && !frame) return; const { soft, ...m } = e.detail; send(m); }); // from the brand section (src/site/brand.js)
 function send(msg) { if (!frame) loadViewer(); if (!ready) { queue.push(msg); return; } frame.contentWindow.postMessage(msg, '*'); }
+// «Explorar instalaciones técnicas» → open the viewer straight into MODO TÉCNICO (all systems)
+$('#btnInfra')?.addEventListener('click', () => { $('#viewerFrame').scrollIntoView({ behavior: 'smooth', block: 'center' }); send({ type: 'sbfc:tech', value: 'all' }); });
 function focus3D(key) { $('#twin').scrollIntoView({ behavior: 'smooth' }); send({ type: 'sbfc:focusItem', key }); }
 // animated plan of the main layout behind the "open the 3D twin" button: zones light up one by one, the X
 // installations glow, a scan line sweeps across and the camera drifts slowly over the drawing
@@ -231,12 +233,17 @@ function alternatives() {
 // ── i18n & boot
 let calc;
 function renderAll() {
-  document.documentElement.lang = lang; $('#langBtn').textContent = lang === 'en' ? 'ES' : 'EN';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-page-lang]').forEach((a) => { if (a.dataset.pageLang === lang) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = lang === 'es' ? 'MAXI X Santa Bárbara — Transformación de parking · 3DNA.ES' : 'MAXI X Santa Bárbara — Parking transformation · 3DNA.ES';
   existing(); beforeAfter(); plan(); zoning(); equipment(); materials(); journey(); stages(); alternatives();
   if (calc) calc.setLang(lang);
 }
-$('#langBtn').onclick = () => { lang = lang === 'en' ? 'es' : 'en'; sessionStorage.setItem('sbfc-lang', lang); renderAll(); if (frame) send({ type: 'sbfc:lang', value: lang }); };
+// the 3dna.es header's EN / ES links switch this presentation in place (RU / UK go to the site's fitness pages)
+document.querySelectorAll('[data-page-lang]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault(); lang = a.dataset.pageLang; sessionStorage.setItem('sbfc-lang', lang); renderAll(); if (frame) send({ type: 'sbfc:lang', value: lang });
+  document.body.classList.contains('mobile-open') && document.getElementById('mobileClose')?.click();
+}));
 hero(); renderAll(); initBA(); initPlan(); initViewerCtrl();
 calc = mountCalculator($('#calc'), { lang });
 // reveal & zoning animation

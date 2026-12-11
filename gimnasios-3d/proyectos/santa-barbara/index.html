@@ -23,8 +23,11 @@
 <meta name="twitter:description" content="De parking de 717 m² a club de fitness urbano en Granada: gemelo digital 3D, tres distribuciones, equipamiento y calculadora de inversión.">
 <meta name="twitter:image" content="https://3dna.es/images/og/og-santa-barbara-v3.jpg">
 <meta name="theme-color" content="#0b0c0e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0e'/%3E%3Cpath d='M7 22 L16 8 L25 22' fill='none' stroke='%23ff7a1a' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="concepto/src/site/site.css?v=mxj48hp1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/site.css?v=mxj5cth2">
+<link rel="stylesheet" href="concepto/assets/site/3dna-chrome.css?v=mxj5cth2">
+<link rel="stylesheet" href="concepto/src/site/site.css?v=mxj5cth2">
 <link rel="stylesheet" href="/assets/fonts/site.css">
 <style>
     body { scroll-snap-type: none; }
@@ -223,26 +226,83 @@
 </head>
 <body>
 <div id="progress"></div>
-<nav id="nav">
-  <a class="mark" href="#hero"><img class="logo3dna" src="concepto/assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"></a>
-  <span class="pname">MAXI X · Santa Bárbara</span>
-  <div class="links">
-    <a href="#brand"><span lang="en">Brand</span><span lang="es">Marca</span></a>
-    <a href="#existing"><span lang="en">Existing</span><span lang="es">Estado actual</span></a>
-    <a href="#plan"><span lang="en">Plan</span><span lang="es">Planta</span></a>
-    <a href="#twin">3D</a>
-    <a href="#servicios"><span lang="en">Services</span><span lang="es">Servicios</span></a>
-    <a href="#equipment"><span lang="en">Equipment</span><span lang="es">Equipamiento</span></a>
-    <a href="#alternatives"><span lang="en">Options</span><span lang="es">Opciones</span></a>
-    <a href="#investment"><span lang="en">Investment</span><span lang="es">Inversión</span></a>
-    <a href="#docs"><span lang="en">Documents</span><span lang="es">Documentos</span></a>
-    <a href="#presupuesto"><span lang="en">Next stage</span><span lang="es">Presupuesto</span></a>
+<header class="topbar topbar--overlay" id="topbar">
+  <div class="container topbar-inner">
+    <a class="brand brand--logo" href="/es/#hero" aria-label="Inicio de 3DNA">
+      <div class="brand-title"><img src="/img/logo-3dna.webp" alt="3DNA" width="960" height="147" decoding="async"></div>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Principal">
+      <a href="/es/#sector-restaurants" class="nav-dd-trigger" aria-haspopup="true">Proyectos<span class="nav-dd-caret" aria-hidden="true"></span></a>
+      <div class="nav-dd-menu" aria-label="Proyectos">
+        <div class="nav-dd-panel">
+          <a href="/es/restaurantes/" data-track="nav_projects_clicked" data-track-location="restaurants">Restaurantes</a>
+          <a href="/gimnasios-3d.html" data-track="nav_projects_clicked" data-track-location="fitness">Gimnasios</a>
+          <a href="/es/#sector-healthcare" data-track="nav_projects_clicked" data-track-location="healthcare">Salud</a>
+          <a href="/es/marketing-digital/" data-track="nav_projects_clicked" data-track-location="marketing">Marketing</a>
+          <a href="/es/industrial/" data-track="nav_projects_clicked" data-track-location="industrial">Industrial</a>
+        </div>
+      </div>
+      <a href="/inmobiliaria/" data-track="nav_real_estate_clicked" data-track-location="header">Inmobiliaria</a>
+      <a href="/es/#process">Proceso</a>
+      <a href="/es/nosotros/">Nosotros</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <nav class="lang-switch lang-switch--bar" aria-label="Idioma">
+        <a href="?lang=en" hreflang="en" data-page-lang="en" aria-label="English">EN</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="?lang=es" hreflang="es" data-page-lang="es" aria-label="Español">ES</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/ru/fitness/" hreflang="ru" data-lang="ru" aria-label="Русский">RU</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/uk/fitness/" hreflang="uk" data-lang="uk" aria-label="Українська">UK</a>
+      </nav>
+      <button class="topbar-cta open-panel" type="button" data-track="start_project_clicked" data-track-location="header">Iniciar un proyecto <span aria-hidden="true">&rarr;</span></button>
+
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="burger-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
   </div>
-  <button class="lang" id="langBtn" aria-label="Switch language">ES</button>
-</nav>
+</header>
+<!-- progressive blur / fade under the fixed bar (CSS only: "SCROLL VEIL" in main.css) -->
+<div class="scroll-veil" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- Sidebar menu: logo · 5 links · language · one WhatsApp action -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-head">
+      <a class="mobile-menu-brand m-link" href="/es/#hero" aria-label="Inicio de 3DNA"><img src="/img/logo-3dna.webp" alt="3DNA" width="960" height="147" decoding="async"></a>
+      <button class="mobile-close" id="mobileClose" type="button" aria-label="Cerrar menú">&times;</button>
+    </div>
+
+    <nav class="mobile-menu-nav" aria-label="Menú">
+      <a href="/es/#hero" class="m-link">Inicio</a>
+      <a href="/es/#sector-restaurants" class="m-link">Proyectos</a>
+      <div class="m-sublinks">
+        <a href="/es/restaurantes/" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_restaurants">Restaurantes</a>
+        <a href="/gimnasios-3d.html" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_fitness">Gimnasios</a>
+        <a href="/es/#sector-healthcare" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_healthcare">Salud</a>
+        <a href="/es/marketing-digital/" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_marketing">Marketing</a>
+        <a href="/es/industrial/" class="m-sublink" data-track="nav_projects_clicked" data-track-location="menu_industrial">Industrial</a>
+      </div>
+      <a href="/inmobiliaria/" class="m-link" data-track="nav_real_estate_clicked" data-track-location="menu">Inmobiliaria</a>
+      <a href="/es/#process" class="m-link">Proceso</a>
+      <a href="/es/nosotros/" class="m-link">Nosotros</a>
+      <a href="#site-footer" class="m-link">Contacto</a>
+    </nav>
+
+    <div class="mobile-menu-foot">
+      <nav class="lang-switch lang-switch--menu" aria-label="Idioma">
+        <a href="?lang=en" hreflang="en" data-page-lang="en" aria-label="English">EN</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="?lang=es" hreflang="es" data-page-lang="es" aria-label="Español">ES</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/ru/fitness/" hreflang="ru" data-lang="ru" aria-label="Русский">RU</a><span class="lang-switch__sep" aria-hidden="true">/</span><a href="/uk/fitness/" hreflang="uk" data-lang="uk" aria-label="Українська">UK</a>
+      </nav>
+      <a class="m-whatsapp" href="https://wa.me/34722878642?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto%20de%20dise%C3%B1o%20de%20interiores%20comerciales." target="_blank" rel="noopener noreferrer"
+        data-track="whatsapp_clicked" data-track-location="menu">WhatsApp <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-menu-backdrop" id="mobileBackdrop"></div>
 
 <!-- 01 HERO -->
-<header id="hero">
+<header id="hero" class="sector-hero">
   <div id="heroMark" aria-hidden="true"></div>
   <svg id="heroSvg" aria-hidden="true"></svg>
   <svg id="heroX" aria-hidden="true" viewBox="0 0 3300 3900"></svg>
@@ -257,6 +317,59 @@
   </div>
   <div class="scrollcue"><span class="xcue" aria-hidden="true"></span>Scroll</div>
 </header>
+
+<!-- 06 3D -->
+<section id="twin">
+  <div class="wrap">
+    <span class="eyebrow"><b>06</b><span lang="en">Interactive 3D digital twin</span><span lang="es">Gemelo digital 3D interactivo</span></span>
+    <h2 class="rv"><span lang="en">Walk the club before it exists</span><span lang="es">Recorre el club antes de que exista</span></h2>
+    <p class="lead rv"><span lang="en">Orbit, top plan, first-person walk (WASD with collisions) and the 60-second cinematic tour. Switch existing / proposed, compare layouts, lift the ceiling, explode the building into systems and change the lighting scene.</span><span lang="es">Órbita, planta, paseo en primera persona (WASD con colisiones) y el recorrido cinematográfico de 60 segundos. Cambia actual / propuesta, compara distribuciones, retira el techo, explosiona el edificio por sistemas y cambia la escena de iluminación.</span></p>
+    <div class="viewer-frame" id="viewerFrame" style="margin-top:26px">
+      <div class="poster"><div><div class="play">▶</div><b><span lang="en">Launch the 3D digital twin</span><span lang="es">Abrir el gemelo digital 3D</span></b><span class="muted"><span lang="en">WebGL · loads on demand</span><span lang="es">WebGL · carga bajo demanda</span></span></div></div>
+    </div>
+    <div class="viewer-ctrl">
+      <div class="seg" id="vcMode"><button data-v="existing"><span lang="en">Existing</span><span lang="es">Actual</span></button><button data-v="proposed" class="on"><span lang="en">Proposed</span><span lang="es">Propuesta</span></button></div>
+      <div class="seg" id="vcLayout"><button data-v="A" title="Entrance by the ramp (C/ Santa Bárbara)">A</button><button data-v="B" class="on" title="Main option — level entrance on C/ Acera de Canasteros">B ★</button><button data-v="C" title="Light variant — layout B in light tones and light wood">C</button></div>
+      <div class="seg" id="vcView"><button data-v="orbit" class="on"><span lang="en">Orbit</span><span lang="es">Órbita</span></button><button data-v="top"><span lang="en">Plan</span><span lang="es">Planta</span></button><button data-v="fps"><span lang="en">Walk</span><span lang="es">Paseo</span></button><button data-v="tour"><span lang="en">Tour</span><span lang="es">Recorrido</span></button></div>
+      <div class="seg" id="vcLight"><button data-v="day"><span lang="en">Day</span><span lang="es">Día</span></button><button data-v="evening" class="on"><span lang="en">Evening</span><span lang="es">Tarde</span></button><button data-v="performance"><span lang="en">Performance</span><span lang="es">Rendimiento</span></button></div>
+      <div class="seg" id="vcConcept"><button data-v="gold" class="on">X GOLD</button><button data-v="energy">ENERGY</button><button data-v="performance">PERFORMANCE</button><button data-v="mono">MONO</button></div>
+      <a class="btn ghost" href="concepto/viewer.html" target="_blank" rel="noopener" style="margin-left:auto"><span lang="en">Open full screen ↗</span><span lang="es">Pantalla completa ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SKY MONKEY QUEST — animated presentation -->
+<section id="skymonkey">
+  <div class="wrap">
+    <figure class="sm-hero" id="smHero">
+      <img src="concepto/assets/site/sky-monkey-quest.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Sky Monkey Quest: a climber swings along the ceiling route of MAXI X, rings, bars and ropes over the session crash mats, with the illuminated X on the wall" onerror="this.closest('figure').hidden=true">
+      <figcaption><span lang="en">Concept illustration of the experience (AI-generated image, not a render of the project).</span><span lang="es">Ilustración conceptual de la experiencia (imagen generada con IA, no es un render del proyecto).</span></figcaption>
+    </figure>
+    <div class="sm-title"><span class="eyebrow"><b>X</b><span lang="en">Signature experience</span><span lang="es">Experiencia exclusiva</span></span>
+    <h2>Sky Monkey Quest</h2></div>
+    <p class="lead rv"><span lang="en">A hands-only route through the ceiling of the club: monkey bars, rings, rolling rungs, rope vines and leaps, from the walkway X to the bell in the north aisle, without touching the floor. A closed-club session (Sky Monkey Hour), with crash mats along the whole route.</span><span lang="es">Un recorrido por el techo del club solo con las manos: barras, anillas, barras giratorias, lianas y saltos, desde la X del pasillo hasta la campana del pasillo norte, sin tocar el suelo. Una sesión con el club cerrado (Sky Monkey Hour), con colchonetas a lo largo de todo el recorrido.</span></p>
+    <div class="sm-grid">
+      <div class="sm-stage" id="smStage">
+        <div class="sm-plan" id="smPlan"></div>
+        <div class="sm-hud">
+          <div><small lang="en">Distance</small><small lang="es">Distancia</small><b id="smDist">0.0 m</b></div>
+          <div><small lang="en">Time</small><small lang="es">Tiempo</small><b id="smTime">0:00</b></div>
+          <div class="sm-seg"><small lang="en">Section</small><small lang="es">Tramo</small><b id="smSeg">—</b></div>
+        </div>
+        <div class="sm-ctrl">
+          <div class="seg" id="smProfile"><button data-v="athlete" class="on"><span lang="en">Athlete</span><span lang="es">Atleta</span></button><button data-v="member"><span lang="en">Member</span><span lang="es">Socio</span></button></div>
+          <button class="btn ghost sm" id="smReplay">↺ <span lang="en">Replay</span><span lang="es">Repetir</span></button>
+        </div>
+      </div>
+      <div class="sm-side">
+        <div class="kpis sm-kpis"><div class="kpi"><b id="smTotal"></b><span lang="en">one-way route</span><span lang="es">recorrido de ida</span></div><div class="kpi"><b id="smSections"></b><span lang="en">sections</span><span lang="es">tramos</span></div><div class="kpi"><b id="smBest"></b><span lang="en">athlete time</span><span lang="es">tiempo atleta</span></div></div>
+        <h4><span lang="en">Levels</span><span lang="es">Niveles</span></h4>
+        <ul class="sm-levels" id="smLevels"></ul>
+        <ol class="sm-list" id="smList"></ol>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- 02 EXISTING -->
 <section id="existing">
@@ -357,7 +470,7 @@
     <p class="lead rv"><span lang="en">Hover zones and equipment for areas, sizes and indicative prices; click a machine to see it in 3D. Turn on clearances and routes to see the evacuation and accessible paths that the layout was checked against.</span><span lang="es">Pasa el cursor por zonas y equipos para ver superficies, medidas y precios indicativos; haz clic en una máquina para verla en 3D. Activa espacios libres y recorridos para ver las rutas de evacuación y accesibles con las que se comprobó la distribución.</span></p>
     <div class="plan-tools">
       <div class="seg" id="planMode"><button data-v="existing"><span lang="en">Existing</span><span lang="es">Actual</span></button><button data-v="proposed"><span lang="en">Proposed</span><span lang="es">Propuesta</span></button></div>
-      <div class="seg" id="planLayout"><button data-v="A" title="Entrance by the ramp (C/ Santa Bárbara)">A</button><button data-v="B" title="Main option — level entrance on C/ Acera de Canasteros">B ★</button><button data-v="C" title="Variant A + B — entrance on C/ Acera de Canasteros, no structural changes">C</button></div>
+      <div class="seg" id="planLayout"><button data-v="A" title="Entrance by the ramp (C/ Santa Bárbara)">A</button><button data-v="B" title="Main option — level entrance on C/ Acera de Canasteros">B ★</button><button data-v="C" title="Light variant — layout B in light tones and light wood">C</button></div>
       <div id="planLayers" style="display:flex;gap:14px;flex-wrap:wrap">
         <label><input type="checkbox" value="zones"><span lang="en">Zones</span><span lang="es">Zonas</span></label>
         <label><input type="checkbox" value="equipment"><span lang="en">Equipment</span><span lang="es">Equipos</span></label>
@@ -373,26 +486,6 @@
   </div>
 </section>
 
-<!-- 06 3D -->
-<section id="twin">
-  <div class="wrap">
-    <span class="eyebrow"><b>06</b><span lang="en">Interactive 3D digital twin</span><span lang="es">Gemelo digital 3D interactivo</span></span>
-    <h2 class="rv"><span lang="en">Walk the club before it exists</span><span lang="es">Recorre el club antes de que exista</span></h2>
-    <p class="lead rv"><span lang="en">Orbit, top plan, first-person walk (WASD with collisions) and the 60-second cinematic tour. Switch existing / proposed, compare layouts, lift the ceiling, explode the building into systems and change the lighting scene.</span><span lang="es">Órbita, planta, paseo en primera persona (WASD con colisiones) y el recorrido cinematográfico de 60 segundos. Cambia actual / propuesta, compara distribuciones, retira el techo, explosiona el edificio por sistemas y cambia la escena de iluminación.</span></p>
-    <div class="viewer-frame" id="viewerFrame" style="margin-top:26px">
-      <div class="poster"><div><div class="play">▶</div><b><span lang="en">Launch the 3D digital twin</span><span lang="es">Abrir el gemelo digital 3D</span></b><span class="muted"><span lang="en">WebGL · loads on demand</span><span lang="es">WebGL · carga bajo demanda</span></span></div></div>
-    </div>
-    <div class="viewer-ctrl">
-      <div class="seg" id="vcMode"><button data-v="existing"><span lang="en">Existing</span><span lang="es">Actual</span></button><button data-v="proposed" class="on"><span lang="en">Proposed</span><span lang="es">Propuesta</span></button></div>
-      <div class="seg" id="vcLayout"><button data-v="A" title="Entrance by the ramp (C/ Santa Bárbara)">A</button><button data-v="B" class="on" title="Main option — level entrance on C/ Acera de Canasteros">B ★</button><button data-v="C" title="Variant A + B — entrance on C/ Acera de Canasteros, no structural changes">C</button></div>
-      <div class="seg" id="vcView"><button data-v="orbit" class="on"><span lang="en">Orbit</span><span lang="es">Órbita</span></button><button data-v="top"><span lang="en">Plan</span><span lang="es">Planta</span></button><button data-v="fps"><span lang="en">Walk</span><span lang="es">Paseo</span></button><button data-v="tour"><span lang="en">Tour</span><span lang="es">Recorrido</span></button></div>
-      <div class="seg" id="vcLight"><button data-v="day"><span lang="en">Day</span><span lang="es">Día</span></button><button data-v="evening" class="on"><span lang="en">Evening</span><span lang="es">Tarde</span></button><button data-v="performance"><span lang="en">Performance</span><span lang="es">Rendimiento</span></button></div>
-      <div class="seg" id="vcConcept"><button data-v="gold" class="on">X GOLD</button><button data-v="energy">ENERGY</button><button data-v="performance">PERFORMANCE</button><button data-v="mono">MONO</button></div>
-      <a class="btn ghost" href="concepto/viewer.html" target="_blank" rel="noopener" style="margin-left:auto"><span lang="en">Open full screen ↗</span><span lang="es">Pantalla completa ↗</span></a>
-    </div>
-  </div>
-</section>
-
 <!-- 07 ZONING -->
 <section id="zoning" class="alt">
   <div class="wrap grid2" style="align-items:start">
@@ -403,39 +496,6 @@
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><b id="zTrain"></b><span lang="en">training & wellness</span><span lang="es">entrenamiento y wellness</span></div><div class="kpi"><b id="zTrainPct"></b><span lang="en">of planned area</span><span lang="es">de la sup. planificada</span></div><div class="kpi"><b id="zZones"></b><span lang="en">zones</span><span lang="es">zonas</span></div></div>
     </div>
     <div class="zbars" id="zbars"></div>
-  </div>
-</section>
-
-<!-- SKY MONKEY QUEST — animated presentation -->
-<section id="skymonkey">
-  <div class="wrap">
-    <figure class="sm-hero" id="smHero">
-      <img src="concepto/assets/site/sky-monkey-quest.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Sky Monkey Quest: a climber swings along the ceiling route of MAXI X, rings, bars and ropes over the session crash mats, with the illuminated X on the wall" onerror="this.closest('figure').hidden=true">
-      <figcaption><span lang="en">Concept illustration of the experience (AI-generated image, not a render of the project).</span><span lang="es">Ilustración conceptual de la experiencia (imagen generada con IA, no es un render del proyecto).</span></figcaption>
-    </figure>
-    <div class="sm-title"><span class="eyebrow"><b>X</b><span lang="en">Signature experience</span><span lang="es">Experiencia exclusiva</span></span>
-    <h2>Sky Monkey Quest</h2></div>
-    <p class="lead rv"><span lang="en">A hands-only route through the ceiling of the club: monkey bars, rings, rolling rungs, rope vines and leaps, from the walkway X to the bell in the north aisle, without touching the floor. A closed-club session (Sky Monkey Hour), with crash mats along the whole route.</span><span lang="es">Un recorrido por el techo del club solo con las manos: barras, anillas, barras giratorias, lianas y saltos, desde la X del pasillo hasta la campana del pasillo norte, sin tocar el suelo. Una sesión con el club cerrado (Sky Monkey Hour), con colchonetas a lo largo de todo el recorrido.</span></p>
-    <div class="sm-grid">
-      <div class="sm-stage" id="smStage">
-        <div class="sm-plan" id="smPlan"></div>
-        <div class="sm-hud">
-          <div><small lang="en">Distance</small><small lang="es">Distancia</small><b id="smDist">0.0 m</b></div>
-          <div><small lang="en">Time</small><small lang="es">Tiempo</small><b id="smTime">0:00</b></div>
-          <div class="sm-seg"><small lang="en">Section</small><small lang="es">Tramo</small><b id="smSeg">—</b></div>
-        </div>
-        <div class="sm-ctrl">
-          <div class="seg" id="smProfile"><button data-v="athlete" class="on"><span lang="en">Athlete</span><span lang="es">Atleta</span></button><button data-v="member"><span lang="en">Member</span><span lang="es">Socio</span></button></div>
-          <button class="btn ghost sm" id="smReplay">↺ <span lang="en">Replay</span><span lang="es">Repetir</span></button>
-        </div>
-      </div>
-      <div class="sm-side">
-        <div class="kpis sm-kpis"><div class="kpi"><b id="smTotal"></b><span lang="en">one-way route</span><span lang="es">recorrido de ida</span></div><div class="kpi"><b id="smSections"></b><span lang="en">sections</span><span lang="es">tramos</span></div><div class="kpi"><b id="smBest"></b><span lang="en">athlete time</span><span lang="es">tiempo atleta</span></div></div>
-        <h4><span lang="en">Levels</span><span lang="es">Niveles</span></h4>
-        <ul class="sm-levels" id="smLevels"></ul>
-        <ol class="sm-list" id="smList"></ol>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -487,6 +547,51 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3.5h8V9a4 4 0 0 1-8 0zM8 5.5H5a3 3 0 0 0 3 4.2M16 5.5h3a3 3 0 0 1-3 4.2M12 13v4M8.5 21h7M9.5 17h5v4"/></svg><span lang="es">Retos y competiciones</span><span lang="en">Challenges and competitions</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V4.5h6V7M3 12.5h18M10.5 12.5v2h3v-2"/></svg><span lang="es">Programas corporativos</span><span lang="en">Corporate programmes</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section id="infra" class="sv">
+  <div class="wrap">
+    <h2 class="sv-title"><span lang="es">Infraestructura técnica e instalaciones</span><span lang="en">Technical infrastructure and building services</span></h2>
+    <p class="ix-sub"><span lang="es">Diseñado para funcionar. Preparado para convivir.</span><span lang="en">Designed to work. Ready to live alongside its neighbours.</span></p>
+    <div class="ix-intro">
+      <p><span lang="es">La transformación de este espacio en MAXI X contempla no solo el diseño arquitectónico y la experiencia deportiva, sino también la integración de soluciones técnicas orientadas al confort acústico, la seguridad, la eficiencia operativa y la convivencia con el entorno residencial.</span><span lang="en">Turning this space into MAXI X covers not only the architecture and the training experience but also the integration of technical solutions for acoustic comfort, safety, operational efficiency and coexistence with the residential surroundings.</span></p>
+      <p><span lang="es">La propuesta incorpora soluciones preliminares de aislamiento acústico y antivibratorio, nivelación de pavimentos, videovigilancia, distribución de sonido e instalaciones técnicas, integradas en un modelo tridimensional interactivo.</span><span lang="en">The proposal includes preliminary acoustic and vibration insulation, floor levelling, CCTV, sound distribution and building services, integrated into an interactive three-dimensional model.</span></p>
+    </div>
+    <button type="button" class="ix-btn" id="btnInfra"><span lang="es">Explorar instalaciones técnicas</span><span lang="en">Explore the technical installations</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="sv-group">
+      <h3 class="sv-label"><span lang="es">Sistemas integrados en el modelo técnico</span><span lang="en">Systems in the technical model</span></h3>
+      <ul class="sv-list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 10h18"/><path d="M6 14c1.5 1.5 1.5 3.5 0 5M10 14c1.5 1.5 1.5 3.5 0 5M14 14c1.5 1.5 1.5 3.5 0 5"/></svg><span lang="es">Aislamiento acústico</span><span lang="en">Acoustic insulation</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h18M12 4v4"/><path d="M9 8h6l-6 2.5h6l-6 2.5h6"/><rect x="6" y="15" width="12" height="5" rx="1"/></svg><span lang="es">Aislamiento antivibratorio</span><span lang="en">Vibration isolation</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18c3-2 5 1 9-1s6 0 9-1"/><path d="M3 12h18"/><rect x="9" y="5" width="6" height="3.5" rx="1"/><path d="M12 8.5V12"/></svg><span lang="es">Nivelación de suelos</span><span lang="en">Floor levelling</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 15l9-5 9 5-9 5z"/><path d="M3 15v2l9 5 9-5v-2"/><path d="M7.5 12.5l9 5M16.5 12.5l-9 5"/></svg><span lang="es">Pavimentos deportivos</span><span lang="en">Sports flooring</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="12" height="7" rx="1.5" transform="rotate(12 9 9.5)"/><path d="M15 11l5 2M8 14l-1 5H4"/></svg><span lang="es">Videovigilancia CCTV</span><span lang="en">CCTV</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span lang="es">Sistema de sonido por zonas</span><span lang="en">Zoned sound system</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 12c0-3 1.5-5 4-5M12 12c2.6 1.5 3.3 3.9 2 6.2M12 12c-2.6 1.5-5 .8-6.2-1.4"/><circle cx="12" cy="12" r="1"/></svg><span lang="es">Ventilación y climatización</span><span lang="en">Ventilation and air conditioning</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2.5L5.5 13.5H11L10 21.5l8.5-11H13z"/></svg><span lang="es">Instalación eléctrica</span><span lang="en">Electrical installation</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 17.5h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V17.5h7v-3.6A6 6 0 0 0 12 3z"/></svg><span lang="es">Iluminación y emergencia</span><span lang="en">Lighting and emergency lighting</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.5c-4 0-6.5-2.7-6.5-6.3 0-4.2 4-6.2 4.5-10.7 3 2.2 4 4.5 3.6 7 1-.6 1.8-1.7 2-3 1.6 1.7 2.9 4 2.9 6.7 0 3.6-2.5 6.3-6.5 6.3z"/></svg><span lang="es">Protección contra incendios</span><span lang="en">Fire protection</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10.5" width="16" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg><span lang="es">Control de acceso</span><span lang="en">Access control</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="5" rx="1"/><rect x="3.5" y="10.5" width="17" height="5" rx="1"/><path d="M7 6h.01M7 13h.01M12 15.5v5M8 20.5h8"/></svg><span lang="es">Infraestructura de datos</span><span lang="en">Data infrastructure</span></li>
+      </ul>
+    </div>
+    <div class="sv-group">
+      <h3 class="sv-label"><span lang="es">Requiere verificación profesional</span><span lang="en">Requires professional verification</span></h3>
+      <ul class="sv-list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18c3-2 5 1 9-1s6 0 9-1"/><path d="M6 4v10M4 6l2-2 2 2M4 12l2 2 2-2"/></svg><span lang="es">Cotas existentes del suelo</span><span lang="en">Existing floor elevations</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3.5h18M3 20.5h18M12 6v12M9.5 8.5L12 6l2.5 2.5M9.5 15.5L12 18l2.5-2.5"/></svg><span lang="es">Altura libre disponible</span><span lang="en">Available ceiling height</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20.5h18M5 20.5V9l7-5 7 5v11.5"/><path d="M9 20.5v-6h6v6"/></svg><span lang="es">Capacidad portante de la estructura</span><span lang="en">Structural load capacity</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9l4 6M20 9l-4 6"/></svg><span lang="es">Prestaciones del aislamiento acústico</span><span lang="en">Acoustic insulation performance</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12h3l2-5 3 10 3-10 3 10 2-5h3"/></svg><span lang="es">Transmisión de vibraciones</span><span lang="en">Vibration transmission</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h18M8 4v6M16 4v6"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><path d="M8 14v6M16 14v6"/></svg><span lang="es">Capacidad de anclaje del techo</span><span lang="en">Ceiling mounting capacity</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 12h7M18 9l3 3-3 3M10 12h.01"/></svg><span lang="es">Seguridad contra incendios y evacuación</span><span lang="en">Fire safety and evacuation</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg><span lang="es">Necesidades de ventilación</span><span lang="en">Ventilation requirements</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.7"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg><span lang="es">Accesibilidad</span><span lang="en">Accessibility</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/><path d="M14 4v3.5M12.2 5.8h3.6"/></svg><span lang="es">Operación 24 h compatible con el entorno residencial</span><span lang="en">24-hour operation compatible with the residential surroundings</span></li>
+      </ul>
+      <p class="ix-note"><span lang="es">Todos los sistemas se presentan como propuesta preliminar de diseño de 3DNA.ES. No se indican mediciones confirmadas, capacidades estructurales, prestaciones acústicas ni cumplimiento normativo: deben verificarse por técnicos competentes.</span><span lang="en">All systems are a preliminary 3DNA.ES design proposal. No confirmed measurements, structural capacities, acoustic performance or regulatory compliance are stated: they must be verified by qualified professionals.</span></p>
     </div>
   </div>
 </section>
@@ -580,7 +685,7 @@
       <a href="concepto/plan.html?p=05_layout_B_clearances_and_routes_es_light">05 · <span lang="en">Layout B — clearances & routes</span><span lang="es">Distribución B — espacios libres y recorridos</span><small>SVG</small></a>
       <a href="concepto/plan.html?p=02_layout_A_ramp_entrance_es_light">02 · <span lang="en">Layout A — entrance up the ramp</span><span lang="es">Distribución A — entrada por la rampa</span><small>SVG</small></a>
       <a href="concepto/plan.html?p=03_layout_A_clearances_and_routes_es_light">03 · <span lang="en">Layout A — clearances & routes</span><span lang="es">Distribución A — espacios libres y recorridos</span><small>SVG</small></a>
-      <a href="concepto/plan.html?p=06_layout_C_variant_no_structural_changes_es_light">06 · <span lang="en">Layout C — variant A + B, no structural changes</span><span lang="es">Distribución C — variante A + B, sin cambios estructurales</span><small>SVG</small></a>
+      <a href="concepto/plan.html?p=06_layout_C_light_variant_es_light">06 · <span lang="en">Layout C — light variant (plan B, light finishes)</span><span lang="es">Distribución C — variante clara (planta B, acabados claros)</span><small>SVG</small></a>
       <a href="concepto/plan.html?p=07_layout_C_clearances_and_routes_es_light">07 · <span lang="en">Layout C — clearances & routes</span><span lang="es">Distribución C — espacios libres y recorridos</span><small>SVG</small></a>
       <a href="concepto/viewer.html" target="_blank">3D · <span lang="en">Digital twin</span><span lang="es">Gemelo digital</span><small>Three.js · WebGL</small></a>
       <a href="concepto/doc.html?f=EXISTING_CONDITIONS.md">📄 <span lang="en">Existing conditions report</span><span lang="es">Informe de estado actual</span><small>EXISTING_CONDITIONS.md</small></a>
@@ -746,15 +851,87 @@
   </section>
 </main>
 
-<footer>
+<div class="concept-note">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
     <div><img class="logo3dna logo3dna--foot" src="concepto/assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"> · MAXI X Santa Bárbara · C/ Acera de Canasteros 1, 18001 Granada</div>
     <div><span lang="en">Concept study. Not a construction project, licence application or quotation. Source drawing: Plano 00.1, MAXIHOTELES GROUP, July 2024.</span><span lang="es">Estudio de concepto. No es un proyecto de ejecución, solicitud de licencia ni presupuesto. Plano de origen: Plano 00.1, MAXIHOTELES GROUP, julio 2024.</span></div>
   </div>
+</div>
+<footer class="site-footer" id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="/es/#hero" aria-label="Inicio de 3DNA">
+          <img src="/img/logo-3dna.webp" alt="3DNA" class="footer-logo" width="960" height="147" loading="lazy" decoding="async">
+        </a>
+        <p class="footer-tagline">Visual Marketing &amp; Experiencias Inmersivas 3D</p>
+      </div>
+
+      <div class="footer-cols">
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Servicios</h2>
+          <ul>
+            <li><a href="/es/restaurantes/">Restaurantes, bares y cafeterías</a></li>
+            <li><a href="/gimnasios-3d.html">Gimnasios y centros deportivos</a></li>
+            <li><a href="/es/marketing-digital/">Marketing digital</a></li>
+            <li><a href="/es/#servicios">Diseño 3D</a></li>
+            <li><a href="/ecosistemas-digitales.html">Webs y Landing Pages</a></li>
+            <li><a href="/ecosistemas-digitales.html">Embudos de venta</a></li>
+            <li><a href="/ecosistemas-digitales.html">IA aplicada</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Legal</h2>
+          <ul>
+            <li><a href="/oferta-publica.html">Oferta Pública</a></li>
+            <li><a href="/politica-cookies.html">Política de Cookies</a></li>
+            <li><a href="/aviso-legal.html">Aviso Legal</a></li>
+            <li><a href="/politica-privacidad.html">Política de Privacidad</a></li>
+            <li><button type="button" class="footer-cookie-link" data-cookie-settings>Configurar cookies</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Contacto</h2>
+          <ul>
+            <li><a href="mailto:andrei@3dna.es?subject=Consulta%20desde%203dna.es&amp;body=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20vuestros%20servicios.">Email: andrei@3dna.es</a></li>
+            <li><a href="https://wa.me/34722878642?text=Hola%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto%20de%20dise%C3%B1o%20de%20interiores%20comerciales." target="_blank" rel="noopener noreferrer" data-track="whatsapp_clicked" data-track-location="footer">WhatsApp</a></li>
+            <li><span>Salobreña, Granada</span></li>
+            <li><a href="/es/">3dna.es</a></li>
+            <li class="footer-cta-row"><button type="button" class="open-panel footer-cta-btn" data-track="start_project_clicked" data-track-location="footer">Solicitar propuesta</button></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 3DNA · Todos los derechos reservados</span>
+      <span>Diseño &amp; Desarrollo: 3DNA Studio</span>
+    </div>
+  </div>
 </footer>
-<script type="module" src="concepto/src/site/site.js?v=mxj48hp1"></script>
-<script type="module" src="concepto/src/site/brand.js?v=mxj48hp1"></script>
-<script type="module" src="concepto/src/site/skymonkey.js?v=mxj48hp1"></script>
+
+<!-- "Start a project" side panel (same as 3dna.es, loaded on demand) -->
+<div id="panel-backdrop"></div>
+<div id="form-panel-root"></div>
+<script>
+(function () {
+  var mount = document.getElementById('form-panel-root');
+  if (!mount || location.protocol === 'file:') return;
+  fetch('/assets/partials/form-panel.html', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('form panel'); return r.text(); })
+    .then(function (html) { mount.innerHTML = html; window.__formPanelLoaded = true; document.dispatchEvent(new Event('form-panel:ready')); })
+    .catch(function () {});
+})();
+</script>
+<script src="concepto/assets/site/3dna-chrome.js?v=mxj5cth2"></script>
+<script type="module" src="concepto/src/site/site.js?v=mxj5cth2"></script>
+<script type="module" src="concepto/src/site/brand.js?v=mxj5cth2"></script>
+<script type="module" src="concepto/src/site/skymonkey.js?v=mxj5cth2"></script>
 <script>
 (() => {
   const root = document.querySelector('[data-offer]');

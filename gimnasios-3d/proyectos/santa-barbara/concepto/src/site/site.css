@@ -170,7 +170,7 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
 .docs a { display: block; background: var(--bg3); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; color: var(--fg); }
 .docs a:hover { border-color: var(--acc); text-decoration: none; }
 .docs a small { display: block; color: var(--sub); font-size: 12px; margin-top: 3px; }
-footer { padding: 50px 0; border-top: 1px solid var(--line); color: var(--sub); font-size: 13px; }
+.concept-note { padding: 34px 0; border-top: 1px solid var(--line); color: var(--sub); font-size: 13px; }
 
 /* calculator */
 .calc { font-size: 14px; }
@@ -441,3 +441,31 @@ footer { padding: 50px 0; border-top: 1px solid var(--line); color: var(--sub); 
 #servicios .sv-list span { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 16.5px; font-weight: 400; line-height: 1.35; letter-spacing: .005em; color: #000000; }
 @media (max-width: 1024px) { #servicios { padding: 120px 0 130px; } #servicios .sv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; } #servicios .sv-title { margin-bottom: 72px; } }
 @media (max-width: 600px) { #servicios { padding: 88px 0 96px; } #servicios .sv-list { grid-template-columns: 1fr; row-gap: 28px; } #servicios .sv-title { margin-bottom: 56px; } #servicios .sv-group + .sv-group { margin-top: 72px; } #servicios .sv-label { margin-bottom: 32px; } #servicios .sv-list svg { flex-basis: 32px; width: 32px; height: 32px; } }
+
+
+/* ── Infraestructura técnica e instalaciones — same white style as #servicios (MODO TÉCNICO entry point) */
+#infra { --sv-gold: #94805A; background: #FFFFFF; background-image: none; color: #000000; border: 0; box-shadow: none; padding: 150px 0 160px; isolation: isolate; }
+#infra::before, #infra::after, #infra .wrap::before, #infra .wrap::after { content: none !important; display: none !important; }
+#infra .sv-title { font-family: 'DM Serif Text', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 72px); line-height: 1.05; letter-spacing: 0; text-transform: none; color: #000000; margin: 0 0 96px; text-shadow: none; }
+#infra .sv-group + .sv-group { margin-top: 104px; }
+#infra .sv-label { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #000000; margin: 0 0 48px; line-height: 1.5; }
+#infra .sv-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 72px; row-gap: 40px; }
+#infra .sv-list li { display: flex; align-items: center; gap: 22px; min-height: 36px; margin: 0; padding: 0; background: none; border: 0; }
+#infra .sv-list li::before, #infra .sv-list li::marker { content: none; }
+#infra .sv-list svg { flex: 0 0 36px; width: 36px; height: 36px; fill: none; stroke: var(--sv-gold); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; overflow: visible; filter: none; }
+#infra .sv-list span { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 16.5px; font-weight: 400; line-height: 1.35; letter-spacing: .005em; color: #000000; }
+@media (max-width: 1024px) { #infra { padding: 120px 0 130px; } #infra .sv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; } #infra .sv-title { margin-bottom: 72px; } }
+@media (max-width: 600px) { #infra { padding: 88px 0 96px; } #infra .sv-list { grid-template-columns: 1fr; row-gap: 28px; } #infra .sv-title { margin-bottom: 56px; } #infra .sv-group + .sv-group { margin-top: 72px; } #infra .sv-label { margin-bottom: 32px; } #infra .sv-list svg { flex-basis: 32px; width: 32px; height: 32px; } }
+#infra { padding-top: 40px; }
+#infra .sv-title { margin-bottom: 22px; }
+#infra .ix-sub { font-family: 'DM Serif Text', Georgia, serif; font-style: italic; font-size: clamp(20px, 2.2vw, 28px); color: var(--sv-gold); margin: 0 0 48px; }
+#infra .ix-intro { max-width: 860px; margin: 0 0 44px; }
+#infra .ix-intro p { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 17px; line-height: 1.7; color: #000; margin: 0 0 18px; }
+#infra .ix-btn { display: inline-flex; align-items: center; gap: 14px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #000; background: transparent; border: 1px solid #000; border-radius: 0; padding: 18px 28px; cursor: pointer; margin: 0 0 104px; transition: background .2s, color .2s; box-shadow: none; }
+#infra .ix-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+#infra .ix-btn:hover, #infra .ix-btn:focus-visible { background: #000; color: #fff; }
+#infra .ix-note { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 13px; line-height: 1.6; color: #555; max-width: 860px; margin: 56px 0 0; }
+@media (max-width: 600px) { #infra .ix-btn { margin-bottom: 72px; padding: 16px 20px; letter-spacing: .12em; } #infra .ix-intro p { font-size: 16px; } }
+
+/* mobile: just two site photos, no scrolling through the whole set */
+@media (max-width: 760px) { .photos { display: grid !important; grid-template-columns: 1fr 1fr !important; overflow: visible !important; } .photos .ph:nth-child(n+3) { display: none !important; } .photos .ph { aspect-ratio: 3/4; width: auto !important; } }
