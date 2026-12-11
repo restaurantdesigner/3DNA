@@ -1,12 +1,12 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj0v1dl';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj0v1dl';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj0v1dl';
-import { MATERIALS } from '../data/materials.js?v=mxj0v1dl';
-import { spec } from '../data/spec.js?v=mxj0v1dl';
-import { area } from '../data/geom.js?v=mxj0v1dl';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj0v1dl';
-import { mountCalculator } from '../calc/calculator.js?v=mxj0v1dl';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj1batn';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj1batn';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj1batn';
+import { MATERIALS } from '../data/materials.js?v=mxj1batn';
+import { spec } from '../data/spec.js?v=mxj1batn';
+import { area } from '../data/geom.js?v=mxj1batn';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj1batn';
+import { mountCalculator } from '../calc/calculator.js?v=mxj1batn';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -113,7 +113,7 @@ addEventListener('message', (e) => { if (frame && e.source === frame.contentWind
 function loadViewer() {
   if (frame) return; const wrap = $('#viewerFrame');
   frame = document.createElement('iframe'); frame.title = 'MAXI X Santa Bárbara — 3D digital twin';
-  frame.allow = 'fullscreen; xr-spatial-tracking'; frame.src = `viewer.html?embed=1&lang=${lang}`;
+  frame.allow = 'fullscreen; xr-spatial-tracking'; frame.src = new URL(`../../viewer.html?embed=1&lang=${lang}`, import.meta.url).href; // module-relative: works on the project page (../) and in concepto/
   wrap.appendChild(frame); $('.poster', wrap)?.remove();
 }
 addEventListener('sbfc-send', (e) => { if (e.detail.soft && !frame) return; const { soft, ...m } = e.detail; send(m); }); // from the brand section (src/site/brand.js)

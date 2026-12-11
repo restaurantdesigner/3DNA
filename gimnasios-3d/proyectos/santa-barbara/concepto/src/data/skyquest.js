@@ -6,7 +6,7 @@
 // Pure data + a pure clash checker: runs in the browser and in Node (`node tools/…` or a one-off import).
 // The ceiling-service geometry below MIRRORS src/viewer/building.js (ducts, LED runs, track rails, slats, downlights):
 // if that file changes, update CEILING here and re-run checkSkyQuest().
-import { pointInPolygon } from './geom.js?v=mxj0v1dl';
+import { pointInPolygon } from './geom.js?v=mxj1batn';
 
 export const H = 2.8;
 
@@ -271,7 +271,7 @@ const TALL = 2.0; // equipment taller than this cannot sit under the rig
  * clash    — touches a ceiling service: needs coordination, the resolution is given in `fix`
  * advisory — operational note (equipment to move / park during Sky Monkey sessions)
  */
-export function checkSkyQuest({ layout, columns, openings, catalogue, xSpots = X_SPOTS, coordinated = true }) {
+export function checkSkyQuest({ layout, columns, openings, catalogue, xSpots = X_SPOTS, signs = [], coordinated = true }) {
   const out = [], half = RIG.width / 2;
   // ceiling services to test: as built by building.js, or with the Sky Monkey Quest coordination package applied
   const C = coordinated ? coordinateCeiling(layout) : null;
@@ -305,6 +305,8 @@ export function checkSkyQuest({ layout, columns, openings, catalogue, xSpots = X
     for (const o of openings) { const m = [(o.a[0] + o.b[0]) / 2, (o.a[1] + o.b[1]) / 2], d = Math.min(...P.slice(1).map((p, i) => segDist(m, P[i], p))) - half; if (d < 1.5) add('block', seg, T(`within 1.5 m of door ${o.id}`, `a menos de 1,5 m de la puerta ${o.id}`), d, T('keep doors clear', 'mantener las puertas libres'), m); }
     // X sculptures
     for (const x of xSpots) { const d = Math.min(...P.slice(1).map((p, i) => segDist(x.at, P[i], p))) - half, r = xKeepOut(x); if (d < r) add('block', seg, T(`inside the ${x.id} keep-out (rig edge ${d.toFixed(2)} m from the centre, needs ${r.toFixed(2)} m)`, `dentro de la zona libre de ${x.id} (borde a ${d.toFixed(2)} m del centro, mínimo ${r.toFixed(2)} m)`), d, T('route around the X', 'rodear la X'), x.at); }
+    // suspended signs (panel hangs 2.15–2.50 m, i.e. inside the rig band): ≥ 0.30 m clear of the rig edge
+    for (const g of signs) { const pts = [0, 0.25, 0.5, 0.75, 1].map((t) => [g.a[0] + (g.b[0] - g.a[0]) * t, g.a[1] + (g.b[1] - g.a[1]) * t]); const d = Math.min(...pts.map((q) => Math.min(...P.slice(1).map((p, i) => segDist(q, P[i], p))))) - half; if (d < 0.3) add('block', seg, T(`hanging sign ${g.id} ${d.toFixed(2)} m from the rig edge`, `rótulo colgado ${g.id} a ${d.toFixed(2)} m del borde del rig`), d, T('move the sign ≥ 0.30 m beside the route', 'desplazar el rótulo ≥ 0,30 m al lado del recorrido'), pts[2]); }
     // equipment: moving cardio ≥ 1.0 m from the rig edge; tall kit never under it; other kit under the rig = advisory
     for (const it of layout.items) {
       const s = catalogue[it.k]; if (!s) continue;

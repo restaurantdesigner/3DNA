@@ -158,7 +158,7 @@
     },
     {
       "id": "santa-barbara",
-      "name": "Santa Bárbara Urban Fitness Club",
+      "name": "MAXI X Santa Bárbara",
       "sector": "fitness",
       "status": "development",
       "category": "clubConversion",
@@ -168,12 +168,12 @@
       "cover": {
         "base": "/images/fitness/projects/santa-barbara/hero-card",
         "widths": [
-          464
+          464,
+          928
         ],
         "width": 464,
         "height": 832,
         "altKey": "cardCover",
-        "video": "/videos/fitness/projects/santa-barbara/hero-slow.mp4",
         "portrait": true,
         "mode": "hero",
         "logo": {
@@ -184,7 +184,7 @@
         "statusKey": "statusLine"
       },
       "share": {
-        "image": "/images/og/og-santa-barbara-card.jpg",
+        "image": "/images/og/og-santa-barbara-v3.jpg",
         "width": 1200,
         "height": 630
       }

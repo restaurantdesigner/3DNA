@@ -1,18 +1,18 @@
 // quest.html glue: waits for the viewer (window.__sbfc), adds the SKY MONKEY QUEST overlay, the side panel and the reveal.
-import { addSkyQuest } from './skyquest.js?v=mxj0v1dl';
-import { createReveal } from './skyquest-reveal.js?v=mxj0v1dl';
-import * as SQ from '../data/skyquest.js?v=mxj0v1dl';
-import { CATALOGUE } from '../data/equipment.js?v=mxj0v1dl';
-import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj0v1dl';
-import { COLUMNS, OPENINGS } from '../data/site.js?v=mxj0v1dl';
-import { FEATURES_EAST } from '../data/architecture.js?v=mxj0v1dl';
-import { renderSkyQuestPlan } from '../plan/skyquest-plan.js?v=mxj0v1dl';
+import { addSkyQuest } from './skyquest.js?v=mxj1batn';
+import { createReveal } from './skyquest-reveal.js?v=mxj1batn';
+import * as SQ from '../data/skyquest.js?v=mxj1batn';
+import { CATALOGUE } from '../data/equipment.js?v=mxj1batn';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj1batn';
+import { COLUMNS, OPENINGS } from '../data/site.js?v=mxj1batn';
+import { FEATURES_EAST } from '../data/architecture.js?v=mxj1batn';
+import { renderSkyQuestPlan } from '../plan/skyquest-plan.js?v=mxj1batn';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const UI = {
-  en: { sub: 'MAXI X · hands-only ceiling route · layout B', len: 'one-way', ta: 'athlete', tm: 'member', play: '▶ Reveal', rec: '● Record WebM', recOn: '● Recording…', show: 'Show the route highlight', fig: 'Demo climber (loops the route)', clash: 'Clash check', block: 'block', clashS: 'clash', advisory: 'advisory', loop: 'Turf Loop lap', levels: 'Levels', laps: 'laps', coord: 'Ceiling coordination (applied)', session: 'Session mode: club closed, crash mats laid', planBtn: '▦ Plan sheet', hour: 'Sky Monkey Hour — a session of its own', formats: 'Formats', extras: 'Extras', planTitle: 'General plan · variant B · route, session set-up and explanation' },
-  es: { sub: 'MAXI X · recorrido por el techo solo con las manos · distribución B', len: 'ida', ta: 'atleta', tm: 'socio', play: '▶ Revelar', rec: '● Grabar WebM', recOn: '● Grabando…', show: 'Mostrar el recorrido', fig: 'Escalador de demostración', clash: 'Control de interferencias', block: 'bloqueo', clashS: 'interferencia', advisory: 'aviso', loop: 'Vuelta al bucle', levels: 'Niveles', laps: 'vueltas', coord: 'Coordinación del techo (aplicada)', session: 'Modo sesión: club cerrado, colchonetas puestas', planBtn: '▦ Plano', hour: 'Sky Monkey Hour — una sesión propia', formats: 'Formatos', extras: 'Extras', planTitle: 'Plano general · variante B · recorrido, montaje de sesión y explicación' },
+  en: { on: 'Sky Monkey Quest: on', sub: 'MAXI X · hands-only ceiling route · layout B', len: 'one-way', ta: 'athlete', tm: 'member', play: '▶ Reveal', rec: '● Record WebM', recOn: '● Recording…', show: 'Show the route highlight', fig: 'Demo climber (loops the route)', clash: 'Clash check', block: 'block', clashS: 'clash', advisory: 'advisory', loop: 'Turf Loop lap', levels: 'Levels', laps: 'laps', coord: 'Ceiling coordination (applied)', session: 'Session mode: club closed, crash mats laid', planBtn: '▦ Plan sheet', hour: 'Sky Monkey Hour — a session of its own', formats: 'Formats', extras: 'Extras', planTitle: 'General plan · variant B · route, session set-up and explanation' },
+  es: { on: 'Sky Monkey Quest: activado', sub: 'MAXI X · recorrido por el techo solo con las manos · distribución B', len: 'ida', ta: 'atleta', tm: 'socio', play: '▶ Revelar', rec: '● Grabar WebM', recOn: '● Grabando…', show: 'Mostrar el recorrido', fig: 'Escalador de demostración', clash: 'Control de interferencias', block: 'bloqueo', clashS: 'interferencia', advisory: 'aviso', loop: 'Vuelta al bucle', levels: 'Niveles', laps: 'vueltas', coord: 'Coordinación del techo (aplicada)', session: 'Modo sesión: club cerrado, colchonetas puestas', planBtn: '▦ Plano', hour: 'Sky Monkey Hour — una sesión propia', formats: 'Formatos', extras: 'Extras', planTitle: 'Plano general · variante B · recorrido, montaje de sesión y explicación' },
 };
 const L = (o, lang) => (o && typeof o === 'object' ? o[lang] ?? o.en : o);
 
@@ -28,7 +28,8 @@ let demo = { on: params.has('demo'), s: 0, last: 0 };
 const reveal = createReveal(sbfc, sq, {
   hud: $('#sqHud'), caption: $('#sqCaption'), lang,
   keepFigure: () => demo.on,
-  onEnd: () => { sq.setSession($('#sqSession').checked); document.body.classList.remove('sq-rec'); $('#sqRec').classList.remove('on'); $('#sqRec').textContent = UI[lang].rec; },
+  keepRoute: () => document.querySelector('#sqShow')?.checked,
+  onEnd: () => { sq.setSession($('#sqSession').checked); document.body.classList.remove('sq-rec'); },
   download: params.get('download') !== '0',
   onRecorded: (blob) => { window.__sqLastRecording = blob; },
 });
@@ -36,12 +37,12 @@ window.__sq = { sq, reveal, data: SQ };
 
 // start on layout B, proposed, route fully shown
 sbfc.state.mode = 'proposed'; sbfc.state.layout = 'B'; sbfc.applyState();
-sq.setReveal(1); sq.setDecor(1);
+sq.setReveal(0); sq.setDecor(1);
 
 // ── panel
 const catalogue = { ...CATALOGUE };
 for (const [k, v] of Object.entries(EXTRA_CATALOGUE)) catalogue[k] = { ...CATALOGUE[v.base], ...v };
-const clashes = SQ.checkSkyQuest({ layout: sbfc.LAYOUTS.B, columns: COLUMNS, openings: OPENINGS, catalogue, xSpots: FEATURES_EAST.filter((f) => f.kind === 'ceilx').map((f) => ({ id: f.id, at: f.c, size: f.size })) });
+const clashes = SQ.checkSkyQuest({ layout: sbfc.LAYOUTS.B, columns: COLUMNS, openings: OPENINGS, catalogue, xSpots: FEATURES_EAST.filter((f) => f.kind === 'ceilx').map((f) => ({ id: f.id, at: f.c, size: f.size })), signs: FEATURES_EAST.filter((f) => f.kind === 'hangsign' && !f.wall) });
 const est = { athlete: SQ.estimate('athlete'), member: SQ.estimate('member') };
 
 function renderPanel() {
@@ -49,9 +50,7 @@ function renderPanel() {
   document.querySelectorAll('[data-sq]').forEach((e) => { const k = e.dataset.sq; if (T[k]) e.textContent = T[k]; });
   $('#sqLen').textContent = `${SQ.TOTAL_LENGTH.toFixed(1)} m`;
   $('#sqTa').textContent = SQ.fmtTime(est.athlete.total); $('#sqTm').textContent = SQ.fmtTime(est.member.total);
-  if (!reveal.recording) $('#sqRec').textContent = T.rec;
   $('#sqPlay').textContent = T.play;
-  document.querySelectorAll('#sqLang button').forEach((b) => b.classList.toggle('on', b.dataset.l === lang));
   const rows = SQ.SEGMENTS.map((s, i) => `<tr data-i="${i}"><td>${s.id}</td><td>${L(s.name, lang)}<br><span style="color:var(--sub)">${L(SQ.TYPE_NAMES[s.type], lang)}</span></td><td class="n">${SQ.polyLength(s.pts).toFixed(1)} m</td><td class="n">${SQ.fmtTime(est.athlete.splits[i].t)}</td></tr>`).join('');
   $('#sqSegs').innerHTML = rows + `<tr><td></td><td>${T.loop}</td><td class="n">+${SQ.LOOP_LENGTH.toFixed(1)} m</td><td></td></tr>`;
   $('#sqSegs').querySelectorAll('tr[data-i]').forEach((tr) => (tr.onclick = () => focusSeg(+tr.dataset.i)));
@@ -74,12 +73,15 @@ function renderPanel() {
   }).join('');
 }
 renderPanel();
-document.querySelectorAll('#sqLang button').forEach((b) => (b.onclick = () => { lang = b.dataset.l; reveal.setLang(lang); renderPanel(); }));
+// the Quest follows the viewer language switch (ES by default)
+setInterval(() => { const l = sbfc.state.lang === 'en' ? 'en' : 'es'; if (l !== lang) { lang = l; reveal.setLang(lang); renderPanel(); } }, 300);
+// master switch: Sky Monkey Quest on / off (off = the plain layout B, original ceiling services)
+$('#sqOn').onchange = (e) => { sbfc.state.skyquest = e.target.checked; document.body.classList.toggle('sq-off', !e.target.checked); if (!e.target.checked) { reveal.stop(); demo.on = false; $('#sqFig').checked = false; sq.figure.visible = false; } };
 reveal.setLang(lang);
 $('#sqPlay').onclick = () => reveal.start();
 $('#sqStop').onclick = () => reveal.stop();
-$('#sqRec').onclick = () => { if (reveal.record()) { document.body.classList.add('sq-rec'); $('#sqRec').classList.add('on'); $('#sqRec').textContent = UI[lang].recOn; } };
 $('#sqShow').onchange = (e) => sq.setReveal(e.target.checked ? 1 : 0);
+$('#sqShow').checked = false;
 $('#sqFig').checked = demo.on;
 $('#sqFig').onchange = (e) => { demo.on = e.target.checked; sq.figure.visible = demo.on; };
 

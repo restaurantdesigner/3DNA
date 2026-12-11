@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preliminary investment calculator — MAXI X Santa Bárbara · 3DNA.ES</title>
-<link rel="stylesheet" href="src/site/site.css?v=mxj0v1dl">
+<link rel="stylesheet" href="src/site/site.css?v=mxj1batn">
 <meta name="robots" content="noindex, follow">
-<script src="protect.js?v=mxj0v1dl"></script>
+<script src="protect.js?v=mxj1batn"></script>
 </head>
 <body>
 <nav id="nav"><a class="mark" href="index.html"><img class="logo3dna" src="assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"></a><span class="pname">Santa Bárbara · <span lang="en">Investment calculator</span><span lang="es">Calculadora de inversión</span></span><div class="links"><a href="index.html#investment">← <span lang="en">Presentation</span><span lang="es">Presentación</span></a></div><button class="lang" id="langBtn">ES</button></nav>
@@ -17,7 +17,7 @@
   <div id="calc" style="margin-top:26px"></div>
 </div></section>
 <script type="module">
-import { mountCalculator } from './src/calc/calculator.js?v=mxj0v1dl';
+import { mountCalculator } from './src/calc/calculator.js?v=mxj1batn';
 let lang = new URLSearchParams(location.search).get('lang') || sessionStorage.getItem('sbfc-lang') || 'es';
 const set = () => { document.documentElement.lang = lang; document.getElementById('langBtn').textContent = lang === 'en' ? 'ES' : 'EN'; };
 set();

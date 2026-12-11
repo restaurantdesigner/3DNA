@@ -3,11 +3,11 @@
 // here and from quest.html. Coordinates: plan metres (X east, Y north) → three.js via V().
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SQ from '../data/skyquest.js?v=mxj0v1dl';
-import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj0v1dl';
-import { CATALOGUE } from '../data/equipment.js?v=mxj0v1dl';
-import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj0v1dl';
-import { COLUMNS } from '../data/site.js?v=mxj0v1dl';
+import * as SQ from '../data/skyquest.js?v=mxj1batn';
+import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj1batn';
+import { CATALOGUE } from '../data/equipment.js?v=mxj1batn';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj1batn';
+import { COLUMNS } from '../data/site.js?v=mxj1batn';
 
 const CX = 15, CY = 18.5;
 const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));
@@ -210,7 +210,7 @@ export function addSkyQuest(sbfc, opts = {}) {
   const dashMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.32, 0.004, 0.13), M.floor, dashes.length);
   const mtx = new THREE.Matrix4(), qq = new THREE.Quaternion();
   dashes.forEach((ds, i) => { qq.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(ds.d[1], ds.d[0])); mtx.compose(V(ds.p[0], ds.p[1], 0.03), qq, new THREE.Vector3(1, 1, 1)); dashMesh.setMatrixAt(i, mtx); });
-  dashMesh.count = 0; dashMesh.renderOrder = 4; group.add(dashMesh);
+  dashMesh.count = 0; dashMesh.renderOrder = 4; // floor projection removed: it doubled the route on the floor and confused the plan
 
   // ── figure (simple mannequin): pivot at the hands' midpoint; arms re-aimed every frame
   // monochrome mannequin: frosted white, semi-transparent body + black gloves, shoes and joints
@@ -282,7 +282,7 @@ export function addSkyQuest(sbfc, opts = {}) {
       h.mat.opacity = part <= 0 ? 0 : focusSeg ? (h.seg.id === focusSeg ? 1 : 0.4) : 0.95;
     }
     loopTube.material.opacity = sMax >= hl.find((h) => h.seg.id === 'I').s0 + 2 ? 0.55 : 0;
-    dashMesh.count = dashes.filter((d) => d.s <= sMax).length;
+    
     M.floor.opacity = reveal > 0 ? 0.55 : 0;
     wideMat.opacity = 0.85 * wide; for (const h of hl) h.wide.visible = wide > 0;
   }
@@ -354,7 +354,7 @@ export function addSkyQuest(sbfc, opts = {}) {
   // ceiling coordination (raised duct sections, trimmed LED runs and track rails) — swapped in with the Quest
   const coord = addCeilingCoordination(sbfc);
   // show only on the proposed layout B
-  const sync = () => { const v = sbfc.state.mode === 'proposed' && sbfc.state.layout === 'B'; group.visible = v; if (coord) coord.setActive(v); };
+  const sync = () => { const v = sbfc.state.skyquest !== false && sbfc.state.mode === 'proposed' && sbfc.state.layout === 'B'; group.visible = v; if (coord) coord.setActive(v); };
   const tick = () => { sync(); requestAnimationFrame(tick); };
   tick(); setInterval(sync, 250); // rAF does not run in hidden tabs
   return { group, coord, setSession, sessionSetup: setup, figure: fig, poseFigure, setReveal, setDecor, ringBell, setPacer, setCheckpoints, setLeaderboard, highlights: hl, materials: M, V, totalLength: SQ.TOTAL_LENGTH, data: SQ };

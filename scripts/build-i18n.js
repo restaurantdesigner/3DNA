@@ -1096,7 +1096,8 @@ ${board.bodyHtml(pagePathFor("fitness", data.lang) + "#proyectos")}
 // Offer pages (a client concept + a "choose your budget" form): templates/offers/*.html, hand-written in
 // one language. The first line names the output file: <!-- 3dna:out <path> -->. The build fills the
 // shared header and footer, the main.css / main.js versions and the structured data (under Fitness).
-for (const file of fs.readdirSync(path.join(root, "templates/offers")).filter((f) => f.endsWith(".html"))) {
+// (santa-barbara: the project page is now written by the concept export, tools/export-web.mjs, into gimnasios-3d/proyectos/santa-barbara/)
+for (const file of (fs.existsSync(path.join(root, "templates/offers")) ? fs.readdirSync(path.join(root, "templates/offers")) : []).filter((f) => f.endsWith(".html"))) {
   const src = read(`templates/offers/${file}`).replace(/^﻿/, "");
   const m = src.match(/^<!-- 3dna:out (\S+) -->\r?\n/);
   if (!m) throw new Error(`templates/offers/${file}: first line must be <!-- 3dna:out <path> -->`);

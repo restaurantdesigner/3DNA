@@ -7,7 +7,7 @@
 // When the Quest is hidden again, the originals come back.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SQ from '../data/skyquest.js?v=mxj0v1dl';
+import * as SQ from '../data/skyquest.js?v=mxj1batn';
 
 const CX = 15, CY = 18.5;
 
@@ -15,7 +15,7 @@ export function addCeilingCoordination(sbfc) {
   const { scene, LAYOUTS } = sbfc, H = sbfc.state.H || SQ.H;
   const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));
   const C = SQ.coordinateCeiling(LAYOUTS.B);
-  const lg = scene.getObjectByName('layout-D');
+  const lg = scene.getObjectByName('layout-B');
   if (!lg) return null;
 
   // ── find the as-built objects

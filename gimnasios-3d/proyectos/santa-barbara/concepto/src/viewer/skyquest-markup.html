@@ -1,11 +1,13 @@
 <!-- SKY MONKEY QUEST overlay markup: injected into quest.html by tools/build-quest-html.mjs -->
+<style>body.sq-off #sqPanel .sq-body,body.sq-off #sqBrand,body.sq-off #sqHud,body.sq-off #sqCaption{display:none!important}.sq-master{font-weight:600}</style>
 <aside id="sqPanel" class="glass" aria-label="SKY MONKEY QUEST">
     <h3>SKY MONKEY QUEST</h3>
     <div class="sub" data-sq="sub">MAXI X · hands-only ceiling route · layout B</div>
     <div class="kpi"><div><b id="sqLen">–</b><span data-sq="len">one-way</span></div><div><b id="sqTa">–</b><span data-sq="ta">athlete</span></div><div><b id="sqTm">–</b><span data-sq="tm">member</span></div></div>
-    <div class="btns"><button class="primary" id="sqPlay">▶ Reveal</button><button class="rec" id="sqRec">● Record WebM</button></div>
-    <div class="btns langs" id="sqLang"><button data-l="en">EN</button><button data-l="es">ES</button></div>
-    <label class="tog"><input type="checkbox" id="sqShow" checked><span data-sq="show">Show the route highlight</span></label>
+    <label class="tog sq-master"><input type="checkbox" id="sqOn" checked><span data-sq="on">Sky Monkey Quest on</span></label>
+    <div class="sq-body">
+    <div class="btns"><button class="primary" id="sqPlay">▶ Reveal</button></div>
+    <label class="tog"><input type="checkbox" id="sqShow"><span data-sq="show">Show the route highlight</span></label>
     <label class="tog"><input type="checkbox" id="sqFig"><span data-sq="fig">Demo climber (loops the route)</span></label>
     <label class="tog"><input type="checkbox" id="sqSession"><span data-sq="session">Session mode: club closed, crash mats laid</span></label>
     <div class="btns"><button id="sqPlanBtn" data-sq="planBtn">▦ Plan sheet</button></div>
@@ -14,6 +16,7 @@
     <table id="sqSegs"></table>
     <details id="sqClashes"><summary>Clash check</summary><ul></ul></details>
     <details id="sqCoord"><summary>Ceiling coordination</summary><ul></ul></details>
+    </div>
   </aside>
   <div id="sqBrand"><b>SKY MONKEY QUEST</b><div>MAXI X · MAXI HOTELES · Emotion Group</div></div>
   <div id="sqCaption"></div>
