@@ -502,3 +502,16 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
   .calc-table tfoot tr { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
   .calc-table tfoot td { display: block; padding: 0; border: 0; }
 }
+
+/* phones: the Sky Monkey counters sit above the route map and the buttons below it, so nothing covers the plan */
+@media (max-width: 700px) {
+  .sm-stage { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .sm-hud { position: static; order: 0; flex-wrap: nowrap; gap: 6px; padding: 8px 8px 0; }
+  .sm-hud > div { min-width: 0; padding: 6px 9px; }
+  .sm-hud .sm-seg { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+  .sm-hud .sm-seg b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+  .sm-hud small { font-size: 9px; letter-spacing: .1em; }
+  .sm-hud b { font-size: 15px; }
+  .sm-plan { position: relative; inset: auto; order: 1; aspect-ratio: 31.5 / 24; height: auto; }
+  .sm-ctrl { position: static; order: 2; padding: 0 8px 10px; flex-wrap: wrap; }
+}

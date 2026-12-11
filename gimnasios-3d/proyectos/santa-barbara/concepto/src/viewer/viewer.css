@@ -194,3 +194,9 @@ body.embed #btnBack { display: none; }
   #btnSound, #topbar .brand .sep { display: none; }
   #topbar .logo3dna { max-width: 74px; height: auto; }
 }
+
+/* phones: the controls take the bottom third, the model keeps the two thirds above it */
+@media (max-width: 900px) {
+  body.panel-open #panel { height: 34dvh; max-height: 34dvh; }
+  body.panel-open #c3d, body.panel-open #labels { bottom: auto; height: 66dvh; }
+}

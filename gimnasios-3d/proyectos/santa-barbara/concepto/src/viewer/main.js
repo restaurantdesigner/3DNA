@@ -8,20 +8,20 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxjcufv7';
-import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxjcufv7';
-import { archFor, archKey } from '../data/architecture.js?v=mxjcufv7';
-import { CATEGORY_META } from '../data/equipment.js?v=mxjcufv7';
-import { spec, footprint } from '../data/spec.js?v=mxjcufv7';
-import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxjcufv7';
-import { ZONE_COLORS } from '../plan/svgplan.js?v=mxjcufv7';
-import { initMaterials, MAT, batchStatic } from './models.js?v=mxjcufv7';
-import { buildWorld, V, CX, CY } from './building.js?v=mxjcufv7';
-import { SHOTS, DURATION, poseAt } from './tour.js?v=mxjcufv7';
-import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxjcufv7';
-import { Heartbeat } from './heartbeat.js?v=mxjcufv7';
-import { applyInteriorTheme } from './theme.js?v=mxjcufv7';
-import { initTechnical } from './technical.js?v=mxjcufv7';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxjd8yy2';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxjd8yy2';
+import { archFor, archKey } from '../data/architecture.js?v=mxjd8yy2';
+import { CATEGORY_META } from '../data/equipment.js?v=mxjd8yy2';
+import { spec, footprint } from '../data/spec.js?v=mxjd8yy2';
+import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxjd8yy2';
+import { ZONE_COLORS } from '../plan/svgplan.js?v=mxjd8yy2';
+import { initMaterials, MAT, batchStatic } from './models.js?v=mxjd8yy2';
+import { buildWorld, V, CX, CY } from './building.js?v=mxjd8yy2';
+import { SHOTS, DURATION, poseAt } from './tour.js?v=mxjd8yy2';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxjd8yy2';
+import { Heartbeat } from './heartbeat.js?v=mxjd8yy2';
+import { applyInteriorTheme } from './theme.js?v=mxjd8yy2';
+import { initTechnical } from './technical.js?v=mxjd8yy2';
 
 // ── i18n
 const UI = {
@@ -465,7 +465,7 @@ $('#btnBack').onclick = async () => {
   else location.href = './';
 };
 $('#btnFull').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
-$('#btnPanel').onclick = () => document.body.classList.toggle('panel-open');
+$('#btnPanel').onclick = () => { document.body.classList.toggle('panel-open'); requestAnimationFrame(resize); };
 $('#btnSound').onclick = toggleSound; syncSound();
 // collapsible side panels (desktop): always OPEN on load, so visitors see where the options are; collapsing is per visit
 function setSide(side, hide) {

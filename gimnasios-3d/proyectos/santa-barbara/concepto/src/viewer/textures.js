@@ -1,6 +1,6 @@
 // Procedural canvas textures — no external image assets (no licensing dependencies).
 import * as THREE from 'three';
-import { X_STROKES, X_STROKE } from '../data/brand.js?v=mxjcufv7';
+import { X_STROKES, X_STROKE } from '../data/brand.js?v=mxjd8yy2';
 
 let seed = 7;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);

@@ -3,8 +3,8 @@
 // orbit view), so every recorded frame is exactly the posed frame. The HUD is HTML on screen and is also painted into
 // the recording canvas (a 2D canvas that copies the WebGL frame right after the viewer renders it).
 import * as THREE from 'three';
-import * as SQ from '../data/skyquest.js?v=mxjcufv7';
-import { COLUMNS } from '../data/site.js?v=mxjcufv7';
+import * as SQ from '../data/skyquest.js?v=mxjd8yy2';
+import { COLUMNS } from '../data/site.js?v=mxjd8yy2';
 
 export const TXT = {
   en: { title: 'SKY MONKEY QUEST', sub: 'MAXI X · hands-only ceiling route', c1: 'A black grid on the ceiling. Just design…?', c2: 'Look closer.', c3: (m) => `It is a route. ${m} m. Hands only.`, c4: 'Rolling rungs · leaps · cannonballs · chains · ropes', fin: 'FINISH · GOLD', est: 'est. athlete time', dist: 'distance', seg: 'segment', cp: 'CHECKPOINT', pacer: 'gold light = record pace', end: 'Sky Monkey Hour — when the club is yours.' },
