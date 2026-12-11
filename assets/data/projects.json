@@ -169,7 +169,8 @@
         "base": "/images/fitness/projects/santa-barbara/hero-card",
         "widths": [
           464,
-          928
+          928,
+          1856
         ],
         "width": 464,
         "height": 832,

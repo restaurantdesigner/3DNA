@@ -12679,3 +12679,10 @@ header.topbar .nav-dd-panel a{ border-radius: 8px; }
 .fproj__share-toast{ position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px;
   background: #fff; color: #161513; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; animation: fprojToast 1.8s ease forwards; }
 @keyframes fprojToast{ 0%{ opacity: 0; transform: translate(-50%, 4px); } 12%, 80%{ opacity: 1; transform: translate(-50%, 0); } 100%{ opacity: 0; } }
+
+/* hero-mode project card with a still image only (no film, e.g. MAXI X Santa Bárbara): black and white
+   that turns to colour on hover / keyboard focus; colour from the start on touch screens */
+.fproj--full:not(:has(.rproj__video)) .rproj__card[data-mode="hero"] .rproj__media img{ transition: filter .6s ease, transform 1.2s ease !important; }
+.fproj--full:not(:has(.rproj__video)):hover .rproj__card[data-mode="hero"] .rproj__media img,
+.fproj--full:not(:has(.rproj__video)):focus-within .rproj__card[data-mode="hero"] .rproj__media img{ filter: none; transform: scale(1.02) !important; }
+@media (hover: none){ .fproj--full:not(:has(.rproj__video)) .rproj__card[data-mode="hero"] .rproj__media img{ filter: none; } }
