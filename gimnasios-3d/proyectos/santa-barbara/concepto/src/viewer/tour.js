@@ -1,7 +1,7 @@
 // CINEMATIC TOUR — 60 s, six shots matching the brief. Keyframes in site metres: p = camera [X, Y, h], t = look-at [X, Y, h].
 // Within a shot the camera follows Catmull-Rom splines with eased timing; between shots it cuts (classic architectural film grammar).
 import * as THREE from 'three';
-import { V } from './building.js?v=mxj5cth2';
+import { V } from './building.js?v=mxj5nr2q';
 
 const K = (time, p, t, fov = 55) => ({ time, p, t, fov });
 export const SHOTS = [

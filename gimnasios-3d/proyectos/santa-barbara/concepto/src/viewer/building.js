@@ -1,17 +1,17 @@
 // Builds the architectural model (existing + proposed) from the shared data modules.
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { PlanarMirror } from './reflector.js?v=mxj5cth2';
+import { PlanarMirror } from './reflector.js?v=mxj5nr2q';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, WINDOWS, RAMP, BAYS, STALL_LINES, STREETS } from '../data/site.js?v=mxj5cth2';
-import { LAYOUTS } from '../data/layouts.js?v=mxj5cth2';
-import { ARCH, FLOOR_FINISH } from '../data/architecture.js?v=mxj5cth2';
-import { spec } from '../data/spec.js?v=mxj5cth2';
-import { pt, area, centroid, bbox, pointInPolygon, polygonArea } from '../data/geom.js?v=mxj5cth2';
-import { offsetPolygon, ZONE_COLORS } from '../plan/svgplan.js?v=mxj5cth2';
-import { getTexture, textTexture, mediaTexture, brandTexture, haloTextTextures } from './textures.js?v=mxj5cth2';
-import { X_STROKES } from '../data/brand.js?v=mxj5cth2';
-import { MAT, buildModel, contactShadow, buildCar } from './models.js?v=mxj5cth2';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, WINDOWS, RAMP, BAYS, STALL_LINES, STREETS } from '../data/site.js?v=mxj5nr2q';
+import { LAYOUTS } from '../data/layouts.js?v=mxj5nr2q';
+import { ARCH, FLOOR_FINISH } from '../data/architecture.js?v=mxj5nr2q';
+import { spec } from '../data/spec.js?v=mxj5nr2q';
+import { pt, area, centroid, bbox, pointInPolygon, polygonArea } from '../data/geom.js?v=mxj5nr2q';
+import { offsetPolygon, ZONE_COLORS } from '../plan/svgplan.js?v=mxj5nr2q';
+import { getTexture, textTexture, mediaTexture, brandTexture, haloTextTextures } from './textures.js?v=mxj5nr2q';
+import { X_STROKES } from '../data/brand.js?v=mxj5nr2q';
+import { MAT, buildModel, contactShadow, buildCar } from './models.js?v=mxj5nr2q';
 
 export const CX = 15, CY = 18.5;
 export const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));

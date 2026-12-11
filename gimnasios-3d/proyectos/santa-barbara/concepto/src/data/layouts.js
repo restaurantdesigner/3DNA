@@ -1,8 +1,8 @@
 // LAYOUT ALTERNATIVES A / B / C — zones (polygons, metres) and equipment placements.
 // Item: { k: catalogue key, x, y: centre (m), r: rotation in degrees CCW (0 = user faces north / +Y), z: zone id }.
 // Every placement is machine-checked by tools/validate.mjs (inside envelope, no column / equipment overlap, clearances, evacuation routes).
-import { box, area } from './geom.js?v=mxj5cth2';
-import { STORAGE } from './site.js?v=mxj5cth2';
+import { box, area } from './geom.js?v=mxj5nr2q';
+import { STORAGE } from './site.js?v=mxj5nr2q';
 
 const I = (k, x, y, r = 0, z = '') => ({ k, x, y, r, z });
 const Yn = (X) => 32.65 + (X - 0.741) * 0.13304; // inner face of the sloped north wall (from PDF vectors)
