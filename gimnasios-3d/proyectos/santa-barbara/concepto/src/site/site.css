@@ -46,7 +46,7 @@ section.alt { background: var(--bg2); }
 #progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--acc); z-index: 60; width: 0; }
 
 /* hero */
-#hero { min-height: 100vh; padding: 0; display: flex; align-items: center; overflow: hidden; border: 0; background: radial-gradient(ellipse at 70% 40%, #2a160a 0%, #0b0c0e 55%); }
+#hero { position: relative; min-height: 100vh; padding: 0; display: flex; align-items: center; overflow: hidden; border: 0; background: radial-gradient(ellipse at 70% 40%, #2a160a 0%, #0b0c0e 55%); }
 #hero .wrap { position: relative; z-index: 2; width: 100%; }
 #hero h1 { font-size: clamp(46px, 8.5vw, 124px); font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; line-height: .9; margin: 0; }
 #hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--acc); }
@@ -469,3 +469,36 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
 
 /* mobile: just two site photos, no scrolling through the whole set */
 @media (max-width: 760px) { .photos { display: grid !important; grid-template-columns: 1fr 1fr !important; overflow: visible !important; } .photos .ph:nth-child(n+3) { display: none !important; } .photos .ph { aspect-ratio: 3/4; width: auto !important; } }
+
+/* phones: no sideways page movement; the equipment sheet and the cost table become stacked cards */
+@media (max-width: 700px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .sheet { max-height: none; overflow: visible; border: 0; background: none; }
+  .sheet table, .sheet tbody, .sheet tfoot { display: block; }
+  .sheet thead { display: none; }
+  .sheet tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 14px 14px 12px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: #0d0e10; }
+  .sheet tbody tr:nth-child(even) td, .sheet tbody tr:hover td { background: none; }
+  .sheet td { display: block; padding: 0; border: 0; white-space: normal; text-align: left !important; font-size: 13px; }
+  .sheet td[data-l]::before { content: attr(data-l); display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); margin-bottom: 1px; }
+  .sheet td.rn { display: none; }
+  .sheet td.nm { grid-column: 1 / -1; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .sheet td.nm::before { display: none !important; }
+  .sheet td.act { grid-column: 1 / -1; width: auto; margin-top: 6px; }
+  .sheet td.act button { padding: 10px 12px; font-size: 13px; }
+  .sheet td.act button { width: 100%; }
+  .sheet tfoot tr { display: flex; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #17181b; }
+  .sheet tfoot td { position: static; display: block; padding: 0; border: 0; background: none; }
+  .sheet tfoot td:empty, .sheet tfoot td.rn { display: none; }
+  .calc-table-wrap { overflow: visible; border: 0; }
+  .calc-table { min-width: 0; }
+  .calc-table thead { display: none; }
+  .calc-table, .calc-table tbody, .calc-table tfoot { display: block; }
+  .calc-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 14px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; }
+  .calc-table td { display: block; padding: 0; border: 0; text-align: left !important; }
+  .calc-table td small { max-width: none; }
+  .calc-table tbody td:first-child, .calc-table tbody td.basis { grid-column: 1 / -1; white-space: normal; }
+  .calc-table td[data-l]::before { content: attr(data-l); display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); margin-bottom: 3px; }
+  .calc-table input { width: 100%; max-width: 160px; }
+  .calc-table tfoot tr { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .calc-table tfoot td { display: block; padding: 0; border: 0; }
+}

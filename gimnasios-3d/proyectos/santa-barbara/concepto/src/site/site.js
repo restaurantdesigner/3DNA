@@ -1,12 +1,12 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj6l5km';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj6l5km';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj6l5km';
-import { MATERIALS } from '../data/materials.js?v=mxj6l5km';
-import { spec } from '../data/spec.js?v=mxj6l5km';
-import { area } from '../data/geom.js?v=mxj6l5km';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj6l5km';
-import { mountCalculator } from '../calc/calculator.js?v=mxj6l5km';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxjcufv7';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxjcufv7';
+import { CATEGORY_META } from '../data/equipment.js?v=mxjcufv7';
+import { MATERIALS } from '../data/materials.js?v=mxjcufv7';
+import { spec } from '../data/spec.js?v=mxjcufv7';
+import { area } from '../data/geom.js?v=mxjcufv7';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxjcufv7';
+import { mountCalculator } from '../calc/calculator.js?v=mxjcufv7';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -188,7 +188,7 @@ function equipment() {
   const cell = (c, a) => {
     if (c.key === 'name') return `<td class="nm"><i style="background:${CATEGORY_META[a.s.cat].color}"></i>${L(a.s.name)}</td>`;
     const t = c.txt ? c.txt(a) : (c.unit === 'm' ? c.v(a).toFixed(2) : c.v(a));
-    return `<td class="${c.num ? 'num' : ''}${c.key === 'src' || c.key === 'cat' ? ' sub' : ''}${c.key === 'total' ? ' tot' : ''}">${t}</td>`;
+    return `<td class="${c.num ? 'num' : ''}${c.key === 'src' || c.key === 'cat' ? ' sub' : ''}${c.key === 'total' ? ' tot' : ''}" data-l="${c.label}${c.unit ? ' (' + c.unit + ')' : ''}">${t}</td>`;
   };
   const arrow = (k) => (eqSort.key === k ? (eqSort.dir > 0 ? '▲' : '▼') : '↕');
   $('#eqGrid').innerHTML = `<div class="sheet"><table>

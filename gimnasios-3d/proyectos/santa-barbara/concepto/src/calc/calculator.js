@@ -1,6 +1,6 @@
 // Editable investment calculator component (used by calculator.html and the presentation website).
-import { SCENARIOS, LINES, compute, IVA } from './costs.js?v=mxj6l5km';
-import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxj6l5km';
+import { SCENARIOS, LINES, compute, IVA } from './costs.js?v=mxjcufv7';
+import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxjcufv7';
 
 const T = {
   en: { scenario: 'Scenario', layout: 'Layout', iva: 'Show IVA (21%)', line: 'Budget line', basis: 'Basis', rate: 'Rate', amount: 'Amount (€)', works: 'Works & supply subtotal', net: 'Total excl. IVA', ivaL: 'IVA 21%', gross: 'Total incl. IVA', perm2: '€/m² gross (excl. IVA)', csv: 'Export CSV', reset: 'Reset edits', compare: 'Scenario comparison (excl. IVA)', eqUnits: 'equipment units',
@@ -38,9 +38,9 @@ export function mountCalculator(el, { lang = 'en', compact = false } = {}) {
         <div class="calc-table-wrap"><table class="calc-table">
           <thead><tr><th>${t.line}</th><th>${t.basis}</th><th class="num">${t.rate}</th><th class="num">${t.amount}</th></tr></thead>
           <tbody>${r.rows.map((row) => `<tr class="${row.overridden ? 'edited' : ''}" title="${L(row.note).replace(/"/g, '&quot;')}">
-            <td><b>${L(row)}</b><small>${L(row.note)}</small></td><td class="basis">${basis(row)}</td>
-            <td class="num"><input type="number" step="any" data-rate="${row.id}" value="${row.unit === 'pct' ? +(row.rateUsed * 100).toFixed(2) : row.rateUsed}" aria-label="${L(row)} ${t.rate}">${row.unit === 'pct' ? '%' : ''}</td>
-            <td class="num"><input type="number" step="100" data-amt="${row.id}" value="${row.amount}" aria-label="${L(row)} ${t.amount}"></td></tr>`).join('')}</tbody>
+            <td><b>${L(row)}</b><small>${L(row.note)}</small></td><td class="basis" data-l="${t.basis}">${basis(row)}</td>
+            <td class="num" data-l="${t.rate}"><input type="number" step="any" data-rate="${row.id}" value="${row.unit === 'pct' ? +(row.rateUsed * 100).toFixed(2) : row.rateUsed}" aria-label="${L(row)} ${t.rate}">${row.unit === 'pct' ? '%' : ''}</td>
+            <td class="num" data-l="${t.amount}"><input type="number" step="100" data-amt="${row.id}" value="${row.amount}" aria-label="${L(row)} ${t.amount}"></td></tr>`).join('')}</tbody>
           <tfoot>
             <tr><td colspan="3">${t.works}</td><td class="num">${fmt(r.works)} €</td></tr>
             <tr class="tot"><td colspan="3">${t.net}</td><td class="num">${fmt(r.net)} €</td></tr>

@@ -1,7 +1,7 @@
 // Resolves a placement key to its full specification (catalogue + layout-specific large-format variants).
-import { CATALOGUE } from './equipment.js?v=mxj6l5km';
-import { EXTRA_CATALOGUE } from './layouts.js?v=mxj6l5km';
-import { rectPoly } from './geom.js?v=mxj6l5km';
+import { CATALOGUE } from './equipment.js?v=mxjcufv7';
+import { EXTRA_CATALOGUE } from './layouts.js?v=mxjcufv7';
+import { rectPoly } from './geom.js?v=mxjcufv7';
 
 export function spec(k) {
   if (CATALOGUE[k]) return CATALOGUE[k];
