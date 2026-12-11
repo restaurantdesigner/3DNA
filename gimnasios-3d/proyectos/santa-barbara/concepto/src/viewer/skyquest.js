@@ -3,11 +3,11 @@
 // here and from quest.html. Coordinates: plan metres (X east, Y north) → three.js via V().
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SQ from '../data/skyquest.js?v=mxj05xxu';
-import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj05xxu';
-import { CATALOGUE } from '../data/equipment.js?v=mxj05xxu';
-import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj05xxu';
-import { COLUMNS } from '../data/site.js?v=mxj05xxu';
+import * as SQ from '../data/skyquest.js?v=mxj08s3f';
+import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj08s3f';
+import { CATALOGUE } from '../data/equipment.js?v=mxj08s3f';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj08s3f';
+import { COLUMNS } from '../data/site.js?v=mxj08s3f';
 
 const CX = 15, CY = 18.5;
 const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));
