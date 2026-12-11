@@ -56,10 +56,10 @@ const LOUNGE_ITEMS = [
   I('bistro', 24.5, 5.35, 0, 'lounge'), I('bistro', 26.3, 5.35, 0, 'lounge'), BAR,
 ];
 
-// ── LAYOUT A — PREMIUM URBAN FITNESS CLUB (selected)
+// ── LAYOUT A — PREMIUM CLUB, entrance up the C/ Santa Bárbara ramp (superseded by D as the main option)
 const A = {
-  id: 'A', selected: true,
-  name: { en: 'A · Premium Urban Fitness Club', es: 'A · Club Urbano Premium' },
+  id: 'A',
+  name: { en: 'A · MAXI X Premium Club', es: 'A · MAXI X Club Premium' },
   summary: {
     en: 'Balanced premium club: cardio wall facing digital screens, selectorised strength circuit, 3 lifting platforms, functional arena, group studio, recovery lounge and a social lounge at the street front.',
     es: 'Club premium equilibrado: muro de cardio frente a pantallas, circuito de fuerza guiado, 3 plataformas de levantamiento, arena funcional, estudio colectivo, zona de recuperación y lounge social a fachada.',
@@ -210,6 +210,114 @@ const C = {
   routes: [],
 };
 
+// ── LAYOUT D — LAYOUT A PROGRAMME, MAIN ENTRANCE FROM C/ ACERA DE CANASTEROS (through Exit 1)
+// Same club as A (same equipment, changing rooms, lounge, studio, recovery, PT, functional, platforms).
+// Changes: the vestibule + reception + access control move to the east bay behind Exit 1; the members enter
+// through the gates straight onto the hall walkway (R2) that leads to the changing rooms. The former vehicle
+// access on C/ Santa Bárbara becomes a glazed secondary exit; the old reception area takes the east cardio group
+// as a street-front cardio window; the lounge stays on C/ Santa Bárbara, now inside the controlled area.
+const FOH_EAST = [
+  // the drinking-water station moves off the open floor onto the changing-room wall in the member gallery
+  ...FRONT_OF_HOUSE.filter((it) => it.z !== 'reception' && it.z !== 'storage' && it.k !== 'water-station'),
+  // technical room moved off the façade into the windowless corner by the changing rooms (door onto the hall walkway)
+  I('hvac-unit', 11.0, 16.4, 90, 'tech'), I('elec-cabinet', 11.25, 14.3, 90, 'tech'), I('shelving', 9.85, 15.9, -90, 'tech'),
+  // GROUP TRAINING STUDIO opened into the former almacén (west wall removed): one 13 m room in three bays —
+  // mats (functional / HIIT) · Pilates reformers · indoor cycles at window W03 (seen from C/ Acera de Canasteros)
+  I('storage', 15.9, 23.4, -90, 'studio'),
+  ...[22.2, 23.3, 24.4].flatMap((y) => [17.3, 19.25].map((x) => I('mat', x, y, 90, 'studio'))),
+  ...[21.2, 22.4, 23.6].map((x) => I('reformer', x, 23.35, 0, 'studio')),
+  ...[22.3, 23.45, 24.6].flatMap((y) => [25.5, 27.2].map((x) => I('spin-bike', x, y, 90, 'studio'))),
+  // fill-out (commercial density): upright bikes above the office, stretch/mobility kit in the warm-up corner and the
+  // Exit 2 lobby (escape path kept 1.2 m clear), plate storage in the plate-loaded zone
+  I('upright-bike', 18.25, 5.35, 90, 'lounge'), I('upright-bike', 20.4, 5.25, 90, 'lounge'),
+  I('mat', 7.9, 14.2, 90, 'warmup'), I('mat', 7.9, 15.0, 90, 'warmup'), I('foam-rack', 9.25, 14.3, -90, 'warmup'),
+  I('stretch-station', 24.85, 27.2, 0, 'exit2-lobby'), I('mat', 24.75, 29.6, 0, 'exit2-lobby'),
+  I('plate-tree', 23.55, 26.2, 0, 'plateloaded'),
+  I('water-station', 11.85, 10.4, 90, 'gallery'),
+  // RIDE deck behind the C/ Santa Bárbara window: 6 indoor cycles facing the street; 2 rowers in the member gallery
+  ...[2.35, 3.95, 5.55].flatMap((y) => [12.25, 13.1].map((x) => I('spin-bike', x, y, 180, 'ride-deck'))),
+  I('rower', 12.05, 8.1, 0, 'gallery'), I('rower', 12.95, 8.1, 0, 'gallery'),
+  // arrival hall: 2-lane speed gates on the entrance axis, reception desk on the left facing the walkway,
+  // staff behind it, MAXI SHOP wall + display table on the right
+  I('speed-gates', 25.72, 16.25, 90, 'reception'),
+  I('reception-desk-s', 27.75, 14.2, 90, 'reception'), I('staff-chair', 27.2, 13.2, 0, 'reception'), I('staff-chair', 28.5, 13.2, 0, 'reception'),
+  I('retail-wall', 27.25, 17.12, 180, 'reception'), I('retail-wall', 28.45, 17.12, 180, 'reception'),
+  // MAXI café before the gates (guests + members): bar against the studio glass under pendant lights, a green wall
+  // opposite the street window, two round tables with bouclé tub chairs, an olive tree between them
+  I('bar', 27.0, 9.3, 0, 'cafe'),
+  I('cafe-table', 29.3, 11.0, 0, 'cafe'), I('cafe-chair', 29.3, 10.25, 0, 'cafe'), I('cafe-chair', 29.3, 11.75, 180, 'cafe'),
+  I('cafe-table', 26.95, 11.6, 0, 'cafe'), I('cafe-chair', 26.95, 10.85, 0, 'cafe'), I('cafe-chair', 26.95, 12.35, 180, 'cafe'),
+  I('planter', 28.15, 12.3, 0, 'cafe'),
+];
+const D = {
+  id: 'D', arch: 'east', selected: true, openAlmacen: true,
+  rampDeck: { deck: box(11.75, 1.45, 13.65, 6.3), lane: [13.65, 14.98], stairTop: 4.1, risers: 4 }, // demountable deck over the ramp (see 'ride-deck') // almacén west + north walls removed → part of the group studio
+  name: { en: 'D · ★ MAIN OPTION — MAXI X, entrance on C/ Acera de Canasteros (level, no ramp)', es: 'D · ★ OPCIÓN PRINCIPAL — MAXI X, entrada por C/ Acera de Canasteros (a nivel, sin rampa)' },
+  brand: 'MAXI X',
+  summary: {
+    en: 'Layout A programme with the main entrance through Exit 1 on C/ Acera de Canasteros: one arrival hall (no vestibule) with the reception desk, 2-lane speed gates on the entrance axis, a MAXI SHOP wall and the MAXI café open to guests, then straight onto the hall walkway to the changing rooms. A MAXI X content studio for Instagram / influencer shoots opens off the reception. C/ Santa Bárbara keeps a glazed secondary exit, street-front cardio windows on both sides of the office — treadmills and indoor cycles facing the street, open to the strength circuit (every window shows training; no lounge, no recovery room); a warm-up corner replaces the recovery lounge at the changing-room crossroads.',
+    es: 'Programa de la distribución A con la entrada principal por la Salida 1 en C/ Acera de Canasteros: un único hall de llegada (sin vestíbulo) con recepción, tornos de 2 calles en el eje de la entrada, un mueble MAXI SHOP y el MAXI café abierto a invitados, con salida directa al pasillo que lleva a los vestuarios. Junto a la recepción, un estudio de contenido MAXI X para grabaciones de Instagram e influencers. C/ Santa Bárbara mantiene una salida secundaria acristalada, escaparates de cardio a ambos lados de la oficina — cintas y bicis mirando a la calle, abiertos al circuito de fuerza (cada ventana muestra entrenamiento; sin lounge ni sala de recuperación); un rincón de calentamiento sustituye a la zona de recuperación en el cruce de vestuarios.',
+  },
+  openingNames: {
+    vehicle: { en: 'Secondary exit — former vehicle access, glazed (C/ Santa Bárbara)', es: 'Salida secundaria — antiguo acceso de vehículos, acristalado (C/ Santa Bárbara)' },
+    exit1: { en: 'Main entrance — Exit 1 (C/ Acera de Canasteros)', es: 'Entrada principal — Salida 1 (C/ Acera de Canasteros)' },
+  },
+  textLabels: { 'Entrance / exit': { en: 'Secondary exit', es: 'Salida secundaria' }, 'Exit 1': { en: 'MAIN ENTRANCE', es: 'ENTRADA PRINCIPAL', at: [31.25, 13.4], rot: -90 } },
+  entry: { at: [30.05, 16.5], dir: 180 }, // entrance arrow on the plans (points into the building)
+  zones: [
+    ...SHARED_ZONES.filter((z) => !['entrance', 'reception', 'storage'].includes(z.id)),
+    { id: 'reception', short: { en: 'Arrival · shop', es: 'Llegada · tienda' }, cat: 'arrival', poly: [[25.1, 12.9], [29.82, 12.9], [29.13, 17.35], [25.1, 17.35]], name: { en: 'Arrival hall — reception, speed gates & MAXI SHOP', es: 'Hall de llegada — recepción, tornos y MAXI SHOP' } },
+    { id: 'cafe', short: { en: 'MAXI café', es: 'MAXI café' }, cat: 'arrival', floor: 'wood', poly: [[25.1, 8.8], [30.45, 8.8], [29.83, 12.85], [25.1, 12.85]], name: { en: 'MAXI café — open to guests, before the gates', es: 'MAXI café — abierto a invitados, antes de los tornos' } },
+    // the ramp is levelled by a DEMOUNTABLE steel deck (no structural work, removable): equipment behind the street window,
+    // and a 1.2 m exit lane on the east side with a short stair down to C/ Santa Bárbara (2026-12-11, client request)
+    { id: 'ride-deck', short: { en: 'Window RIDE deck', es: 'Tarima RIDE escaparate' }, cat: 'cardio', poly: box(11.75, 1.5, 13.65, 6.3), name: { en: 'Street-window RIDE deck — demountable levelling platform over the ramp', es: 'Tarima RIDE en el escaparate — plataforma desmontable que nivela la rampa' } },
+    { id: 'south-exit', cat: 'circulation', poly: box(13.65, 1.5, 14.98, 6.3), name: { en: 'Exit lane — deck + steps down to C/ Santa Bárbara (1.2 m clear)', es: 'Pasillo de salida — tarima + escalones a C/ Santa Bárbara (1,2 m libres)' } },
+    { id: 'cardio-east', short: { en: 'Cardio window', es: 'Escaparate cardio' }, cat: 'cardio', poly: box(15.05, 1.5, 17.5, 6.25), name: { en: 'Street-front cardio window (C/ Santa Bárbara)', es: 'Escaparate de cardio a C/ Santa Bárbara' } },
+    { id: 'creator', short: { en: 'Content studio', es: 'Estudio de contenido' }, cat: 'studio', poly: [[25.12, 6.38], [28.65, 6.38], [30.42, 8.68], [25.12, 8.68]], name: { en: 'MAXI X content studio (Instagram / influencers)', es: 'Estudio de contenido MAXI X (Instagram / influencers)' } },
+    // recovery moves out of the circulation crossroads (changing rooms · hall walkway · tunnel) into the quiet
+    // south lounge by the window; the crossroads nook becomes a warm-up corner that people pass on the way in
+    ...A.zones.filter((z) => !SHARED_ZONES.some((s) => s.id === z.id) && !['cardio-east', 'recovery', 'studio'].includes(z.id)).map((z) => z.id === 'lounge' ? { ...z, cat: 'cardio', short: { en: 'Street-window run & ride', es: 'Escaparate run & ride' }, name: { en: 'Street-window run & ride — treadmills and bikes facing C/ Santa Bárbara (open to the strength circuit)', es: 'Escaparate run & ride — cintas y bicis mirando a C/ Santa Bárbara (abierto al circuito de fuerza)' } } : z),
+    { id: 'tech', short: { en: 'Tech / storage', es: 'Técnico / almacén' }, cat: 'staff', poly: box(9.6, 13.35, 11.55, 17.4), name: { en: 'Technical room & storage (HVAC / electrical / IT) — moved off the façade, windowless', es: 'Cuarto técnico y almacén (climatización / electricidad / IT) — fuera de fachada, sin ventana' } },
+    { id: 'studio', short: { en: 'Group studio', es: 'Estudio colectivo' }, cat: 'studio', poly: [[15.4, 21.35], [28.42, 21.4], [28.15, 25.35], [15.4, 25.35]], name: { en: 'Group training studio — opened into the former almacén: mats · Pilates reformers · indoor cycles at window W03', es: 'Estudio de entrenamiento colectivo — ampliado al antiguo almacén: colchonetas · reformers de Pilates · bicis de ciclo en la ventana W03' } },
+    { id: 'warmup', short: { en: 'Warm-up', es: 'Calentamiento' }, cat: 'cardio', poly: box(6.95, 13.3, 9.5, 17.3), name: { en: 'Warm-up corner by the changing rooms (air bikes, ski ergs)', es: 'Rincón de calentamiento junto a vestuarios (air bikes, ski ergs)' } },
+  ],
+  items: [
+    ...FOH_EAST,
+    // street-window "shop window": the windows show training, not a quiet room — treadmills facing C/ Santa Bárbara,
+    // indoor cycles along the chamfer glazing; open to the strength circuit (no glass screen)
+    I('treadmill', 21.75, 2.75, 180, 'lounge'), I('treadmill', 23.35, 2.75, 180, 'lounge'),
+    I('spin-bike', 24.9, 3.6, 180, 'lounge'), I('spin-bike', 25.7, 4.55, 180, 'lounge'), I('spin-bike', 26.5, 5.5, 180, 'lounge'),
+    // warm-up corner at the crossroads (replaces the recovery lounge there)
+    I('air-bike', 7.5, 16.35, 0, 'warmup'), I('air-bike', 8.75, 16.35, 0, 'warmup'),
+    ...A.items.filter((it) => !FRONT_OF_HOUSE.includes(it) && !LOUNGE_ITEMS.includes(it) && !['cardio-east', 'recovery', 'studio'].includes(it.z)),
+    // Street-front cardio window beside the ramp (the ramp itself stays clear): ellipticals facing the glazing,
+    // upright bikes behind. The third elliptical, the recumbent and the stair climber of layout A do not fit
+    // once the ramp is kept free, so D has 47 equipment units instead of 50.
+    I('elliptical', 15.45, 2.75, 180, 'cardio-east'), I('elliptical', 16.47, 2.75, 180, 'cardio-east'),
+    I('upright-bike', 15.4, 5.0, 180, 'cardio-east'), I('upright-bike', 16.45, 5.0, 180, 'cardio-east'),
+    // MAXI X content studio: two chairs against the logo backdrop, the large desk in front, camera + ring light
+    // and two softboxes facing them (shooting axis west → backdrop)
+    // Performance Tunnel: a turf sprint / sled lane along the LED-fin wall, kettlebell rack at its start;
+    // the walkway keeps ≥1.09 m clear along the opposite (east) side (1.35 m away from the pilaster)
+    I('turf', 2.05, 21.75, 90, 'tunnel'), I('sled', 2.05, 19.0, 90, 'tunnel'), I('sled', 2.05, 24.5, -90, 'tunnel'),
+    I('kb-rack', 1.2, 17.3, -90, 'tunnel'),
+    I('creator-chair', 25.55, 7.0, -90, 'creator'), I('creator-chair', 25.55, 8.05, -90, 'creator'),
+    I('creator-desk', 26.45, 7.52, -90, 'creator'),
+    I('camera-rig', 28.35, 7.52, 90, 'creator'), I('planter-s', 28.3, 6.62, 0, 'creator'), I('planter-s', 29.2, 8.4, 0, 'creator'), I('softbox', 27.55, 6.9, 60, 'creator'), I('softbox', 27.9, 8.3, 120, 'creator'),
+  ],
+  routes: [
+    { id: 'R1', name: { en: 'Member gallery → exit lane on the deck → steps → secondary exit (C/ Santa Bárbara)', es: 'Galería → pasillo de salida en la tarima → escalones → salida secundaria (C/ Santa Bárbara)' }, poly: box(13.65, 1.5, 14.85, 13.0) },
+    A.routes.find((r) => r.id === 'R2'),
+    { id: 'R3', name: { en: 'Hall walkway → speed gates', es: 'Pasillo de sala → tornos' }, poly: box(22.9, 12.95, 24.4, 15.6) },
+    { id: 'R4', name: { en: 'Cardio wall → speed gates (free exit)', es: 'Muro de cardio → tornos (salida libre)' }, poly: box(22.9, 15.6, 24.4, 16.8) },
+    { id: 'R10', name: { en: 'Speed gates → arrival hall → main entrance (Exit 1)', es: 'Tornos → hall → entrada principal (Salida 1)' }, poly: box(26.3, 15.6, 29.0, 16.8) },
+    { id: 'R11', name: { en: 'Arrival hall → MAXI café', es: 'Hall → MAXI café' }, poly: box(25.15, 12.0, 26.4, 15.2) },
+    { id: 'R12', name: { en: 'Member gallery → cardio window (level, beside the ramp guard)', es: 'Galería → escaparate cardio (a nivel, junto a la protección de la rampa)' }, poly: box(15.45, 5.95, 17.5, 6.5) },
+    ...A.routes.filter((r) => ['R5', 'R6', 'R8', 'R9'].includes(r.id)),
+    { id: 'R7', name: { en: 'Performance Tunnel walkway (beside the sprint lane)', es: 'Pasillo del túnel (junto a la pista de sprint)' }, poly: box(2.96, 16.45, 4.05, 25.55) },
+  ],
+};
+
 // Larger-format variants used by layout B
 export const EXTRA_CATALOGUE = {
   'rig-xl': { base: 'rig', w: 8.0, price: 2600, src: 'assumed', name: { en: 'Functional rig 8 m (low-height custom)', es: 'Rig funcional 8 m (altura reducida)' } },
@@ -220,10 +328,12 @@ export const EXTRA_CATALOGUE = {
 // Routes shared by all alternatives (B and C reuse A's circulation strategy)
 B.routes = A.routes; C.routes = A.routes;
 
-export const LAYOUTS = { A, B, C };
-export const SELECTED = 'A';
+export const LAYOUTS = { A, B, C, D };
+export const SELECTED = 'D'; // main option, agreed with the client (level entrance from C/ Acera de Canasteros)
 
-/** Qualitative evaluation 1–5 (5 = best; construction: 5 = simplest). Rationale documented in docs/LAYOUT_EVALUATION.md. */
+/** 2026-12-11: accessibility re-scored after reading the vehicle ramp — A/B/C enter up the ≈0.9 m ramp on C/ Santa Bárbara
+ * (needs a platform lift / steps); D enters level from C/ Acera de Canasteros. Efficiency D 5: the east strip now holds the content studio.
+ * Qualitative evaluation 1–5 (5 = best; construction: 5 = simplest). Rationale documented in docs/LAYOUT_EVALUATION.md. */
 export const CRITERIA = [
   { id: 'circulation', en: 'Circulation', es: 'Circulación' },
   { id: 'capacity', en: 'Equipment capacity', es: 'Capacidad de equipamiento' },
@@ -234,9 +344,10 @@ export const CRITERIA = [
   { id: 'commercial', en: 'Commercial potential', es: 'Potencial comercial' },
 ];
 export const SCORES = {
-  A: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 4, experience: 5, construction: 4, commercial: 5 },
-  B: { circulation: 3, capacity: 5, efficiency: 4, accessibility: 3, experience: 3, construction: 4, commercial: 3 },
-  C: { circulation: 5, capacity: 2, efficiency: 3, accessibility: 5, experience: 5, construction: 2, commercial: 3 },
+  A: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 3, experience: 5, construction: 4, commercial: 5 },
+  B: { circulation: 3, capacity: 5, efficiency: 4, accessibility: 2, experience: 3, construction: 4, commercial: 3 },
+  C: { circulation: 5, capacity: 2, efficiency: 3, accessibility: 4, experience: 5, construction: 2, commercial: 3 },
+  D: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 5, experience: 5, construction: 4, commercial: 5 },
 };
 export const WEIGHTS = { circulation: 1, capacity: 1, efficiency: 1, accessibility: 1.2, experience: 1.2, construction: 0.8, commercial: 1.4 };
 export function weightedScore(id) {

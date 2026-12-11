@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { getTexture } from './textures.js';
+import { DEFAULT_CEILING_HEIGHT as CEIL_H } from '../data/site.js';
 
 export const MAT = {};
 export function initMaterials() {
@@ -622,7 +623,7 @@ const B = {
   platform(g, s) {
     const W = s.w, D = s.d;
     rbox(g, W, 0.05, D, MAT.rubber, 0, 0.025, 0, 0.012);
-    box(g, W * 0.4, 0.052, D * 0.98, MAT.wood, 0, 0.026, 0);
+    box(g, W * 0.4, 0.056, D * 0.98, MAT.wood, 0, 0.028, 0);
     for (const x of [-W * 0.2, W * 0.2]) box(g, 0.012, 0.054, D * 0.98, MAT.frame, x, 0.027, 0);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.08, 0.055, 0.08, MAT.steel, sx * (W / 2 - 0.04), 0.0275, sz * (D / 2 - 0.04));
     box(g, W, 0.006, 0.03, MAT.accent, 0, 0.054, D / 2 - 0.015); box(g, W * 0.3, 0.054, 0.012, MAT.label, 0, 0.028, 0);
@@ -702,8 +703,8 @@ const B = {
   },
   turf(g, s) {
     const m = box(g, s.w, 0.015, s.d, MAT.turf, 0, 0.0075, 0); m.material = MAT.turf.clone(); m.material.map = MAT.turf.map.clone(); m.material.map.repeat.set(s.w / 2, 1); m.material.map.needsUpdate = true;
-    for (const z of [-s.d / 2 + 0.03, s.d / 2 - 0.03]) box(g, s.w, 0.017, 0.04, MAT.label, 0, 0.0085, z);
-    for (let i = 1; i < 6; i++) box(g, 0.04, 0.017, s.d - 0.1, MAT.label, -s.w / 2 + (i * s.w) / 6, 0.0085, 0);
+    for (const z of [-s.d / 2 + 0.03, s.d / 2 - 0.03]) box(g, s.w, 0.02, 0.04, MAT.label, 0, 0.01, z);
+    for (let i = 1; i < 6; i++) box(g, 0.04, 0.02, s.d - 0.1, MAT.label, -s.w / 2 + (i * s.w) / 6, 0.01, 0);
   },
   sled(g, s) {
     const W = s.w, D = s.d;
@@ -763,8 +764,8 @@ const B = {
   },
   mat(g, s) {
     rbox(g, s.w, 0.015, s.d, MAT.mat, 0, 0.0075, 0, 0.006, 2);
-    box(g, s.w, 0.016, 0.04, MAT.matAccent, 0, 0.008, -s.d / 2 + 0.05);
-    for (let i = 0; i < 6; i++) box(g, s.w * 0.8, 0.0162, 0.004, MAT.frameLight, 0, 0.008, -s.d / 2 + 0.25 + i * 0.25);
+    box(g, s.w, 0.019, 0.04, MAT.matAccent, 0, 0.0095, -s.d / 2 + 0.05);
+    for (let i = 0; i < 6; i++) box(g, s.w * 0.8, 0.019, 0.004, MAT.frameLight, 0, 0.0095, -s.d / 2 + 0.25 + i * 0.25);
   },
   stretch(g, s) {
     const W = s.w, D = s.d, H = s.h;
@@ -860,15 +861,27 @@ const B = {
     rbox(g, 0.18, 0.02, 0.1, MAT.frame, 0.2, s.h + 0.01, 0.2, 0.005); rbox(g, 0.08, 0.1, 0.08, MAT.frame, 0.25, s.h + 0.05, -1.0, 0.01); box(g, 0.06, 0.06, 0.004, MAT.screen, 0.25, s.h + 0.06, -1.04).rotation.y = Math.PI / 2;
   },
   gates(g, s) {
-    for (let i = 0; i < 4; i++) {
-      const x = -s.w / 2 + 0.12 + i * ((s.w - 0.24) / 3);
-      rbox(g, 0.2, 1.0, s.d, MAT.frame, x, 0.5, 0, 0.04, 2); rbox(g, 0.205, 0.02, s.d * 0.98, MAT.stone, x, 1.0, 0, 0.008);
-      box(g, 0.21, 0.012, s.d * 0.9, MAT.accent, x, 0.985, 0);
-      for (const sz of [-1, 1]) { rbox(g, 0.12, 0.1, 0.004, MAT.screen, x, 0.9, sz * (s.d / 2 + 0.002), 0.002); }
-      rbox(g, 0.12, 0.02, 0.12, MAT.screen, x, 1.012, -s.d / 2 + 0.15, 0.005);
-      for (const sx of [-1, 1]) box(g, 0.004, 0.012, s.d * 0.8, MAT.ledWhite, x + sx * 0.102, 0.2, 0);
+    // posts at the lane boundaries: equal lanes by default, or s.lanes = clear widths (m).
+    // With s.lanes the two outer posts are slim glass-edge posts fixed to the partition and only the centre post is a full
+    // reader cabinet, so a 2-lane line reads as exactly two passages (standard + wide accessible lane).
+    const xs = s.lanes ? s.lanes.reduce((a, l) => [...a, a[a.length - 1] + 0.2 + l], [-s.w / 2 + 0.1]) : [0, 1, 2, 3].map((i) => -s.w / 2 + 0.12 + i * ((s.w - 0.24) / 3));
+    for (let i = 0; i < xs.length; i++) {
+      const x = xs[i], slim = s.lanes && (i === 0 || i === xs.length - 1), pw = slim ? 0.06 : 0.2, px = slim ? x + (i === 0 ? -0.07 : 0.07) : x;
+      rbox(g, pw, 1.0, s.d, MAT.frame, px, 0.5, 0, slim ? 0.02 : 0.04, 2); rbox(g, pw + 0.005, 0.02, s.d * 0.98, MAT.stone, px, 1.0, 0, 0.008);
+      box(g, pw + 0.01, 0.012, s.d * 0.9, MAT.accent, px, 0.985, 0);
+      if (!slim) {
+        for (const sz of [-1, 1]) rbox(g, 0.12, 0.1, 0.004, MAT.screen, x, 0.9, sz * (s.d / 2 + 0.002), 0.002);
+        rbox(g, 0.12, 0.02, 0.12, MAT.screen, x, 1.012, -s.d / 2 + 0.15, 0.005);
+        for (const sx of [-1, 1]) box(g, 0.004, 0.012, s.d * 0.8, MAT.ledWhite, x + sx * 0.102, 0.2, 0);
+      }
     }
-    for (let i = 0; i < 3; i++) { const x = -s.w / 2 + 0.12 + (i + 0.5) * ((s.w - 0.24) / 3); for (const sx of [-1, 1]) rbox(g, 0.3, 0.7, 0.012, MAT.glass, x + sx * 0.18, 0.8, 0, 0.004); }
+    for (let i = 0; i < xs.length - 1; i++) {
+      const x0 = xs[i] + (s.lanes && i === 0 ? -0.04 : 0.1), x1 = xs[i + 1] - (s.lanes && i + 1 === xs.length - 1 ? -0.04 : 0.1), x = (x0 + x1) / 2, half = (x1 - x0) / 2;
+      for (const sx of [-1, 1]) rbox(g, half - 0.02, 0.7, 0.012, MAT.glass, x + sx * (half / 2), 0.8, 0, 0.004);
+      // floor graphics: lane light strip + entry chevron on both approaches (green = open lane)
+      for (const sz of [-1, 1]) for (const k of [0, 1]) { const c = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(0.42, half * 1.3), 0.05), MAT.ledGreen || (MAT.ledGreen = new THREE.MeshBasicMaterial({ color: 0x3ddc84, toneMapped: false }))); c.rotation.x = -Math.PI / 2; c.position.set(x, 0.021, sz * (s.d / 2 + 0.25 + k * 0.14)); g.add(c); }
+      if (s.lanes && s.lanes[i] >= 0.85) { const t = new THREE.Mesh(new THREE.CircleGeometry(0.13, 24), MAT.ledWhite); t.rotation.x = -Math.PI / 2; t.position.set(x, 0.021, s.d / 2 + 0.75); g.add(t); } // accessible-lane roundel
+    }
   },
   sofa(g, s) {
     rbox(g, s.w, 0.3, s.d, MAT.fabric, 0, 0.18, 0, 0.05, 2);
@@ -877,6 +890,31 @@ const B = {
     rbox(g, s.w, 0.45, 0.14, MAT.fabric, 0, 0.53, s.d / 2 - 0.07, 0.04, 2);
     for (const sx of [-1, 1]) rbox(g, 0.18, 0.28, s.d, MAT.fabric, sx * (s.w / 2 - 0.09), 0.47, 0, 0.06, 2);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, 0.02, 0.04, MAT.steel, sx * (s.w / 2 - 0.08), 0.02, sz * (s.d / 2 - 0.08), 'y', 8);
+  },
+  cafetable(g, s) {
+    cyl(g, s.w / 2, 0.035, MAT.stone, 0, s.h - 0.017, 0, 'y', 32); cyl(g, 0.035, s.h - 0.04, MAT.frame, 0, (s.h - 0.04) / 2, 0, 'y', 12); cyl(g, 0.22, 0.03, MAT.frame, 0, 0.015, 0, 'y', 24);
+    cyl(g, 0.04, 0.12, MAT.ceramic, 0.12, s.h + 0.06, 0.05, 'y', 12); cyl(g, 0.035, 0.09, MAT.woodDark, -0.1, s.h + 0.045, -0.08, 'y', 12); // cup + small vase
+  },
+  cafechair(g, s) {
+    // rounded bouclé tub chair on a light oak frame
+    const bou = MAT.boucle || (MAT.boucle = new THREE.MeshStandardMaterial({ color: 0xe8e0d2, roughness: 1 }));
+    const oak = MAT.oak || (MAT.oak = new THREE.MeshStandardMaterial({ color: 0xc89a64, roughness: 0.6 }));
+    rbox(g, s.w * 0.86, 0.14, s.d * 0.8, bou, 0, 0.42, 0.02, 0.06, 3);
+    tor(g, s.w * 0.36, 0.09, bou, 0, 0.6, 0.02, 'y', 28, Math.PI * 1.25); g.children[g.children.length - 1].rotation.y = Math.PI * 0.875;
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const m = cyl(g, 0.02, 0.36, oak, sx * s.w * 0.33, 0.18, sz * s.d * 0.3, 'y', 8); }
+    rbox(g, s.w * 0.75, 0.04, s.d * 0.7, oak, 0, 0.36, 0.02, 0.01);
+  },
+  planter(g, s) {
+    // ribbed terracotta-black pot, trunk and a layered canopy of leaf clusters
+    cyl(g, s.w / 2, 0.55, MAT.frame, 0, 0.275, 0, 'y', 24, s.w * 0.4); cyl(g, s.w / 2 - 0.03, 0.02, MAT.woodDark, 0, 0.54, 0, 'y', 24);
+    cyl(g, 0.03, s.h - 0.9, MAT.woodDark, 0, 0.55 + (s.h - 0.9) / 2, 0, 'y', 8);
+    const lf = MAT.leaf || (MAT.leaf = new THREE.MeshStandardMaterial({ color: 0x3f6b35, roughness: 0.8, flatShading: true }));
+    const lf2 = MAT.leaf2 || (MAT.leaf2 = new THREE.MeshStandardMaterial({ color: 0x5c8a45, roughness: 0.8, flatShading: true }));
+    let r = 7; const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 22; k++) {
+      const a = rnd() * Math.PI * 2, rad = 0.05 + rnd() * s.w * 0.45, y = s.h - 0.75 + rnd() * 0.65;
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.09 + rnd() * 0.08, 0), k % 3 ? lf : lf2); m.position.set(Math.cos(a) * rad, y, Math.sin(a) * rad); m.castShadow = true; g.add(m);
+    }
   },
   armchair(g, s) {
     rbox(g, s.w, 0.3, s.d, MAT.fabricWarm, 0, 0.19, 0, 0.06, 2); rbox(g, s.w * 0.7, 0.12, s.d * 0.7, MAT.fabricWarm, 0, 0.4, -0.04, 0.05, 2);
@@ -887,6 +925,19 @@ const B = {
   staffchair(g, s) {
     rbox(g, 0.42, 0.06, 0.42, MAT.fabric, 0, 0.72, 0, 0.02, 2); rbox(g, 0.4, 0.22, 0.04, MAT.fabric, 0, 0.9, 0.19, 0.02, 2);
     cyl(g, 0.025, 0.66, MAT.steel, 0, 0.36, 0, 'y', 10); cyl(g, 0.2, 0.015, MAT.steel, 0, 0.008, 0, 'y', 20); tor(g, 0.17, 0.008, MAT.steel, 0, 0.3, 0, 'y', 24);
+  },
+  retail(g, s) {
+    // dark back panel, walnut shelves with LED edge, product boxes in brand colours
+    rbox(g, s.w, s.h, 0.04, MAT.frame, 0, s.h / 2, -s.d / 2 + 0.02, 0.005);
+    const cols = [MAT.accent, MAT.woodDark, MAT.ledWhite, MAT.frame];
+    for (let i = 0; i < 5; i++) {
+      const y = 0.15 + i * 0.4; box(g, s.w - 0.04, 0.025, s.d - 0.05, MAT.woodDark, 0, y, 0.01); box(g, s.w - 0.06, 0.006, 0.01, MAT.ledWhite, 0, y - 0.016, s.d / 2 - 0.03);
+      if (i < 4) for (let k = 0; k < 5; k++) rbox(g, 0.14, 0.2 + ((k + i) % 3) * 0.04, 0.16, cols[(k + i) % 4], -s.w / 2 + 0.16 + k * 0.22, y + 0.13 + ((k + i) % 3) * 0.02, 0.02, 0.01);
+    }
+  },
+  merchtable(g, s) {
+    rbox(g, s.w, 0.05, s.d, MAT.woodDark, 0, s.h - 0.025, 0, 0.01); rbox(g, s.w - 0.2, s.h - 0.05, s.d - 0.2, MAT.frame, 0, (s.h - 0.05) / 2, 0, 0.01);
+    for (let k = 0; k < 4; k++) rbox(g, 0.22, 0.05, 0.3, k % 2 ? MAT.accent : MAT.frame, -0.45 + k * 0.3, s.h + 0.025, 0, 0.005); // folded tees
   },
   shelving(g, s) {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.035, s.h, 0.035, MAT.steel, sx * (s.w / 2 - 0.02), s.h / 2, sz * (s.d / 2 - 0.02));
@@ -936,6 +987,41 @@ const B = {
     rbox(g, 0.5, 0.4, 0.4, MAT.steel, s.w * 0.3, s.h + 0.2, 0.05, 0.03, 2); box(g, 0.4, 0.04, 0.004, MAT.accent, s.w * 0.3, s.h + 0.34, -0.153);
     for (let i = 0; i < 2; i++) { cyl(g, 0.07, 0.12, MAT.frame, -s.w * 0.2 + i * 0.3, s.h + 0.06, 0.1, 'y', 14); cyl(g, 0.06, 0.2, MAT.glass, -s.w * 0.2 + i * 0.3, s.h + 0.22, 0.1, 'y', 14); }
     for (let i = 0; i < 6; i++) cyl(g, 0.035, 0.09, MAT.ceramic, -s.w * 0.42 + i * 0.09, s.h + 0.045, 0.2, 'y', 12);
+  },
+  creatordesk(g, s) {
+    // walnut slab on a dark plinth; the camera side (local -z, the side the user faces) gets an amber LED line
+    rbox(g, s.w, 0.05, s.d, MAT.woodDark, 0, s.h - 0.025, 0, 0.012, 2);
+    rbox(g, s.w - 0.3, s.h - 0.05, 0.05, MAT.frame, 0, (s.h - 0.05) / 2, -s.d / 2 + 0.12, 0.01);
+    for (const sx of [-1, 1]) rbox(g, 0.08, s.h - 0.05, s.d - 0.2, MAT.frame, sx * (s.w / 2 - 0.2), (s.h - 0.05) / 2, 0, 0.01);
+    box(g, s.w - 0.34, 0.015, 0.01, MAT.accent, 0, 0.12, -s.d / 2 + 0.09);
+    // two podcast microphones on arms, a laptop and a phone stand
+    for (const sx of [-1, 1]) {
+      cyl(g, 0.05, 0.02, MAT.frame, sx * 0.5, s.h + 0.01, 0.15, 'y', 16);
+      rod(g, [sx * 0.5, s.h + 0.02, 0.15], [sx * 0.5, s.h + 0.3, 0.05], 0.01, MAT.steel);
+      rod(g, [sx * 0.5, s.h + 0.3, 0.05], [sx * 0.5, s.h + 0.34, -0.12], 0.01, MAT.steel);
+      cyl(g, 0.03, 0.14, MAT.frame, sx * 0.5, s.h + 0.34, -0.17, 'z', 14);
+    }
+    const lap = grp(g, 0, s.h + 0.01, 0.1); rbox(lap, 0.34, 0.012, 0.24, MAT.steel, 0, 0.006, 0, 0.004); const scr = grp(lap, 0, 0.012, 0.12, -0.35); rbox(scr, 0.34, 0.22, 0.01, MAT.steel, 0, 0.11, 0, 0.004); box(scr, 0.31, 0.19, 0.003, MAT.screen, 0, 0.11, -0.006);
+    rbox(g, 0.08, 0.15, 0.01, MAT.frame, 0.85, s.h + 0.08, -0.25, 0.004);
+  },
+  // content-studio lighting is ceiling-hung (keeps the floor clear for filming): a black ceiling track,
+  // a spring pantograph dropping to the head, head tilted down towards the backdrop
+  camrig(g, s) {
+    const C = CEIL_H;
+    rbox(g, 0.06, 0.04, 1.2, MAT.frame, 0, C - 0.02, 0, 0.01); // ceiling track
+    for (const [y0, y1, x] of [[C - 0.04, C - 0.4, -0.06], [C - 0.4, C - 0.8, 0.06]]) { rod(g, [x, y0, 0], [-x, y1, 0], 0.01, MAT.steel); rod(g, [-x, y0, 0], [x, y1, 0], 0.01, MAT.steel); }
+    rod(g, [0, C - 0.8, 0], [0, 1.75, 0], 0.016, MAT.frame);
+    const h = grp(g, 0, 1.68, 0, 0.12);
+    rbox(h, 0.14, 0.09, 0.08, MAT.frame, 0, 0, 0, 0.01); cyl(h, 0.035, 0.09, MAT.frame, 0, 0, -0.08, 'z', 16);
+    tor(h, 0.2, 0.018, MAT.ledWhite, 0, 0, -0.13, 'z', 40);
+    rbox(h, 0.07, 0.14, 0.01, MAT.screen, 0.12, 0.03, 0.02, 0.004);
+  },
+  softbox(g, s) {
+    const C = CEIL_H;
+    rbox(g, 0.06, 0.04, 1.2, MAT.frame, 0, C - 0.02, 0, 0.01); // ceiling track
+    for (const [y0, y1, x] of [[C - 0.04, C - 0.35, -0.07], [C - 0.35, C - 0.62, 0.07]]) { rod(g, [x, y0, 0], [-x, y1, 0], 0.01, MAT.steel); rod(g, [-x, y0, 0], [x, y1, 0], 0.01, MAT.steel); }
+    rod(g, [0, C - 0.62, 0], [0, 2.18, 0], 0.014, MAT.frame);
+    const h = grp(g, 0, 2.05, 0, -0.55); rbox(h, 0.6, 0.6, 0.24, MAT.frame, 0, 0, 0.05, 0.02); box(h, 0.56, 0.56, 0.01, MAT.ledWhite, 0, 0, -0.075);
   },
   officedesk(g, s) {
     rbox(g, s.w, 0.03, s.d, MAT.wood, 0, 0.74, 0, 0.008);
@@ -1030,10 +1116,10 @@ export function contactShadow(w, d) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
     const gr = x.createRadialGradient(64, 64, 10, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = gr; x.fillRect(0, 0, 128, 128); shadowTex = new THREE.CanvasTexture(c);
-    shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+    shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   }
   const m = new THREE.Mesh(G('plane1', () => new THREE.PlaneGeometry(1, 1)), shadowMat);
-  m.rotation.x = -Math.PI / 2; m.scale.set(w * 1.35, d * 1.35, 1); m.position.y = 0.012; m.renderOrder = 1;
+  m.rotation.x = -Math.PI / 2; m.scale.set(w * 1.35, d * 1.35, 1); m.position.y = 0.016; m.renderOrder = 1; // 4 mm above the zone floor finish (0.012) — no z-fighting
   return m;
 }
 

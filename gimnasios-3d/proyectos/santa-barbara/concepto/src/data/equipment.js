@@ -71,6 +71,14 @@ export const CATALOGUE = Object.fromEntries([
   E('armchair', 'Lounge armchair', 'Butaca lounge', 'fixture', 0.8, 0.8, 0.75, C(0, 0, 0), null, 'fixture', 'armchair'),
   E('lounge-table', 'Low table', 'Mesa baja', 'fixture', 1.0, 0.6, 0.4, C(0, 0, 0), null, 'fixture', 'table'),
   E('staff-chair', 'Reception stool', 'Taburete de recepción', 'fixture', 0.5, 0.5, 1.0, C(0, 0, 0), null, 'fixture', 'staffchair'),
+  E('reception-desk-s', 'Reception desk — compact 2.4 m (check-in + shop / café till)', 'Mostrador de recepción compacto 2,4 m (check-in + caja tienda / café)', 'fixture', 1.0, 2.4, 1.1, C(0, 0, 0), null, 'fixture', 'desk'),
+  E('cafe-table', 'Round café table Ø0.7 m (stone top)', 'Mesa de café redonda Ø0,7 m (sobre de piedra)', 'fixture', 0.7, 0.7, 0.74, C(0, 0, 0), null, 'fixture', 'cafetable'),
+  E('cafe-chair', 'Café lounge armchair (bouclé, oak frame)', 'Butaca de café (bouclé, estructura de roble)', 'fixture', 0.7, 0.7, 0.8, C(0, 0, 0), null, 'fixture', 'cafechair'),
+  E('planter', 'Tall planter — olive / ficus tree', 'Macetero alto — olivo / ficus', 'fixture', 0.6, 0.6, 1.8, C(0, 0, 0), null, 'fixture', 'planter'),
+  E('planter-s', 'Planter — monstera / fern (low)', 'Macetero — monstera / helecho (bajo)', 'fixture', 0.45, 0.45, 1.25, C(0, 0, 0), null, 'fixture', 'planter'),
+  E('speed-gates', 'Speed gates — 2 lanes (0.6 m + 0.9 m accessible, free exit in emergency)', 'Tornos rápidos — 2 calles (0,6 m + 0,9 m accesible, salida libre en emergencia)', 'fixture', 2.1, 1.2, 1.0, C(0, 0, 0), null, 'fixture', 'gates', { passable: true, lanes: [0.6, 0.9] }),
+  E('retail-wall', 'MAXI SHOP wall unit — supplements, drinks & merch', 'Mueble MAXI SHOP — suplementos, bebidas y merchandising', 'fixture', 1.2, 0.45, 2.0, C(0, 0, 0), null, 'fixture', 'retail'),
+  E('merch-table', 'MAXI SHOP display table', 'Mesa expositora MAXI SHOP', 'fixture', 1.2, 0.7, 0.9, C(0, 0, 0), null, 'fixture', 'merchtable'),
   E('shelving', 'Steel shelving unit', 'Estantería metálica', 'fixture', 1.2, 0.45, 1.9, C(0, 0, 0), null, 'fixture', 'shelving'),
   E('cleaning-sink', 'Cleaner\'s sink', 'Vertedero de limpieza', 'fixture', 0.6, 0.5, 0.9, C(0, 0, 0), null, 'fixture', 'cleansink'),
   E('hvac-unit', 'Ventilation / heat-recovery unit', 'Unidad de ventilación con recuperador', 'fixture', 1.6, 0.8, 1.8, C(0, 0, 0), null, 'fixture', 'hvac'),
@@ -85,6 +93,11 @@ export const CATALOGUE = Object.fromEntries([
   E('shower', 'Shower cubicle', 'Ducha', 'fixture', 0.94, 1.0, 2.1, C(0, 0, 0), null, 'fixture', 'shower'),
   E('wc', 'WC cubicle', 'Cabina de inodoro', 'fixture', 1.0, 1.5, 2.1, C(0, 0, 0), null, 'fixture', 'wc'),
   E('vanity', 'Vanity & grooming counter', 'Encimera de lavabos y tocador', 'fixture', 1.4, 0.5, 0.9, C(0, 0, 0), null, 'fixture', 'vanity'),
+  // content studio (Instagram / influencer shoots) — furniture and media kit, costed in the furniture / AV lines
+  E('creator-desk', 'Content-studio desk 2.0 m (walnut, LED front)', 'Mesa de estudio de contenido 2,0 m (nogal, frontal LED)', 'fixture', 2.0, 0.9, 0.75, C(0, 0, 0), null, 'fixture', 'creatordesk'),
+  E('creator-chair', 'Studio lounge chair', 'Butaca de estudio', 'fixture', 0.75, 0.75, 1.0, C(0, 0, 0), null, 'fixture', 'armchair'),
+  E('camera-rig', 'Camera + ring light on a ceiling pantograph', 'Cámara + aro de luz en pantógrafo de techo', 'fixture', 0.6, 0.6, 1.7, C(0, 0, 0), null, 'fixture', 'camrig'),
+  E('softbox', 'LED softbox on a ceiling pantograph (track-mounted)', 'Softbox LED en pantógrafo de techo (sobre carril)', 'fixture', 0.55, 0.55, 1.9, C(0, 0, 0), null, 'fixture', 'softbox'),
   E('accessible-suite', 'Accessible WC + shower suite', 'Aseo y ducha accesibles', 'fixture', 2.2, 2.5, 2.1, C(0, 0, 0), null, 'fixture', 'acc'),
 ].map((e) => [e.key, e]));
 

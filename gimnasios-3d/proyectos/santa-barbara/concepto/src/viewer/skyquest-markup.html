@@ -1,0 +1,18 @@
+<!-- SKY MONKEY QUEST overlay markup: injected into quest.html by tools/build-quest-html.mjs -->
+<aside id="sqPanel" class="glass" aria-label="SKY MONKEY QUEST">
+    <h3>SKY MONKEY QUEST</h3>
+    <div class="sub" data-sq="sub">MAXI X · hands-only ceiling route · layout D</div>
+    <div class="kpi"><div><b id="sqLen">–</b><span data-sq="len">one-way</span></div><div><b id="sqTa">–</b><span data-sq="ta">athlete</span></div><div><b id="sqTm">–</b><span data-sq="tm">member</span></div></div>
+    <div class="btns"><button class="primary" id="sqPlay">▶ Reveal</button><button class="rec" id="sqRec">● Record WebM</button></div>
+    <div class="btns langs" id="sqLang"><button data-l="en">EN</button><button data-l="es">ES</button></div>
+    <label class="tog"><input type="checkbox" id="sqShow" checked><span data-sq="show">Show the route highlight</span></label>
+    <label class="tog"><input type="checkbox" id="sqFig"><span data-sq="fig">Demo climber (loops the route)</span></label>
+    <div id="sqLevels"></div>
+    <table id="sqSegs"></table>
+    <details id="sqClashes"><summary>Clash check</summary><ul></ul></details>
+    <details id="sqCoord"><summary>Ceiling coordination</summary><ul></ul></details>
+  </aside>
+  <div id="sqBrand"><b>SKY MONKEY QUEST</b><div>MAXI X · MAXI HOTELES · Emotion Group</div></div>
+  <div id="sqCaption"></div>
+  <div id="sqHud"><div><div data-k="seg"></div><div data-k="type"></div></div><div class="r"><div data-k="clock">0:00</div><div data-k="dist"></div></div><div class="bar"><div data-k="bar"></div></div><div data-k="cp"></div></div>
+  <button class="chip" id="sqStop"><span id="sqRecDot">● REC</span>■ Stop</button>

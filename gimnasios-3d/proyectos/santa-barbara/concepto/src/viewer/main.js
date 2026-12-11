@@ -1,4 +1,4 @@
-// SANTA BÁRBARA URBAN FITNESS CLUB — interactive architectural digital twin (Three.js r170). 3DNA.ES
+// MAXI X · SANTA BÁRBARA — interactive architectural digital twin (Three.js r170). 3DNA.ES
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
@@ -9,8 +9,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js';
-import { LAYOUTS, SCORES, CRITERIA, weightedScore } from '../data/layouts.js';
-import { PARTITIONS } from '../data/architecture.js';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js';
+import { archFor, archKey } from '../data/architecture.js';
 import { CATEGORY_META } from '../data/equipment.js';
 import { spec, footprint } from '../data/spec.js';
 import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js';
@@ -18,15 +18,16 @@ import { ZONE_COLORS } from '../plan/svgplan.js';
 import { initMaterials, MAT, batchStatic } from './models.js';
 import { buildWorld, V, CX, CY } from './building.js';
 import { SHOTS, DURATION, poseAt } from './tour.js';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js';
 
 // ── i18n
 const UI = {
-  en: { panel: 'Controls', condition: 'Condition', existing: 'Existing parking', proposed: 'Proposed club', layout: 'Layout alternative', view: 'View', orbit: '3D orbit', top: 'Top plan', fps: 'First person', tour: 'Cinematic tour', lighting: 'Lighting scenario', day: 'Day', evening: 'Evening', performance: 'Performance', display: 'Display', walls: 'Walls', ceiling: 'Ceiling', labels: 'Labels', above: 'Building above (indicative)', explode: 'Exploded view', height: 'Ceiling height', assumed: 'assumed', zones: 'Zones', exit: 'Exit',
+  en: { brand: 'Brand concept', panel: 'Controls', condition: 'Condition', existing: 'Existing parking', proposed: 'Proposed club', layout: 'Layout alternative', view: 'View', orbit: '3D orbit', top: 'Top plan', fps: 'First person', tour: 'Cinematic tour', lighting: 'Lighting scenario', day: 'Day', evening: 'Evening', performance: 'Performance', display: 'Display', walls: 'Walls', ceiling: 'Ceiling', labels: 'Labels', above: 'Building above (indicative)', explode: 'Exploded view', height: 'Ceiling height', assumed: 'assumed', zones: 'Zones', exit: 'Exit',
     overview: 'Project overview', gross: 'Gross area', units: 'Equipment units', zonesN: 'Zones', exits: 'Exits', mix: 'Equipment mix', tipSel: 'Click any machine or zone to inspect it. Drag to orbit · scroll to zoom · right-drag to pan.',
     dims: 'Footprint', height2: 'Height', clr: 'Clearance (front / back / side)', zone: 'Zone', price: 'Indicative list price', priceNote: 'excl. IVA · supplier tariff median — not a quotation', assumedPrice: 'planning allowance (assumed)', focus: 'Focus', close: 'Close', area: 'Area', items: 'Items in zone',
     fpsDesk: '<b>Click</b> to look around · <b>WASD / arrows</b> move · <b>Shift</b> run · <b>Esc</b> release', fpsTouch: 'Drag to look · joystick to walk', score: 'Weighted score', existingInfo: 'Existing condition: 22 parking bays, two pedestrian exits to C/ Acera de Canasteros and a vehicle access on C/ Santa Bárbara, reconstructed from drawing 00.1 at 1:150.', columnsProt: 'Structural columns (protected)', selected: 'Selected solution',
   },
-  es: { panel: 'Controles', condition: 'Estado', existing: 'Parking actual', proposed: 'Club propuesto', layout: 'Alternativa de distribución', view: 'Vista', orbit: 'Órbita 3D', top: 'Planta', fps: 'Primera persona', tour: 'Recorrido cinematográfico', lighting: 'Escenario de iluminación', day: 'Día', evening: 'Tarde', performance: 'Rendimiento', display: 'Visualización', walls: 'Muros', ceiling: 'Techo', labels: 'Etiquetas', above: 'Edificio superior (indicativo)', explode: 'Vista explosionada', height: 'Altura libre', assumed: 'supuesta', zones: 'Zonas', exit: 'Salir',
+  es: { brand: 'Concepto de marca', panel: 'Controles', condition: 'Estado', existing: 'Parking actual', proposed: 'Club propuesto', layout: 'Alternativa de distribución', view: 'Vista', orbit: 'Órbita 3D', top: 'Planta', fps: 'Primera persona', tour: 'Recorrido cinematográfico', lighting: 'Escenario de iluminación', day: 'Día', evening: 'Tarde', performance: 'Rendimiento', display: 'Visualización', walls: 'Muros', ceiling: 'Techo', labels: 'Etiquetas', above: 'Edificio superior (indicativo)', explode: 'Vista explosionada', height: 'Altura libre', assumed: 'supuesta', zones: 'Zonas', exit: 'Salir',
     overview: 'Resumen del proyecto', gross: 'Superficie bruta', units: 'Unidades de equipamiento', zonesN: 'Zonas', exits: 'Salidas', mix: 'Mezcla de equipamiento', tipSel: 'Pulsa una máquina o zona para inspeccionarla. Arrastra para orbitar · rueda para zoom · botón derecho para desplazar.',
     dims: 'Huella', height2: 'Altura', clr: 'Espacio libre (frontal / posterior / lateral)', zone: 'Zona', price: 'Precio de tarifa indicativo', priceNote: 'sin IVA · mediana de tarifa de proveedor — no es un presupuesto', assumedPrice: 'partida de planificación (supuesta)', focus: 'Enfocar', close: 'Cerrar', area: 'Superficie', items: 'Elementos en la zona',
     fpsDesk: '<b>Clic</b> para mirar · <b>WASD / flechas</b> mover · <b>Mayús</b> correr · <b>Esc</b> salir', fpsTouch: 'Arrastra para mirar · joystick para caminar', score: 'Puntuación ponderada', existingInfo: 'Estado actual: 22 plazas, dos salidas peatonales a C/ Acera de Canasteros y acceso de vehículos por C/ Santa Bárbara, reconstruido del plano 00.1 a E 1:150.', columnsProt: 'Pilares estructurales (protegidos)', selected: 'Solución seleccionada',
@@ -34,7 +35,8 @@ const UI = {
 };
 const params = new URLSearchParams(location.search);
 const state = {
-  lang: params.get('lang') === 'es' ? 'es' : 'en', mode: params.get('mode') === 'existing' ? 'existing' : 'proposed', layout: LAYOUTS[params.get('layout')] ? params.get('layout') : 'A',
+  lang: params.get('lang') === 'es' ? 'es' : 'en', mode: params.get('mode') === 'existing' ? 'existing' : 'proposed', layout: LAYOUTS[params.get('layout')] ? params.get('layout') : SELECTED,
+  concept: CONCEPTS[params.get('concept')] ? params.get('concept') : DEFAULT_CONCEPT,
   view: 'orbit', lighting: ['day', 'evening', 'performance'].includes(params.get('lighting')) ? params.get('lighting') : 'evening',
   walls: true, ceiling: false, labels: !matchMedia('(max-width: 900px)').matches, above: false, explode: 0, H: DEFAULT_CEILING_HEIGHT, zone: null, selected: null,
 };
@@ -97,10 +99,18 @@ function build() {
   world = buildWorld({ H: state.H, lang: state.lang });
   scene.add(world.root);
   // draw-call batching (originals stay as hidden pick/bounds proxies)
-  batchStatic(world.groups.columns); batchStatic(world.groups.features);
+  batchStatic(world.groups.columns); for (const g of [...world.groups.features.children]) if (g.userData.arch) batchStatic(g);
   for (const d of Object.values(world.layoutData)) { d.hi.children.forEach((m) => { m.visible = false; }); batchStatic(d.equip); batchStatic(d.floors); batchStatic(d.fit); }
   buildNavGrid();
   applyState();
+}
+
+// Mirrors are planar Reflectors (building.js); only those within ~14 m of the camera render their reflection.
+const _mp = new THREE.Vector3();
+function cullMirrors(cam) {
+  if (!world) return;
+  // hysteresis (on < 13 m, off > 16 m) so a mirror does not blink between reflective and flat at the threshold
+  for (const r of world.reflectors) { r.getWorldPosition(_mp); const d = _mp.distanceTo(cam.position); if (d < 13) r.visible = true; else if (d > 16) r.visible = false; }
 }
 
 // ── state application
@@ -118,12 +128,17 @@ function applyState() {
   G.labels.children.forEach((l) => { if (l.userData.mode) l.visible = !prop; });
   for (const m of world.wallMeshes) m.material = world.matSwap.walls[state.mode];
   world.matSwap.floorMesh.material = world.matSwap.floor[state.mode];
+  world.matSwap.colMat.color.setHex(world.matSwap.colFinish[state.mode].color); // pink micro-cement in the proposal
   const store = G.partitions.getObjectByName('storefront'); if (store) store.visible = prop;
+  // architecture set of the current layout (partitions, features, façade signage, Exit 1 door)
+  const ak = archKey(LAYOUTS[state.layout]);
+  for (const grp of [G.partitions, G.features, G.context]) grp.children.forEach((c) => { if (c.userData.arch) c.visible = prop && c.userData.arch === ak; });
+  G.walls.children.forEach((c) => { if (c.userData.exitDoor === 'exit1') c.visible = !(prop && ak === 'east'); if (c.userData.almacen) c.visible = !(prop && LAYOUTS[state.layout].openAlmacen); });
   for (const [id, d] of Object.entries(layoutGroups())) {
     d.group.visible = prop && id === state.layout;
     d.labels.visible = state.labels; d.fit.visible = state.ceiling;
   }
-  setSeg('segMode', state.mode); setSeg('segLayout', state.layout); setSeg('segView', state.view); setSeg('segLight', state.lighting);
+  setSeg('segMode', state.mode); setSeg('segLayout', state.layout); setSeg('segView', state.view); setSeg('segLight', state.lighting); setSeg('segConcept', state.concept);
   $('#secLayout').style.display = prop ? '' : 'none';
   $('#layoutName').innerHTML = `${L(LAYOUTS[state.layout].name)}${LAYOUTS[state.layout].selected ? ` · <b style="color:var(--acc)">${t('selected')}</b>` : ''}<br>${L(LAYOUTS[state.layout].summary)}`;
   $('#tWalls').checked = state.walls; $('#tCeiling').checked = state.ceiling; $('#tLabels').checked = state.labels; $('#tAbove').checked = state.above;
@@ -139,8 +154,27 @@ function applyLighting() {
   MAT.ledWhite.color.setRGB(...c.white); MAT.led.color.setRGB(...c.amber);
   MAT.accent.emissiveIntensity = state.lighting === 'day' ? 0.6 : state.lighting === 'evening' ? 1.6 : 2.6;
   MAT.screen.emissiveIntensity = state.lighting === 'day' ? 0.3 : 0.7;
+  if (world) { const L = state.lighting, ms = world.matSwap; ms.beamMat.opacity = L === 'day' ? 0.07 : L === 'evening' ? 0.2 : 0.28; ms.poolMat.opacity = L === 'day' ? 0.3 : 0.5; ms.upMat.opacity = L === 'day' ? 0.6 : 1.0; }
   for (const p of accentPts) { p.intensity = state.mode === 'existing' ? c.pts * 0.25 : c.pts; p.color.set(c.ptCol); }
   bloom.strength = c.bloom[0]; bloom.radius = c.bloom[1]; bloom.threshold = c.bloom[2];
+  applyConcept();
+}
+
+// MAXI X brand concept (X GOLD / ENERGY / PERFORMANCE / MONOCHROME): recolours the X installations, brand bands,
+// LED lines, accents, column uplights and accent lights in real time
+function applyConcept() {
+  const k = CONCEPTS[state.concept], day = state.lighting === 'day', col = (h) => new THREE.Color(h);
+  MAT.accent.color.set(k.accent); MAT.accent.emissive.set(k.accent);
+  MAT.led.color.copy(col(k.neon)).multiplyScalar(day ? 1.3 : 2.4);
+  if (!world?.brand) return;
+  const b = world.brand;
+  b.neonMat.color.copy(col(k.neon)).multiplyScalar(day ? 1.2 : 2.2);
+  for (const m of [b.haloMat, b.washMat, b.inlayMat, b.floorXMat, ...(b.lineMats || [])]) m.color.set(k.neon);
+  for (const m of b.textMats) m.color.copy(col(k.neon)).multiplyScalar(day ? 1.0 : 1.6);
+  for (const m of b.haloTextMats || []) m.color.copy(col(k.neon)).multiplyScalar(day ? 1.2 : 2.0);
+  b.metalMat.color.set(state.concept === 'gold' ? 0xc9a46a : state.concept === 'energy' ? 0x8a6a4a : state.concept === 'performance' ? 0x8a96a3 : 0x2a2a2a);
+  world.upMat.color.set(k.up);
+  if (state.lighting !== 'day') for (const p of accentPts) p.color.set(k.light);
 }
 
 // exploded view: vertical separation of systems
@@ -158,7 +192,7 @@ function applyExplode() {
 function renderZoneList() {
   const el = $('#zoneList'); el.innerHTML = '';
   if (state.mode === 'existing') {
-    for (const o of OPENINGS) { const b = document.createElement('button'); b.innerHTML = `<i style="background:var(--acc)"></i>${L(o.name).split('(')[0]}`; b.onclick = () => flyTo(V((o.a[0] + o.b[0]) / 2, (o.a[1] + o.b[1]) / 2, 0), 9); el.appendChild(b); }
+    for (const o of OPENINGS) { const b = document.createElement('button'); const on = (state.mode === 'proposed' && LAYOUTS[state.layout].openingNames?.[o.id]) || o.name; b.innerHTML = `<i style="background:var(--acc)"></i>${L(on).split('(')[0]}`; b.onclick = () => flyTo(V((o.a[0] + o.b[0]) / 2, (o.a[1] + o.b[1]) / 2, 0), 9); el.appendChild(b); }
     return;
   }
   for (const z of LAYOUTS[state.layout].zones) {
@@ -218,7 +252,7 @@ function selectItem(o) {
     <tr><td>${t('price')}</td><td>${price}</td></tr></table>
     ${s.price ? `<div class="hint">${s.src === 'list' ? t('priceNote') : t('assumedPrice')}</div>` : ''}
     ${s.note ? `<div class="note">${L(s.note)}</div>` : ''}
-    ${s.h > state.H - 0.35 ? `<div class="note">⚠ ${state.lang === 'es' ? 'Altura del equipo cercana a la altura libre supuesta' : 'Unit height close to the assumed clear height'} (${state.H.toFixed(2)} m)</div>` : ''}
+    ${s.h > state.H - 0.35 ? `<div class="note">⚠ ${state.lang === 'es' ? 'Altura del equipo cercana a la altura libre (2,80 m)' : 'Unit height close to the 2.80 m clear height'} (${state.H.toFixed(2)} m)</div>` : ''}
     <div class="row"><button class="chip" id="bFocus">${t('focus')}</button><button class="chip" id="bClose">${t('close')}</button></div>`;
   $('#bFocus').onclick = () => flyTo(o.getWorldPosition(new THREE.Vector3()), Math.max(4, s.w * 2.2));
   $('#bClose').onclick = clearSelection;
@@ -259,16 +293,19 @@ function buildNavGrid() {
   const { res, x0, y0, nx, ny } = NAV, g = new Uint8Array(nx * ny);
   const sidewalk = [[-2, 1.13], [31, 1.13], [31, -2.4], [-2, -2.4]];
   const openRects = OPENINGS.map((o) => { const c = [(o.a[0] + o.b[0]) / 2, (o.a[1] + o.b[1]) / 2], len = Math.hypot(o.b[0] - o.a[0], o.b[1] - o.a[1]); return rectPoly(c[0], c[1], len - 0.1, 1.4, Math.atan2(o.b[1] - o.a[1], o.b[0] - o.a[0]) * 180 / Math.PI); });
-  const blockers = [...EXCLUDED.filter((e) => e.id !== 'vado').map((e) => e.poly), STORAGE.poly, ...COLUMNS.map((c) => rectPoly(c.c[0], c.c[1], c.w, c.d, 0))];
+  const blockers = [...EXCLUDED.filter((e) => e.id !== 'vado').map((e) => e.poly), ...(state.mode === 'proposed' && LAYOUTS[state.layout].openAlmacen ? [] : [STORAGE.poly]), ...COLUMNS.map((c) => rectPoly(c.c[0], c.c[1], c.w, c.d, 0))];
   if (state.mode === 'proposed') for (const it of LAYOUTS[state.layout].items) { const s = spec(it.k); if (s.cat !== 'floor' && !s.passable) blockers.push(footprint(it)); }
   else for (const b of BAYS) { const [l, w] = { S: [3.9, 1.75], M: [4.4, 1.8], L: [4.8, 1.95] }[b.size]; blockers.push(rectPoly(b.c[0], b.c[1], l, w, b.rot)); }
   const bbs = blockers.map((p) => { const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), p]; });
+  // with the entrance on C/ Acera de Canasteros the first-person walk can start on that street too
+  const eastStreet = state.mode === 'proposed' && archKey(LAYOUTS[state.layout]) === 'east' ? STREETS.find((s) => s.id === 'canasteros').poly : null;
   const segs = [];
-  if (state.mode === 'proposed') for (const p of PARTITIONS) for (let i = 0; i < p.pts.length - 1; i++) segs.push([p.pts[i], p.pts[i + 1], p.doors]);
+  if (state.mode === 'proposed') for (const p of archFor(LAYOUTS[state.layout]).partitions) for (let i = 0; i < p.pts.length - 1; i++) segs.push([p.pts[i], p.pts[i + 1], p.doors]);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     const P = [x0 + (i + 0.5) * res, y0 + (j + 0.5) * res];
-    let ok = pointInPolygon(P, PERIMETER) || pointInPolygon(P, sidewalk) || STREETS.some((s) => pointInPolygon(P, s.poly)) && !pointInPolygon(P, PERIMETER) && P[1] < 1.1 || openRects.some((r) => pointInPolygon(P, r));
-    if (ok && pointInPolygon(P, PERIMETER) === false && !pointInPolygon(P, sidewalk) && !openRects.some((r) => pointInPolygon(P, r))) ok = P[1] < 1.1;
+    const street = (P[1] < 1.1 || (eastStreet && pointInPolygon(P, eastStreet)));
+    let ok = pointInPolygon(P, PERIMETER) || pointInPolygon(P, sidewalk) || STREETS.some((s) => pointInPolygon(P, s.poly)) && !pointInPolygon(P, PERIMETER) && street || openRects.some((r) => pointInPolygon(P, r));
+    if (ok && pointInPolygon(P, PERIMETER) === false && !pointInPolygon(P, sidewalk) && !openRects.some((r) => pointInPolygon(P, r))) ok = street;
     if (ok) for (const b of bbs) if (P[0] >= b[0] && P[0] <= b[2] && P[1] >= b[1] && P[1] <= b[3] && pointInPolygon(P, b[4])) { ok = false; break; }
     if (ok) for (const [a, b, doors] of segs) if (distPointSeg(P, a, b) < 0.1 && !doors.some((d) => distPointSeg(P, d.a, d.b) < 0.12 && Math.hypot(P[0] - (d.a[0] + d.b[0]) / 2, P[1] - (d.a[1] + d.b[1]) / 2) < Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]) / 2)) { ok = false; break; }
     g[j * nx + i] = ok ? 1 : 0;
@@ -390,6 +427,7 @@ document.querySelectorAll('#segMode button').forEach((b) => (b.onclick = () => {
 document.querySelectorAll('#segLayout button').forEach((b) => (b.onclick = () => { state.layout = b.dataset.v; clearSelection(); applyState(); }));
 document.querySelectorAll('#segView button').forEach((b) => (b.onclick = () => setView(b.dataset.v)));
 document.querySelectorAll('#segLight button').forEach((b) => (b.onclick = () => { state.lighting = b.dataset.v; applyState(); }));
+document.querySelectorAll('#segConcept button').forEach((b) => (b.onclick = () => { state.concept = b.dataset.v; setSeg('segConcept', state.concept); applyConcept(); }));
 $('#tWalls').onchange = (e) => { state.walls = e.target.checked; applyState(); };
 $('#tCeiling').onchange = (e) => { state.ceiling = e.target.checked; applyState(); };
 $('#tLabels').onchange = (e) => { state.labels = e.target.checked; applyState(); };
@@ -399,15 +437,27 @@ $('#rExplode').oninput = (e) => {
   if (was === 0 && state.explode > 0 && state.view === 'orbit') { fly = { t0: performance.now(), dur: 1200, fromT: controls.target.clone(), toT: new THREE.Vector3(0, 4, 0), fromP: camera.position.clone(), toP: new THREE.Vector3(34, 18, 30) }; }
 };
 let hTimer;
-$('#rHeight').oninput = (e) => { state.H = +e.target.value; $('#hVal').textContent = state.H.toFixed(2) + ' m'; clearTimeout(hTimer); hTimer = setTimeout(build, 250); };
+// ceiling height is fixed at the measured 2.80 m (slider removed)
 $('#btnLang').onclick = () => { state.lang = state.lang === 'en' ? 'es' : 'en'; applyI18n(); build(); };
 $('#btnFull').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
 $('#btnPanel').onclick = () => document.body.classList.toggle('panel-open');
+// collapsible side panels (desktop); remembered between visits
+function setSide(side, hide) {
+  document.body.classList.toggle(`hide-${side}`, hide);
+  $(side === 'left' ? '#tgLeft' : '#tgRight').textContent = (side === 'left') === hide ? '›' : '‹';
+  try { localStorage.setItem(`sbfc-hide-${side}`, hide ? '1' : ''); } catch (e) {}
+}
+for (const side of ['left', 'right']) {
+  let saved = ''; try { saved = localStorage.getItem(`sbfc-hide-${side}`) || ''; } catch (e) {}
+  setSide(side, !!saved);
+  $(side === 'left' ? '#tgLeft' : '#tgRight').onclick = () => setSide(side, !document.body.classList.contains(`hide-${side}`));
+}
 
 // postMessage API for the presentation website
 addEventListener('message', (e) => {
   const m = e.data || {}; if (typeof m !== 'object' || !String(m.type || '').startsWith('sbfc:') || !world) return;
   if (m.type === 'sbfc:lighting' && LIGHTING[m.value]) { state.lighting = m.value; applyState(); }
+  if (m.type === 'sbfc:concept' && CONCEPTS[m.value]) { state.concept = m.value; setSeg('segConcept', state.concept); applyConcept(); }
   if (m.type === 'sbfc:layout' && LAYOUTS[m.value]) { state.mode = 'proposed'; state.layout = m.value; applyState(); }
   if (m.type === 'sbfc:mode') { state.mode = m.value === 'existing' ? 'existing' : 'proposed'; applyState(); }
   if (m.type === 'sbfc:view') setView(m.value);
@@ -445,7 +495,7 @@ function loop() {
   if (state.view === 'fps') updateFps(dt);
   if (state.view === 'tour') updateTour(rawDt);
   if (state.zone) { const ph = 0.18 + Math.sin(performance.now() / 300) * 0.08; layoutGroups()[state.layout].hi.children.forEach((m) => { if (m.userData.zoneId === state.zone) m.material.opacity = ph; }); }
-  composer.render(dt);
+  cullMirrors(activeCam); composer.render(dt);
   labelRenderer.render(scene, activeCam);
   // adaptive resolution
   frames++; acc += dt;

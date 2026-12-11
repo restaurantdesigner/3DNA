@@ -1,8 +1,8 @@
 // SVG plan renderer (browser + Node). Produces existing-condition and proposed plans from the shared data.
-import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H } from '../data/brand.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STALL_LINES, STREETS, TEXT_LABELS, GROSS_AREA } from '../data/site.js';
+import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H, xPathD } from '../data/brand.js';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, WINDOWS, RAMP, VADO_RAMP, BAYS, STALL_LINES, STREETS, TEXT_LABELS, GROSS_AREA } from '../data/site.js';
 import { LAYOUTS } from '../data/layouts.js';
-import { PARTITIONS, FEATURES } from '../data/architecture.js';
+import { archFor } from '../data/architecture.js';
 import { spec, footprint, clearancePoly } from '../data/spec.js';
 import { CATEGORY_META } from '../data/equipment.js';
 import { area, centroid, polygonArea, rectPoly, bbox } from '../data/geom.js';
@@ -12,8 +12,8 @@ export const ZONE_COLORS = {
   freeweights: '#e04e1b', functional: '#f2c14e', studio: '#c792ea', recovery: '#7fb3ff', mobility: '#9ad1d4',
 };
 const THEMES = {
-  dark: { bg: '#0c0d0f', floor: '#1a1c20', wall: '#c9c4bb', wallLine: '#e8e2d6', text: '#e8e2d6', sub: '#8d8a84', excl: '#24262b', grid: '#16181b', accent: '#ff7a1a', street: '#121316', stall: '#f5d33c', car: '#5c6068' },
-  light: { bg: '#f6f4ef', floor: '#ffffff', wall: '#2b2b2b', wallLine: '#111', text: '#1b1b1b', sub: '#6d6a64', excl: '#e4e1da', grid: '#efece6', accent: '#e0601a', street: '#ebe8e1', stall: '#d6b100', car: '#9aa0a8' },
+  dark: { bg: '#0c0d0f', floor: '#1a1c20', wall: '#c9c4bb', wallLine: '#e8e2d6', text: '#e8e2d6', sub: '#8d8a84', excl: '#24262b', grid: '#16181b', accent: '#ff7a1a', street: '#121316', stall: '#f5d33c', car: '#5c6068', ramp: '#2a2d33' },
+  light: { bg: '#f6f4ef', floor: '#ffffff', wall: '#2b2b2b', wallLine: '#111', text: '#1b1b1b', sub: '#6d6a64', excl: '#e4e1da', grid: '#efece6', accent: '#e0601a', street: '#ebe8e1', stall: '#d6b100', car: '#9aa0a8', ramp: '#dedad2' },
 };
 
 const VB = { x0: -1.5, y0: -2.2, x1: 46, y1: 38.2 };
@@ -76,6 +76,22 @@ function dimLine(x1, y1, x2, y2, label, th, off = 0) {
     `<text x="${mx}" y="${my - 14 + off}" font-size="40" fill="${th.sub}" text-anchor="middle" transform="rotate(${ang > 90 || ang < -90 ? ang + 180 : ang} ${mx} ${my})">${label}</text></g>`;
 }
 
+// Ramp symbol as on drawing 00.1: outline + V lines from the top (high) corners down to the street (low) edge,
+// with an arrow and the level difference. bb = axis-aligned poly [x0,y0]..[x1,y1].
+function rampSymbol(poly, th, lang, { label = true, rise = null, fill = true } = {}) {
+  const bb = bbox(poly), mx = (bb.x0 + bb.x1) / 2;
+  let g = `<g class="ramp" pointer-events="${label ? 'auto' : 'none'}">`;
+  if (label) g += `<title>${esc(L(RAMP.name, lang))}</title>`;
+  if (fill) g += `<polygon points="${pts(poly)}" fill="${th.ramp}" stroke="${th.text}" stroke-width="5"/>`;
+  g += `<polyline points="${tx(bb.x0)},${ty(bb.y1)} ${tx(mx)},${ty(bb.y0)} ${tx(bb.x1)},${ty(bb.y1)}" fill="none" stroke="${th.text}" stroke-width="3"/>`;
+  for (let y = bb.y0 + 0.5; y < bb.y1 - 0.2; y += 0.5) g += `<line x1="${tx(bb.x0)}" y1="${ty(y)}" x2="${tx(bb.x1)}" y2="${ty(y)}" stroke="${th.text}" stroke-opacity="0.25" stroke-width="2"/>`;
+  if (label) {
+    const cy = (bb.y0 + bb.y1) / 2;
+    g += `<text x="${tx(mx)}" y="${ty(cy)}" transform="rotate(-90 ${tx(mx)} ${ty(cy)})" font-size="36" font-weight="800" fill="${th.text}" text-anchor="middle" paint-order="stroke" stroke="${th.ramp}" stroke-width="10" letter-spacing="3">${lang === 'es' ? 'RAMPA ↑' : 'RAMP ↑'}${rise ? ` +${rise.toFixed(2)} m` : ''}</text>`;
+  }
+  return g + '</g>';
+}
+
 /**
  * @param {object} o  mode: 'existing' | 'proposed'; layout: 'A'|'B'|'C'; lang; theme; show: {...}; title; idPrefix
  */
@@ -83,6 +99,8 @@ export function renderPlan(o = {}) {
   const mode = o.mode || 'proposed', lang = o.lang || 'en', th = THEMES[o.theme || 'dark'];
   const show = { zones: true, equipment: true, labels: true, columns: true, dims: true, routes: false, clearances: false, partitions: true, features: true, streets: true, titleblock: true, ...(o.show || {}) };
   const layout = LAYOUTS[o.layout || 'A'];
+  const { partitions: PARTITIONS, features: FEATURES } = archFor(mode === 'proposed' ? layout : null);
+  const opName = (op) => (mode === 'proposed' && layout.openingNames?.[op.id]) || op.name;
   const W = (VB.x1 - VB.x0) * S, H = (VB.y1 - VB.y0) * S;
   const out = [];
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="plan-svg" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" data-mode="${mode}" data-layout="${layout.id}">`);
@@ -105,9 +123,25 @@ export function renderPlan(o = {}) {
   for (const e of EXCLUDED) {
     out.push(`<g class="excluded" data-excl="${e.id}"><title>${esc(L(e.name, lang))}</title><polygon points="${pts(e.poly)}" fill="${th.excl}"/><polygon points="${pts(e.poly)}" fill="url(#${o.idPrefix || ''}hatch)"/></g>`);
   }
+  out.push(rampSymbol(VADO_RAMP.poly, th, lang, { label: false, fill: false }));
   // storage room (existing walls)
-  out.push(`<polygon points="${pts(STORAGE.poly)}" fill="${mode === 'existing' ? th.floor : th.excl}" stroke="${th.wall}" stroke-width="18"/>`);
+  if (!(mode === 'proposed' && layout && layout.openAlmacen)) out.push(`<polygon points="${pts(STORAGE.poly)}" fill="${mode === 'existing' ? th.floor : th.excl}" stroke="${th.wall}" stroke-width="18"/>`);
   // openings: break the wall band + arrow
+  // floor-to-ceiling windows: wall band replaced by a glazing symbol (frame lines + glass line), on every plan
+  {
+    const ccwP = polygonArea(PERIMETER) > 0;
+    for (const w of WINDOWS) {
+      const len = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), ux = (w.b[0] - w.a[0]) / len, uy = (w.b[1] - w.a[1]) / len;
+      const nx = ccwP ? uy : -uy, ny = ccwP ? -ux : ux; // outward normal
+      const O = (p, d) => [p[0] + nx * d, p[1] + ny * d];
+      const band = [w.a, w.b, O(w.b, 0.3), O(w.a, 0.3)];
+      out.push(`<g class="window" data-window="${w.id}"><title>${esc(lang === 'es' ? `Ventanal de suelo a techo ${w.id} — ${len.toFixed(2)} m` : `Floor-to-ceiling window ${w.id} — ${len.toFixed(2)} m`)}</title>` +
+        `<polygon points="${pts(band)}" fill="${th.floor}" stroke="${th.wallLine}" stroke-width="3"/>` +
+        `<line x1="${tx(O(w.a, 0.15)[0])}" y1="${ty(O(w.a, 0.15)[1])}" x2="${tx(O(w.b, 0.15)[0])}" y2="${ty(O(w.b, 0.15)[1])}" stroke="#5fb4ff" stroke-width="7"/>` +
+        `<line x1="${tx(O(w.a, 0.08)[0])}" y1="${ty(O(w.a, 0.08)[1])}" x2="${tx(O(w.b, 0.08)[0])}" y2="${ty(O(w.b, 0.08)[1])}" stroke="#5fb4ff" stroke-opacity="0.5" stroke-width="2"/>` +
+        `<line x1="${tx(O(w.a, 0.22)[0])}" y1="${ty(O(w.a, 0.22)[1])}" x2="${tx(O(w.b, 0.22)[0])}" y2="${ty(O(w.b, 0.22)[1])}" stroke="#5fb4ff" stroke-opacity="0.5" stroke-width="2"/></g>`);
+    }
+  }
   for (const op of OPENINGS) {
     const [a, b] = [op.a, op.b];
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -115,22 +149,39 @@ export function renderPlan(o = {}) {
     const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     const gap = rectPoly(c[0], c[1], len, 0.9, ang);
     out.push(`<polygon points="${pts(gap)}" fill="${th.floor}"/>`);
-    out.push(`<polygon points="${pts(gap)}" fill="${th.accent}" fill-opacity="0.18" stroke="${th.accent}" stroke-width="3" class="opening" data-opening="${op.id}"><title>${esc(L(op.name, lang))}</title></polygon>`);
+    out.push(`<polygon points="${pts(gap)}" fill="${th.accent}" fill-opacity="0.18" stroke="${th.accent}" stroke-width="3" class="opening" data-opening="${op.id}"><title>${esc(L(opName(op), lang))}</title></polygon>`);
   }
   if (mode === 'existing') {
     for (const sl of STALL_LINES) out.push(`<polygon points="${pts(sl)}" fill="${th.stall}"/>`);
     for (const b of BAYS) out.push(carSymbol(b, th));
+    out.push(rampSymbol(RAMP.poly, th, lang, { rise: RAMP.rise }));
   }
   if (mode === 'proposed') {
     if (show.zones) for (const z of layout.zones) {
       const col = ZONE_COLORS[z.cat] || th.sub;
       out.push(`<g class="zone" data-zone="${z.id}"><title>${esc(L(z.name, lang))} — ${area(z.poly).toFixed(1)} m²</title><polygon points="${pts(z.poly)}" fill="${col}" fill-opacity="${z.cat === 'circulation' ? 0.06 : 0.13}" stroke="${col}" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="${z.cat === 'circulation' ? '14 10' : 'none'}"/></g>`);
     }
+    out.push(rampSymbol(RAMP.poly, th, lang, { rise: RAMP.rise }));
+    if (layout.rampDeck) { // demountable levelling deck over the ramp + exit stair
+      const rd = layout.rampDeck, bd = bbox(rd.deck), [lx0, lx1] = rd.lane, yb = rd.stairTop - rd.risers * 0.3;
+      out.push(`<g><title>${esc(lang === 'es' ? 'Tarima desmontable a ±0,00 sobre la rampa (sin obra estructural) + escalones de salida' : 'Demountable deck at ±0.00 over the ramp (no structural work) + exit steps')}</title>`);
+      out.push(`<polygon points="${pts(rd.deck)}" fill="${th.floor}" stroke="${th.text}" stroke-width="4"/>`);
+      out.push(`<rect x="${tx(lx0)}" y="${ty(bd.y1)}" width="${((lx1 - lx0) * S).toFixed(1)}" height="${((bd.y1 - rd.stairTop) * S).toFixed(1)}" fill="${th.floor}" stroke="${th.text}" stroke-width="4"/>`);
+      for (let k = 0; k <= rd.risers; k++) { const y = rd.stairTop - k * 0.3; out.push(`<line x1="${tx(lx0)}" y1="${ty(y)}" x2="${tx(lx1)}" y2="${ty(y)}" stroke="${th.text}" stroke-width="3"/>`); }
+      out.push(`<text x="${tx((bd.x0 + bd.x1) / 2)}" y="${ty(bd.y0 + 0.35)}" font-size="26" font-weight="700" fill="${th.text}" text-anchor="middle">${lang === 'es' ? 'TARIMA ±0,00' : 'DECK ±0.00'}</text>`);
+      out.push(`<line x1="${tx(lx0)}" y1="${ty(bd.y0)}" x2="${tx(lx0)}" y2="${ty(rd.stairTop)}" stroke="#9fc7e8" stroke-width="6"/></g>`);
+    }
     if (show.routes) for (const r of layout.routes) out.push(`<polygon points="${pts(r.poly)}" fill="#3ddc84" fill-opacity="0.12" stroke="#3ddc84" stroke-width="3" stroke-dasharray="20 12"><title>${esc(L(r.name, lang))}</title></polygon>`);
     if (show.equipment) layout.items.forEach((it, i) => out.push(itemSymbol(it, i, th, lang, show.clearances)));
     if (show.features) for (const f of FEATURES) {
       if (f.kind === 'facade') continue;
-      const col = f.kind === 'mirror' ? '#9fc7e8' : f.kind === 'screen' ? '#ff7a1a' : '#ffb000';
+      if (f.kind === 'floorline') { for (const pl of [f.pts, ...(f.branches || [])]) out.push(`<polyline points="${pl.map((p) => `${tx(p[0])},${ty(p[1])}`).join(' ')}" fill="none" stroke="${f.color}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><title>${esc(L(f.name, lang))}</title></polyline>`); continue; }
+      if (f.kind === 'pendants' || f.kind === 'hangsign') { if (f.kind === 'pendants') continue; }
+      if (f.c) { // point features (suspended / floor X): the curved brand X at its size
+        out.push(`<path d="${xPathD(tx(f.c[0]), ty(f.c[1]), f.size * (S || 1))}" fill="none" stroke="#d9b77e" stroke-width="5" stroke-dasharray="${f.kind === 'ceilx' ? '14 8' : 'none'}" opacity="0.9"><title>${esc(L(f.name, lang))}</title></path>`);
+        continue;
+      }
+      const col = f.color || (['neonx', 'xmonument', 'xportal', 'halotype'].includes(f.kind) ? '#d9b77e' : f.kind === 'mirror' ? '#9fc7e8' : f.kind === 'screen' ? '#ff7a1a' : f.kind === 'greenwall' ? '#4a7d3a' : '#ffb000');
       out.push(`<line x1="${tx(f.a[0])}" y1="${ty(f.a[1])}" x2="${tx(f.b[0])}" y2="${ty(f.b[1])}" stroke="${col}" stroke-width="10" stroke-linecap="round"><title>${esc(L(f.name, lang))}</title></line>`);
     }
     if (show.partitions) for (const p of PARTITIONS) {
@@ -158,7 +209,7 @@ export function renderPlan(o = {}) {
   }
   if (show.labels) {
     if (mode === 'proposed') for (const z of layout.zones) {
-      if (['gallery', 'exit2-lobby', 'cleaning'].includes(z.id)) continue;
+      if (['gallery', 'exit2-lobby', 'cleaning', 'south-exit'].includes(z.id)) continue;
       const [cx, cy] = z.id === 'tunnel' ? [2.6, 21.5] : centroid(z.poly);
       const nm = L(z.short || z.name, lang).split(/[(—]/)[0].trim();
       const rot = z.id === 'tunnel' ? `transform="rotate(-90 ${tx(cx)} ${ty(cy)})"` : '';
@@ -167,8 +218,15 @@ export function renderPlan(o = {}) {
     }
     for (const t of TEXT_LABELS) {
       if (mode === 'proposed' && ['Storage'].includes(t.t.en)) continue;
-      out.push(`<text x="${tx(t.at[0])}" y="${ty(t.at[1])}" font-size="40" fill="${th.accent}" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="${th.bg}" stroke-width="8">${esc(L(t.t, lang))}</text>`);
+      const over = mode === 'proposed' && layout.textLabels?.[t.t.en];
+      const at = (over && over.at) || t.at, rotA = over && over.rot ? `transform="rotate(${over.rot} ${tx(at[0])} ${ty(at[1])})"` : '';
+      out.push(`<text ${rotA} x="${tx(at[0])}" y="${ty(at[1])}" font-size="${over && over.en === 'MAIN ENTRANCE' ? 46 : 40}" fill="${th.accent}" text-anchor="middle" font-weight="${over && over.en === 'MAIN ENTRANCE' ? 800 : 600}" paint-order="stroke" stroke="${th.bg}" stroke-width="8">${esc(L(over || t.t, lang))}</text>`);
     }
+  }
+  if (mode === 'proposed' && layout.entry) {
+    const { at: [ex, ey], dir } = layout.entry, r = (dir * Math.PI) / 180, ux = Math.cos(r), uy = Math.sin(r), px = -uy, py = ux;
+    const P = (a, b) => `${tx(ex + ux * a + px * b)},${ty(ey + uy * a + py * b)}`;
+    out.push(`<polygon class="entry-arrow" points="${P(0.55, 0)} ${P(-0.25, 0.55)} ${P(-0.05, 0)} ${P(-0.25, -0.55)}" fill="${th.accent}" stroke="${th.bg}" stroke-width="4"/>`);
   }
   if (show.dims) {
     const bb = bbox(PERIMETER);
@@ -189,8 +247,12 @@ export function renderPlan(o = {}) {
     let g = `<g class="titleblock"><rect x="${X0 - 40}" y="${ty(37.6)}" width="${tx(45.6) - X0 + 40}" height="${ty(-1.8) - ty(37.6)}" fill="none" stroke="${th.sub}" stroke-opacity="0.4" stroke-width="3"/>`;
     // 3DNA.ES wordmark (white on the dark theme, ink on the light one), 44 px high, baseline where the text was
     g += `<image x="${X0}" y="${y - 40}" height="44" width="${(44 * LOGO_W / LOGO_H).toFixed(1)}" href="${th === THEMES.light ? LOGO_DARK : LOGO_WHITE}"/>`;
-    g += T('SANTA BÁRBARA', 78, th.text, 800, 110) + T('URBAN FITNESS CLUB', 52, th.text, 300);
-    g += T(L(lay, lang).toUpperCase(), 34, th.accent, 700, 90);
+    g += T('MAXI X', 78, th.text, 800, 110) + T('SANTA BÁRBARA · GRANADA', 52, th.text, 300);
+    { // long names wrap onto two lines at the first comma / dash after ~20 characters
+      const full = L(lay, lang).toUpperCase(), cut = full.length > 40 ? full.slice(20).search(/[,—(]/) : -1;
+      if (cut >= 0) { g += T(full.slice(0, 20 + cut).trim(), 34, th.accent, 700, 90); g += T(full.slice(20 + cut).replace(/^[,—\s]+/, '').trim(), 28, th.accent, 600, 34); }
+      else g += T(full, 34, th.accent, 700, 90);
+    }
     g += T('C/ Acera de Canasteros 1 · C/ Santa Bárbara · Granada', 28, th.sub, 400, 60);
     g += T(`${lang === 'es' ? 'Superficie bruta del local' : 'Gross premises area'}: ${GROSS_AREA.toFixed(1)} m²`, 28, th.sub);
     if (mode === 'proposed' && show.zones) {
@@ -206,7 +268,7 @@ export function renderPlan(o = {}) {
     }
     if (mode === 'existing') {
       y += 40;
-      for (const [c, en, es] of [[th.stall, 'Parking bay lines (PDF vectors)', 'Líneas de plaza (vectores PDF)'], [th.wall, 'Existing walls & columns (protected)', 'Muros y pilares existentes (protegidos)'], [th.excl, 'Excluded: residential core / portal / vado', 'Excluido: núcleo / portal / vado'], [th.accent, 'Openings: vehicle access, Exit 1, Exit 2', 'Huecos: acceso vehículos, Salida 1, Salida 2']]) {
+      for (const [c, en, es] of [[th.stall, 'Parking bay lines (PDF vectors)', 'Líneas de plaza (vectores PDF)'], [th.wall, 'Existing walls & columns (protected)', 'Muros y pilares existentes (protegidos)'], [th.excl, 'Excluded: residential core / portal / vado', 'Excluido: núcleo / portal / vado'], [th.accent, 'Openings: vehicle access, Exit 1, Exit 2', 'Huecos: acceso vehículos, Salida 1, Salida 2'], ['#5fb4ff', 'Separate floor-to-ceiling windows between piers', 'Ventanales de suelo a techo, separados por machones'], [th.ramp, 'Vehicle ramp up from C/ Santa Bárbara (+0.90 m, assumed)', 'Rampa de subida desde C/ Santa Bárbara (+0,90 m, supuesto)']]) {
         g += `<rect x="${X0}" y="${y + 22}" width="34" height="34" fill="${c}"/><text x="${X0 + 50}" y="${y + 50}" font-size="27" fill="${th.text}">${esc(lang === 'es' ? es : en)}</text>`; y += 46;
       }
     }

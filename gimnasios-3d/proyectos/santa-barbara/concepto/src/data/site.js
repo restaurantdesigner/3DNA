@@ -78,6 +78,54 @@ export const COLUMNS = [
   col('P13', 567, 419, 8, 6, 'pilaster'),
 ];
 
+/** Existing vehicle ramp from C/ Santa Bárbara (V symbol on drawing 00.1 between bay 12* and bay 01, ≈3.0 × 5.0 m).
+ * The parking floor sits ABOVE C/ Santa Bárbara: cars climb the ramp (north = up). Exit 1 / Exit 2 on C/ Acera de
+ * Canasteros are level with the street (no ramp). The level difference is not dimensioned on the drawing:
+ * rise = 0.90 m is an ASSUMPTION (≈18 % over 5 m) to be replaced by the survey. */
+export const RAMP = {
+  id: 'ramp', poly: P([[326, 628], [383, 628], [383, 723], [326, 723]]), rise: 0.9, low: 'south',
+  name: { en: 'Existing vehicle ramp up from C/ Santa Bárbara (≈3.0 × 5.0 m, rise ≈0.9 m assumed)', es: 'Rampa de vehículos existente desde C/ Santa Bárbara (≈3,0 × 5,0 m, desnivel ≈0,9 m supuesto)' },
+};
+/** Community vado ramp (outside the premises, preserved) — drawn with the same symbol. */
+export const VADO_RAMP = { poly: P([[117, 533], [200, 533], [203, 723], [114, 723]]) };
+
+/** Street façades (indices of PERIMETER edges i → i+1) on C/ Acera de Canasteros and C/ Santa Bárbara.
+ * Per the client: every façade opening is glazed floor to ceiling (the openings stay separate, between piers). */
+export const FACADE_EDGES = [3, 4, 5, 15, 16, 17, 18];
+
+/** Solid façade piers read from drawing 00.1 (dark pilaster boxes on the façade line) and confirmed by the site photos
+ * of 2026-12-11: the street front is NOT a continuous glass band — it is a row of separate ≈2–3 m openings
+ * (today closed by roller shutters) between masonry piers. [x, y, half-length along the façade] in metres. */
+export const FACADE_PIERS = [
+  // C/ Santa Bárbara (south), east → west
+  [24.26, 1.47, 0.70], [19.62, 1.45, 0.94], [15.33, 1.44, 0.44], [10.86, 1.44, 1.05], [6.10, 1.43, 0.70],
+  // chamfer at the corner (C/ Santa Bárbara × C/ Acera de Canasteros)
+  [30.20, 8.25, 0.60], [28.00, 5.40, 1.00], [25.65, 2.20, 0.35],
+  // C/ Acera de Canasteros (east), south → north
+  [30.40, 8.80, 0.30], [29.75, 11.95, 0.40], [29.50, 15.20, 0.35], [28.55, 21.70, 0.35], [28.20, 25.20, 0.35], [27.70, 29.30, 0.45],
+];
+
+/** Floor-to-ceiling windows (inside: floor to ceiling; outside the sill sits on the ≈0.9 m plinth): each façade edge
+ * glazed only BETWEEN solid piers — FACADE_PIERS, the corners, pilasters / columns touching the façade and the piers
+ * beside every door opening. at the corners, at pilasters /
+ * columns touching the façade and beside every door opening. Segments run in perimeter order (a → b). */
+export const WINDOWS = (() => {
+  const out = [], END = 0.25, PIER = 0.12, MIN = 0.8;
+  for (const i of FACADE_EDGES) {
+    const a = PERIMETER[i], b = PERIMETER[(i + 1) % PERIMETER.length];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
+    const proj = (p) => ({ t: (p[0] - a[0]) * ux + (p[1] - a[1]) * uy, d: Math.abs((p[0] - a[0]) * uy - (p[1] - a[1]) * ux) });
+    const blocks = [[-1, END], [len - END, len + 1]];
+    for (const c of COLUMNS) { const q = proj(c.c), r = Math.max(c.w, c.d) / 2; if (q.d < r + 0.45 && q.t > -r && q.t < len + r) blocks.push([q.t - r - PIER, q.t + r + PIER]); }
+    for (const [x, y, h] of FACADE_PIERS) { const q = proj([x, y]); if (q.d < 0.6 && q.t > -h && q.t < len + h) blocks.push([q.t - h, q.t + h]); }
+    for (const o of OPENINGS) { const qa = proj(o.a), qb = proj(o.b); if (qa.d < 0.45 && qb.d < 0.45 && Math.max(qa.t, qb.t) > 0 && Math.min(qa.t, qb.t) < len) blocks.push([Math.min(qa.t, qb.t) - 0.25, Math.max(qa.t, qb.t) + 0.25]); }
+    blocks.sort((m, n) => m[0] - n[0]);
+    let t = 0;
+    for (let [s, e] of blocks) { s = Math.min(s, len - END); if (s - t >= MIN) out.push({ edge: i, a: [a[0] + ux * t, a[1] + uy * t], b: [a[0] + ux * s, a[1] + uy * s] }); t = Math.max(t, e); }
+  }
+  return out.map((w, k) => ({ ...w, id: 'W' + String(k + 1).padStart(2, '0'), type: 'window' }));
+})();
+
 /** Existing parking bays: centre (pt), orientation of the car axis ('h' = E-W, 'v' = N-S) and rotation tweak (deg). */
 const bay = (id, x, y, o, size = 'M', rot = 0) => ({ id, c: pt([x, y]), rot: (o === 'h' ? 0 : 90) + rot, size });
 export const BAYS = [
@@ -122,18 +170,21 @@ export const TEXT_LABELS = [
 /** Verified vs assumed facts — surfaced in the UI and documents. */
 export const FACTS = {
   verified: [
+    { en: 'Site photos (2026-12-11): the vehicle access is a white sectional door ("HOTELES ENTRADA", keypad) with yellow / anthracite striped jambs; behind it a chevron-grooved concrete ramp rises into the parking, with a railed walkway on its left', es: 'Fotos del sitio (11-12-2026): el acceso de vehículos es una puerta seccional blanca ("HOTELES ENTRADA", teclado) con jambas a rayas amarillas / antracita; detrás, una rampa de hormigón ranurado en espiga sube al parking, con un paso con barandilla a su izquierda' },
+    { en: 'Site photos: every street opening is closed by a grey perforated roller shutter whose sill is ≈0.9–1.0 m above the pavement (≈ the parking floor level); low ventilation grilles sit under the openings — this supports the ≈0.9 m level difference', es: 'Fotos del sitio: todos los huecos a calle están cerrados con persianas enrollables grises perforadas, con el antepecho ≈0,9–1,0 m sobre la acera (≈ cota del suelo del parking); bajo los huecos hay rejillas de ventilación — esto confirma el desnivel de ≈0,9 m' },
+    { en: 'Site photos: balconies of the dwellings above project over the pavement on both streets; the corner carries a "PARKING" sign for three hotels', es: 'Fotos del sitio: los balcones de las viviendas vuelan sobre la acera en ambas calles; en la esquina hay un cartel de "PARKING" de tres hoteles' },
     { en: 'Drawing scale 1:150 (title block) — confirmed by 2.50 × 5.00 m parking bay vectors', es: 'Escala 1:150 (cajetín) — confirmada con las plazas vectoriales de 2,50 × 5,00 m' },
     { en: '22 parking places (2 tandem, 6 large, 12 medium, 2 small) per drawing legend', es: '22 plazas (2 dobles, 6 grandes, 12 medianas, 2 pequeñas) según leyenda' },
     { en: 'Address: C/ Acera de Canasteros nº 1, corner C/ Santa Bárbara, 18001 Granada', es: 'Dirección: C/ Acera de Canasteros nº 1, esquina C/ Santa Bárbara, 18001 Granada' },
-    { en: 'Vehicle access on C/ Santa Bárbara; Exits 1 and 2 on C/ Acera de Canasteros', es: 'Acceso de vehículos por C/ Santa Bárbara; Salidas 1 y 2 a C/ Acera de Canasteros' },
+    { en: 'Vehicle access by a ramp up from C/ Santa Bárbara; Exits 1 and 2 on C/ Acera de Canasteros, level with the street (no ramp)', es: 'Acceso de vehículos por rampa de subida desde C/ Santa Bárbara; Salidas 1 y 2 a C/ Acera de Canasteros, a nivel de calle (sin rampa)' },
     { en: 'Existing storage room (almacén) and community portal shown on drawing', es: 'Almacén existente y portal de la comunidad grafiados en plano' },
   ],
   assumed: [
     { en: 'Clear ceiling height 2.80 m (NOT shown on drawing — survey required; adjustable in the 3D model)', es: 'Altura libre 2,80 m (NO consta en plano — requiere medición; ajustable en el modelo 3D)' },
-    { en: 'Premises at or near street level; level difference at vehicle access to be surveyed', es: 'Local a cota de calle o próxima; desnivel en el acceso de vehículos por medir' },
+    { en: 'Parking floor ≈0.9 m above C/ Santa Bárbara (vehicle ramp ≈5 m) and level with C/ Acera de Canasteros at Exit 1 — the rise is NOT dimensioned on the drawing; survey required', es: 'Suelo del parking ≈0,9 m por encima de C/ Santa Bárbara (rampa de ≈5 m) y a nivel de C/ Acera de Canasteros en la Salida 1 — el desnivel NO está acotado; requiere medición' },
     { en: 'Column sizes ≈0.50 m read from raster underlay (±0.15 m); structure type and slab loading unknown', es: 'Pilares ≈0,50 m leídos del ráster (±0,15 m); tipo de estructura y sobrecarga de forjado desconocidos' },
     { en: 'Central white area interpreted as residential core outside the premises', es: 'Zona blanca central interpretada como núcleo residencial ajeno al local' },
-    { en: 'V-shaped symbols at the accesses interpreted as gate / ramp indications', es: 'Símbolos en V en los accesos interpretados como indicación de puerta / rampa' },
+    { en: 'V-shaped symbols at the vehicle access and the community vado read as ramps', es: 'Los símbolos en V del acceso de vehículos y del vado comunitario se interpretan como rampas' },
   ],
 };
 

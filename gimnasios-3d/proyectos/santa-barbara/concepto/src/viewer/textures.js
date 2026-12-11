@@ -1,5 +1,6 @@
 // Procedural canvas textures — no external image assets (no licensing dependencies).
 import * as THREE from 'three';
+import { X_STROKES, X_STROKE } from '../data/brand.js';
 
 let seed = 7;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -134,6 +135,62 @@ const makers = {
     noise(x, 256, 4000, ['#d8d2c5', '#f4f0e8'], 0.5, 3, 0.4);
     return tex(c, 2);
   },
+  // chevron-grooved ramp concrete (site photos): V grooves pointing up the ramp
+  herringbone() {
+    const [c, x] = canvas(512); seed = 47;
+    x.fillStyle = '#5d5e60'; x.fillRect(0, 0, 512, 512);
+    noise(x, 512, 6000, ['#6e6f71', '#47484a'], 0.6, 2, 0.5);
+    x.strokeStyle = '#2a2b2d'; x.lineWidth = 14; x.lineCap = 'square';
+    for (let y = -512; y < 1024; y += 64) { x.beginPath(); x.moveTo(-10, y + 256); x.lineTo(256, y); x.lineTo(522, y + 256); x.stroke(); }
+    x.strokeStyle = 'rgba(255,255,255,0.12)'; x.lineWidth = 3;
+    for (let y = -512; y < 1024; y += 64) { x.beginPath(); x.moveTo(-10, y + 264); x.lineTo(256, y + 8); x.lineTo(522, y + 264); x.stroke(); }
+    return tex(c, 1);
+  },
+  // grey perforated roller shutter: horizontal slats + a band of holes at the top (site photos)
+  shutter() {
+    const [c, x] = canvas(256); seed = 53;
+    x.fillStyle = '#9a9c9e'; x.fillRect(0, 0, 256, 256);
+    for (let y = 0; y < 256; y += 6) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(0, y, 256, 1.5); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(0, y + 2, 256, 1); }
+    x.fillStyle = '#1a1b1c'; for (let i = 0; i < 16; i++) for (let j = 0; j < 2; j++) { x.beginPath(); x.arc(8 + i * 16 + j * 8, 10 + j * 8, 2.2, 0, Math.PI * 2); x.fill(); }
+    return tex(c, 1);
+  },
+  grille() {
+    const [c, x] = canvas(128);
+    x.fillStyle = '#111'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#3b3d40';
+    for (let i = 0; i < 128; i += 10) { x.fillRect(i, 0, 3, 128); x.fillRect(0, i, 128, 3); }
+    return tex(c, 1);
+  },
+  // narrow-beam LED uplight grazing a column face: tight hot spot at the foot, beam widening and fading upwards
+  scallop() {
+    const W = 128, Hh = 512, c = document.createElement('canvas'); c.width = W; c.height = Hh; const x = c.getContext('2d'), img = x.createImageData(W, Hh);
+    for (let j = 0; j < Hh; j++) { const t = 1 - j / Hh; // t = 0 at the bottom
+      for (let i = 0; i < W; i++) { const u = (i / W - 0.5), wdt = 0.07 + 0.22 * Math.pow(t, 0.8);
+        let v = Math.exp(-(u * u) / (wdt * wdt)) * Math.pow(Math.max(0, 1 - t), 1.6) * Math.min(1, t * 9);
+        v += 0.6 * Math.exp(-((u * u) / 0.004 + ((t - 0.06) * (t - 0.06)) / 0.002)); v = Math.min(1, v);
+        const k = (j * W + i) * 4; img.data[k] = 255; img.data[k + 1] = 222; img.data[k + 2] = 190; img.data[k + 3] = Math.round(v * 255); } }
+    x.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  },
+  // beam of a narrow downlight seen in the air: bright under the fitting, fading towards the floor (v=1 top)
+  beam() {
+    const c = document.createElement('canvas'); c.width = 8; c.height = 256; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 8, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  },
+  // light pool of a narrow-angle downlight on the floor: bright core, crisp soft edge
+  pool() {
+    const S2 = 256, c = document.createElement('canvas'); c.width = c.height = S2; const x = c.getContext('2d');
+    const g = x.createRadialGradient(S2 / 2, S2 / 2, 0, S2 / 2, S2 / 2, S2 / 2);
+    g.addColorStop(0, 'rgba(255,236,210,1)'); g.addColorStop(0.35, 'rgba(255,226,190,0.75)'); g.addColorStop(0.75, 'rgba(255,214,170,0.25)'); g.addColorStop(1, 'rgba(255,210,160,0)');
+    x.fillStyle = g; x.fillRect(0, 0, S2, S2); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  },
+  /** the curved brand X, white with a soft glow, on transparent — tinted per brand concept via material.color */
+  xmark() {
+    const S2 = 512, c = document.createElement('canvas'); c.width = c.height = S2; const x = c.getContext('2d');
+    const h = S2 * 0.78;
+    for (const [lw, a] of [[0.22, 0.08], [0.13, 0.16], [0.075, 0.35]]) { x.globalAlpha = a; drawX(x, S2 / 2, S2 / 2, h, h * lw, '#ffffff'); }
+    x.globalAlpha = 1; drawX(x, S2 / 2, S2 / 2, h, h * X_STROKE, '#ffffff');
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  },
   leather() {
     const [c, x] = canvas(256); seed = 43;
     x.fillStyle = '#1b1b1d'; x.fillRect(0, 0, 256, 256);
@@ -146,6 +203,51 @@ export function getTexture(name, ...args) {
   const k = name + args.join(',');
   if (!cache.has(k)) cache.set(k, makers[name](...args));
   return cache.get(k);
+}
+
+/** Draws the curved brand X (see src/data/brand.js) centred at (cx, cy), height h, line width lw. */
+export function drawX(x, cx, cy, h, lw, color) {
+  x.save(); x.strokeStyle = color; x.lineWidth = lw; x.lineCap = 'round';
+  const P = ([px, py]) => [cx + px * h, cy - py * h];
+  for (const [s1, s2] of X_STROKES) {
+    x.beginPath(); x.moveTo(...P(s1[0])); x.bezierCurveTo(...P(s1[1]), ...P(s1[2]), ...P(s1[3])); x.bezierCurveTo(...P(s2[1]), ...P(s2[2]), ...P(s2[3])); x.stroke();
+  }
+  x.restore();
+}
+
+/** Brand band texture: the text in white with every standalone "X" drawn as the curved brand X.
+ *  White so the material colour can tint it to the active brand concept. */
+export function brandTexture(text, { w = 2048, h = 256, bg = '#0d0d0f', px = 150, spacing = 18 } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, w, h);
+  x.font = `600 ${px}px Inter, Arial, sans-serif`; x.textBaseline = 'middle';
+  if ('letterSpacing' in x) x.letterSpacing = `${spacing}px`;
+  const toks = text.split(' '), gap = px * 0.45, xh = px * 0.82, xw = xh * 0.94;
+  const wOf = (t) => (t === 'X' ? xw : x.measureText(t).width);
+  let total = toks.reduce((sum, t) => sum + wOf(t), 0) + gap * (toks.length - 1);
+  let k = Math.min(1, (w * 0.92) / total); x.setTransform(k, 0, 0, k, (w - total * k) / 2, h / 2 * (1 - k));
+  x.shadowColor = '#ffffff'; x.shadowBlur = 24; let cx = 0;
+  for (const t of toks) {
+    if (t === 'X') drawX(x, cx + xw / 2, h / 2, xh, xh * X_STROKE * 1.6, '#ffffff');
+    else { x.fillStyle = '#ffffff'; x.fillText(t, cx, h / 2); }
+    cx += wOf(t) + gap;
+  }
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx;
+}
+
+/** Halo-lit (back-lit) cut-metal lettering: `face` = solid letter shapes (alpha), `glow` = the soft light spilling
+ *  onto the wall from behind the letters. Both white, tinted by material colour. Curved X used for "X" tokens. */
+export function haloTextTextures(text, { w = 4096, h = 256, px = 150, spacing = 30 } = {}) {
+  const mk = (blur) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    x.font = `700 ${px}px Inter, Arial, sans-serif`; x.textBaseline = 'middle'; x.textAlign = 'center';
+    if ('letterSpacing' in x) x.letterSpacing = `${spacing}px`;
+    const draw = () => x.fillText(text, w / 2, h / 2);
+    if (blur) { x.fillStyle = '#ffffff'; for (const [b, a] of [[60, 0.5], [30, 0.7], [12, 0.9]]) { x.filter = `blur(${b}px)`; x.globalAlpha = a; draw(); } }
+    else { x.fillStyle = '#ffffff'; draw(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  };
+  return { face: mk(false), glow: mk(true) };
 }
 
 /** Canvas texture with text (typography / signage / screens). */
@@ -175,7 +277,7 @@ export function mediaTexture(kind = 'cardio') {
   for (let i = 0; i < 2048; i += 12) { const hgt = 30 + rnd() * 150; x.fillStyle = `rgba(255,${100 + Math.floor(rnd() * 80)},20,${0.25 + rnd() * 0.4})`; x.fillRect(i, 236 - hgt, 7, hgt); }
   x.font = '800 92px Inter, Arial'; x.fillStyle = '#ffffff'; x.textBaseline = 'middle';
   x.shadowColor = '#ff7a1a'; x.shadowBlur = 25;
-  x.fillText(kind === 'cardio' ? 'RUN THE CITY  ·  GRANADA 5K  ·  ZONE 3  ·  148 BPM' : 'SANTA BÁRBARA URBAN FITNESS CLUB', 40, 80);
+  x.fillText(kind === 'cardio' ? 'RUN THE CITY  ·  GRANADA 5K  ·  ZONE 3  ·  148 BPM' : 'MAXI X  ·  SANTA BÁRBARA  ·  GRANADA', 40, 80);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }

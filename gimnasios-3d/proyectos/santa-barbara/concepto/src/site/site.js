@@ -1,4 +1,4 @@
-// Presentation website controller — SANTA BÁRBARA URBAN FITNESS CLUB · 3DNA.ES
+// Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
 import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js';
 import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js';
 import { CATEGORY_META } from '../data/equipment.js';
@@ -52,7 +52,7 @@ function hero() {
   const d = 'M' + PERIMETER.map(([x, y]) => `${X(x).toFixed(0)},${Y(y).toFixed(0)}`).join('L') + 'Z';
   let html = `<path class="draw glow" d="${d}"/>`;
   COLUMNS.forEach((c, i) => { html += `<rect class="col" style="animation-delay:${1.6 + i * 0.04}s" x="${X(c.c[0] - c.w / 2)}" y="${Y(c.c[1] + c.d / 2)}" width="${c.w * s}" height="${c.d * s}"/>`; });
-  for (const z of LAYOUTS.A.zones) if (!['circulation'].includes(z.cat)) html += `<path class="draw" style="stroke-width:4;opacity:.45;animation-delay:2.2s;animation-duration:2.6s" d="M${z.poly.map(([x, y]) => `${X(x).toFixed(0)},${Y(y).toFixed(0)}`).join('L')}Z"/>`;
+  for (const z of LAYOUTS[SELECTED].zones) if (!['circulation'].includes(z.cat)) html += `<path class="draw" style="stroke-width:4;opacity:.45;animation-delay:2.2s;animation-duration:2.6s" d="M${z.poly.map(([x, y]) => `${X(x).toFixed(0)},${Y(y).toFixed(0)}`).join('L')}Z"/>`;
   svg.innerHTML = html;
   $$('.draw', svg).forEach((p) => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
 }
@@ -111,10 +111,11 @@ let frame = null, ready = false; const queue = [];
 addEventListener('message', (e) => { if (frame && e.source === frame.contentWindow && e.data?.type === 'sbfc:ready') { ready = true; while (queue.length) frame.contentWindow.postMessage(queue.shift(), '*'); } });
 function loadViewer() {
   if (frame) return; const wrap = $('#viewerFrame');
-  frame = document.createElement('iframe'); frame.title = 'Santa Bárbara Urban Fitness Club — 3D digital twin';
+  frame = document.createElement('iframe'); frame.title = 'MAXI X Santa Bárbara — 3D digital twin';
   frame.allow = 'fullscreen; xr-spatial-tracking'; frame.src = `viewer.html?embed=1&lang=${lang}`;
   wrap.appendChild(frame); $('.poster', wrap)?.remove();
 }
+addEventListener('sbfc-send', (e) => { if (e.detail.soft && !frame) return; const { soft, ...m } = e.detail; send(m); }); // from the brand section (src/site/brand.js)
 function send(msg) { if (!frame) loadViewer(); if (!ready) { queue.push(msg); return; } frame.contentWindow.postMessage(msg, '*'); }
 function focus3D(key) { $('#twin').scrollIntoView({ behavior: 'smooth' }); send({ type: 'sbfc:focusItem', key }); }
 function initViewerCtrl() {
@@ -202,7 +203,7 @@ function alternatives() {
   $('#altCards').innerHTML = Object.values(LAYOUTS).map((lay) => {
     const eq = lay.items.filter((i) => spec(i.k).cat !== 'fixture').length;
     return `<div class="alt-card ${lay.selected ? 'sel' : ''}"><div class="plan">${crop(renderPlan({ mode: 'proposed', layout: lay.id, lang, idPrefix: 'alt' + lay.id, show: { titleblock: false, labels: false, dims: false, streets: false } }))}</div>
-      <div class="body">${lay.selected ? `<span class="tag acc">${lang === 'es' ? 'Seleccionada' : 'Selected'}</span>` : `<span class="tag">${lang === 'es' ? 'Alternativa' : 'Alternative'}</span>`}
+      <div class="body">${lay.selected ? `<span class="tag acc">★ ${lang === 'es' ? 'Opción principal' : 'Main option'}</span>` : `<span class="tag">${lang === 'es' ? 'Alternativa' : 'Alternative'}</span>`}
       <h3 style="margin-top:10px">${L(lay.name)}</h3><p class="muted" style="font-size:14px">${L(lay.summary)}</p>
       <div style="display:flex;justify-content:space-between;align-items:end"><div><div class="score">${weightedScore(lay.id)}</div><small class="muted">/100 ${lang === 'es' ? 'puntuación ponderada' : 'weighted score'}</small></div><small class="muted">${eq} ${lang === 'es' ? 'equipos' : 'units'}</small></div></div></div>`;
   }).join('');
@@ -216,7 +217,7 @@ function alternatives() {
 let calc;
 function renderAll() {
   document.documentElement.lang = lang; $('#langBtn').textContent = lang === 'en' ? 'ES' : 'EN';
-  document.title = lang === 'es' ? 'Santa Bárbara Urban Fitness Club — Transformación de parking · 3DNA.ES' : 'Santa Bárbara Urban Fitness Club — Parking transformation · 3DNA.ES';
+  document.title = lang === 'es' ? 'MAXI X Santa Bárbara — Transformación de parking · 3DNA.ES' : 'MAXI X Santa Bárbara — Parking transformation · 3DNA.ES';
   existing(); beforeAfter(); plan(); zoning(); equipment(); materials(); journey(); stages(); alternatives();
   if (calc) calc.setLang(lang);
 }

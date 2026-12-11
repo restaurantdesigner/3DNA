@@ -104,3 +104,17 @@ body.embed #info.collapsed, body.embed:not(.has-sel) #info { opacity: 0; pointer
 .pin--xlabel span { color: #d6d0c6; font-weight: 500; letter-spacing: .02em; text-transform: none; }
 .pin--blabel i { left: -4px; top: -4px; width: 8px; height: 8px; background: #f5d33c; box-shadow: 0 0 0 3px rgba(245,211,60,.18), 0 0 10px rgba(245,211,60,.5); }
 .pin--blabel span { color: #f5d33c; }
+
+/* collapsible side panels (desktop): tab handles on the panel edges */
+#panel, #info { transition: transform .35s ease, opacity .3s; }
+.ptog { position: absolute; top: 76px; z-index: 5; width: 22px; height: 46px; padding: 0; border-radius: 0 9px 9px 0; color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; transition: left .35s ease, right .35s ease, background .2s; }
+.ptog:hover { color: var(--acc); }
+#tgLeft { left: calc(14px + 292px); }
+#tgRight { right: calc(14px + 300px); border-radius: 9px 0 0 9px; }
+body.hide-left #panel { transform: translateX(calc(-100% - 20px)); pointer-events: none; }
+body.hide-left #tgLeft { left: 0; }
+body.hide-right #info { transform: translateX(calc(100% + 20px)); pointer-events: none; }
+body.hide-right #tgRight { right: 0; }
+@media (min-width: 901px) and (max-width: 1200px) { #tgLeft { left: calc(14px + 260px); } #tgRight { right: calc(14px + 260px); } }
+@media (max-width: 900px) { .ptog { display: none; } }
+body.tourmode .ptog, body.embed .ptog { display: none; }

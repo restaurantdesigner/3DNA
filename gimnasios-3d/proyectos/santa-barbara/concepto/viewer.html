@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Santa Bárbara Urban Fitness Club — Interactive Digital Twin · 3DNA.ES</title>
+<title>MAXI X Santa Bárbara — Interactive Digital Twin · 3DNA.ES</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0d0f'/%3E%3Cpath d='M14 44V20h8l10 14 10-14h8v24h-7V31l-11 15-11-15v13z' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="src/viewer/viewer.css">
 <script type="importmap">
@@ -14,11 +14,11 @@
 </head>
 <body>
 <div id="app">
-  <canvas id="c3d" aria-label="3D model of the Santa Bárbara Urban Fitness Club"></canvas>
+  <canvas id="c3d" aria-label="3D model of MAXI X Santa Bárbara"></canvas>
   <div id="labels"></div>
 
   <header id="topbar">
-    <div class="brand"><span class="mark"><img class="logo3dna" src="assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"></span><span class="sep"></span><span class="pname"><b>SANTA BÁRBARA</b> URBAN FITNESS CLUB</span></div>
+    <div class="brand"><span class="mark"><img class="logo3dna" src="assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"></span><span class="sep"></span><span class="pname"><b>MAXI X</b> SANTA BÁRBARA · GRANADA</span></div>
     <div class="top-actions">
       <button class="chip" id="btnPanel" data-t="panel">Controls</button>
       <button class="chip" id="btnLang">ES</button>
@@ -36,7 +36,7 @@
     </section>
     <section id="secLayout">
       <h4 data-t="layout">Layout alternative</h4>
-      <div class="seg" id="segLayout"><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button></div>
+      <div class="seg" id="segLayout"><button data-v="D" title="Main option — level entrance on C/ Acera de Canasteros">D ★</button><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button></div>
       <p class="hint" id="layoutName"></p>
     </section>
     <section>
@@ -47,6 +47,10 @@
         <button data-v="fps" data-t="fps">First person</button>
         <button data-v="tour" data-t="tour">Cinematic tour</button>
       </div>
+    </section>
+    <section>
+      <h4 data-t="brand">Brand concept</h4>
+      <div class="seg wrap" id="segConcept"><button data-v="gold" title="01 — recommended">X GOLD ★</button><button data-v="energy">X ENERGY</button><button data-v="performance">X PERFORMANCE</button><button data-v="mono">X MONO</button></div>
     </section>
     <section>
       <h4 data-t="lighting">Lighting scenario</h4>
@@ -63,7 +67,6 @@
       <label class="tog"><input type="checkbox" id="tLabels" checked><span data-t="labels">Labels</span></label>
       <label class="tog"><input type="checkbox" id="tAbove"><span data-t="above">Building above (indicative)</span></label>
       <label class="slider"><span data-t="explode">Exploded view</span><input type="range" id="rExplode" min="0" max="1" step="0.01" value="0"></label>
-      <label class="slider"><span><span data-t="height">Ceiling height</span> <b id="hVal">2.80 m</b> <em data-t="assumed">assumed</em></span><input type="range" id="rHeight" min="2.5" max="3.5" step="0.05" value="2.8"></label>
     </section>
     <section>
       <h4 data-t="zones">Zones</h4>
@@ -71,6 +74,8 @@
     </section>
   </aside>
 
+  <button id="tgLeft" class="ptog glass" title="Hide / show the controls panel" aria-label="Toggle controls panel">‹</button>
+  <button id="tgRight" class="ptog glass" title="Hide / show the info panel" aria-label="Toggle info panel">›</button>
   <aside id="info" class="glass">
     <div id="infoBody"></div>
   </aside>
@@ -82,7 +87,7 @@
     <button id="tourStop" class="chip" data-t="exit">Exit</button>
   </div>
   <div id="caption" class="hidden"></div>
-  <div id="branding" class="hidden"><div class="b1">SANTA BÁRBARA</div><div class="b2">URBAN FITNESS CLUB</div><div class="b3"><img class="logo3dna" src="assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"></div></div>
+  <div id="branding" class="hidden"><div class="b1">MAXI X</div><div class="b2">SANTA BÁRBARA · GRANADA</div><div class="b3"><img class="logo3dna" src="assets/brand/logo-3dna-white.webp" width="960" height="147" alt="3DNA.ES"></div></div>
 
   <div id="fpsHelp" class="glass hidden"></div>
   <div id="joy" class="hidden"><div class="knob"></div></div>

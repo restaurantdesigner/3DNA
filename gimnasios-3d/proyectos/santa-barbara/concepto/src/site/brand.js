@@ -1,0 +1,44 @@
+// MAXI X brand-identity section of the presentation website: animated curved X, the four visual directions,
+// palette + materials, architectural applications, day / night, full-screen presentation, live link to the 3D twin.
+import { BRAND, CONCEPTS, DEFAULT_CONCEPT, X_APPLICATIONS, xPathD } from '../data/brand.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const sec = $('#brand');
+const bi = (o) => `<span lang="en">${o.en}</span><span lang="es">${o.es}</span>`;
+const send = (msg) => dispatchEvent(new CustomEvent('sbfc-send', { detail: msg }));
+let concept = DEFAULT_CONCEPT, night = true;
+
+function xSvg(cls, h = 260) {
+  const d = xPathD(150, 150, h);
+  return `<svg class="${cls}" viewBox="0 0 300 300" aria-hidden="true"><defs><filter id="xg-${cls}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+    <path class="xglow" d="${d}" filter="url(#xg-${cls})"/><path class="xbody" d="${d}"/><path class="xcore" d="${d}"/></svg>`;
+}
+
+function render() {
+  const k = CONCEPTS[concept];
+  sec.style.setProperty('--xc', k.neon); sec.style.setProperty('--xa', k.accent);
+  sec.classList.toggle('day', !night);
+  $('#bxConcepts').innerHTML = Object.entries(CONCEPTS).map(([id, c]) => `<button class="bx-card${id === concept ? ' on' : ''}" data-v="${id}" style="--c:${c.neon}">
+      <span class="no">${c.no}</span><b>${c.name}${c.recommended ? ' <i>★</i>' : ''}</b><span class="mood">${bi(c.mood)}</span>
+      <span class="sw">${c.palette.map(([h]) => `<i style="background:${h}"></i>`).join('')}</span></button>`).join('');
+  $('#bxPalette').innerHTML = k.palette.map(([h, n]) => `<div class="chip"><i style="background:${h}"></i><b>${n}</b><span>${h.toUpperCase()}</span></div>`).join('');
+  $('#bxMaterials').innerHTML = k.materials.en.map((m, i) => `<li>${bi({ en: m, es: k.materials.es[i] })}</li>`).join('');
+  $('#bxName').textContent = k.name;
+  sec.querySelectorAll('.bx-card').forEach((b) => (b.onclick = () => { concept = b.dataset.v; replay(); render(); send({ type: 'sbfc:concept', value: concept, soft: true }); syncTwin(); }));
+}
+function syncTwin() { document.querySelectorAll('#vcConcept button').forEach((x) => x.classList.toggle('on', x.dataset.v === concept)); }
+function replay() { const s = $('.bx-stage svg'); s.classList.remove('draw'); void s.getBoundingClientRect(); s.classList.add('draw'); }
+
+if (sec) {
+  $('#bxMark').innerHTML = xSvg('bx-x');
+  $('#bxEvo').innerHTML = xSvg('bx-x-s', 240);
+  $('#bxSlogan').innerHTML = `“${BRAND.slogan.es}”<small lang="en">${BRAND.slogan.en}</small>`;
+  $('#bxApps').innerHTML = X_APPLICATIONS.map((a) => `<li>${bi(a)}</li>`).join('');
+  $('#bxDay').onclick = () => { night = !night; render(); send({ type: 'sbfc:lighting', value: night ? 'evening' : 'day', soft: true }); };
+  $('#bxFull').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : sec.requestFullscreen?.());
+  $('#bxTwin').onclick = () => { send({ type: 'sbfc:concept', value: concept }); syncTwin(); $('#twin').scrollIntoView({ behavior: 'smooth' }); };
+  document.querySelectorAll('#vcConcept button').forEach((b) => (b.onclick = () => { concept = b.dataset.v; render(); syncTwin(); send({ type: 'sbfc:concept', value: concept }); }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && replay()), { threshold: 0.35 });
+  io.observe($('.bx-stage'));
+  render();
+}

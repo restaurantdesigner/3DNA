@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Document — Santa Bárbara Urban Fitness Club · 3DNA.ES</title>
+<title>Document — MAXI X Santa Bárbara · 3DNA.ES</title>
 <link rel="stylesheet" href="src/site/site.css">
 <style>
   .md { max-width: 920px; margin: 0 auto; padding: 100px 24px 80px; }
@@ -58,7 +58,7 @@ function md(src) {
   }
   return out.join('\n');
 }
-fetch(path).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => { const t = SBP.decode(b); document.getElementById('md').innerHTML = brand(md(t)); document.title = f + ' — Santa Bárbara Urban Fitness Club'; })
+fetch(path).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => { const t = SBP.decode(b); document.getElementById('md').innerHTML = brand(md(t)); document.title = f + ' — MAXI X Santa Bárbara'; })
   .catch((e) => { document.getElementById('md').textContent = 'Could not load ' + path + ' (' + e.message + ')'; });
 </script>
 </body>

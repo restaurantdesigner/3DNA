@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 430' width='600' height='430'>
+<rect width='600' height='430' fill='#0f0f10'/>
+<defs><filter id='g' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='9'/></filter></defs>
+<g fill='none' stroke-linecap='round'>
+<path d='M182.50 45.00 C182.50 107.50 225.00 127.50 300.00 170.00 C375.00 212.50 417.50 232.50 417.50 295.00 M417.50 45.00 C417.50 107.50 375.00 127.50 300.00 170.00 C225.00 212.50 182.50 232.50 182.50 295.00' stroke='#f3c98b' stroke-width='34' opacity='.35' filter='url(#g)'/>
+<path d='M182.50 45.00 C182.50 107.50 225.00 127.50 300.00 170.00 C375.00 212.50 417.50 232.50 417.50 295.00 M417.50 45.00 C417.50 107.50 375.00 127.50 300.00 170.00 C225.00 212.50 182.50 232.50 182.50 295.00' stroke='#f3c98b' stroke-width='16'/>
+<path d='M182.50 45.00 C182.50 107.50 225.00 127.50 300.00 170.00 C375.00 212.50 417.50 232.50 417.50 295.00 M417.50 45.00 C417.50 107.50 375.00 127.50 300.00 170.00 C225.00 212.50 182.50 232.50 182.50 295.00' stroke='#fff3dc' stroke-width='5'/>
+</g>
+<text x='300' y='352' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='600' font-size='34' letter-spacing='12' fill='#ffffff'>MAXI X</text>
+<text x='300' y='388' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='15' letter-spacing='6' fill='#e0a860'>PREMIUM FITNESS CLUB</text>
+<text x='300' y='418' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='11' letter-spacing='2' fill='#9a958c'>BY MAXI HOTELES · EMOTION GROUP</text>
+</svg>

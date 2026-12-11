@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Inter, Arial, sans-serif">
+  <!-- Curved "X" brand mark — four naming / colour concepts (client reference, 2026-12-11).
+       The mark: two S-shaped strokes with vertical ends crossing at the centre. Used in 3D as the neon X (feature 'neon-x'). -->
+  <defs>
+    <path id="xs" d="M-38,-62 C-38,-12 38,12 38,62 M38,-62 C38,-12 -38,12 -38,62" fill="none" stroke-linecap="butt"/>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="800" height="520" fill="#f6f4ef"/>
+  <g transform="translate(20,16)">
+    <rect width="370" height="234" rx="12" fill="#111113"/>
+    <g transform="translate(185,90)"><use href="#xs" stroke="#e8b878" stroke-width="22" opacity=".18" filter="url(#glow)"/><use href="#xs" stroke="#e8b878" stroke-width="9"/></g>
+    <text x="185" y="198" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">MAXI X</text>
+    <text x="185" y="222" text-anchor="middle" fill="#e8b878" font-size="11">FITNESS CLUB</text>
+  </g>
+  <g transform="translate(410,16)">
+    <rect width="370" height="234" rx="12" fill="#111113"/>
+    <g transform="translate(185,90)"><use href="#xs" stroke="#ff7a2e" stroke-width="22" opacity=".18" filter="url(#glow)"/><use href="#xs" stroke="#ff7a2e" stroke-width="9"/></g>
+    <text x="185" y="198" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">X CLUB</text>
+    <text x="185" y="222" text-anchor="middle" fill="#ff7a2e" font-size="11">BY MAXI HOTELES</text>
+  </g>
+  <g transform="translate(20,266)">
+    <rect width="370" height="234" rx="12" fill="#111113"/>
+    <g transform="translate(185,90)"><use href="#xs" stroke="#ffffff" stroke-width="22" opacity=".18" filter="url(#glow)"/><use href="#xs" stroke="#ffffff" stroke-width="9"/></g>
+    <text x="185" y="198" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">MAXI FIT</text>
+    <text x="185" y="222" text-anchor="middle" fill="#ffffff" font-size="11">EMOTION GROUP</text>
+  </g>
+  <g transform="translate(410,266)">
+    <rect width="370" height="234" rx="12" fill="#111113"/>
+    <g transform="translate(185,90)"><use href="#xs" stroke="#7ab8ff" stroke-width="22" opacity=".18" filter="url(#glow)"/><use href="#xs" stroke="#7ab8ff" stroke-width="9"/></g>
+    <text x="185" y="198" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">XPERIENCE</text>
+    <text x="185" y="222" text-anchor="middle" fill="#7ab8ff" font-size="11">SPORT &amp; WELLNESS</text>
+  </g>
+</svg>
