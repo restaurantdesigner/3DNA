@@ -37,3 +37,12 @@ body.sq-playing #sqBrand { display: block; }
 #sqStop { position: absolute; right: 18px; top: 16px; z-index: 7; display: none; } body.sq-playing #sqStop { display: block; }
 #sqRecDot { color: #ff3b2f; font-weight: 800; margin-right: 6px; display: none; } body.sq-rec #sqRecDot { display: inline; }
 @media (max-width: 900px) { #sqPanel { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; max-height: 46%; } }
+
+#sqHourBody p { margin: 4px 0; color: var(--sub); } #sqHourBody b { color: var(--fg); }
+#sqHourBody ol { margin: 4px 0 6px 18px; padding: 0; color: var(--sub); } #sqHourBody li span { color: var(--sq); font-weight: 700; }
+#sqPlanModal { position: fixed; inset: 0; z-index: 50; background: rgba(5,5,6,.88); display: none; flex-direction: column; }
+#sqPlanModal.on { display: flex; }
+#sqPlanModal .bar { display: flex; gap: 12px; align-items: center; padding: 10px 16px; color: #eee; font: 13px Inter, Arial, sans-serif; }
+#sqPlanModal .bar b { color: var(--sq); letter-spacing: .12em; } #sqPlanModal .bar span { flex: 1; color: #aaa; }
+#sqPlanModal .bar a, #sqPlanModal .bar button { color: #eee; background: none; border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 5px 10px; font: inherit; cursor: pointer; text-decoration: none; }
+#sqPlanBody { flex: 1; overflow: auto; padding: 0 16px 16px; } #sqPlanBody svg { width: 100%; height: auto; min-width: 1100px; display: block; border-radius: 6px; }

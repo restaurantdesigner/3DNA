@@ -7,6 +7,9 @@
     <div class="btns langs" id="sqLang"><button data-l="en">EN</button><button data-l="es">ES</button></div>
     <label class="tog"><input type="checkbox" id="sqShow" checked><span data-sq="show">Show the route highlight</span></label>
     <label class="tog"><input type="checkbox" id="sqFig"><span data-sq="fig">Demo climber (loops the route)</span></label>
+    <label class="tog"><input type="checkbox" id="sqSession"><span data-sq="session">Session mode: club closed, crash mats laid</span></label>
+    <div class="btns"><button id="sqPlanBtn" data-sq="planBtn">▦ Plan sheet</button></div>
+    <details id="sqHour" open><summary data-sq="hour">Sky Monkey Hour</summary><div id="sqHourBody"></div></details>
     <div id="sqLevels"></div>
     <table id="sqSegs"></table>
     <details id="sqClashes"><summary>Clash check</summary><ul></ul></details>
@@ -15,4 +18,5 @@
   <div id="sqBrand"><b>SKY MONKEY QUEST</b><div>MAXI X · MAXI HOTELES · Emotion Group</div></div>
   <div id="sqCaption"></div>
   <div id="sqHud"><div><div data-k="seg"></div><div data-k="type"></div></div><div class="r"><div data-k="clock">0:00</div><div data-k="dist"></div></div><div class="bar"><div data-k="bar"></div></div><div data-k="cp"></div></div>
+  <div id="sqPlanModal" role="dialog" aria-modal="true"><div class="bar"><b>SKY MONKEY QUEST</b><span id="sqPlanTitle"></span><a id="sqPlanDl" download>SVG ↓</a><button id="sqPlanTheme">☀ / ☾</button><button id="sqPlanClose">✕</button></div><div id="sqPlanBody"></div></div>
   <button class="chip" id="sqStop"><span id="sqRecDot">● REC</span>■ Stop</button>

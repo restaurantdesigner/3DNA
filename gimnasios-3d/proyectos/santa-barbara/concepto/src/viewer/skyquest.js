@@ -3,8 +3,11 @@
 // here and from quest.html. Coordinates: plan metres (X east, Y north) → three.js via V().
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SQ from '../data/skyquest.js';
-import { addCeilingCoordination } from './skyquest-ceiling.js';
+import * as SQ from '../data/skyquest.js?v=mxj05xxu';
+import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj05xxu';
+import { CATALOGUE } from '../data/equipment.js?v=mxj05xxu';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj05xxu';
+import { COLUMNS } from '../data/site.js?v=mxj05xxu';
 
 const CX = 15, CY = 18.5;
 const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));
@@ -329,6 +332,22 @@ export function addSkyQuest(sbfc, opts = {}) {
   }
   setLeaderboard(opts.lang || 'en');
 
+  // ── Sky Monkey Hour session set-up: folding crash mats along the whole route (club closed to everyone else)
+  const catalogue = { ...CATALOGUE }; for (const [k, v] of Object.entries(EXTRA_CATALOGUE || {})) catalogue[k] = { ...CATALOGUE[v.base], ...v };
+  const setup = SQ.sessionSetup(sbfc.LAYOUTS.D, catalogue, COLUMNS);
+  const matGeo = [], seamGeo = [];
+  for (const m of setup.mats) {
+    const along = m.dir[0] ? 'x' : 'y', w = along === 'x' ? 0.98 : 1.2, d = along === 'x' ? 1.2 : 0.98, c = V(m.c[0], m.c[1], 0.06);
+    const g = new THREE.BoxGeometry(w, 0.1, d); g.translate(c.x, c.y, c.z); matGeo.push(g);
+    const sg = new THREE.BoxGeometry(along === 'x' ? 0.012 : 1.21, 0.004, along === 'x' ? 1.21 : 0.012); sg.translate(c.x, 0.112, c.z); seamGeo.push(sg); // fold seam
+  }
+  const session = new THREE.Group(); session.name = 'sq-session'; session.visible = false; group.add(session);
+  if (matGeo.length) {
+    session.add(new THREE.Mesh(mergeGeometries(matGeo), new THREE.MeshStandardMaterial({ color: 0x1f3b48, roughness: 0.85 })));
+    session.add(new THREE.Mesh(mergeGeometries(seamGeo), new THREE.MeshBasicMaterial({ color: 0x0c1418 })));
+  }
+  function setSession(on) { session.visible = !!on; }
+
   setReveal(0); setDecor(0.15); setCheckpoints(null);
 
   sbfc.scene.add(group);
@@ -338,5 +357,5 @@ export function addSkyQuest(sbfc, opts = {}) {
   const sync = () => { const v = sbfc.state.mode === 'proposed' && sbfc.state.layout === 'D'; group.visible = v; if (coord) coord.setActive(v); };
   const tick = () => { sync(); requestAnimationFrame(tick); };
   tick(); setInterval(sync, 250); // rAF does not run in hidden tabs
-  return { group, coord, figure: fig, poseFigure, setReveal, setDecor, ringBell, setPacer, setCheckpoints, setLeaderboard, highlights: hl, materials: M, V, totalLength: SQ.TOTAL_LENGTH, data: SQ };
+  return { group, coord, setSession, sessionSetup: setup, figure: fig, poseFigure, setReveal, setDecor, ringBell, setPacer, setCheckpoints, setLeaderboard, highlights: hl, materials: M, V, totalLength: SQ.TOTAL_LENGTH, data: SQ };
 }

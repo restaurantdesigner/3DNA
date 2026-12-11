@@ -332,3 +332,26 @@ footer { padding: 50px 0; border-top: 1px solid var(--line); color: var(--sub); 
 .bx-list li { padding-left: 18px; position: relative; } .bx-list li::before { content: ''; position: absolute; left: 0; top: .55em; width: 8px; height: 2px; background: var(--xc); transition: background .8s; }
 #brand:fullscreen { overflow: auto; padding: 50px 0; }
 @media (max-width: 900px) { #brand .bx-grid { grid-template-columns: 1fr; } .bx-concepts { grid-template-columns: 1fr; } }
+
+/* ── the X on the hero */
+#hero { --xgold: #f3c98b; }
+#hero h1 em.xg { display: inline-block; width: .9em; height: .92em; vertical-align: -.04em; -webkit-text-stroke: 0; }
+#hero h1 em.xg svg { width: 100%; height: 100%; overflow: visible; }
+#hero h1 em.xg path { fill: none; stroke: var(--xgold); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 10px #f3c98b88); stroke-dasharray: 520; stroke-dashoffset: 520; animation: xdraw 1.8s .5s cubic-bezier(.6,.05,.2,1) forwards; }
+#heroMark { position: absolute; left: -8vw; top: 50%; transform: translateY(-50%); height: 128vh; aspect-ratio: 1; z-index: 0; pointer-events: none; }
+#heroMark svg { width: 100%; height: 100%; overflow: visible; }
+#heroMark path { fill: none; stroke: var(--xgold); stroke-width: 3; stroke-linecap: round; opacity: .07; filter: drop-shadow(0 0 30px #f3c98b); animation: xbreathe 7s ease-in-out infinite; }
+#heroX { position: absolute; right: -4vw; top: 50%; transform: translateY(-50%); width: min(62vw, 900px); z-index: 1; pointer-events: none; overflow: visible; }
+#heroX .pop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: xpop .9s cubic-bezier(.2,.9,.3,1.3) forwards; }
+#heroX path { fill: none; stroke-linecap: round; }
+#heroX .xglow { stroke: var(--xgold); stroke-width: 26; opacity: .35; filter: blur(6px); }
+#heroX .xbody { stroke: #fff3dc; stroke-width: 7; }
+.scrollcue .xcue { display: block; width: 22px; height: 22px; margin: 0 auto 8px; }
+.scrollcue .xcue svg { width: 100%; height: 100%; overflow: visible; }
+.scrollcue .xcue path { fill: none; stroke: var(--xgold, #f3c98b); stroke-width: 9; stroke-linecap: round; animation: xpulse 2.2s ease-in-out infinite; }
+@keyframes xdraw { to { stroke-dashoffset: 0; } }
+@keyframes xbreathe { 50% { opacity: .13; } }
+@keyframes xpop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes xpulse { 50% { opacity: .35; transform: translateY(3px); } }
+@media (max-width: 900px) { #heroX { opacity: .3; width: 120vw; right: -30vw; } #heroMark { height: 90vh; left: -30vw; } }
+@media (prefers-reduced-motion: reduce) { #hero h1 em.xg path { animation: none; stroke-dashoffset: 0; } #heroX .pop { animation: none; opacity: 1; } #heroMark path, .scrollcue .xcue path { animation: none; } }

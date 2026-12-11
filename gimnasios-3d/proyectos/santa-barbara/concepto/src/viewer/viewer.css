@@ -118,3 +118,6 @@ body.hide-right #tgRight { right: 0; }
 @media (min-width: 901px) and (max-width: 1200px) { #tgLeft { left: calc(14px + 260px); } #tgRight { right: calc(14px + 260px); } }
 @media (max-width: 900px) { .ptog { display: none; } }
 body.tourmode .ptog, body.embed .ptog { display: none; }
+
+/* first-person soundtrack toggle: only shown in first-person mode */
+#btnSound { display: none; } body.fpsmode #btnSound { display: inline-block; } #btnSound.on { color: var(--acc); border-color: var(--acc); }

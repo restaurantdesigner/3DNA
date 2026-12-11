@@ -8,29 +8,30 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js';
-import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js';
-import { archFor, archKey } from '../data/architecture.js';
-import { CATEGORY_META } from '../data/equipment.js';
-import { spec, footprint } from '../data/spec.js';
-import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js';
-import { ZONE_COLORS } from '../plan/svgplan.js';
-import { initMaterials, MAT, batchStatic } from './models.js';
-import { buildWorld, V, CX, CY } from './building.js';
-import { SHOTS, DURATION, poseAt } from './tour.js';
-import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj05xxu';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj05xxu';
+import { archFor, archKey } from '../data/architecture.js?v=mxj05xxu';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj05xxu';
+import { spec, footprint } from '../data/spec.js?v=mxj05xxu';
+import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj05xxu';
+import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj05xxu';
+import { initMaterials, MAT, batchStatic } from './models.js?v=mxj05xxu';
+import { buildWorld, V, CX, CY } from './building.js?v=mxj05xxu';
+import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj05xxu';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj05xxu';
+import { Heartbeat } from './heartbeat.js?v=mxj05xxu';
 
 // ── i18n
 const UI = {
   en: { brand: 'Brand concept', panel: 'Controls', condition: 'Condition', existing: 'Existing parking', proposed: 'Proposed club', layout: 'Layout alternative', view: 'View', orbit: '3D orbit', top: 'Top plan', fps: 'First person', tour: 'Cinematic tour', lighting: 'Lighting scenario', day: 'Day', evening: 'Evening', performance: 'Performance', display: 'Display', walls: 'Walls', ceiling: 'Ceiling', labels: 'Labels', above: 'Building above (indicative)', explode: 'Exploded view', height: 'Ceiling height', assumed: 'assumed', zones: 'Zones', exit: 'Exit',
     overview: 'Project overview', gross: 'Gross area', units: 'Equipment units', zonesN: 'Zones', exits: 'Exits', mix: 'Equipment mix', tipSel: 'Click any machine or zone to inspect it. Drag to orbit · scroll to zoom · right-drag to pan.',
     dims: 'Footprint', height2: 'Height', clr: 'Clearance (front / back / side)', zone: 'Zone', price: 'Indicative list price', priceNote: 'excl. IVA · supplier tariff median — not a quotation', assumedPrice: 'planning allowance (assumed)', focus: 'Focus', close: 'Close', area: 'Area', items: 'Items in zone',
-    fpsDesk: '<b>Click</b> to look around · <b>WASD / arrows</b> move · <b>Shift</b> run · <b>Esc</b> release', fpsTouch: 'Drag to look · joystick to walk', score: 'Weighted score', existingInfo: 'Existing condition: 22 parking bays, two pedestrian exits to C/ Acera de Canasteros and a vehicle access on C/ Santa Bárbara, reconstructed from drawing 00.1 at 1:150.', columnsProt: 'Structural columns (protected)', selected: 'Selected solution',
+    fpsDesk: '<b>Click</b> to look around · <b>WASD / arrows</b> move · <b>Shift</b> run · <b>M</b> music · <b>Esc</b> release', fpsTouch: 'Drag to look · joystick to walk', score: 'Weighted score', existingInfo: 'Existing condition: 22 parking bays, two pedestrian exits to C/ Acera de Canasteros and a vehicle access on C/ Santa Bárbara, reconstructed from drawing 00.1 at 1:150.', columnsProt: 'Structural columns (protected)', selected: 'Selected solution',
   },
   es: { brand: 'Concepto de marca', panel: 'Controles', condition: 'Estado', existing: 'Parking actual', proposed: 'Club propuesto', layout: 'Alternativa de distribución', view: 'Vista', orbit: 'Órbita 3D', top: 'Planta', fps: 'Primera persona', tour: 'Recorrido cinematográfico', lighting: 'Escenario de iluminación', day: 'Día', evening: 'Tarde', performance: 'Rendimiento', display: 'Visualización', walls: 'Muros', ceiling: 'Techo', labels: 'Etiquetas', above: 'Edificio superior (indicativo)', explode: 'Vista explosionada', height: 'Altura libre', assumed: 'supuesta', zones: 'Zonas', exit: 'Salir',
     overview: 'Resumen del proyecto', gross: 'Superficie bruta', units: 'Unidades de equipamiento', zonesN: 'Zonas', exits: 'Salidas', mix: 'Mezcla de equipamiento', tipSel: 'Pulsa una máquina o zona para inspeccionarla. Arrastra para orbitar · rueda para zoom · botón derecho para desplazar.',
     dims: 'Huella', height2: 'Altura', clr: 'Espacio libre (frontal / posterior / lateral)', zone: 'Zona', price: 'Precio de tarifa indicativo', priceNote: 'sin IVA · mediana de tarifa de proveedor — no es un presupuesto', assumedPrice: 'partida de planificación (supuesta)', focus: 'Enfocar', close: 'Cerrar', area: 'Superficie', items: 'Elementos en la zona',
-    fpsDesk: '<b>Clic</b> para mirar · <b>WASD / flechas</b> mover · <b>Mayús</b> correr · <b>Esc</b> salir', fpsTouch: 'Arrastra para mirar · joystick para caminar', score: 'Puntuación ponderada', existingInfo: 'Estado actual: 22 plazas, dos salidas peatonales a C/ Acera de Canasteros y acceso de vehículos por C/ Santa Bárbara, reconstruido del plano 00.1 a E 1:150.', columnsProt: 'Pilares estructurales (protegidos)', selected: 'Solución seleccionada',
+    fpsDesk: '<b>Clic</b> para mirar · <b>WASD / flechas</b> mover · <b>Mayús</b> correr · <b>M</b> música · <b>Esc</b> salir', fpsTouch: 'Arrastra para mirar · joystick para caminar', score: 'Puntuación ponderada', existingInfo: 'Estado actual: 22 plazas, dos salidas peatonales a C/ Acera de Canasteros y acceso de vehículos por C/ Santa Bárbara, reconstruido del plano 00.1 a E 1:150.', columnsProt: 'Pilares estructurales (protegidos)', selected: 'Solución seleccionada',
   },
 };
 const params = new URLSearchParams(location.search);
@@ -323,9 +324,18 @@ function walkable(X, Y, r = 0.22) {
 
 // ── views
 const keys = {};
-addEventListener('keydown', (e) => { keys[e.code] = true; if (e.code === 'KeyP') $('#stats').classList.toggle('hidden'); });
+addEventListener('keydown', (e) => { keys[e.code] = true; if (e.code === 'KeyP') $('#stats').classList.toggle('hidden'); if (e.code === 'KeyM' && state.view === 'fps') toggleSound(); });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
 let fpsYaw = 0, fpsPitch = 0;
+// first-person soundtrack (heartbeat + drone), on by default, toggled with the ♪ button or the M key; remembered
+const heart = new Heartbeat();
+let soundOn = true; try { soundOn = localStorage.getItem('sbfc-sound') !== '0'; } catch (e) {}
+function syncSound() {
+  const b = $('#btnSound'); if (b) { b.textContent = soundOn ? '♪ ON' : '♪ OFF'; b.classList.toggle('on', soundOn); }
+  if (soundOn && state.view === 'fps' && !document.hidden) heart.start(); else heart.stop();
+}
+function toggleSound() { soundOn = !soundOn; try { localStorage.setItem('sbfc-sound', soundOn ? '1' : '0'); } catch (e) {} syncSound(); }
+document.addEventListener('visibilitychange', () => syncSound());
 function setView(v) {
   const prev = state.view; state.view = v;
   if (prev === 'tour' && v !== 'tour') stopTour(true);
@@ -342,6 +352,7 @@ function setView(v) {
   } else if (prev === 'fps') { plc.unlock(); state.labels = true; camera.fov = 50; camera.updateProjectionMatrix(); state.ceiling = false; camera.position.set(22, 30, 34); controls.target.set(0, 0, 0); }
   if (v === 'top') { state.ceiling = false; fitOrtho(); }
   if (v === 'tour') startTour();
+  syncSound();
   if (v === 'orbit' && prev === 'top') { camera.position.set(0, 52, 0.01); controls.target.set(0, 0, 0); }
   applyState();
 }
@@ -365,6 +376,7 @@ function updateFps(dt) {
   const run = keys.ShiftLeft || keys.ShiftRight ? 2.6 : 1.4;
   let f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y;
   let s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + joy.x;
+  heart.setPace(!f && !s ? 0 : run > 2 ? 1 : 0.5);
   if (!f && !s) return;
   const fw = new THREE.Vector3(); camera.getWorldDirection(fw); fw.y = 0; fw.normalize();
   const rt = new THREE.Vector3().crossVectors(fw, new THREE.Vector3(0, 1, 0));
@@ -441,6 +453,7 @@ let hTimer;
 $('#btnLang').onclick = () => { state.lang = state.lang === 'en' ? 'es' : 'en'; applyI18n(); build(); };
 $('#btnFull').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
 $('#btnPanel').onclick = () => document.body.classList.toggle('panel-open');
+$('#btnSound').onclick = toggleSound; syncSound();
 // collapsible side panels (desktop); remembered between visits
 function setSide(side, hide) {
   document.body.classList.toggle(`hide-${side}`, hide);
