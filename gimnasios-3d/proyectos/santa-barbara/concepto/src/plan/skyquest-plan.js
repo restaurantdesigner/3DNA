@@ -1,12 +1,12 @@
 // SKY MONKEY QUEST — plan sheet: the general plan of variant B (svgplan.js, unchanged) with the Quest overlaid and
 // explained in its own side panel. Browser + Node.  renderSkyQuestPlan({ lang: 'es' | 'en', theme: 'light' | 'dark' })
-import { renderPlan } from './svgplan.js?v=mxj1batn';
-import { LAYOUTS, EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj1batn';
-import { COLUMNS } from '../data/site.js?v=mxj1batn';
-import { CATALOGUE } from '../data/equipment.js?v=mxj1batn';
-import { FEATURES_EAST } from '../data/architecture.js?v=mxj1batn';
-import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H } from '../data/brand.js?v=mxj1batn';
-import * as SQ from '../data/skyquest.js?v=mxj1batn';
+import { renderPlan } from './svgplan.js?v=mxj24ptr';
+import { LAYOUTS, EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj24ptr';
+import { COLUMNS } from '../data/site.js?v=mxj24ptr';
+import { CATALOGUE } from '../data/equipment.js?v=mxj24ptr';
+import { FEATURES_EAST } from '../data/architecture.js?v=mxj24ptr';
+import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H } from '../data/brand.js?v=mxj24ptr';
+import * as SQ from '../data/skyquest.js?v=mxj24ptr';
 
 // plan transform — must match svgplan.js (checked against the base viewBox below)
 const VB = { x0: -1.5, y0: -2.2, x1: 46, y1: 38.2 }, S = 100;

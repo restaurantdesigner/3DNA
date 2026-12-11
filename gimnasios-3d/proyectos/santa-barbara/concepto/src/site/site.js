@@ -1,12 +1,12 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj1batn';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj1batn';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj1batn';
-import { MATERIALS } from '../data/materials.js?v=mxj1batn';
-import { spec } from '../data/spec.js?v=mxj1batn';
-import { area } from '../data/geom.js?v=mxj1batn';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj1batn';
-import { mountCalculator } from '../calc/calculator.js?v=mxj1batn';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj24ptr';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj24ptr';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj24ptr';
+import { MATERIALS } from '../data/materials.js?v=mxj24ptr';
+import { spec } from '../data/spec.js?v=mxj24ptr';
+import { area } from '../data/geom.js?v=mxj24ptr';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj24ptr';
+import { mountCalculator } from '../calc/calculator.js?v=mxj24ptr';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -158,9 +158,9 @@ function zoning() {
 let eqFilter = 'all', eqSort = { key: 'cat', dir: 1 };
 function equipment() {
   const es = lang === 'es', lay = LAYOUTS[SELECTED], agg = new Map();
-  for (const it of lay.items) { const s = spec(it.k); if (s.cat === 'fixture') continue; if (!agg.has(it.k)) agg.set(it.k, { k: it.k, s, n: 0 }); agg.get(it.k).n++; }
+  for (const it of lay.items) { const s = spec(it.k); if (!agg.has(it.k)) agg.set(it.k, { k: it.k, s, n: 0 }); agg.get(it.k).n++; }
   const all = [...agg.values()];
-  const cats = [...new Set(all.map((a) => a.s.cat))];
+  const cats = [...new Set(all.map((a) => a.s.cat))].sort((a, b) => (a === 'fixture') - (b === 'fixture')); // furniture & services (reception, café, changing rooms, studio, office, plant) last
   $('#eqFilters').innerHTML = `<button data-f="all" class="${eqFilter === 'all' ? 'on' : ''}">${es ? 'Todo' : 'All'} (${all.reduce((t, a) => t + a.n, 0)})</button>` +
     cats.map((c) => `<button data-f="${c}" class="${eqFilter === c ? 'on' : ''}"><i style="background:${CATEGORY_META[c].color}"></i>${L(CATEGORY_META[c])}</button>`).join('');
   $$('#eqFilters button').forEach((b) => (b.onclick = () => { eqFilter = b.dataset.f; equipment(); }));
@@ -196,7 +196,7 @@ function equipment() {
   </table></div>`;
   $$('#eqGrid th[data-key] button').forEach((b) => (b.onclick = () => { const k = b.parentElement.dataset.key; const c = COLS.find((x) => x.key === k); eqSort = { key: k, dir: eqSort.key === k ? -eqSort.dir : (c.num ? -1 : 1) }; equipment(); }));
   $$('#eqGrid td.act button').forEach((b) => (b.onclick = () => focus3D(b.dataset.k)));
-  $('#eqTotal').innerHTML = `${es ? 'Importes en euros sin IVA (medianas de tarifa de proveedor; no es un presupuesto). Pulsa un encabezado para ordenar.' : 'Amounts in euros excl. IVA (supplier list-price medians; not a quotation). Click a header to sort.'} <a href="docs/equipment_schedule_${SELECTED}.csv" download>${es ? 'Descargar CSV' : 'Download CSV'}</a>`;
+  $('#eqTotal').innerHTML = `${es ? 'Importes en euros sin IVA (medianas de tarifa de proveedor; no es un presupuesto). Pulsa un encabezado para ordenar.' : 'Amounts in euros excl. IVA (supplier list-price medians; not a quotation). Click a header to sort.'}${eqFilter === 'all' || eqFilter === 'fixture' ? (es ? ' «Mobiliario e instalaciones» (recepción, café, vestuarios, estudio, oficina e instalaciones) no lleva precio unitario: se presupuesta en la calculadora de inversión como partidas de obra y mobiliario.' : ' “Fixtures & furniture” (reception, café, changing rooms, studio, office and services) has no unit price: it is costed in the investment calculator as fit-out and furniture lines.') : ''} <a href="docs/equipment_schedule_${SELECTED}.csv" download>${es ? 'Descargar CSV' : 'Download CSV'}</a>`;
 }
 
 // ── materials
