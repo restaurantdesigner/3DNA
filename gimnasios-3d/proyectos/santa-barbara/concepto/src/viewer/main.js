@@ -8,18 +8,18 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj08s3f';
-import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj08s3f';
-import { archFor, archKey } from '../data/architecture.js?v=mxj08s3f';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj08s3f';
-import { spec, footprint } from '../data/spec.js?v=mxj08s3f';
-import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj08s3f';
-import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj08s3f';
-import { initMaterials, MAT, batchStatic } from './models.js?v=mxj08s3f';
-import { buildWorld, V, CX, CY } from './building.js?v=mxj08s3f';
-import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj08s3f';
-import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj08s3f';
-import { Heartbeat } from './heartbeat.js?v=mxj08s3f';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, BAYS, STREETS, GROSS_AREA, DEFAULT_CEILING_HEIGHT } from '../data/site.js?v=mxj0v1dl';
+import { LAYOUTS, SELECTED, SCORES, CRITERIA, weightedScore } from '../data/layouts.js?v=mxj0v1dl';
+import { archFor, archKey } from '../data/architecture.js?v=mxj0v1dl';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj0v1dl';
+import { spec, footprint } from '../data/spec.js?v=mxj0v1dl';
+import { area, centroid, pointInPolygon, rectPoly, distPointSeg } from '../data/geom.js?v=mxj0v1dl';
+import { ZONE_COLORS } from '../plan/svgplan.js?v=mxj0v1dl';
+import { initMaterials, MAT, batchStatic } from './models.js?v=mxj0v1dl';
+import { buildWorld, V, CX, CY } from './building.js?v=mxj0v1dl';
+import { SHOTS, DURATION, poseAt } from './tour.js?v=mxj0v1dl';
+import { CONCEPTS, DEFAULT_CONCEPT } from '../data/brand.js?v=mxj0v1dl';
+import { Heartbeat } from './heartbeat.js?v=mxj0v1dl';
 
 // ── i18n
 const UI = {
@@ -36,7 +36,7 @@ const UI = {
 };
 const params = new URLSearchParams(location.search);
 const state = {
-  lang: params.get('lang') === 'es' ? 'es' : 'en', mode: params.get('mode') === 'existing' ? 'existing' : 'proposed', layout: LAYOUTS[params.get('layout')] ? params.get('layout') : SELECTED,
+  lang: params.get('lang') === 'en' || (!params.get('lang') && sessionStorage.getItem('sbfc-lang') === 'en') ? 'en' : 'es', /* Spanish first */ mode: params.get('mode') === 'existing' ? 'existing' : 'proposed', layout: LAYOUTS[params.get('layout')] ? params.get('layout') : SELECTED,
   concept: CONCEPTS[params.get('concept')] ? params.get('concept') : DEFAULT_CONCEPT,
   view: 'orbit', lighting: ['day', 'evening', 'performance'].includes(params.get('lighting')) ? params.get('lighting') : 'evening',
   walls: true, ceiling: false, labels: !matchMedia('(max-width: 900px)').matches, above: false, explode: 0, H: DEFAULT_CEILING_HEIGHT, zone: null, selected: null,
@@ -134,7 +134,7 @@ function applyState() {
   // architecture set of the current layout (partitions, features, façade signage, Exit 1 door)
   const ak = archKey(LAYOUTS[state.layout]);
   for (const grp of [G.partitions, G.features, G.context]) grp.children.forEach((c) => { if (c.userData.arch) c.visible = prop && c.userData.arch === ak; });
-  G.walls.children.forEach((c) => { if (c.userData.exitDoor === 'exit1') c.visible = !(prop && ak === 'east'); if (c.userData.almacen) c.visible = !(prop && LAYOUTS[state.layout].openAlmacen); });
+  G.walls.children.forEach((c) => { if (c.userData.exitDoor === 'exit1') c.visible = !(prop && ak.startsWith('east')); if (c.userData.almacen) c.visible = !(prop && LAYOUTS[state.layout].openAlmacen); });
   for (const [id, d] of Object.entries(layoutGroups())) {
     d.group.visible = prop && id === state.layout;
     d.labels.visible = state.labels; d.fit.visible = state.ceiling;
@@ -299,7 +299,7 @@ function buildNavGrid() {
   else for (const b of BAYS) { const [l, w] = { S: [3.9, 1.75], M: [4.4, 1.8], L: [4.8, 1.95] }[b.size]; blockers.push(rectPoly(b.c[0], b.c[1], l, w, b.rot)); }
   const bbs = blockers.map((p) => { const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), p]; });
   // with the entrance on C/ Acera de Canasteros the first-person walk can start on that street too
-  const eastStreet = state.mode === 'proposed' && archKey(LAYOUTS[state.layout]) === 'east' ? STREETS.find((s) => s.id === 'canasteros').poly : null;
+  const eastStreet = state.mode === 'proposed' && archKey(LAYOUTS[state.layout]).startsWith('east') ? STREETS.find((s) => s.id === 'canasteros').poly : null;
   const segs = [];
   if (state.mode === 'proposed') for (const p of archFor(LAYOUTS[state.layout]).partitions) for (let i = 0; i < p.pts.length - 1; i++) segs.push([p.pts[i], p.pts[i + 1], p.doors]);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
@@ -450,19 +450,18 @@ $('#rExplode').oninput = (e) => {
 };
 let hTimer;
 // ceiling height is fixed at the measured 2.80 m (slider removed)
-$('#btnLang').onclick = () => { state.lang = state.lang === 'en' ? 'es' : 'en'; applyI18n(); build(); };
+$('#btnLang').onclick = () => { state.lang = state.lang === 'en' ? 'es' : 'en'; try { sessionStorage.setItem('sbfc-lang', state.lang); } catch (e) {} applyI18n(); build(); };
 $('#btnFull').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
 $('#btnPanel').onclick = () => document.body.classList.toggle('panel-open');
 $('#btnSound').onclick = toggleSound; syncSound();
-// collapsible side panels (desktop); remembered between visits
+// collapsible side panels (desktop): always OPEN on load, so visitors see where the options are; collapsing is per visit
 function setSide(side, hide) {
   document.body.classList.toggle(`hide-${side}`, hide);
   $(side === 'left' ? '#tgLeft' : '#tgRight').textContent = (side === 'left') === hide ? '›' : '‹';
-  try { localStorage.setItem(`sbfc-hide-${side}`, hide ? '1' : ''); } catch (e) {}
 }
 for (const side of ['left', 'right']) {
-  let saved = ''; try { saved = localStorage.getItem(`sbfc-hide-${side}`) || ''; } catch (e) {}
-  setSide(side, !!saved);
+  try { localStorage.removeItem(`sbfc-hide-${side}`); } catch (e) {}
+  setSide(side, false);
   $(side === 'left' ? '#tgLeft' : '#tgRight').onclick = () => setSide(side, !document.body.classList.contains(`hide-${side}`));
 }
 

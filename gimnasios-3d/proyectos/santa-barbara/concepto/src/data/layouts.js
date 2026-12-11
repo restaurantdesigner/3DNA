@@ -1,8 +1,8 @@
 // LAYOUT ALTERNATIVES A / B / C — zones (polygons, metres) and equipment placements.
 // Item: { k: catalogue key, x, y: centre (m), r: rotation in degrees CCW (0 = user faces north / +Y), z: zone id }.
 // Every placement is machine-checked by tools/validate.mjs (inside envelope, no column / equipment overlap, clearances, evacuation routes).
-import { box, area } from './geom.js?v=mxj08s3f';
-import { STORAGE } from './site.js?v=mxj08s3f';
+import { box, area } from './geom.js?v=mxj0v1dl';
+import { STORAGE } from './site.js?v=mxj0v1dl';
 
 const I = (k, x, y, r = 0, z = '') => ({ k, x, y, r, z });
 const Yn = (X) => 32.65 + (X - 0.741) * 0.13304; // inner face of the sloped north wall (from PDF vectors)
@@ -126,96 +126,6 @@ const A = {
 };
 
 // ── LAYOUT B — HIGH-PERFORMANCE STRENGTH & FUNCTIONAL
-const B = {
-  id: 'B',
-  name: { en: 'B · High-Performance Strength & Functional', es: 'B · Alto Rendimiento: Fuerza y Funcional' },
-  summary: {
-    en: 'Training-first club: 5 lifting platforms, 10 m turf track and an 8 m rig, conditioning zone with air bikes and ergs, combat studio. Reduced lounge and selectorised machines.',
-    es: 'Club orientado al entrenamiento: 5 plataformas, pista de césped de 10 m y rig de 8 m, zona de acondicionamiento con air bikes y ergómetros, estudio de combate. Lounge y máquinas guiadas reducidos.',
-  },
-  zones: [
-    ...SHARED_ZONES,
-    { id: 'lounge', cat: 'arrival', poly: LOUNGE_POLY, name: { en: 'Fuel bar', es: 'Fuel bar' } },
-    { id: 'cardio', cat: 'cardio', poly: box(11.8, 13.1, 24.45, 17.3), name: { en: 'Engine room (cardio & ergs)', es: 'Sala de motores (cardio y ergómetros)' } },
-    { id: 'conditioning', cat: 'functional', poly: [[25.1, 8.8], [30.4, 8.8], [29.55, 14.4], [25.1, 14.4]], name: { en: 'Conditioning corner', es: 'Rincón de acondicionamiento' } },
-    { id: 'strength', cat: 'freeweights', poly: box(15.45, 6.55, 24.3, 11.15), name: { en: 'Strength floor', es: 'Planta de fuerza' } },
-    { id: 'recovery', cat: 'mobility', poly: [[5.55, 13.3], [11.0, 13.3], [11.0, 17.25], [5.55, 17.25]], name: { en: 'Warm-up & mobility', es: 'Calentamiento y movilidad' } },
-    { id: 'pt', cat: 'mobility', poly: [[0.85, 25.6], [4.45, 25.6], [4.45, Yn(4.45) - 0.1], [0.82, Yn(0.82) - 0.1]], name: { en: 'Coaching & assessment', es: 'Coaching y valoración' } },
-    { id: 'functional', cat: 'functional', poly: [[4.55, 25.6], [15.3, 25.6], [15.3, 30.4], [12.9, 30.4], [12.9, Yn(12.9) - 0.1], [4.55, Yn(4.55) - 0.1]], name: { en: 'Performance arena (10 m turf, 8 m rig)', es: 'Arena de rendimiento (césped 10 m, rig 8 m)' } },
-    { id: 'powerlifting', cat: 'freeweights', poly: [[12.9, 30.4], [22.8, 30.4], [22.8, Yn(22.8) - 0.1], [12.9, Yn(12.9) - 0.1]], name: { en: 'Platform row', es: 'Fila de plataformas' } },
-    { id: 'plateloaded', cat: 'strength', poly: box(15.4, 25.6, 24.0, 28.75), name: { en: 'Heavy plate-loaded', es: 'Fuerza pesada con discos' } },
-    { id: 'studio', cat: 'studio', poly: box(15.4, 21.35, 24.3, 25.35), name: { en: 'Combat & conditioning studio', es: 'Estudio de combate y acondicionamiento' } },
-  ],
-  items: [
-    ...FRONT_OF_HOUSE, BAR, I('sofa', 22.6, 2.1, 0, 'lounge'), I('lounge-table', 22.6, 3.05, 0, 'lounge'), I('bistro', 24.5, 5.35, 0, 'lounge'),
-    ...[0, 1, 2, 3].map((i) => I('treadmill', 12.6 + i * 1.45, 16.0, 0, 'cardio')),
-    ...[18.3, 19.3, 20.3, 21.3].map((x) => I('rower', x, 15.75, 0, 'cardio')), I('ski-erg', 22.4, 16.4, 0, 'cardio'),
-    I('air-bike', 27.8, 9.4, -90, 'conditioning'), I('air-bike', 27.8, 10.6, -90, 'conditioning'), I('air-bike', 27.8, 11.8, -90, 'conditioning'),
-    I('ski-erg', 28.0, 13.2, -90, 'conditioning'), I('plyo-boxes', 25.9, 10.0, 90, 'conditioning'), I('kb-rack', 25.6, 12.35, -90, 'conditioning'),
-    I('platform', 16.95, 7.9, 0, 'strength'), I('power-rack', 16.95, 7.75, 0, 'strength'), I('platform', 20.6, 7.9, 0, 'strength'), I('power-rack', 20.6, 7.75, 0, 'strength'),
-    I('smith', 17.1, 10.3, 180, 'strength'), I('adjustable-bench', 20.45, 10.4, 90, 'strength'), I('dumbbell-rack', 23.0, 10.6, 180, 'strength'),
-    I('adjustable-bench', 23.3, 8.4, 0, 'strength'),
-    I('stretch-station', 8.0, 16.6, 90, 'recovery'), I('foam-rack', 10.35, 13.6, 0, 'recovery'), I('mat', 8.0, 14.5, 90, 'recovery'), I('mat', 8.0, 15.4, 90, 'recovery'),
-    I('functional-trainer', 1.38, 30.0, -90, 'pt'), I('inbody', 1.3, 28.5, -90, 'pt'), I('mat', 2.0, 26.6, 90, 'pt'), I('mat', 2.0, 27.4, 90, 'pt'),
-    I('turf-xl', 9.8, 26.6, 0, 'functional'), I('sled', 5.4, 26.6, 90, 'functional'), I('sled', 6.6, 26.6, 90, 'functional'),
-    I('rig-xl', 8.8, 32.1, 0, 'functional'), I('plyo-boxes', 5.3, 28.2, 0, 'functional'),
-    ...[14.7, 17.9, 21.1].flatMap((x) => [I('platform', x, 32.75, 180, 'powerlifting'), I('power-rack', x, 32.95, 180, 'powerlifting')]),
-    I('dumbbell-rack-heavy', 17.3, 26.0, 0, 'plateloaded'), I('adjustable-bench', 16.6, 28.0, 0, 'plateloaded'), I('adjustable-bench', 17.6, 28.0, 0, 'plateloaded'),
-    I('leg-press', 20.1, 27.0, 0, 'plateloaded'), I('hack-squat', 22.2, 27.0, 0, 'plateloaded'),
-    ...[17.65, 19.55, 21.45, 23.35].map((x) => I('heavy-bag', x, 23.3, 0, 'studio')), I('storage', 15.9, 23.3, -90, 'studio'),
-  ],
-  routes: [],
-};
-
-// ── LAYOUT C — LUXURY BOUTIQUE FITNESS & WELLNESS
-const C = {
-  id: 'C',
-  name: { en: 'C · Luxury Boutique Fitness & Wellness', es: 'C · Boutique de Lujo: Fitness y Bienestar' },
-  summary: {
-    en: 'Low-density, high-ticket concept: reformer Pilates studio, ride studio, private PT suite, infrared sauna + cold plunge wellness corner and an extended lounge. Fewer machines, more service.',
-    es: 'Concepto de baja densidad y alto ticket: estudio de reformer, estudio de ciclo, suite de entrenamiento personal, rincón wellness con sauna de infrarrojos y baño de frío y lounge ampliado.',
-  },
-  zones: [
-    ...SHARED_ZONES,
-    { id: 'lounge', cat: 'arrival', poly: LOUNGE_POLY, name: { en: 'Members lounge & café', es: 'Lounge de socios y café' } },
-    { id: 'cardio', cat: 'cardio', poly: box(11.8, 13.1, 24.45, 17.3), name: { en: 'Boutique cardio', es: 'Cardio boutique' } },
-    { id: 'wellness', cat: 'recovery', poly: [[25.1, 8.8], [30.4, 8.8], [29.55, 14.4], [25.1, 14.4]], name: { en: 'Wellness: infrared sauna & cold plunge', es: 'Wellness: sauna de infrarrojos y baño de frío' } },
-    { id: 'strength', cat: 'strength', poly: box(15.45, 6.55, 24.3, 11.15), name: { en: 'Signature strength gallery', es: 'Galería de fuerza signature' } },
-    { id: 'recovery', cat: 'mobility', poly: [[5.55, 13.3], [11.0, 13.3], [11.0, 17.25], [5.55, 17.25]], name: { en: 'Private PT suite', es: 'Suite privada de entrenamiento personal' } },
-    { id: 'pt', cat: 'mobility', poly: [[0.85, 25.6], [4.45, 25.6], [4.45, Yn(4.45) - 0.1], [0.82, Yn(0.82) - 0.1]], name: { en: 'Mobility & stretch', es: 'Movilidad y estiramientos' } },
-    { id: 'functional', cat: 'studio', poly: [[4.55, 25.6], [11.7, 25.6], [11.7, Yn(11.7) - 0.1], [4.55, Yn(4.55) - 0.1]], name: { en: 'Reformer Pilates studio', es: 'Estudio de Pilates reformer' } },
-    { id: 'freeweights', cat: 'freeweights', poly: box(11.7, 25.6, 15.38, 30.4), name: { en: 'Free weights', es: 'Peso libre' } },
-    { id: 'powerlifting', cat: 'freeweights', poly: [[11.7, 30.4], [22.8, 30.4], [22.8, Yn(22.8) - 0.1], [11.7, Yn(11.7) - 0.1]], name: { en: 'Strength bay', es: 'Bahía de fuerza' } },
-    { id: 'plateloaded', cat: 'strength', poly: box(15.4, 25.6, 24.0, 28.75), name: { en: 'Plate-loaded', es: 'Fuerza con discos' } },
-    { id: 'studio', cat: 'studio', poly: box(15.4, 21.35, 24.3, 25.35), name: { en: 'Ride studio (12 bikes)', es: 'Estudio de ciclo (12 bicis)' } },
-  ],
-  items: [
-    ...FRONT_OF_HOUSE, ...LOUNGE_ITEMS,
-    ...[0, 1, 2, 3, 4].map((i) => I('treadmill', 12.6 + i * 1.45, 16.0, 0, 'cardio')),
-    I('upright-bike', 19.9, 16.4, 0, 'cardio'), I('upright-bike', 20.8, 16.4, 0, 'cardio'), I('recumbent-bike', 21.9, 16.2, 0, 'cardio'),
-    I('sauna', 28.2, 10.0, -90, 'wellness'), I('cold-plunge', 27.9, 12.6, 90, 'wellness'),
-    I('recliner', 26.0, 9.6, -90, 'wellness'), I('recliner', 26.0, 10.7, -90, 'wellness'),
-    I('chest-press', 16.2, 7.4, 0, 'strength'), I('lat-pulldown', 18.2, 7.35, 0, 'strength'), I('seated-row', 20.2, 7.4, 0, 'strength'),
-    I('leg-extension', 16.2, 10.3, 180, 'strength'), I('leg-curl', 17.9, 10.3, 180, 'strength'), I('hip-abductor', 20.2, 10.25, 180, 'strength'),
-    I('functional-trainer', 8.3, 16.7, 180, 'recovery'), I('mat', 7.6, 14.3, 90, 'recovery'), I('mat', 7.6, 15.2, 90, 'recovery'),
-    I('adjustable-bench', 10.3, 15.0, 0, 'recovery'), I('inbody', 10.4, 16.78, 180, 'recovery'),
-    I('stretch-station', 2.3, 32.0, 90, 'pt'), I('foam-rack', 1.1, 30.2, -90, 'pt'), I('mat', 2.0, 26.6, 90, 'pt'), I('mat', 2.0, 27.4, 90, 'pt'),
-    ...[5.2, 6.3, 7.4, 8.5, 9.6, 10.7].map((x) => I('reformer', x, 27.0, 0, 'functional')),
-    I('dumbbell-rack', 12.95, 26.0, 0, 'freeweights'), I('adjustable-bench', 12.3, 28.0, 0, 'freeweights'), I('adjustable-bench', 13.5, 28.0, 0, 'freeweights'),
-    I('platform', 13.55, 32.75, 180, 'powerlifting'), I('power-rack', 13.55, 32.95, 180, 'powerlifting'),
-    I('smith', 17.2, 32.4, 180, 'powerlifting'), I('cable-crossover', 20.9, 32.6, 180, 'powerlifting'),
-    I('leg-press', 20.1, 27.0, 0, 'plateloaded'),
-    ...[22.5, 24.4].flatMap((y) => [16.6, 17.9, 19.2, 20.5, 21.8, 23.1].map((x) => I('spin-bike', x, y, 180, 'studio'))),
-  ],
-  routes: [],
-};
-
-// ── LAYOUT D — LAYOUT A PROGRAMME, MAIN ENTRANCE FROM C/ ACERA DE CANASTEROS (through Exit 1)
-// Same club as A (same equipment, changing rooms, lounge, studio, recovery, PT, functional, platforms).
-// Changes: the vestibule + reception + access control move to the east bay behind Exit 1; the members enter
-// through the gates straight onto the hall walkway (R2) that leads to the changing rooms. The former vehicle
-// access on C/ Santa Bárbara becomes a glazed secondary exit; the old reception area takes the east cardio group
-// as a street-front cardio window; the lounge stays on C/ Santa Bárbara, now inside the controlled area.
 const FOH_EAST = [
   // the drinking-water station moves off the open floor onto the changing-room wall in the member gallery
   ...FRONT_OF_HOUSE.filter((it) => it.z !== 'reception' && it.z !== 'storage' && it.k !== 'water-station'),
@@ -249,10 +159,10 @@ const FOH_EAST = [
   I('cafe-table', 26.95, 11.6, 0, 'cafe'), I('cafe-chair', 26.95, 10.85, 0, 'cafe'), I('cafe-chair', 26.95, 12.35, 180, 'cafe'),
   I('planter', 28.15, 12.3, 0, 'cafe'),
 ];
-const D = {
-  id: 'D', arch: 'east', selected: true, openAlmacen: true,
+const B = {
+  id: 'B', arch: 'east', selected: true, openAlmacen: true,
   rampDeck: { deck: box(11.75, 1.45, 13.65, 6.3), lane: [13.65, 14.98], stairTop: 4.1, risers: 4 }, // demountable deck over the ramp (see 'ride-deck') // almacén west + north walls removed → part of the group studio
-  name: { en: 'D · ★ MAIN OPTION — MAXI X, entrance on C/ Acera de Canasteros (level, no ramp)', es: 'D · ★ OPCIÓN PRINCIPAL — MAXI X, entrada por C/ Acera de Canasteros (a nivel, sin rampa)' },
+  name: { en: 'B · ★ MAIN OPTION — MAXI X, entrance on C/ Acera de Canasteros (level, no ramp)', es: 'B · ★ OPCIÓN PRINCIPAL — MAXI X, entrada por C/ Acera de Canasteros (a nivel, sin rampa)' },
   brand: 'MAXI X',
   summary: {
     en: 'Layout A programme with the main entrance through Exit 1 on C/ Acera de Canasteros: one arrival hall (no vestibule) with the reception desk, 2-lane speed gates on the entrance axis, a MAXI SHOP wall and the MAXI café open to guests, then straight onto the hall walkway to the changing rooms. A MAXI X content studio for Instagram / influencer shoots opens off the reception. C/ Santa Bárbara keeps a glazed secondary exit, street-front cardio windows on both sides of the office — treadmills and indoor cycles facing the street, open to the strength circuit (every window shows training; no lounge, no recovery room); a warm-up corner replaces the recovery lounge at the changing-room crossroads.',
@@ -318,18 +228,48 @@ const D = {
   ],
 };
 
-// Larger-format variants used by layout B
+// Layout C — a variant between A and B for the client to choose from: B's level entrance on C/ Acera de Canasteros
+// (arrival hall, speed gates, MAXI café, content studio), but without the interventions that need approval:
+// the almacén keeps its walls (storage / tech as in A, no owner or structural sign-off), the group studio and the
+// recovery lounge stay as in A, and the ramp is kept as the secondary exit (no levelling deck).
+const STUDIO_B = new Set(['studio', 'tech', 'warmup', 'ride-deck']);
+const C = {
+  id: 'C', arch: 'eastc',
+  name: { en: 'C · Variant A + B — entrance on C/ Acera de Canasteros, no structural changes', es: 'C · Variante A + B — entrada por C/ Acera de Canasteros, sin cambios estructurales' },
+  brand: 'MAXI X',
+  summary: {
+    en: 'A choice between A and B: the level main entrance, arrival hall, speed gates, MAXI café and content studio of B, with the group studio, recovery lounge and storage room of A. No walls are removed and the ramp stays as the secondary exit, so nothing needs structural or owner approval; a few units less than B.',
+    es: 'Una opción entre A y B: la entrada principal a nivel, el hall, los tornos, el MAXI café y el estudio de contenido de B, con el estudio colectivo, la zona de recuperación y el almacén de A. No se derriba ningún muro y la rampa sigue como salida secundaria, por lo que no requiere aprobación estructural ni de la propiedad; algunas máquinas menos que B.',
+  },
+  openingNames: B.openingNames, textLabels: B.textLabels, entry: B.entry,
+  zones: [
+    ...B.zones.filter((z) => !STUDIO_B.has(z.id) && z.id !== 'south-exit'),
+    SHARED_ZONES.find((z) => z.id === 'storage'),
+    ...A.zones.filter((z) => ['studio', 'recovery'].includes(z.id)),
+    { id: 'south-exit', cat: 'circulation', poly: box(11.75, 1.5, 14.98, 6.3), name: { en: 'Ramp — secondary exit to C/ Santa Bárbara (kept clear)', es: 'Rampa — salida secundaria a C/ Santa Bárbara (libre)' } },
+  ].filter(Boolean),
+  items: [
+    ...B.items.filter((it) => !STUDIO_B.has(it.z)),
+    ...FRONT_OF_HOUSE.filter((it) => it.z === 'storage'),
+    ...A.items.filter((it) => ['studio', 'recovery'].includes(it.z)),
+  ],
+  routes: [
+    { id: 'R1', name: { en: 'Member gallery → ramp → secondary exit (C/ Santa Bárbara)', es: 'Galería → rampa → salida secundaria (C/ Santa Bárbara)' }, poly: box(13.65, 1.5, 14.85, 13.0) },
+    ...B.routes.filter((r) => r.id !== 'R1'),
+  ],
+};
+
+// Larger-format variants (kept for the catalogue)
 export const EXTRA_CATALOGUE = {
   'rig-xl': { base: 'rig', w: 8.0, price: 2600, src: 'assumed', name: { en: 'Functional rig 8 m (low-height custom)', es: 'Rig funcional 8 m (altura reducida)' } },
   'lockers-s': { base: 'lockers', d: 1.6, name: { en: 'Smart lockers (short bank)', es: 'Taquillas inteligentes (módulo corto)' } },
   'turf-xl': { base: 'turf', w: 10.2, price: 1045 * 2, src: 'list', name: { en: 'Sled turf track 10 m', es: 'Pista de césped para trineo 10 m' } },
 };
 
-// Routes shared by all alternatives (B and C reuse A's circulation strategy)
-B.routes = A.routes; C.routes = A.routes;
 
-export const LAYOUTS = { A, B, C, D };
-export const SELECTED = 'D'; // main option, agreed with the client (level entrance from C/ Acera de Canasteros)
+
+export const LAYOUTS = { A, B, C };
+export const SELECTED = 'B'; // main option, agreed with the client (level entrance from C/ Acera de Canasteros)
 
 /** 2026-12-11: accessibility re-scored after reading the vehicle ramp — A/B/C enter up the ≈0.9 m ramp on C/ Santa Bárbara
  * (needs a platform lift / steps); D enters level from C/ Acera de Canasteros. Efficiency D 5: the east strip now holds the content studio.
@@ -345,9 +285,8 @@ export const CRITERIA = [
 ];
 export const SCORES = {
   A: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 3, experience: 5, construction: 4, commercial: 5 },
-  B: { circulation: 3, capacity: 5, efficiency: 4, accessibility: 2, experience: 3, construction: 4, commercial: 3 },
-  C: { circulation: 5, capacity: 2, efficiency: 3, accessibility: 4, experience: 5, construction: 2, commercial: 3 },
-  D: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 5, experience: 5, construction: 4, commercial: 5 },
+  B: { circulation: 4, capacity: 4, efficiency: 5, accessibility: 5, experience: 5, construction: 4, commercial: 5 },
+  C: { circulation: 4, capacity: 3, efficiency: 4, accessibility: 5, experience: 4, construction: 5, commercial: 4 },
 };
 export const WEIGHTS = { circulation: 1, capacity: 1, efficiency: 1, accessibility: 1.2, experience: 1.2, construction: 0.8, commercial: 1.4 };
 export function weightedScore(id) {

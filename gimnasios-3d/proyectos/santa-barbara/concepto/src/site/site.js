@@ -1,18 +1,19 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj08s3f';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj08s3f';
-import { CATEGORY_META } from '../data/equipment.js?v=mxj08s3f';
-import { MATERIALS } from '../data/materials.js?v=mxj08s3f';
-import { spec } from '../data/spec.js?v=mxj08s3f';
-import { area } from '../data/geom.js?v=mxj08s3f';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj08s3f';
-import { mountCalculator } from '../calc/calculator.js?v=mxj08s3f';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxj0v1dl';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxj0v1dl';
+import { CATEGORY_META } from '../data/equipment.js?v=mxj0v1dl';
+import { MATERIALS } from '../data/materials.js?v=mxj0v1dl';
+import { spec } from '../data/spec.js?v=mxj0v1dl';
+import { area } from '../data/geom.js?v=mxj0v1dl';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxj0v1dl';
+import { mountCalculator } from '../calc/calculator.js?v=mxj0v1dl';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const qs = new URLSearchParams(location.search);
-let lang = qs.get('lang') || localStorage.getItem('sbfc-lang') || ((navigator.language || 'en').startsWith('es') ? 'es' : 'en');
-if (!['en', 'es'].includes(lang)) lang = 'en';
+// the club always opens in Spanish; English is a switch (kept only for this visit, across the concept pages)
+let lang = qs.get('lang') || sessionStorage.getItem('sbfc-lang') || 'es';
+if (!['en', 'es'].includes(lang)) lang = 'es';
 const L = (o) => (o && typeof o === 'object' ? o[lang] ?? o.en : o ?? '');
 const fmt = (n, d = 0) => Number(n).toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB', { maximumFractionDigits: d, minimumFractionDigits: d });
 
@@ -118,7 +119,21 @@ function loadViewer() {
 addEventListener('sbfc-send', (e) => { if (e.detail.soft && !frame) return; const { soft, ...m } = e.detail; send(m); }); // from the brand section (src/site/brand.js)
 function send(msg) { if (!frame) loadViewer(); if (!ready) { queue.push(msg); return; } frame.contentWindow.postMessage(msg, '*'); }
 function focus3D(key) { $('#twin').scrollIntoView({ behavior: 'smooth' }); send({ type: 'sbfc:focusItem', key }); }
+// animated plan of the main layout behind the "open the 3D twin" button: zones light up one by one, the X
+// installations glow, a scan line sweeps across and the camera drifts slowly over the drawing
+function posterPlan() {
+  const po = $('#viewerFrame .poster'); if (!po || $('.poster-plan', po)) return;
+  const div = document.createElement('div'); div.className = 'poster-plan'; div.setAttribute('aria-hidden', 'true');
+  div.innerHTML = crop(renderPlan({ mode: 'proposed', layout: SELECTED, lang, idPrefix: 'pp', show: { titleblock: false, dims: false, labels: true, routes: false, clearances: false } }));
+  po.prepend(div);
+  const svg = $('svg', div); if (!svg) return;
+  svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  [...svg.querySelectorAll('polygon, path, rect')].filter((el) => el.getAttribute('fill') && !/none|transparent/.test(el.getAttribute('fill'))).slice(0, 400)
+    .forEach((el, i) => { el.classList.add('pp-in'); el.style.animationDelay = `${(i % 60) * 0.06}s`; });
+  const scan = document.createElement('div'); scan.className = 'poster-scan'; po.prepend(scan);
+}
 function initViewerCtrl() {
+  posterPlan();
   $('#viewerFrame .poster').onclick = loadViewer;
   $$('#vcLayout button').forEach((b) => (b.onclick = () => { send({ type: 'sbfc:layout', value: b.dataset.v }); $$('#vcLayout button').forEach((x) => x.classList.toggle('on', x === b)); }));
   $$('#vcMode button').forEach((b) => (b.onclick = () => { send({ type: 'sbfc:mode', value: b.dataset.v }); $$('#vcMode button').forEach((x) => x.classList.toggle('on', x === b)); }));
@@ -221,7 +236,7 @@ function renderAll() {
   existing(); beforeAfter(); plan(); zoning(); equipment(); materials(); journey(); stages(); alternatives();
   if (calc) calc.setLang(lang);
 }
-$('#langBtn').onclick = () => { lang = lang === 'en' ? 'es' : 'en'; localStorage.setItem('sbfc-lang', lang); renderAll(); if (frame) send({ type: 'sbfc:lang', value: lang }); };
+$('#langBtn').onclick = () => { lang = lang === 'en' ? 'es' : 'en'; sessionStorage.setItem('sbfc-lang', lang); renderAll(); if (frame) send({ type: 'sbfc:lang', value: lang }); };
 hero(); renderAll(); initBA(); initPlan(); initViewerCtrl();
 calc = mountCalculator($('#calc'), { lang });
 // reveal & zoning animation

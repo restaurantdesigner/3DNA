@@ -1,18 +1,18 @@
 // quest.html glue: waits for the viewer (window.__sbfc), adds the SKY MONKEY QUEST overlay, the side panel and the reveal.
-import { addSkyQuest } from './skyquest.js?v=mxj08s3f';
-import { createReveal } from './skyquest-reveal.js?v=mxj08s3f';
-import * as SQ from '../data/skyquest.js?v=mxj08s3f';
-import { CATALOGUE } from '../data/equipment.js?v=mxj08s3f';
-import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj08s3f';
-import { COLUMNS, OPENINGS } from '../data/site.js?v=mxj08s3f';
-import { FEATURES_EAST } from '../data/architecture.js?v=mxj08s3f';
-import { renderSkyQuestPlan } from '../plan/skyquest-plan.js?v=mxj08s3f';
+import { addSkyQuest } from './skyquest.js?v=mxj0v1dl';
+import { createReveal } from './skyquest-reveal.js?v=mxj0v1dl';
+import * as SQ from '../data/skyquest.js?v=mxj0v1dl';
+import { CATALOGUE } from '../data/equipment.js?v=mxj0v1dl';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj0v1dl';
+import { COLUMNS, OPENINGS } from '../data/site.js?v=mxj0v1dl';
+import { FEATURES_EAST } from '../data/architecture.js?v=mxj0v1dl';
+import { renderSkyQuestPlan } from '../plan/skyquest-plan.js?v=mxj0v1dl';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const UI = {
-  en: { sub: 'MAXI X · hands-only ceiling route · layout D', len: 'one-way', ta: 'athlete', tm: 'member', play: '▶ Reveal', rec: '● Record WebM', recOn: '● Recording…', show: 'Show the route highlight', fig: 'Demo climber (loops the route)', clash: 'Clash check', block: 'block', clashS: 'clash', advisory: 'advisory', loop: 'Turf Loop lap', levels: 'Levels', laps: 'laps', coord: 'Ceiling coordination (applied)', session: 'Session mode: club closed, crash mats laid', planBtn: '▦ Plan sheet', hour: 'Sky Monkey Hour — a session of its own', formats: 'Formats', extras: 'Extras', planTitle: 'General plan · variant D · route, session set-up and explanation' },
-  es: { sub: 'MAXI X · recorrido por el techo solo con las manos · distribución D', len: 'ida', ta: 'atleta', tm: 'socio', play: '▶ Revelar', rec: '● Grabar WebM', recOn: '● Grabando…', show: 'Mostrar el recorrido', fig: 'Escalador de demostración', clash: 'Control de interferencias', block: 'bloqueo', clashS: 'interferencia', advisory: 'aviso', loop: 'Vuelta al bucle', levels: 'Niveles', laps: 'vueltas', coord: 'Coordinación del techo (aplicada)', session: 'Modo sesión: club cerrado, colchonetas puestas', planBtn: '▦ Plano', hour: 'Sky Monkey Hour — una sesión propia', formats: 'Formatos', extras: 'Extras', planTitle: 'Plano general · variante D · recorrido, montaje de sesión y explicación' },
+  en: { sub: 'MAXI X · hands-only ceiling route · layout B', len: 'one-way', ta: 'athlete', tm: 'member', play: '▶ Reveal', rec: '● Record WebM', recOn: '● Recording…', show: 'Show the route highlight', fig: 'Demo climber (loops the route)', clash: 'Clash check', block: 'block', clashS: 'clash', advisory: 'advisory', loop: 'Turf Loop lap', levels: 'Levels', laps: 'laps', coord: 'Ceiling coordination (applied)', session: 'Session mode: club closed, crash mats laid', planBtn: '▦ Plan sheet', hour: 'Sky Monkey Hour — a session of its own', formats: 'Formats', extras: 'Extras', planTitle: 'General plan · variant B · route, session set-up and explanation' },
+  es: { sub: 'MAXI X · recorrido por el techo solo con las manos · distribución B', len: 'ida', ta: 'atleta', tm: 'socio', play: '▶ Revelar', rec: '● Grabar WebM', recOn: '● Grabando…', show: 'Mostrar el recorrido', fig: 'Escalador de demostración', clash: 'Control de interferencias', block: 'bloqueo', clashS: 'interferencia', advisory: 'aviso', loop: 'Vuelta al bucle', levels: 'Niveles', laps: 'vueltas', coord: 'Coordinación del techo (aplicada)', session: 'Modo sesión: club cerrado, colchonetas puestas', planBtn: '▦ Plano', hour: 'Sky Monkey Hour — una sesión propia', formats: 'Formatos', extras: 'Extras', planTitle: 'Plano general · variante B · recorrido, montaje de sesión y explicación' },
 };
 const L = (o, lang) => (o && typeof o === 'object' ? o[lang] ?? o.en : o);
 
@@ -34,14 +34,14 @@ const reveal = createReveal(sbfc, sq, {
 });
 window.__sq = { sq, reveal, data: SQ };
 
-// start on layout D, proposed, route fully shown
-sbfc.state.mode = 'proposed'; sbfc.state.layout = 'D'; sbfc.applyState();
+// start on layout B, proposed, route fully shown
+sbfc.state.mode = 'proposed'; sbfc.state.layout = 'B'; sbfc.applyState();
 sq.setReveal(1); sq.setDecor(1);
 
 // ── panel
 const catalogue = { ...CATALOGUE };
 for (const [k, v] of Object.entries(EXTRA_CATALOGUE)) catalogue[k] = { ...CATALOGUE[v.base], ...v };
-const clashes = SQ.checkSkyQuest({ layout: sbfc.LAYOUTS.D, columns: COLUMNS, openings: OPENINGS, catalogue, xSpots: FEATURES_EAST.filter((f) => f.kind === 'ceilx').map((f) => ({ id: f.id, at: f.c, size: f.size })) });
+const clashes = SQ.checkSkyQuest({ layout: sbfc.LAYOUTS.B, columns: COLUMNS, openings: OPENINGS, catalogue, xSpots: FEATURES_EAST.filter((f) => f.kind === 'ceilx').map((f) => ({ id: f.id, at: f.c, size: f.size })) });
 const est = { athlete: SQ.estimate('athlete'), member: SQ.estimate('member') };
 
 function renderPanel() {

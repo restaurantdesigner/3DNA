@@ -1,6 +1,6 @@
 // Editable investment calculator component (used by calculator.html and the presentation website).
-import { SCENARIOS, LINES, compute, IVA } from './costs.js?v=mxj08s3f';
-import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxj08s3f';
+import { SCENARIOS, LINES, compute, IVA } from './costs.js?v=mxj0v1dl';
+import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxj0v1dl';
 
 const T = {
   en: { scenario: 'Scenario', layout: 'Layout', iva: 'Show IVA (21%)', line: 'Budget line', basis: 'Basis', rate: 'Rate', amount: 'Amount (€)', works: 'Works & supply subtotal', net: 'Total excl. IVA', ivaL: 'IVA 21%', gross: 'Total incl. IVA', perm2: '€/m² gross (excl. IVA)', csv: 'Export CSV', reset: 'Reset edits', compare: 'Scenario comparison (excl. IVA)', eqUnits: 'equipment units',
@@ -10,11 +10,11 @@ const T = {
     disclaimer: 'HIPÓTESIS PRELIMINARES DE PLANIFICACIÓN — NO ES UN PRESUPUESTO. Las tarifas unitarias son órdenes de magnitud; el equipamiento usa medianas de tarifa de proveedor (sin IVA). Todas las cifras deben sustituirse por presupuestos de contratistas y proveedores tras levantamiento, verificación estructural y normativa.',
     m2g: '€/m² constr.', m2n: '€/m² útil', ls: 'partida alzada', eq: '× tarifa', pct: '% de', edited: 'editado', worksBase: 'obras', worksFees: 'obras + honorarios' },
 };
-const KEY = 'sbfc-calc-v2'; // v2: budget recalibrated to ≈380 k€, main layout D
+const KEY = 'sbfc-calc-v2'; // v2: budget recalibrated to ≈380 k€, main layout B
 
 export function mountCalculator(el, { lang = 'en', compact = false } = {}) {
   let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* ignore */ }
-  const st = { lang, scenario: saved.scenario || 'premium', layout: saved.layout || SELECTED, iva: !!saved.iva, overrides: saved.overrides || { economy: {}, premium: {}, flagship: {} } };
+  const st = { lang, scenario: saved.scenario || 'premium', layout: LAYOUTS[saved.layout] ? saved.layout : SELECTED, iva: !!saved.iva, overrides: saved.overrides || { economy: {}, premium: {}, flagship: {} } };
   const fmt = (n) => Math.round(n).toLocaleString(st.lang === 'es' ? 'es-ES' : 'en-GB');
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ scenario: st.scenario, layout: st.layout, iva: st.iva, overrides: st.overrides })); } catch { /* ignore */ } };
   el.classList.add('calc');

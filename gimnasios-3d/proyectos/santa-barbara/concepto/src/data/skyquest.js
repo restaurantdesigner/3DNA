@@ -1,4 +1,4 @@
-// SKY MONKEY QUEST — a hands-only ceiling route ("monkey-bar odyssey") for layout D (main option).
+// SKY MONKEY QUEST — a hands-only ceiling route ("monkey-bar odyssey") for layout B (main option).
 // Plan metres: X = east, Y = north (same frame as site.js / layouts.js). Heights above the finished floor.
 // The rig hangs from the soffit slab (clear height 2.80 m, ASSUMED until surveyed). Anchoring to be confirmed by a
 // structural engineer — see docs/SKY_QUEST.md.
@@ -6,7 +6,7 @@
 // Pure data + a pure clash checker: runs in the browser and in Node (`node tools/…` or a one-off import).
 // The ceiling-service geometry below MIRRORS src/viewer/building.js (ducts, LED runs, track rails, slats, downlights):
 // if that file changes, update CEILING here and re-run checkSkyQuest().
-import { pointInPolygon } from './geom.js?v=mxj08s3f';
+import { pointInPolygon } from './geom.js?v=mxj0v1dl';
 
 export const H = 2.8;
 
@@ -169,7 +169,7 @@ export function clockAt(d, profile = 'member') {
 }
 export const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-// ── ceiling services (mirror of src/viewer/building.js for layout D — heights below the soffit H)
+// ── ceiling services (mirror of src/viewer/building.js for layout B — heights below the soffit H)
 export const CEILING = {
   ducts: { r: 0.2, zAxis: H - 0.32, lines: [[[2.4, 13.6], [2.4, 29.6], [26.5, 29.6]], [[2.4, 13.6], [24.2, 13.6]], [[13.3, 13.6], [13.3, 8.0]]] }, // Ø400, bottom at 2.28 m
   ledRunZ: H - 0.36, // suspended linear LED runs, 1.8 m pitch along each zone's long axis (not in the tunnel / circulation: one run)
@@ -210,7 +210,7 @@ function segParam(p1, p2, q1, q2) { // parameter u (0..1) along q where p-segmen
   return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? u : null;
 }
 /**
- * Coordinated ceiling for layout D: ducts with raised flat-oval spans where the rig crosses them, LED runs stopped
+ * Coordinated ceiling for layout B: ducts with raised flat-oval spans where the rig crosses them, LED runs stopped
  * 0.30 m short of the rig, track rails cut back to 0.35 m from the rig (pieces < 1.0 m dropped).
  * Returns { ducts: [{ a, b, raised: [[s0, s1]] }], ledRuns, trackRails, changes: [{ en, es }] }.
  */
@@ -256,7 +256,7 @@ export function coordinateCeiling(layout, segs = [...SEGMENTS, LOOP_CLOSE]) {
   return { ducts, ledRuns: ledOut, trackRails: railOut, changes };
 }
 
-/** Hazard sets for layout D. */
+/** Hazard sets for layout B. */
 const NO_FLY_CATS = ['wet', 'staff'];
 const NO_FLY_IDS = ['south-exit']; // kept-clear vehicle ramp / secondary exit
 const MOVING_CARDIO = ['treadmill', 'spin-bike', 'upright-bike', 'air-bike', 'elliptical', 'rower', 'recumbent', 'stair'];
@@ -266,7 +266,7 @@ const CARDIO_CLEAR = (k) => (['treadmill', 'rower', 'elliptical'].includes(k) ? 
 const TALL = 2.0; // equipment taller than this cannot sit under the rig
 
 /**
- * Clash / rule check of the route against layout D. Returns [{ sev: 'block' | 'clash' | 'advisory', seg, what, at, d, fix }].
+ * Clash / rule check of the route against layout B. Returns [{ sev: 'block' | 'clash' | 'advisory', seg, what, at, d, fix }].
  * block    — breaks a hard rule from the brief (must be 0)
  * clash    — touches a ceiling service: needs coordination, the resolution is given in `fix`
  * advisory — operational note (equipment to move / park during Sky Monkey sessions)
@@ -367,7 +367,7 @@ export const SESSION = {
 /** Kit that staff wheel / lift off the lane before a session (light or castored). */
 export const SESSION_PARK = ['plyo-boxes', 'adjustable-bench', 'flat-bench', 'sled', 'foam-rack', 'mat', 'stability-ball', 'med-ball-rack'];
 /**
- * Session set-up for layout D: items to park (within 0.6 m of the rig centre line) and 1.2 × 1.0 m crash mats laid
+ * Session set-up for layout B: items to park (within 0.6 m of the rig centre line) and 1.2 × 1.0 m crash mats laid
  * along the whole route wherever the floor is free. Returns { park: [{ k, x, y }], mats: [{ c:[x,y], dir:[dx,dy], seg }] }.
  */
 export function sessionSetup(layout, catalogue, columns = []) {

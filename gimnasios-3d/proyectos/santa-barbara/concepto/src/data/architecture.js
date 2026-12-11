@@ -31,7 +31,7 @@ export const FEATURES = [
   { id: 'wayfinding-1', kind: 'wayfinding', a: [11.62, 7.0], b: [11.62, 10.8], z0: 1.6, z1: 2.1, text: '→ CHANGING · VESTUARIOS', name: { en: 'Wayfinding band', es: 'Banda de señalética' } },
 ];
 
-// ── EAST-ENTRANCE VARIANT (layout D): main entrance through Exit 1 on C/ Acera de Canasteros.
+// ── EAST-ENTRANCE VARIANT (layouts B and C): main entrance through Exit 1 on C/ Acera de Canasteros.
 // The south vehicle access becomes a glazed secondary exit; the south vestibule, its glazing and the
 // controlled door in the lounge screen are dropped; a new vestibule + reception + control line sit in the east bay.
 const DROP_EAST = new Set(['vestibule-north', 'vestibule-east', 'control-screen']);
@@ -62,7 +62,7 @@ export const PARTITIONS_EAST = [
 export const FEATURES_EAST = [
   // no mirror panel on the cardio-window side of the strength circuit: that edge is now the way into the cardio window
   ...FEATURES.filter((f) => !['reception-wall', 'facade-sign', 'mirror-strength', 'media-wall'].includes(f.id)),
-  // ── MAXI X brand system (client brief 2026-12-11): the curved X of the MAXI HOTELES logo as architecture
+  // ── MAXI X brand system (3DNA.ES proposal): the curved X, reinterpreted from the MAXI HOTELES symbol, as architecture
   { id: 'reception-x', kind: 'xmonument', double: true, face: [0, 1], a: [26.35, 12.84], b: [29.05, 12.84], z0: 0.0, z1: 2.62, name: { en: 'Monumental 2.3 m MAXI X — double-sided feature wall behind the reception desk (hall / café)', es: 'X MAXI monumental de 2,3 m — muro de doble cara tras la recepción (hall / café)' } },
   { id: 'portal-x', kind: 'xportal', face: [-0.99, -0.14], a: [29.157, 17.251], b: [29.369, 15.769], z0: 2.1, z1: 2.8, name: { en: 'Entrance portal at Exit 1 — graphite lining, LED reveal, X in the lintel', es: 'Portal de entrada en la Salida 1 — revestimiento grafito, línea LED, X en el dintel' } },
   { id: 'ceil-x-gallery', kind: 'ceilx', c: [13.4, 9.7], size: 2.2, rot: 0, name: { en: 'Suspended X light sculpture — gallery', es: 'Escultura de luz X suspendida — galería' } },
@@ -110,7 +110,13 @@ export const FEATURES_EAST = [
   { id: 'sign-acc', kind: 'hangsign', wall: true, a: [2.8, 14.35], b: [1.4, 14.35], z0: 2.15, z1: 2.45, text: 'ASEO ACCESIBLE', sub: 'ACCESSIBLE WC', name: { en: 'Door sign — accessible WC', es: 'Rótulo — aseo accesible' } },
 ];
 /** Architecture set used by a layout: 'default' (entrance on C/ Santa Bárbara) or 'east' (entrance on C/ Acera de Canasteros). */
-export const ARCH = { default: { partitions: PARTITIONS, features: FEATURES }, east: { partitions: PARTITIONS_EAST, features: FEATURES_EAST } };
+// layout C: the east entrance of B without the almacén opening and the new technical room
+const DROP_EASTC = new Set(['studio-front-e', 'tech-west', 'tech-south', 'tech-east']);
+export const ARCH = {
+  default: { partitions: PARTITIONS, features: FEATURES },
+  east: { partitions: PARTITIONS_EAST, features: FEATURES_EAST },
+  eastc: { partitions: PARTITIONS_EAST.filter((p) => !DROP_EASTC.has(p.id)), features: FEATURES_EAST },
+};
 export const archKey = (layout) => (layout && layout.arch) || 'default';
 export const archFor = (layout) => ARCH[archKey(layout)];
 

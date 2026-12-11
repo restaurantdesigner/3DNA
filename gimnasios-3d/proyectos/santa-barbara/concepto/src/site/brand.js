@@ -1,8 +1,8 @@
 // MAXI X brand-identity section of the presentation website: animated curved X, the four visual directions,
 // palette + materials, architectural applications, day / night, full-screen presentation, live link to the 3D twin.
-import { BRAND, CONCEPTS, DEFAULT_CONCEPT, X_APPLICATIONS, xPathD } from '../data/brand.js?v=mxj08s3f';
-import { ARCH } from '../data/architecture.js?v=mxj08s3f';
-import { COLUMNS } from '../data/site.js?v=mxj08s3f';
+import { BRAND, CONCEPTS, DEFAULT_CONCEPT, X_APPLICATIONS, xPathD } from '../data/brand.js?v=mxj0v1dl';
+import { ARCH } from '../data/architecture.js?v=mxj0v1dl';
+import { COLUMNS } from '../data/site.js?v=mxj0v1dl';
 
 const $ = (s, r = document) => r.querySelector(s);
 const sec = $('#brand');
@@ -54,7 +54,7 @@ if (sec) {
   if (em) em.innerHTML = `<svg viewBox="-60 -60 120 120"><path d="${xPathD(0, 0, 100)}"/></svg>`;
   // 2. a huge, faint, breathing X behind the headline
   $('#heroMark').innerHTML = `<svg viewBox="-60 -60 120 120"><path d="${xPathD(0, 0, 100)}"/></svg>`;
-  // 3. on the line drawing of the club: the X installations light up where they really are (layout D)
+  // 3. on the line drawing of the club: the X installations light up where they really are (layout B)
   const s = 100, X = (x) => (x + 1) * s, Y = (y) => (37.5 - y) * s;
   const marks = [];
   for (const f of ARCH.east.features) {

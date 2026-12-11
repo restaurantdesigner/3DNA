@@ -1,12 +1,12 @@
-// SKY MONKEY QUEST — plan sheet: the general plan of variant D (svgplan.js, unchanged) with the Quest overlaid and
+// SKY MONKEY QUEST — plan sheet: the general plan of variant B (svgplan.js, unchanged) with the Quest overlaid and
 // explained in its own side panel. Browser + Node.  renderSkyQuestPlan({ lang: 'es' | 'en', theme: 'light' | 'dark' })
-import { renderPlan } from './svgplan.js?v=mxj08s3f';
-import { LAYOUTS, EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj08s3f';
-import { COLUMNS } from '../data/site.js?v=mxj08s3f';
-import { CATALOGUE } from '../data/equipment.js?v=mxj08s3f';
-import { FEATURES_EAST } from '../data/architecture.js?v=mxj08s3f';
-import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H } from '../data/brand.js?v=mxj08s3f';
-import * as SQ from '../data/skyquest.js?v=mxj08s3f';
+import { renderPlan } from './svgplan.js?v=mxj0v1dl';
+import { LAYOUTS, EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj0v1dl';
+import { COLUMNS } from '../data/site.js?v=mxj0v1dl';
+import { CATALOGUE } from '../data/equipment.js?v=mxj0v1dl';
+import { FEATURES_EAST } from '../data/architecture.js?v=mxj0v1dl';
+import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H } from '../data/brand.js?v=mxj0v1dl';
+import * as SQ from '../data/skyquest.js?v=mxj0v1dl';
 
 // plan transform — must match svgplan.js (checked against the base viewBox below)
 const VB = { x0: -1.5, y0: -2.2, x1: 46, y1: 38.2 }, S = 100;
@@ -24,11 +24,11 @@ const GOLD = '#d6a35c', MAT = '#2e7d9a', LEVEL_COL = { bronze: '#c98a55', silver
 export function renderSkyQuestPlan(o = {}) {
   const lang = o.lang === 'en' ? 'en' : 'es', th = THEME[o.theme === 'dark' ? 'dark' : 'light'];
   const T = (en, es) => (lang === 'es' ? es : en);
-  const base = renderPlan({ mode: 'proposed', layout: 'D', lang, theme: o.theme === 'dark' ? 'dark' : 'light', show: { titleblock: false }, idPrefix: 'sq' });
+  const base = renderPlan({ mode: 'proposed', layout: 'B', lang, theme: o.theme === 'dark' ? 'dark' : 'light', show: { titleblock: false }, idPrefix: 'sq' });
   const vb = base.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
   if (!vb || +vb[1] !== (VB.x1 - VB.x0) * S || +vb[2] !== (VB.y1 - VB.y0) * S) throw new Error('svgplan.js viewBox changed — update VB in skyquest-plan.js');
   const W = +vb[1], Hh = +vb[2];
-  const layout = LAYOUTS.D, catalogue = { ...CATALOGUE };
+  const layout = LAYOUTS.B, catalogue = { ...CATALOGUE };
   for (const [k, v] of Object.entries(EXTRA_CATALOGUE || {})) catalogue[k] = { ...CATALOGUE[v.base], ...v };
   const segs = [...SQ.SEGMENTS, SQ.LOOP_CLOSE], half = SQ.RIG.width / 2;
   const setup = SQ.sessionSetup(layout, catalogue, COLUMNS);
@@ -122,7 +122,7 @@ export function renderSkyQuestPlan(o = {}) {
   const wrap = (t, size, fill, maxCh, weight = 400, lh = 1.3, x = X0) => { const words = String(t).split(' '); let line = ''; for (const w of words) { if ((line + ' ' + w).trim().length > maxCh) { text(line.trim(), size, fill, weight, size * lh, x); line = w; } else line += ' ' + w; } if (line.trim()) text(line.trim(), size, fill, weight, size * lh, x); };
   y += 30; p.push(`<image x="${X0}" y="${y}" height="40" width="${(40 * LOGO_W / LOGO_H).toFixed(1)}" href="${th === THEME.light ? LOGO_DARK : LOGO_WHITE}"/>`); y += 40;
   text('SKY MONKEY QUEST', 76, GOLD, 900, 100);
-  text(T('MAXI X Santa Bárbara · variant D · hands-only ceiling route', 'MAXI X Santa Bárbara · variante D · recorrido por el techo, solo con las manos'), 26, th.sub, 400, 44);
+  text(T('MAXI X Santa Bárbara · variant B · hands-only ceiling route', 'MAXI X Santa Bárbara · variante B · recorrido por el techo, solo con las manos'), 26, th.sub, 400, 44);
   y += 18;
   // KPIs
   const est = SQ.estimate('athlete').total, estM = SQ.estimate('member').total, nEl = Object.entries(SQ.ELEMENT_COUNT).reduce((a, [k, v]) => a + (k === 'rest' ? 0 : v), 0);

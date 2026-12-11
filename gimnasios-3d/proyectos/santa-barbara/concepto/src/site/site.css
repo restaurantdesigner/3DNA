@@ -355,3 +355,63 @@ footer { padding: 50px 0; border-top: 1px solid var(--line); color: var(--sub); 
 @keyframes xpulse { 50% { opacity: .35; transform: translateY(3px); } }
 @media (max-width: 900px) { #heroX { opacity: .3; width: 120vw; right: -30vw; } #heroMark { height: 90vh; left: -30vw; } }
 @media (prefers-reduced-motion: reduce) { #hero h1 em.xg path { animation: none; stroke-dashoffset: 0; } #heroX .pop { animation: none; opacity: 1; } #heroMark path, .scrollcue .xcue path { animation: none; } }
+
+/* brand statement (3DNA.ES proposal) */
+.bx-statement { margin-top: 34px; padding: 30px 34px; border: 1px solid color-mix(in srgb, var(--xc, #f3c98b) 45%, transparent); border-radius: 14px; background: linear-gradient(135deg, rgba(243,201,139,.08), rgba(255,255,255,.02)); max-width: 980px; }
+.bx-statement .bx-kicker { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--xc, #f3c98b); margin-bottom: 10px; }
+.bx-statement h3 { margin: 0 0 12px; font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; letter-spacing: -.01em; }
+.bx-statement p { margin: 0 0 10px; color: #d6d0c6; font-size: 16px; line-height: 1.6; }
+.bx-statement .bx-close { margin: 14px 0 0; color: #f3eee6; font-weight: 600; }
+
+/* animated plan behind the "open the 3D twin" poster */
+.viewer-frame .poster { overflow: hidden; }
+.viewer-frame .poster > div:not(.poster-plan) { position: relative; z-index: 2; padding: 26px 40px; border-radius: 18px; background: radial-gradient(ellipse at center, rgba(8,9,11,.82), rgba(8,9,11,.35) 70%, transparent); }
+.poster-plan { position: absolute; inset: -4%; z-index: 0; opacity: .55; animation: ppDrift 38s ease-in-out infinite alternate; pointer-events: none; }
+.poster-plan svg { width: 100%; height: 100%; display: block; }
+.poster-plan .pp-in { opacity: 0; animation: ppIn 1.2s ease-out forwards, ppPulse 9s 3s ease-in-out infinite; }
+.viewer-frame .poster::after { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, transparent 30%, rgba(8,9,11,.85) 100%); pointer-events: none; }
+.poster-scan { position: absolute; top: 0; bottom: 0; width: 22%; left: -25%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,122,26,.14), transparent); animation: ppScan 7s linear infinite; }
+.viewer-frame .poster:hover .poster-plan { opacity: .7; }
+@keyframes ppIn { to { opacity: 1; } }
+@keyframes ppPulse { 50% { filter: brightness(1.35); } }
+@keyframes ppDrift { from { transform: scale(1.04) translate(-1.5%, 1%); } to { transform: scale(1.14) translate(2%, -1.5%); } }
+@keyframes ppScan { to { left: 105%; } }
+@media (prefers-reduced-motion: reduce) { .poster-plan, .poster-plan .pp-in, .poster-scan { animation: none; opacity: .55; } .poster-plan .pp-in { opacity: 1; } }
+
+/* Sky Monkey Quest presentation */
+#skymonkey { background: radial-gradient(ellipse at 30% 40%, #1d1408 0%, #0b0c0e 60%); }
+.sm-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 26px; margin-top: 34px; align-items: start; }
+.sm-stage { position: relative; border: 1px solid #2a2a2e; border-radius: 16px; overflow: hidden; background: #08090b; aspect-ratio: 31.5 / 24; }
+.sm-plan, .sm-plan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sm-base { opacity: 0; transition: opacity 1.2s; filter: saturate(.55) brightness(.8); }
+#skymonkey.dropped .sm-base, #skymonkey.running .sm-base { opacity: .6; }
+.sm-r { fill: none; stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; filter: drop-shadow(0 0 14px currentColor); }
+#skymonkey.dropped .sm-r { animation: smDrop .9s cubic-bezier(.2,.9,.3,1) forwards; }
+.sm-loop { stroke-dasharray: 20 26; opacity: 0; }
+#skymonkey.dropped .sm-loop { animation: smFade .8s 3s forwards; stroke-dashoffset: 0; }
+.sm-r.done { stroke-width: 34; }
+.sm-st circle { fill: #0b0c0e; stroke: #f3c98b; stroke-width: 8; }
+.sm-st.start circle { stroke: #3ddc84; } .sm-st.finish circle { stroke: #ff5d5d; fill: #ff5d5d; }
+.sm-st text { fill: #f3eee6; font: 700 54px Inter, Arial, sans-serif; text-anchor: middle; letter-spacing: 2px; }
+.sm-stations { opacity: 0; transition: opacity .6s 1s; } #skymonkey.dropped .sm-stations { opacity: 1; }
+.sm-man { opacity: 0; transition: opacity .4s; } .sm-man .dot { fill: #fff; } .sm-man .halo { fill: rgba(255,255,255,.25); animation: smPulse 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sm-hud { position: absolute; left: 14px; top: 14px; right: 14px; display: flex; gap: 10px; flex-wrap: wrap; pointer-events: none; }
+.sm-hud > div { background: rgba(8,9,11,.82); border: 1px solid #2d2d31; border-radius: 10px; padding: 8px 14px; min-width: 104px; }
+.sm-hud small { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #9a958c; }
+.sm-hud b { font-size: 22px; font-variant-numeric: tabular-nums; color: #f3eee6; }
+.sm-hud .sm-seg { flex: 1; min-width: 180px; } .sm-hud .sm-seg b { font-size: 15px; color: #f3c98b; }
+.sm-ctrl { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 10px; align-items: center; }
+.sm-side h4 { margin: 22px 0 10px; }
+.sm-kpis { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
+.sm-levels { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.sm-levels li { display: grid; grid-template-columns: 14px 1fr; column-gap: 10px; font-size: 14px; }
+.sm-levels i { width: 14px; height: 14px; border-radius: 50%; margin-top: 3px; grid-row: span 2; }
+.sm-levels small { color: #9a958c; }
+.sm-list { list-style: none; padding: 0; margin: 18px 0 0; font-size: 13px; columns: 1; max-height: 300px; overflow: auto; }
+.sm-list li { display: grid; grid-template-columns: 10px 34px 1fr auto; gap: 8px; align-items: center; padding: 5px 6px; border-radius: 6px; color: #b8b2a8; transition: background .2s, color .2s; }
+.sm-list li i { width: 10px; height: 10px; border-radius: 2px; } .sm-list li span { color: #7c776f; font-variant-numeric: tabular-nums; }
+.sm-list li.on { background: rgba(243,201,139,.14); color: #fff; } .sm-list li.done { color: #6f6a62; }
+@keyframes smDrop { 0% { opacity: 0; transform: translateY(-120px); } 30% { opacity: 1; } 100% { opacity: 1; stroke-dashoffset: 0; transform: none; } }
+@keyframes smFade { to { opacity: .55; } }
+@keyframes smPulse { 50% { transform: scale(1.6); opacity: .4; } }
+@media (max-width: 900px) { .sm-grid { grid-template-columns: 1fr; } .sm-hud b { font-size: 17px; } }

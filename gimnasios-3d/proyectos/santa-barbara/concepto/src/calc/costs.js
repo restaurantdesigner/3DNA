@@ -1,11 +1,11 @@
 // Preliminary investment model — ALL FIGURES ARE PLANNING ASSUMPTIONS, NOT QUOTATIONS. Prices exclude IVA (21%).
-// 2026-12-11: rates recalibrated to the client's target budget — Premium, main layout D ≈ 380 k€ excl. IVA (lean fit-out:
+// 2026-12-11: rates recalibrated to the client's target budget — Premium, main layout B ≈ 380 k€ excl. IVA (lean fit-out:
 // existing slab, structure and façade openings reused; HVAC sized to the minimum RITE scheme). Equipment stays at supplier list medians.
 // Unit rates are order-of-magnitude allowances for Spanish (Granada) fit-out works, to be replaced by contractor
 // and supplier quotations. Equipment is computed bottom-up from the layout's equipment list using supplier tariff medians.
-import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxj08s3f';
-import { spec } from '../data/spec.js?v=mxj08s3f';
-import { GROSS_AREA, NET_AREA } from '../data/site.js?v=mxj08s3f';
+import { LAYOUTS, SELECTED } from '../data/layouts.js?v=mxj0v1dl';
+import { spec } from '../data/spec.js?v=mxj0v1dl';
+import { GROSS_AREA, NET_AREA } from '../data/site.js?v=mxj0v1dl';
 
 export const IVA = 0.21;
 export const SCENARIOS = {
@@ -51,6 +51,7 @@ export function compute(scenario, { layout = SELECTED, overrides = {}, withIva =
     if (L.unit === 'pct') continue;
     const o = overrides[L.id] || {}, rate = o.rate ?? L.rate[scenario];
     let qty, amount;
+    if (L.id === 'ramp-deck' && !LAYOUTS[layout].rampDeck) continue; // only layouts that level the ramp
     if (L.unit === 'eq') { qty = eq.total; amount = rate * eq.total; }
     else if (L.unit === 'ls') { qty = 1; amount = rate; }
     else { qty = QUANTITIES[L.unit]; amount = rate * qty; }

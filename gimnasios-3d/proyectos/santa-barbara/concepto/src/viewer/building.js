@@ -1,17 +1,17 @@
 // Builds the architectural model (existing + proposed) from the shared data modules.
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { PlanarMirror } from './reflector.js?v=mxj08s3f';
+import { PlanarMirror } from './reflector.js?v=mxj0v1dl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, WINDOWS, RAMP, BAYS, STALL_LINES, STREETS } from '../data/site.js?v=mxj08s3f';
-import { LAYOUTS } from '../data/layouts.js?v=mxj08s3f';
-import { ARCH, FLOOR_FINISH } from '../data/architecture.js?v=mxj08s3f';
-import { spec } from '../data/spec.js?v=mxj08s3f';
-import { pt, area, centroid, bbox, pointInPolygon, polygonArea } from '../data/geom.js?v=mxj08s3f';
-import { offsetPolygon, ZONE_COLORS } from '../plan/svgplan.js?v=mxj08s3f';
-import { getTexture, textTexture, mediaTexture, brandTexture, haloTextTextures } from './textures.js?v=mxj08s3f';
-import { X_STROKES } from '../data/brand.js?v=mxj08s3f';
-import { MAT, buildModel, contactShadow, buildCar } from './models.js?v=mxj08s3f';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, WINDOWS, RAMP, BAYS, STALL_LINES, STREETS } from '../data/site.js?v=mxj0v1dl';
+import { LAYOUTS } from '../data/layouts.js?v=mxj0v1dl';
+import { ARCH, FLOOR_FINISH } from '../data/architecture.js?v=mxj0v1dl';
+import { spec } from '../data/spec.js?v=mxj0v1dl';
+import { pt, area, centroid, bbox, pointInPolygon, polygonArea } from '../data/geom.js?v=mxj0v1dl';
+import { offsetPolygon, ZONE_COLORS } from '../plan/svgplan.js?v=mxj0v1dl';
+import { getTexture, textTexture, mediaTexture, brandTexture, haloTextTextures } from './textures.js?v=mxj0v1dl';
+import { X_STROKES } from '../data/brand.js?v=mxj0v1dl';
+import { MAT, buildModel, contactShadow, buildCar } from './models.js?v=mxj0v1dl';
 
 export const CX = 15, CY = 18.5;
 export const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));
@@ -317,7 +317,7 @@ export function buildWorld({ H, lang }) {
   ctxG.userData.proposedOnly = true;
   groups.partitions.add(partG); groups.features.add(featG); groups.context.add(ctxG);
   const PARTITIONS = set.partitions, FEATURES = set.features;
-  if (key === 'east') {
+  if (key.startsWith('east')) {
     // glazed main-entrance door set in Exit 1 (replaces the steel exit door), canopy line above
     const o = OPENINGS.find((x) => x.id === 'exit1'), off = ccw ? 0.15 : -0.15;
     partG.add(segBox(o.a, o.b, 0.03, 0.02, o.h - 0.05, MAT.glass, off));
@@ -388,7 +388,7 @@ export function buildWorld({ H, lang }) {
       featG.add(segBox(f.a, f.b, 0.02, f.z0 + 0.02, f.z0 + 0.05, MAT.led, 0.05));
     }
     else if (f.kind === 'screen') {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(lenF, hgt, 0.04), new THREE.MeshBasicMaterial({ map: mediaTexture(f.id === 'media-wall' ? 'cardio' : key === 'east' ? 'maxi' : 'brand'), toneMapped: false }));
+      const m = new THREE.Mesh(new THREE.BoxGeometry(lenF, hgt, 0.04), new THREE.MeshBasicMaterial({ map: mediaTexture(f.id === 'media-wall' ? 'cardio' : key.startsWith('east') ? 'maxi' : 'brand'), toneMapped: false }));
       m.position.copy(V(mid[0], mid[1], (f.z0 + f.z1) / 2)); m.rotation.y = ang; m.userData.emissiveFeature = true; featG.add(m);
     } else if (f.kind === 'ledwall') {
       const geos = [];

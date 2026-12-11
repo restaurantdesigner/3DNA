@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Inter, Arial, sans-serif">
-  <!-- Curved "X" brand mark — four naming / colour concepts (client reference, 2026-12-11).
+  <!-- Curved "X" brand mark — four naming / colour concepts (3DNA.ES brand exploration).
        The mark: two S-shaped strokes with vertical ends crossing at the centre. Used in 3D as the neon X (feature 'neon-x'). -->
   <defs>
     <path id="xs" d="M-38,-62 C-38,-12 38,12 38,62 M38,-62 C38,-12 -38,12 -38,62" fill="none" stroke-linecap="butt"/>

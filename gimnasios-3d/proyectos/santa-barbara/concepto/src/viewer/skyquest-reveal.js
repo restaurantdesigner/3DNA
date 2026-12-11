@@ -3,8 +3,8 @@
 // orbit view), so every recorded frame is exactly the posed frame. The HUD is HTML on screen and is also painted into
 // the recording canvas (a 2D canvas that copies the WebGL frame right after the viewer renders it).
 import * as THREE from 'three';
-import * as SQ from '../data/skyquest.js?v=mxj08s3f';
-import { COLUMNS } from '../data/site.js?v=mxj08s3f';
+import * as SQ from '../data/skyquest.js?v=mxj0v1dl';
+import { COLUMNS } from '../data/site.js?v=mxj0v1dl';
 
 export const TXT = {
   en: { title: 'SKY MONKEY QUEST', sub: 'MAXI X · hands-only ceiling route', c1: 'A black grid on the ceiling. Just design…?', c2: 'Look closer.', c3: (m) => `It is a route. ${m} m. Hands only.`, c4: 'Rolling rungs · leaps · cannonballs · chains · ropes', fin: 'FINISH · GOLD', est: 'est. athlete time', dist: 'distance', seg: 'segment', cp: 'CHECKPOINT', pacer: 'gold light = record pace', end: 'Sky Monkey Hour — when the club is yours.' },
@@ -155,7 +155,7 @@ export function createReveal(sbfc, sq, ui = {}) {
     sq.setLeaderboard(seq.lang, -1); seq.lbDone = false;
     seq.saved = { labels: state.labels, ceiling: state.ceiling, fov: camera.fov, pos: camera.position.clone(), target: controls.target.clone(), enabled: controls.enabled };
     if (state.view !== 'orbit') sbfc.setView('orbit');
-    state.mode = 'proposed'; state.layout = 'D'; state.labels = false; sbfc.applyState();
+    state.mode = 'proposed'; state.layout = 'B'; state.labels = false; sbfc.applyState();
     controls.enabled = false; seq.t = 0; seq.last = 0; seq.active = true;
     document.body.classList.add('sq-playing');
   }

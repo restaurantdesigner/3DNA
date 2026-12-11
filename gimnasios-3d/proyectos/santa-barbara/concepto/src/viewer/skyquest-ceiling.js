@@ -1,5 +1,5 @@
 // SKY MONKEY QUEST — ceiling coordination overlay (runtime only; building.js is not modified).
-// While the Quest is shown (proposed · layout D), the as-built ducts, LED runs and track rails of layout D are hidden
+// While the Quest is shown (proposed · layout B), the as-built ducts, LED runs and track rails of layout B are hidden
 // and redrawn with the coordination package from src/data/skyquest.js → coordinateCeiling():
 //   · flat-oval 600 × 200 duct sections raised over the rig (bottom 2.50 m) with 0.3 m transitions
 //   · suspended LED runs stopped 0.30 m short of the rig
@@ -7,14 +7,14 @@
 // When the Quest is hidden again, the originals come back.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SQ from '../data/skyquest.js?v=mxj08s3f';
+import * as SQ from '../data/skyquest.js?v=mxj0v1dl';
 
 const CX = 15, CY = 18.5;
 
 export function addCeilingCoordination(sbfc) {
   const { scene, LAYOUTS } = sbfc, H = sbfc.state.H || SQ.H;
   const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));
-  const C = SQ.coordinateCeiling(LAYOUTS.D);
+  const C = SQ.coordinateCeiling(LAYOUTS.B);
   const lg = scene.getObjectByName('layout-D');
   if (!lg) return null;
 
@@ -72,7 +72,7 @@ export function addCeilingCoordination(sbfc) {
   // ── trimmed LED runs (same section as building.js: 50 × 35 mm at H − 0.36)
   const ledByMat = new Map();
   for (const run of C.ledRuns) {
-    const z = LAYOUTS.D.zones.find((q) => q.id === run.zone), amber = z && ['arrival', 'recovery', 'mobility', 'studio'].includes(z.cat);
+    const z = LAYOUTS.B.zones.find((q) => q.id === run.zone), amber = z && ['arrival', 'recovery', 'mobility', 'studio'].includes(z.cat);
     const mat = (ledSrc.find((o) => o.userData.ledRun === (amber ? 'amber' : 'white')) || ledSrc[0] || {}).material; if (!mat) continue;
     const horiz = Math.abs(run.b[0] - run.a[0]) >= Math.abs(run.b[1] - run.a[1]), len = Math.hypot(run.b[0] - run.a[0], run.b[1] - run.a[1]);
     const g = new THREE.BoxGeometry(horiz ? len : 0.05, 0.035, horiz ? 0.05 : len), c = V((run.a[0] + run.b[0]) / 2, (run.a[1] + run.b[1]) / 2, H - 0.36);

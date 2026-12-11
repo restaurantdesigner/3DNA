@@ -1,13 +1,13 @@
-// SKY MONKEY QUEST — 3D overlay for the digital twin (layout D). Builds the ceiling rig, stations, the route highlight and an
+// SKY MONKEY QUEST — 3D overlay for the digital twin (layout B). Builds the ceiling rig, stations, the route highlight and an
 // animated figure into one group added to window.__sbfc.scene. No edits to the core viewer: everything is driven from
 // here and from quest.html. Coordinates: plan metres (X east, Y north) → three.js via V().
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SQ from '../data/skyquest.js?v=mxj08s3f';
-import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj08s3f';
-import { CATALOGUE } from '../data/equipment.js?v=mxj08s3f';
-import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj08s3f';
-import { COLUMNS } from '../data/site.js?v=mxj08s3f';
+import * as SQ from '../data/skyquest.js?v=mxj0v1dl';
+import { addCeilingCoordination } from './skyquest-ceiling.js?v=mxj0v1dl';
+import { CATALOGUE } from '../data/equipment.js?v=mxj0v1dl';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxj0v1dl';
+import { COLUMNS } from '../data/site.js?v=mxj0v1dl';
 
 const CX = 15, CY = 18.5;
 const V = (X, Y, h = 0) => new THREE.Vector3(X - CX, h, -(Y - CY));
@@ -334,7 +334,7 @@ export function addSkyQuest(sbfc, opts = {}) {
 
   // ── Sky Monkey Hour session set-up: folding crash mats along the whole route (club closed to everyone else)
   const catalogue = { ...CATALOGUE }; for (const [k, v] of Object.entries(EXTRA_CATALOGUE || {})) catalogue[k] = { ...CATALOGUE[v.base], ...v };
-  const setup = SQ.sessionSetup(sbfc.LAYOUTS.D, catalogue, COLUMNS);
+  const setup = SQ.sessionSetup(sbfc.LAYOUTS.B, catalogue, COLUMNS);
   const matGeo = [], seamGeo = [];
   for (const m of setup.mats) {
     const along = m.dir[0] ? 'x' : 'y', w = along === 'x' ? 0.98 : 1.2, d = along === 'x' ? 1.2 : 0.98, c = V(m.c[0], m.c[1], 0.06);
@@ -353,8 +353,8 @@ export function addSkyQuest(sbfc, opts = {}) {
   sbfc.scene.add(group);
   // ceiling coordination (raised duct sections, trimmed LED runs and track rails) — swapped in with the Quest
   const coord = addCeilingCoordination(sbfc);
-  // show only on the proposed layout D
-  const sync = () => { const v = sbfc.state.mode === 'proposed' && sbfc.state.layout === 'D'; group.visible = v; if (coord) coord.setActive(v); };
+  // show only on the proposed layout B
+  const sync = () => { const v = sbfc.state.mode === 'proposed' && sbfc.state.layout === 'B'; group.visible = v; if (coord) coord.setActive(v); };
   const tick = () => { sync(); requestAnimationFrame(tick); };
   tick(); setInterval(sync, 250); // rAF does not run in hidden tabs
   return { group, coord, setSession, sessionSetup: setup, figure: fig, poseFigure, setReveal, setDecor, ringBell, setPacer, setCheckpoints, setLeaderboard, highlights: hl, materials: M, V, totalLength: SQ.TOTAL_LENGTH, data: SQ };
