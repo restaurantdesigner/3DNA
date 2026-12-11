@@ -765,7 +765,17 @@ document.getElementById('privacy-policy-modal')?.addEventListener('click', (e) =
 // (the site has no advertising tags). Withdrawal: see stopGoogleAnalytics().
 function gaPush(){ (window.dataLayer = window.dataLayer || []).push(arguments); }
 
+// Development machine: no GA4 at all. The local dev server (localhost / 127.0.0.1) never loads
+// the tag, and automated test browsers set localStorage "3dna_dev_no_ga" = "1" before the page
+// loads, so test runs against 3dna.es are not counted either. Real visitors are unaffected.
+function isDevNoAnalytics() {
+  const h = window.location.hostname;
+  if (["localhost", "127.0.0.1", "::1", "[::1]"].includes(h) || /\.(localhost|test)$/.test(h)) return true;
+  try { return window.localStorage.getItem("3dna_dev_no_ga") === "1"; } catch (e) { return false; }
+}
+
 function loadGoogleAnalytics() {
+  if (isDevNoAnalytics()) { window["ga-disable-G-QGGREKNJDX"] = true; return; }
   window["ga-disable-G-QGGREKNJDX"] = false;
   if (window.__gaLoaded) {
     // accepted again after a withdrawal on the same page
