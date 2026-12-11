@@ -3,9 +3,9 @@
 // regulatory compliance is claimed: thicknesses, positions and coverages are indicative and drawn to explain the
 // concept. Plan coordinates are the project's site metres (X east, Y north, see src/data/site.js); h = metres above
 // the existing floor. Client-facing text is Spanish.
-import { pointInPolygon, centroid } from './geom.js?v=mxjd8yy2';
-import { PERIMETER, EXCLUDED } from './site.js?v=mxjd8yy2';
-import { H, SEGMENTS, LOOP_CLOSE, polyLength, coordinateCeiling, CEILING } from './skyquest.js?v=mxjd8yy2';
+import { pointInPolygon, centroid } from './geom.js?v=mxjdgfzb';
+import { PERIMETER, EXCLUDED } from './site.js?v=mxjdgfzb';
+import { H, SEGMENTS, LOOP_CLOSE, polyLength, coordinateCeiling, CEILING } from './skyquest.js?v=mxjdgfzb';
 
 export const DISCLAIMER = 'Propuesta preliminar de 3DNA.ES. Posiciones, espesores y coberturas son orientativos y no representan valores calculados ni cumplimiento normativo verificado.';
 export const SCHEMATIC = 'Esquema ilustrativo: no se dispone de levantamiento topográfico ni de mediciones acústicas del local.';

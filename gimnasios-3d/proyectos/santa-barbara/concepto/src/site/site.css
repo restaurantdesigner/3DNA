@@ -515,3 +515,24 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
   .sm-plan { position: relative; inset: auto; order: 1; aspect-ratio: 31.5 / 24; height: auto; }
   .sm-ctrl { position: static; order: 2; padding: 0 8px 10px; flex-wrap: wrap; }
 }
+
+/* hero call to action: the 3D twin (spinning wireframe cube, light running round the border) */
+@property --cta-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.cta3d { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 16px; padding: 14px 22px 14px 16px; border-radius: 16px; color: #fff !important; text-decoration: none !important; background: linear-gradient(135deg, #ff7a1a, #e0501a); box-shadow: 0 10px 40px #ff7a1a45, inset 0 1px 0 #ffffff40; transition: transform .25s, box-shadow .25s; }
+.cta3d::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: 18px; background: conic-gradient(from var(--cta-a), transparent 0 70%, #ffe2b8 82%, #fff 86%, transparent 92%); animation: ctaSpin 3.2s linear infinite; }
+.cta3d::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: inherit; }
+.cta3d:hover { transform: translateY(-2px); box-shadow: 0 16px 50px #ff7a1a66, inset 0 1px 0 #ffffff55; }
+.cta3d__cube { position: relative; flex: none; width: 34px; height: 34px; transform-style: preserve-3d; animation: ctaCube 7s linear infinite; }
+.cta3d__cube i { position: absolute; inset: 0; border: 1.6px solid #fff; border-radius: 3px; background: #ffffff14; }
+.cta3d__cube i:nth-child(1) { transform: translateZ(17px); } .cta3d__cube i:nth-child(2) { transform: rotateY(180deg) translateZ(17px); }
+.cta3d__cube i:nth-child(3) { transform: rotateY(90deg) translateZ(17px); } .cta3d__cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(17px); }
+.cta3d__cube i:nth-child(5) { transform: rotateX(90deg) translateZ(17px); } .cta3d__cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(17px); }
+.cta3d__txt { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.cta3d__txt b { font-size: 17px; font-weight: 700; line-height: 1.15; }
+.cta3d__txt small { font-size: 12px; font-weight: 500; letter-spacing: .04em; opacity: .85; }
+.cta3d__go { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-left: 6px; border-radius: 50%; background: #0b0c0e33; font-size: 18px; transition: transform .25s, background .25s; }
+.cta3d:hover .cta3d__go { transform: translateX(4px); background: #0b0c0e55; }
+@keyframes ctaSpin { to { --cta-a: 360deg; } }
+@keyframes ctaCube { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+@media (max-width: 600px) { .cta3d { width: 100%; } .cta3d__txt b { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .cta3d::before, .cta3d__cube { animation: none; } .cta3d__cube { transform: rotateX(-24deg) rotateY(35deg); } }
