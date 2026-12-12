@@ -1,12 +1,12 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxji8k5q';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxji8k5q';
-import { CATEGORY_META } from '../data/equipment.js?v=mxji8k5q';
-import { MATERIALS } from '../data/materials.js?v=mxji8k5q';
-import { spec } from '../data/spec.js?v=mxji8k5q';
-import { area } from '../data/geom.js?v=mxji8k5q';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxji8k5q';
-import { mountCalculator } from '../calc/calculator.js?v=mxji8k5q';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxkm43k1';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxkm43k1';
+import { CATEGORY_META } from '../data/equipment.js?v=mxkm43k1';
+import { MATERIALS } from '../data/materials.js?v=mxkm43k1';
+import { spec } from '../data/spec.js?v=mxkm43k1';
+import { area } from '../data/geom.js?v=mxkm43k1';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxkm43k1';
+import { mountCalculator } from '../calc/calculator.js?v=mxkm43k1';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -211,6 +211,19 @@ function zoning() {
 
 // ── equipment catalogue: a spreadsheet (sortable columns, category filter, totals row)
 let eqFilter = 'all', eqSort = { key: 'cat', dir: 1 };
+// phones: the same data as a two-level list; categories first, then one line per machine, its data on tap
+function equipmentMobile(all, cats, COLS, es) {
+  const sum = (l) => l.reduce((t, a) => t + (a.s.price || 0) * a.n, 0), units = (l) => l.reduce((t, a) => t + a.n, 0), eur = (v) => (v ? fmt(v) + ' €' : '—');
+  const spc = (a) => COLS.filter((c) => ['clr', 'price', 'src'].includes(c.key)).map((c) => `<div><dt>${c.label}</dt><dd>${c.txt(a)}${c.unit && c.txt(a) !== '—' ? ' ' + c.unit : ''}</dd></div>`).join('');
+  const item = (a) => `<details class="eqm-it" name="eqm-it"><summary><b>${L(a.s.name)}</b><span class="q">×${a.n}</span><span class="p">${eur((a.s.price || 0) * a.n)}</span></summary>
+    <dl><div><dt>${es ? 'Ancho × fondo × alto' : 'Width × depth × height'}</dt><dd>${[a.s.w, a.s.d, a.s.h].map((v) => v.toFixed(2)).join(' × ')} m</dd></div>${spc(a)}</dl>
+    <button type="button" class="eqm-3d" data-k="${a.k}">${es ? 'Ver en 3D' : 'View in 3D'} →</button></details>`;
+  const group = (c) => {
+    const l = all.filter((a) => a.s.cat === c).sort((a, b) => L(a.s.name).localeCompare(L(b.s.name), lang));
+    return `<details class="eqm-cat" name="eqm-cat"><summary><i style="background:${CATEGORY_META[c].color}"></i><b>${L(CATEGORY_META[c])}</b><span class="q">${units(l)} ${es ? 'uds.' : 'pcs'}</span><span class="p">${eur(sum(l))}</span></summary>${l.map(item).join('')}</details>`;
+  };
+  return `<div class="eqm">${cats.map(group).join('')}<div class="eqm-tot"><b>Total</b><span class="q">${units(all)} ${es ? 'uds.' : 'pcs'}</span><span class="p">${eur(sum(all))}</span></div></div>`;
+}
 function equipment() {
   const es = lang === 'es', lay = LAYOUTS[SELECTED], agg = new Map();
   for (const it of lay.items) { const s = spec(it.k); if (!agg.has(it.k)) agg.set(it.k, { k: it.k, s, n: 0 }); agg.get(it.k).n++; }
@@ -248,10 +261,11 @@ function equipment() {
     <thead><tr><th class="rn">#</th>${COLS.map((c) => `<th class="${c.num ? 'num' : ''}${eqSort.key === c.key ? ' sorted' : ''}" data-key="${c.key}" aria-sort="${eqSort.key === c.key ? (eqSort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button">${c.label}${c.unit ? ` <small>${c.unit}</small>` : ''}<span class="ar">${arrow(c.key)}</span></button></th>`).join('')}<th class="act"></th></tr></thead>
     <tbody>${rows.map((a, i) => `<tr><td class="rn">${i + 1}</td>${COLS.map((c) => cell(c, a)).join('')}<td class="act"><button data-k="${a.k}" title="${es ? 'Ver en 3D' : 'View in 3D'}">3D →</button></td></tr>`).join('')}</tbody>
     <tfoot><tr><td class="rn"></td><td colspan="6">${es ? 'Total de la selección' : 'Selection total'}</td><td class="num">${units}</td><td></td><td class="num tot">${fmt(total)}</td><td colspan="2"></td></tr></tfoot>
-  </table></div>`;
+  </table></div>` + equipmentMobile(all, cats, COLS, es);
+  $$('#eqGrid .eqm-3d').forEach((b) => (b.onclick = () => focus3D(b.dataset.k)));
   $$('#eqGrid th[data-key] button').forEach((b) => (b.onclick = () => { const k = b.parentElement.dataset.key; const c = COLS.find((x) => x.key === k); eqSort = { key: k, dir: eqSort.key === k ? -eqSort.dir : (c.num ? -1 : 1) }; equipment(); }));
   $$('#eqGrid td.act button').forEach((b) => (b.onclick = () => focus3D(b.dataset.k)));
-  $('#eqTotal').innerHTML = `${es ? 'Importes en euros sin IVA (medianas de tarifa de proveedor; no es un presupuesto). Pulsa un encabezado para ordenar.' : 'Amounts in euros excl. IVA (supplier list-price medians; not a quotation). Click a header to sort.'}${eqFilter === 'all' || eqFilter === 'fixture' ? (es ? ' «Mobiliario e instalaciones» (recepción, café, vestuarios, estudio, oficina e instalaciones) no lleva precio unitario: se presupuesta en la calculadora de inversión como partidas de obra y mobiliario.' : ' “Fixtures & furniture” (reception, café, changing rooms, studio, office and services) has no unit price: it is costed in the investment calculator as fit-out and furniture lines.') : ''} <a href="docs/equipment_schedule_${SELECTED}.csv" download>${es ? 'Descargar CSV' : 'Download CSV'}</a>`;
+  $('#eqTotal').innerHTML = `${es ? 'Importes en euros sin IVA (medianas de tarifa de proveedor; no es un presupuesto).<span class="eq-sort"> Pulsa un encabezado para ordenar.</span>' : 'Amounts in euros excl. IVA (supplier list-price medians; not a quotation).<span class="eq-sort"> Click a header to sort.</span>'}${eqFilter === 'all' || eqFilter === 'fixture' ? (es ? ' «Mobiliario e instalaciones» (recepción, café, vestuarios, estudio, oficina e instalaciones) no lleva precio unitario: se presupuesta en la calculadora de inversión como partidas de obra y mobiliario.' : ' “Fixtures & furniture” (reception, café, changing rooms, studio, office and services) has no unit price: it is costed in the investment calculator as fit-out and furniture lines.') : ''} <a href="docs/equipment_schedule_${SELECTED}.csv" download>${es ? 'Descargar CSV' : 'Download CSV'}</a>`;
 }
 
 // ── materials

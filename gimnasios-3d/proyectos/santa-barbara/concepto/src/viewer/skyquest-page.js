@@ -1,12 +1,12 @@
 // quest.html glue: waits for the viewer (window.__sbfc), adds the SKY MONKEY QUEST overlay, the side panel and the reveal.
-import { addSkyQuest } from './skyquest.js?v=mxji8k5q';
-import { createReveal } from './skyquest-reveal.js?v=mxji8k5q';
-import * as SQ from '../data/skyquest.js?v=mxji8k5q';
-import { CATALOGUE } from '../data/equipment.js?v=mxji8k5q';
-import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxji8k5q';
-import { COLUMNS, OPENINGS } from '../data/site.js?v=mxji8k5q';
-import { FEATURES_EAST } from '../data/architecture.js?v=mxji8k5q';
-import { renderSkyQuestPlan } from '../plan/skyquest-plan.js?v=mxji8k5q';
+import { addSkyQuest } from './skyquest.js?v=mxkm43k1';
+import { createReveal } from './skyquest-reveal.js?v=mxkm43k1';
+import * as SQ from '../data/skyquest.js?v=mxkm43k1';
+import { CATALOGUE } from '../data/equipment.js?v=mxkm43k1';
+import { EXTRA_CATALOGUE } from '../data/layouts.js?v=mxkm43k1';
+import { COLUMNS, OPENINGS } from '../data/site.js?v=mxkm43k1';
+import { FEATURES_EAST } from '../data/architecture.js?v=mxkm43k1';
+import { renderSkyQuestPlan } from '../plan/skyquest-plan.js?v=mxkm43k1';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);

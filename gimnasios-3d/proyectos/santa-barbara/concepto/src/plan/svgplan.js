@@ -1,11 +1,11 @@
 // SVG plan renderer (browser + Node). Produces existing-condition and proposed plans from the shared data.
-import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H, xPathD } from '../data/brand.js?v=mxji8k5q';
-import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, WINDOWS, RAMP, VADO_RAMP, BAYS, STALL_LINES, STREETS, TEXT_LABELS, GROSS_AREA } from '../data/site.js?v=mxji8k5q';
-import { LAYOUTS } from '../data/layouts.js?v=mxji8k5q';
-import { archFor } from '../data/architecture.js?v=mxji8k5q';
-import { spec, footprint, clearancePoly } from '../data/spec.js?v=mxji8k5q';
-import { CATEGORY_META } from '../data/equipment.js?v=mxji8k5q';
-import { area, centroid, polygonArea, rectPoly, bbox } from '../data/geom.js?v=mxji8k5q';
+import { LOGO_WHITE, LOGO_DARK, LOGO_W, LOGO_H, xPathD } from '../data/brand.js?v=mxkm43k1';
+import { PERIMETER, EXCLUDED, STORAGE, COLUMNS, OPENINGS, WINDOWS, RAMP, VADO_RAMP, BAYS, STALL_LINES, STREETS, TEXT_LABELS, GROSS_AREA } from '../data/site.js?v=mxkm43k1';
+import { LAYOUTS } from '../data/layouts.js?v=mxkm43k1';
+import { archFor } from '../data/architecture.js?v=mxkm43k1';
+import { spec, footprint, clearancePoly } from '../data/spec.js?v=mxkm43k1';
+import { CATEGORY_META } from '../data/equipment.js?v=mxkm43k1';
+import { area, centroid, polygonArea, rectPoly, bbox } from '../data/geom.js?v=mxkm43k1';
 
 export const ZONE_COLORS = {
   arrival: '#ffb000', staff: '#7b8290', wet: '#4fa3c7', circulation: '#59606b', cardio: '#ff7a1a', strength: '#ffc24d',

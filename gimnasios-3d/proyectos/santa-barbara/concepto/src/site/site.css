@@ -473,22 +473,7 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
 /* phones: no sideways page movement; the equipment sheet and the cost table become stacked cards */
 @media (max-width: 700px) {
   html, body { max-width: 100%; overflow-x: hidden; }
-  .sheet { max-height: none; overflow: visible; border: 0; background: none; }
-  .sheet table, .sheet tbody, .sheet tfoot { display: block; }
-  .sheet thead { display: none; }
-  .sheet tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 14px 14px 12px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: #0d0e10; }
-  .sheet tbody tr:nth-child(even) td, .sheet tbody tr:hover td { background: none; }
-  .sheet td { display: block; padding: 0; border: 0; white-space: normal; text-align: left !important; font-size: 13px; }
-  .sheet td[data-l]::before { content: attr(data-l); display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); margin-bottom: 1px; }
-  .sheet td.rn { display: none; }
-  .sheet td.nm { grid-column: 1 / -1; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-  .sheet td.nm::before { display: none !important; }
-  .sheet td.act { grid-column: 1 / -1; width: auto; margin-top: 6px; }
-  .sheet td.act button { padding: 10px 12px; font-size: 13px; }
-  .sheet td.act button { width: 100%; }
-  .sheet tfoot tr { display: flex; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #17181b; }
-  .sheet tfoot td { position: static; display: block; padding: 0; border: 0; background: none; }
-  .sheet tfoot td:empty, .sheet tfoot td.rn { display: none; }
+  .sheet, #eqFilters, .eq-sort { display: none; } /* replaced by the .eqm list */
   .calc-table-wrap { overflow: visible; border: 0; }
   .calc-table { min-width: 0; }
   .calc-table thead { display: none; }
@@ -563,3 +548,32 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
 .vf-full { position: absolute; top: 12px; right: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px; background: #07090cb3; border: 1px solid #ffffff26; color: var(--fg) !important; font-size: 13px; font-weight: 600; text-decoration: none !important; backdrop-filter: blur(6px); transition: border-color .2s, color .2s; }
 .vf-full:hover { border-color: #4bb8ff; color: #bfe6ff !important; }
 .viewer-ctrl .shr { margin-left: auto; }
+
+/* equipment on phones: categories, then one line per machine, data on tap */
+.eqm { display: none; }
+@media (max-width: 700px) {
+  .eqm { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0d0e10; font-variant-numeric: tabular-nums; }
+  .eqm summary, .eqm-tot { display: grid; grid-template-columns: 1fr auto 74px 12px; gap: 8px; align-items: center; }
+  .eqm summary { list-style: none; cursor: pointer; }
+  .eqm summary::-webkit-details-marker { display: none; }
+  .eqm summary::after { content: ""; width: 6px; height: 6px; border: solid var(--sub); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); justify-self: center; transition: transform .2s; }
+  .eqm details[open] > summary::after { transform: rotate(-135deg); border-color: var(--acc); }
+  .eqm summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+  .eqm .q { color: var(--sub); font-size: 12px; white-space: nowrap; }
+  .eqm .p { text-align: right; font-size: 13px; white-space: nowrap; }
+  .eqm-cat { border-bottom: 1px solid var(--line); }
+  .eqm-cat > summary { grid-template-columns: 8px 1fr auto 74px 12px; min-height: 48px; padding: 6px 12px; font-size: 14px; line-height: 1.25; }
+  .eqm-cat > summary i { width: 8px; height: 8px; border-radius: 2px; }
+  .eqm-cat[open] > summary { background: #17181b; }
+  .eqm-it { border-top: 1px solid #ffffff10; }
+  .eqm-it > summary { min-height: 44px; padding: 5px 12px 5px 28px; font-size: 13px; line-height: 1.25; }
+  .eqm-it > summary b { font-weight: 500; }
+  .eqm-it[open] { background: #ffffff08; }
+  .eqm-it dl { margin: 0; padding: 4px 12px 0 28px; font-size: 12.5px; }
+  .eqm-it dl div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  .eqm-it dt { color: var(--sub); }
+  .eqm-it dd { margin: 0; text-align: right; white-space: nowrap; }
+  .eqm-3d { margin: 6px 12px 12px 28px; min-height: 40px; padding: 0 14px; border: 1px solid var(--acc); border-radius: 8px; background: none; color: var(--acc); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .eqm-tot { min-height: 48px; padding: 6px 12px; background: #17181b; font-size: 14px; }
+  .eqm-tot .p { color: var(--acc); font-weight: 700; }
+}
