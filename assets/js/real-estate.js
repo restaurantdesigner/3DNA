@@ -155,11 +155,14 @@
   var enterLabel = fs ? fs.getAttribute("aria-label") : "";
   var exitLabel = fs ? (fs.getAttribute("data-exit") || enterLabel) : "";
   var frame = null;
+  // phones: nothing loads until the visitor asks for it, and the model opens straight on the villa
+  // (intro=0: no landing screen, no globe flight; the globe still loads when «ubicación» is chosen)
+  var phone = window.matchMedia && matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   var open = function (auto) {
     if (frame) return;
     box.classList.add("is-loading");
     frame = document.createElement("iframe");
-    frame.src = box.getAttribute("data-src");
+    frame.src = box.getAttribute("data-src") + (phone ? "&intro=0" : "");
     frame.title = box.getAttribute("data-title") || "";
     frame.setAttribute("allow", "fullscreen; xr-spatial-tracking");
     frame.setAttribute("allowfullscreen", "");
@@ -172,7 +175,7 @@
   go.addEventListener("click", open);
   // the model starts loading as the block nears the screen, so it opens on the app's own branded landing
   // screen; without IntersectionObserver the poster button stays the way in
-  if ("IntersectionObserver" in window) {
+  if (!phone && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); open(true); }
     }, { rootMargin: "300px 0px" });
@@ -187,6 +190,7 @@
     }, { threshold: [0, 0.6, 1] }).observe(box);
   }
   var enter = function () {
+    if (phone) { open(); return; }
     open(true);
     var tries = 0;
     var tick = function () {

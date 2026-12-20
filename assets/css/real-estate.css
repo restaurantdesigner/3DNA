@@ -577,8 +577,11 @@ html.re-viewer-lock, html.re-viewer-lock body { overflow: hidden; }
 @media (max-width: 760px) { .re-land__media picture img { object-position: 50% 50%; } }
 /* hero.imageMobile: on phones the copy sits in the sky above the house */
 @media (max-width: 760px) {
-  .re-land--pic-m .re-land__copy { --u: 3.4vw; bottom: auto; top: calc(var(--layout-header-h, 68px) + env(safe-area-inset-top, 0px) + 44px); }
-  .re-land--pic-m .re-land__shade { background: linear-gradient(180deg, rgba(10,9,7,.42) 0%, rgba(10,9,7,.24) 34%, rgba(10,9,7,0) 50%); }
+  .re-land--pic-m .re-land__copy { --u: 3vw; top: auto; bottom: calc(5vh + env(safe-area-inset-bottom, 0px)); }
+  .re-land--pic-m .re-land__shade { background: linear-gradient(0deg, rgba(10,9,7,.6) 0%, rgba(10,9,7,.34) 26%, rgba(10,9,7,0) 46%), linear-gradient(180deg, rgba(10,9,7,.3) 0%, rgba(10,9,7,0) 16%); }
+  .re-land--pic-m .re-land__kicker { font-size: 10.5px; letter-spacing: .12em; }
+  .re-land--pic-m .re-land__sub { font-size: 14px; line-height: 1.3; }
+  .re-land--pic-m .re-land__cta { font-size: 14px; }
 }
 /* phones: the model's own controls fill its bottom edge, so the fullscreen button sits top right and the
    floating WhatsApp button steps aside while the model fills the screen */
