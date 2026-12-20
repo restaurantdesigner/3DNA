@@ -119,8 +119,15 @@ function loadViewer() {
 addEventListener('sbfc-send', (e) => { if (e.detail.soft && !frame) return; const { soft, ...m } = e.detail; send(m); }); // from the brand section (src/site/brand.js)
 function send(msg) { if (!frame) loadViewer(); if (!ready) { queue.push(msg); return; } frame.contentWindow.postMessage(msg, '*'); }
 // «Explorar instalaciones técnicas» → open the viewer straight into MODO TÉCNICO (all systems)
-$('#btnInfra')?.addEventListener('click', () => { $('#viewerFrame').scrollIntoView({ behavior: 'smooth', block: 'center' }); send({ type: 'sbfc:tech', value: 'all' }); });
-function focus3D(key) { $('#twin').scrollIntoView({ behavior: 'smooth' }); send({ type: 'sbfc:focusItem', key }); }
+$('#btnInfra')?.addEventListener('click', () => { toStage(); send({ type: 'sbfc:tech', value: 'all' }); });
+// the twin fills one screen under the site header (.twin-stage): every jump to it lands there
+// (images and reveals above it can still change height while scrolling: land again, exactly, once it settles)
+function toStage(smooth = true) {
+  const el = $('.twin-stage') || $('#twin'); el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  const fix = () => { const off = el.getBoundingClientRect().top - 68; if (Math.abs(off) > 3) scrollTo({ top: scrollY + off, behavior: 'instant' }); };
+  setTimeout(fix, smooth ? 1100 : 250); setTimeout(fix, 2200);
+}
+function focus3D(key) { toStage(); send({ type: 'sbfc:focusItem', key }); }
 // animated plan of the main layout behind the "open the 3D twin" button: zones light up one by one, the X
 // installations glow, a scan line sweeps across and the camera drifts slowly over the drawing
 function posterPlan() {
@@ -194,7 +201,10 @@ function initViewerCtrl() {
   $$('#vcMode button').forEach((b) => (b.onclick = () => { send({ type: 'sbfc:mode', value: b.dataset.v }); $$('#vcMode button').forEach((x) => x.classList.toggle('on', x === b)); }));
   $$('#vcView button').forEach((b) => (b.onclick = () => { send({ type: 'sbfc:view', value: b.dataset.v }); $$('#vcView button').forEach((x) => x.classList.toggle('on', x === b)); }));
   $$('#vcLight button').forEach((b) => (b.onclick = () => setLight(b.dataset.v)));
-  $$('.light-card').forEach((c) => (c.onclick = () => { setLight(c.dataset.v); $('#twin').scrollIntoView({ behavior: 'smooth' }); }));
+  $$('.light-card').forEach((c) => (c.onclick = () => { setLight(c.dataset.v); toStage(); }));
+  // «Explorar el gemelo digital 3D» (hero) and #twin links: scroll to the full-screen twin and start it
+  $$('a[href="#twin"]').forEach((a) => (a.onclick = (ev) => { ev.preventDefault(); history.replaceState(null, '', '#twin'); toStage(); loadViewer(); }));
+  if (location.hash === '#twin') setTimeout(() => toStage(false), 300);
 }
 function setLight(v) { send({ type: 'sbfc:lighting', value: v }); $$('#vcLight button').forEach((x) => x.classList.toggle('on', x.dataset.v === v)); }
 
