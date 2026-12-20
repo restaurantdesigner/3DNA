@@ -24,6 +24,11 @@ const present = (v) => v != null && v !== "" && v !== false && !(Array.isArray(v
 const LOCALES = { es: "es-ES", en: "en-GB", ru: "ru-RU", uk: "uk-UA" };
 const CATEGORIES = ["residential", "commercial", "land"];
 const STATUSES = ["available", "reserved", "sold"];
+// Lucide outline icons (ISC) for listing.amenityGrid, 24 x 24 paths
+const LUCIDE = require("../assets/data/icons-lucide.json");
+const lucide = (name) => LUCIDE[name] && name !== "_comment"
+  ? `<svg class="re-amen__ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${LUCIDE[name]}</svg>`
+  : "";
 
 // line icons (currentColor), 20 × 20
 const ICON = {
@@ -59,15 +64,18 @@ function createRealEstate(data, i18n, { whatsappNumber, absolute, sectionPath, h
   // page only with its label, and never in what machines read as a fact: meta description, link
   // preview cards, llms.txt or structured data.
   const priceVerified = (p) => p.priceStatus === "verified";
+  // optional per-listing wording: priceLabel {es,…} with {price} (e.g. "Precio estimado desde {price}"),
+  // used on the card and as the big figure; priceNote {es,…} replaces the generic indicative note
+  const ownLabel = (p, lang) => (p.priceLabel && tx(p.priceLabel, lang) ? fill(tx(p.priceLabel, lang), { price: money(p.price, lang) }) : null);
   const price = (p, lang) => (present(p.price)
-    ? (priceVerified(p) ? money(p.price, lang) : fill(T(lang).priceIndicative, { price: money(p.price, lang) }))
+    ? (ownLabel(p, lang) || (priceVerified(p) ? money(p.price, lang) : fill(T(lang).priceIndicative, { price: money(p.price, lang) })))
     : devFrom(p) != null ? fill(T(lang).priceFromDev, { price: money(devFrom(p), lang) })
     : null);
   const summaryPrice = (p, lang) => (present(p.price) ? (priceVerified(p) ? money(p.price, lang) : null)
     : devFrom(p) != null ? fill(T(lang).priceFromDev, { price: money(devFrom(p), lang) }) : null);
   // beside a big price figure the note right under it carries the label
-  const headPrice = (p, lang) => (present(p.price) ? money(p.price, lang) : price(p, lang));
-  const indicativeNote = (p, lang, cls) => (present(p.price) && !priceVerified(p) ? `<p class="${cls}">${esc(T(lang).priceIndicativeNote)}</p>` : "");
+  const headPrice = (p, lang) => (present(p.price) ? ownLabel(p, lang) || money(p.price, lang) : price(p, lang));
+  const indicativeNote = (p, lang, cls) => (present(p.price) && !priceVerified(p) ? `<p class="${cls}">${esc((p.priceNote && tx(p.priceNote, lang)) || T(lang).priceIndicativeNote)}</p>` : "");
   const sortPrice = (p) => (present(p.price) ? p.price : devFrom(p));
   // bedrooms: a number, or [min, max] when a type comes in two sizes
   const beds = (p) => (Array.isArray(p.bedrooms) ? p.bedrooms : present(p.bedrooms) ? [p.bedrooms, p.bedrooms] : null);
@@ -287,7 +295,7 @@ ${used.map((pp) => `      <li><a class="re-ptile" href="?p=${pp.key}#re-listings
   </div>
 </header>
 ${seaHtml(lang)}
-${list.length ? `${purposesHtml(lang)}
+${list.length ? `
 <section class="re-list" id="re-listings" aria-labelledby="re-list-t">
   <div class="re-wrap re-list__head">
     <h2 class="re-h2" id="re-list-t">${esc(heading(lang))}</h2>
@@ -301,6 +309,7 @@ ${sorted.map((p) => card(p, lang)).join("\n")}
     <div class="re-empty" data-re-none hidden><p>${esc(t.filters.none)}</p><button type="button" class="re-btn" data-re-reset>${esc(t.filters.reset)}</button></div>
   </div>
 </section>
+${purposesHtml(lang)}
 ${featuredHtml(lang)}` : ""}
 ${searchHtml(lang)}`;
   }
@@ -384,11 +393,38 @@ ${lists}
     const photos = all.map((im) => ({ src: im.src, width: im.width, height: im.height, alt: tx(im.alt, lang) || "" }));
     const sec = (id, h, body) => `<section class="re-sec" aria-labelledby="${id}"><h2 class="re-h2" id="${id}">${esc(h)}</h2>${body}</section>`;
 
+    // optional askImage {src, position}: one of the listing's photos (by src) behind the enquiry panel,
+    // a 3:4 photographic panel instead of the white card
+    // optional closingImage {src, position}: one of the listing's photos, full width, last before the other listings
+    const closePhoto = p.closingImage && p.closingImage.src ? all.find((im) => im.src === p.closingImage.src) : null;
+    const closingHtml = closePhoto ? `<figure class="re-closing"${p.closingImage.position ? ` style="--re-closing-pos:${esc(p.closingImage.position)}"` : ""}>${img(closePhoto, lang, { attrs: ' loading="lazy"' })}${tx(p.closingImage.text, lang) ? `<figcaption class="re-closing__copy">${p.hero && p.hero.logo ? `<img class="re-closing__logo" src="${esc(p.hero.logo.src)}" width="${p.hero.logo.width}" height="${p.hero.logo.height}" alt="" loading="lazy" decoding="async">` : ""}${tx(p.closingImage.kicker, lang) ? `<span class="re-closing__kicker">${esc(tx(p.closingImage.kicker, lang))}</span>` : ""}<span class="re-closing__line">${esc(tx(p.closingImage.text, lang)).replace(/\n/g, "<br>")}</span><button class="re-closing__cta open-panel" type="button" data-panel-message="${esc(fill(t.ask.formMessage, vars))}" data-track="start_project_clicked" data-track-location="property_closing">${esc(t.ask.request || t.ask.form)}<svg viewBox="0 0 28 12" aria-hidden="true" focusable="false"><path d="M0 6h26M21 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></figcaption>` : ""}</figure>
+` : "";
+    const askPhoto = p.askImage && p.askImage.src ? all.find((im) => im.src === p.askImage.src) : null;
     const blocks = [];
-    if (description.length) blocks.push(sec("re-desc-t", t.description, description.map((d) => `<p class="re-p">${esc(d)}</p>`).join("")));
-    if (features.length) blocks.push(sec("re-feat-t", t.features, `<ul class="re-checks">${features.map((f) => `<li>${icon("check")}<span>${esc(f)}</span></li>`).join("")}</ul>`));
+    // optional descriptionTitle {es,…}: the listing's own heading instead of "Descripción"
+    if (description.length) blocks.push(sec("re-desc-t", tx(p.descriptionTitle, lang) || t.description, description.map((d) => `<p class="re-p">${esc(d)}</p>`).join("")));
+    // listing.amenityGrid {note, groups: [{title, items: [{icon, label, detail}]}]} replaces the plain
+    // features list with a full-width grid of Lucide icons under the description and contact panel
+    const grid = p.amenityGrid && (p.amenityGrid.groups || []).filter((g) => g.items && g.items.length);
+    const gridHtml = grid && grid.length ? `<section class="re-amen" aria-labelledby="re-amen-grid-t">
+  <h2 class="re-amen__title" id="re-amen-grid-t">${esc(t.featureGrid || t.features)}</h2>
+  <div class="re-amen__groups">
+${grid.map((g, gi) => `  <div class="re-amen__group">
+    <h3 class="re-amen__cat" id="re-amen-g${gi}">${esc(tx(g.title, lang))}</h3>
+    <ul class="re-amen__list" aria-labelledby="re-amen-g${gi}">${g.items.map((it) => `<li class="re-amen__item">${lucide(it.icon)}<span class="re-amen__label">${esc(tx(it.label, lang))}</span>${tx(it.detail, lang) ? `<span class="re-amen__detail">${esc(tx(it.detail, lang))}</span>` : ""}</li>`).join("")}</ul>
+  </div>`).join("\n")}
+  </div>
+  ${tx(p.amenityGrid.note, lang) ? `<p class="re-amen__note">${esc(tx(p.amenityGrid.note, lang))}</p>` : ""}
+</section>` : "";
+    if (features.length && !gridHtml) blocks.push(sec("re-feat-t", t.features, `<ul class="re-checks">${features.map((f) => `<li>${icon("check")}<span>${esc(f)}</span></li>`).join("")}</ul>`));
     blocks.push(sec("re-facts-t", t.facts.title, `<dl class="re-dl">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`));
-    if (plans.length) blocks.push(sec("re-plans-t", t.floorPlans, plans.map((f) => `<figure class="re-plan"><a href="${esc(f.src)}" target="_blank" rel="noopener">${img(f, lang, { attrs: ' loading="lazy"' })}</a>${tx(f.alt, lang) ? `<figcaption>${esc(tx(f.alt, lang))}</figcaption>` : ""}</figure>`).join("")));
+    // landing pages (listing.hero): the plans get a full-width row of their own under the description
+    const plansWide = !!(p.hero && (p.hero.image || p.hero.video)) && plans.length > 0;
+    const plansHtml = plansWide ? `<section class="re-plansrow" aria-labelledby="re-plansrow-t">
+  <div class="re-plansrow__head"><h2 class="re-plansrow__title" id="re-plansrow-t">${esc(t.plansGrid || t.floorPlans)}</h2>${p.floorPlansPdf ? `<a class="re-plansrow__pdf" href="${esc(p.floorPlansPdf)}" target="_blank" rel="noopener" data-track="floor_plans_pdf">${esc(t.plansPdf)}<span aria-hidden="true">&#8599;</span></a>` : ""}</div>
+  <ul class="re-plansrow__list">${plans.map((f) => `<li><figure><a class="re-plansrow__sheet" href="${esc(f.src)}" target="_blank" rel="noopener">${img(f, lang, { small: true, attrs: ' loading="lazy"' })}</a><figcaption><span>${esc(tx(f.label, lang) || tx(f.alt, lang) || "")}</span>${f.level ? `<span class="re-plansrow__lv">${esc(f.level)}</span>` : ""}</figcaption></figure></li>`).join("")}</ul>
+</section>` : "";
+    if (plans.length && !plansWide) blocks.push(sec("re-plans-t", t.floorPlans, plans.map((f) => `<figure class="re-plan"><a href="${esc(f.src)}" target="_blank" rel="noopener">${img(f, lang, { attrs: ' loading="lazy"' })}</a>${tx(f.alt, lang) ? `<figcaption>${esc(tx(f.alt, lang))}</figcaption>` : ""}</figure>`).join("")));
     if (tour) blocks.push(sec("re-tour-t", t.tour, `${tour.embed ? `<div class="re-tour"><iframe src="${esc(tour.url)}" title="${esc(t.tour)} · ${esc(title)}" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>` : ""}<p><a class="re-btn" href="${esc(tour.url)}" target="_blank" rel="noopener">${esc(t.tourOpen)} <span aria-hidden="true">&#8599;</span></a></p>`));
     const amenities = dev ? [].concat(tx(dev.amenities, lang) || []).filter(present) : [];
     if (amenities.length) blocks.push(sec("re-amen-t", t.amenities, `<ul class="re-checks">${amenities.map((f) => `<li>${icon("check")}<span>${esc(f)}</span></li>`).join("")}</ul>`));
@@ -427,30 +463,89 @@ ${devImages.length ? `<ul class="re-devgrid" aria-label="${esc(d.photos)}">${dev
     const others = sorted.filter((o) => o.slug !== p.slug).sort((a, b) => (b.development === p.development) - (a.development === p.development)).slice(0, 3);
     const sameDev = dev && others.length && others.every((o) => o.development === p.development);
 
-    return `<nav class="re-crumbs re-wrap" aria-label="breadcrumb"><ol><li><a href="${homePath(lang)}">${esc(t.home)}</a></li><li><a href="${sectionPath(lang)}">${esc(t.nav)}</a></li><li aria-current="page">${esc(title)}</li></ol></nav>
+    // optional full-screen landing (listing.hero: image | video {src, poster, width, height}, position,
+    // logo {src, width, height} drawn as the h1, eyebrow, text, cta): a page of its own, in the
+    // listing's own light lowercase style, under the shared transparent header
+    const hero = p.hero && (p.hero.image || p.hero.video) ? p.hero : null;
+    const heroHtml = hero ? (() => {
+      const film = hero.video;
+      const media = film
+        ? `<video poster="${esc(film.poster)}" width="${film.width}" height="${film.height}" muted loop playsinline preload="metadata" aria-hidden="true" data-re-hero-video data-src="${esc(film.src)}"></video>`
+        : img(hero.image, lang, { attrs: ' fetchpriority="high"' });
+      // crop points: position (all screens), positionMobile (portrait screens)
+      const vars = [hero.position && `--re-hero-pos:${hero.position}`, hero.positionMobile && `--re-hero-pos-m:${hero.positionMobile}`].filter(Boolean);
+      const pos = vars.length ? ` style="${esc(vars.join(";"))}"` : "";
+      const name = hero.logo
+        ? `<img src="${esc(hero.logo.src)}" width="${hero.logo.width}" height="${hero.logo.height}" alt="${esc(title)}" decoding="async">`
+        : esc(title);
+      // hero.align "top": the copy sits in the sky under the breadcrumb (pictures whose lower part is busy)
+      return `<header class="re-land${hero.align === "top" ? " re-land--top" : ""} sector-hero"${pos}>
+  <div class="re-land__media">${media}</div><div class="re-land__shade" aria-hidden="true"></div>
+  <nav class="re-land__crumbs" aria-label="breadcrumb"><ol><li><a href="${sectionPath(lang)}">${esc(t.nav)}</a></li><li aria-current="page">${esc(title)}</li></ol></nav>
+  <div class="re-land__copy">
+    ${tx(hero.eyebrow, lang) ? `<p class="re-land__kicker">${esc(tx(hero.eyebrow, lang))}</p>` : ""}
+    <h1 class="re-land__title">${name}</h1>
+    ${tx(hero.text, lang) ? `<p class="re-land__sub">${esc(tx(hero.text, lang))}</p>` : ""}
+    <a class="re-land__cta" href="${p.viewer && p.viewer.url ? "#re-3d" : "#re-property"}">${esc(tx(hero.cta, lang) || t.heroMore)}<svg viewBox="0 0 28 12" aria-hidden="true" focusable="false"><path d="M0 6h26M21 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+  </div>
+</header>
+`;
+    })() : "";
+    const H = hero ? "h2" : "h1";
+
+    // optional viewer {url, poster {src, width, height}, position, cta, label, fullscreen, exitFullscreen}:
+    // a full-width interactive 3D model under the gallery. Only the poster and the button are in the page;
+    // assets/js/real-estate.js loads the model (url?lang=…) in an iframe as it nears the screen, or on the button
+    const vw = p.viewer && p.viewer.url && p.viewer.poster ? p.viewer : null;
+    const viewerHtml = vw ? (() => {
+      const label = tx(vw.label, lang) || title;
+      const sep = vw.url.includes("?") ? "&" : "?";
+      const src = `${vw.url}${sep}lang=${lang}`; // the app opens with its own branded landing screen
+      const fsIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+      return `<div class="re-viewer" id="re-3d" role="region" aria-label="${esc(label)}" data-re-viewer data-src="${esc(src)}" data-title="${esc(label)}"${vw.position ? ` style="--re-viewer-pos:${esc(vw.position)}"` : ""}>
+  <div class="re-viewer__poster">${img(vw.poster, lang, { attrs: ' loading="lazy"' }).replace(/alt="[^"]*"/, 'alt=""')}</div>
+  <button type="button" class="re-viewer__go" data-re-viewer-go data-track="viewer_3d_opened" data-track-location="property_viewer">${esc(tx(vw.cta, lang) || "3d")}<svg viewBox="0 0 28 12" aria-hidden="true" focusable="false"><path d="M0 6h26M21 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  <button type="button" class="re-viewer__fs" data-re-viewer-fs aria-label="${esc(tx(vw.fullscreen, lang) || "fullscreen")}" data-exit="${esc(tx(vw.exitFullscreen, lang) || tx(vw.fullscreen, lang) || "")}" title="${esc(tx(vw.fullscreen, lang) || "")}">${fsIcon}</button>
+</div>
+`;
+    })() : "";
+
+    return `${heroHtml}${hero ? '<div class="re-land__end" id="re-property"></div>' : `<nav class="re-crumbs re-wrap" aria-label="breadcrumb"><ol><li><a href="${homePath(lang)}">${esc(t.home)}</a></li><li><a href="${sectionPath(lang)}">${esc(t.nav)}</a></li><li aria-current="page">${esc(title)}</li></ol></nav>`}
 <header class="re-dhead re-wrap">
   <div>
     <div class="re-chips re-chips--inline">${chips(p, lang)}</div>
-    <h1 class="re-h1">${esc(title)}</h1>
+    ${hero && present(p.price)
+      // landing pages: the bare figure beside the name, in the same serif (the note sits in the contact panel)
+      ? `<div class="re-dhead__line"><${H} class="re-h1">${esc(title)}</${H}><p class="re-dhead__figure">${esc(money(p.price, lang))}</p></div>`
+      : `<${H} class="re-h1">${esc(title)}</${H}>`}
     ${loc ? `<p class="re-card__loc re-card__loc--big">${icon("pin")}${esc(loc)}</p>` : ""}
   </div>
-  <div class="re-dhead__side">
+  ${hero && present(p.price) ? "" : `<div class="re-dhead__side">
     ${price(p, lang) ? `<p class="re-dhead__price">${esc(headPrice(p, lang))}</p>` : ""}
     ${!present(p.price) && devFrom(p) != null ? `<p class="re-dhead__ref">${esc(t.priceFromNote)}</p>` : ""}
     ${indicativeNote(p, lang, "re-dhead__ref")}
-    <p class="re-dhead__ref">${esc(t.facts.ref)}: ${esc(p.ref)}</p>
-  </div>
+    ${hero ? "" : `<p class="re-dhead__ref">${esc(t.facts.ref)}: ${esc(p.ref)}</p>`}
+  </div>`}
 </header>
 <section class="re-gallery re-wrap" aria-label="${esc(t.gallery)}">
   <ul class="re-gallery__grid re-gallery__grid--${Math.min(n, 5)}">${p.images.map(photo).join("")}</ul>
   ${all.length > 1 ? `<button type="button" class="re-allphotos" data-re-photo="0">${icon("camera")}${esc(fill(t.allPhotos, { n: all.length }))}</button>` : ""}
 </section>
 ${bar.length ? `<ul class="re-bar re-wrap">${bar.map(([ic, f]) => `<li>${icon(ic)}<span>${esc(f)}</span></li>`).join("")}</ul>` : ""}
-<div class="re-layout re-wrap">
+${viewerHtml}<div class="re-layout re-wrap">
   <div class="re-body">
 ${blocks.join("\n")}
   </div>
-  <aside class="re-ask" aria-labelledby="re-ask-t">
+  ${askPhoto ? `<aside class="re-ask re-ask--photo" aria-labelledby="re-ask-t">
+    <div class="re-ask__media"${p.askImage.position ? ` style="--re-ask-pos:${esc(p.askImage.position)}"` : ""}>${img(askPhoto, lang, { attrs: ' loading="lazy"' })}</div>
+    <div class="re-ask__over">
+      <h2 class="re-ask__name" id="re-ask-t">${esc(title)}</h2>
+      ${present(p.price) ? `<p class="re-ask__fig"><span class="re-ask__lbl">${esc(priceVerified(p) ? t.facts.price : t.ask.estimated)}</span><span class="re-ask__amount">${esc(money(p.price, lang))}</span></p>` : ""}
+      <button class="re-ask__go open-panel" type="button" data-panel-message="${esc(fill(t.ask.formMessage, vars))}" data-track="start_project_clicked" data-track-location="property_form">${esc(t.ask.request)}<svg viewBox="0 0 28 12" aria-hidden="true" focusable="false"><path d="M0 6h26M21 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <p class="re-ask__links"><a href="${esc(wa(fill(t.ask.visitMessage, vars)))}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_clicked" data-track-location="property_viewing">${esc(t.ask.arrange)}</a><a href="${esc(wa(fill(t.ask.questionMessage, vars)))}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_clicked" data-track-location="property_question">${esc(t.ask.question)}</a></p>
+      <p class="re-ask__ref">ref. ${esc(p.ref)}</p>
+    </div>
+  </aside>` : `<aside class="re-ask" aria-labelledby="re-ask-t">
     ${price(p, lang) ? `<p class="re-ask__price">${esc(headPrice(p, lang))}</p>` : ""}
     ${indicativeNote(p, lang, "re-note")}
     <h2 class="re-ask__title" id="re-ask-t">${esc(t.ask.title)}</h2>
@@ -462,8 +557,9 @@ ${blocks.join("\n")}
       ${dev && dev.presentation ? `<a class="re-btn re-btn--ghost" href="${esc(wa(fill(t.presentationMessage, { ...vars, dev: dev.name })))}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_clicked" data-track-location="property_presentation">${esc(t.presentation)}</a>` : ""}
     </div>
     ${!present(p.price) && devFrom(p) != null ? `<p class="re-note">${esc(t.priceFromNote)}</p>` : ""}
-  </aside>
+  </aside>`}
 </div>
+${plansHtml}${gridHtml}${closingHtml}
 ${others.length ? `<section class="re-others" aria-labelledby="re-others-t">
   <div class="re-wrap">
     <h2 class="re-h2" id="re-others-t">${esc(sameDev ? fill(t.others, { name: dev.name }) : t.othersAll)}</h2>

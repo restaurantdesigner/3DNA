@@ -59,6 +59,7 @@
     "next": "Siguiente",
     "description": "Descripción",
     "features": "Características",
+    "featureGrid": "características y equipamiento",
     "floorPlans": "Planos",
     "tour": "Recorrido 3D",
     "tourOpen": "Abrir el recorrido 3D",
@@ -71,7 +72,10 @@
       "form": "Enviar un mensaje",
       "visitMessage": "Hola, me gustaría visitar la propiedad «{title}» (ref. {ref}). {url}",
       "questionMessage": "Hola, tengo una pregunta sobre la propiedad «{title}» (ref. {ref}). {url}",
-      "formMessage": "Me interesa la propiedad «{title}» (ref. {ref}). "
+      "formMessage": "Me interesa la propiedad «{title}» (ref. {ref}). ",
+      "estimated": "precio estimado",
+      "request": "solicitar información",
+      "arrange": "concertar una visita"
     },
     "search": {
       "title": "Cuéntanos qué vivienda buscas",
@@ -212,7 +216,10 @@
       "fallback": "Este navegador no puede mostrar el modelo 3D; las viviendas de cada bloque están en la lista.",
       "available": "Disponible",
       "loading": "Cargando el modelo 3D…"
-    }
+    },
+    "heroMore": "Descubrir la villa",
+    "plansGrid": "planos",
+    "plansPdf": "descargar los planos (pdf)"
   },
   "en": {
     "slug": "real-estate",
@@ -273,6 +280,7 @@
     "next": "Next",
     "description": "Description",
     "features": "Features",
+    "featureGrid": "features and amenities",
     "floorPlans": "Floor plans",
     "tour": "3D tour",
     "tourOpen": "Open the 3D tour",
@@ -285,7 +293,10 @@
       "form": "Send a message",
       "visitMessage": "Hello, I would like to view the property “{title}” (ref. {ref}). {url}",
       "questionMessage": "Hello, I have a question about the property “{title}” (ref. {ref}). {url}",
-      "formMessage": "I am interested in the property “{title}” (ref. {ref}). "
+      "formMessage": "I am interested in the property “{title}” (ref. {ref}). ",
+      "estimated": "estimated price",
+      "request": "request information",
+      "arrange": "arrange a viewing"
     },
     "search": {
       "title": "Tell us what home you are looking for",
@@ -426,7 +437,10 @@
       "fallback": "This browser cannot show the 3D model; the homes in each block are listed below.",
       "available": "Available",
       "loading": "Loading the 3D model…"
-    }
+    },
+    "heroMore": "Discover the villa",
+    "plansGrid": "floor plans",
+    "plansPdf": "download the plans (pdf)"
   },
   "ru": {
     "slug": "real-estate",
@@ -495,6 +509,7 @@
     "next": "Далее",
     "description": "Описание",
     "features": "Особенности",
+    "featureGrid": "особенности и оснащение",
     "floorPlans": "Планировки",
     "tour": "3D-тур",
     "tourOpen": "Открыть 3D-тур",
@@ -507,7 +522,10 @@
       "form": "Отправить сообщение",
       "visitMessage": "Здравствуйте, я хотел(а) бы посмотреть объект «{title}» (ном. {ref}). {url}",
       "questionMessage": "Здравствуйте, у меня вопрос по объекту «{title}» (ном. {ref}). {url}",
-      "formMessage": "Меня интересует объект «{title}» (ном. {ref}). "
+      "formMessage": "Меня интересует объект «{title}» (ном. {ref}). ",
+      "estimated": "ориентировочная цена",
+      "request": "запросить информацию",
+      "arrange": "договориться о просмотре"
     },
     "search": {
       "title": "Расскажите, какое жильё вы ищете",
@@ -656,7 +674,10 @@
       "fallback": "Этот браузер не может показать 3D-модель; квартиры каждого корпуса перечислены ниже.",
       "available": "Свободна",
       "loading": "Загрузка 3D-модели…"
-    }
+    },
+    "heroMore": "Подробнее о вилле",
+    "plansGrid": "планы этажей",
+    "plansPdf": "скачать планы (pdf)"
   },
   "uk": {
     "slug": "real-estate",
@@ -725,6 +746,7 @@
     "next": "Далі",
     "description": "Опис",
     "features": "Особливості",
+    "featureGrid": "особливості та оснащення",
     "floorPlans": "Планування",
     "tour": "3D-тур",
     "tourOpen": "Відкрити 3D-тур",
@@ -737,7 +759,10 @@
       "form": "Надіслати повідомлення",
       "visitMessage": "Вітаю, я хотів(ла) б переглянути об’єкт «{title}» (ном. {ref}). {url}",
       "questionMessage": "Вітаю, у мене запитання щодо об’єкта «{title}» (ном. {ref}). {url}",
-      "formMessage": "Мене цікавить об’єкт «{title}» (ном. {ref}). "
+      "formMessage": "Мене цікавить об’єкт «{title}» (ном. {ref}). ",
+      "estimated": "орієнтовна ціна",
+      "request": "запитати інформацію",
+      "arrange": "домовитися про перегляд"
     },
     "search": {
       "title": "Розкажіть, яке житло ви шукаєте",
@@ -886,6 +911,9 @@
       "fallback": "Цей браузер не може показати 3D-модель; квартири кожного корпусу наведено нижче.",
       "available": "Вільна",
       "loading": "Завантаження 3D-моделі…"
-    }
+    },
+    "heroMore": "Детальніше про віллу",
+    "plansGrid": "плани поверхів",
+    "plansPdf": "завантажити плани (pdf)"
   }
 }

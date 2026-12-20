@@ -966,6 +966,1191 @@
   ],
   "properties": [
     {
+      "ref": "VS-01",
+      "slug": "villa-sofia",
+      "category": "residential",
+      "status": "available",
+      "price": 1695000,
+      "priceStatus": "indicative",
+      "priceNote": {
+        "es": "Precio estimado; el precio final se confirma a consulta.",
+        "en": "Estimated price; the final price is confirmed on request.",
+        "ru": "Цена ориентировочная; окончательная цена — по запросу.",
+        "uk": "Ціна орієнтовна; остаточна ціна — за запитом."
+      },
+      "title": {
+        "es": "Villa Sofía",
+        "en": "Villa Sofia",
+        "ru": "Вилла София",
+        "uk": "Вілла Софія"
+      },
+      "type": {
+        "es": "Villa",
+        "en": "Villa",
+        "ru": "Вилла",
+        "uk": "Вілла"
+      },
+      "location": {
+        "es": "Nerja, Málaga",
+        "en": "Nerja, Málaga",
+        "ru": "Нерха, Малага",
+        "uk": "Нерха, Малага"
+      },
+      "tags": [
+        {
+          "es": "Villa de diseño",
+          "en": "Architect-designed villa",
+          "ru": "Авторская вилла",
+          "uk": "Авторська вілла"
+        }
+      ],
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "parking": 2,
+      "area": 366,
+      "plot": 1598,
+      "summary": {
+        "es": "Cinco dormitorios, 366 m² en tres niveles, piscina desbordante y terraza al mar.",
+        "en": "Five bedrooms, 366 m² on three levels, an infinity pool and a sea terrace.",
+        "ru": "Пять спален, 366 м² на трёх уровнях, бассейн-инфинити и терраса у моря.",
+        "uk": "П’ять спалень, 366 м² на трьох рівнях, басейн-інфініті та тераса біля моря."
+      },
+      "description": {
+        "es": [
+          "Suspendida entre la montaña y el Mediterráneo, Villa Sofía nace como una expresión de arquitectura contemporánea en perfecta armonía con el paisaje de Nerja, en la Costa del Sol.",
+          "Diseñada sobre una ladera orientada al sur, la villa se distribuye en tres niveles que se adaptan a la topografía natural del terreno, aprovechando la luz, la privacidad y las extraordinarias vistas panorámicas al mar.",
+          "El nivel superior recibe a sus propietarios con un garaje para dos vehículos, un elegante vestíbulo de entrada y un patio privado presidido por un olivo. Dos amplias suites, cada una con vestidor y baño privado, se abren a una espectacular terraza de 61 m² protegida por una pérgola.",
+          "El corazón de la vivienda se encuentra en la planta intermedia. Un amplio salón panorámico, el comedor y una cocina de concepto abierto con isla y despensa crean un espacio continuo, conectado con las terrazas exteriores mediante grandes ventanales de suelo a techo. La chimenea suspendida, la piedra natural, la madera y los delicados acentos turquesa aportan una personalidad cálida y sofisticada.",
+          "La planta inferior alberga la suite principal con vestidor y baño privado, dos dormitorios adicionales con baño propio y una sala familiar. Todos estos espacios se integran con la zona exterior, presidida por una espectacular piscina desbordante con mosaicos personalizados y dos plataformas de salto situadas a diferentes alturas.",
+          "Los jardines mediterráneos, las palmeras, los olivos, los senderos privados y las zonas de descanso se distribuyen orgánicamente por la ladera. Al anochecer, una cuidada iluminación arquitectónica transforma la propiedad, realzando sus materiales naturales y creando una atmósfera íntima y exclusiva.",
+          "Con 366 m² construidos, cinco dormitorios, cinco baños y amplias terrazas orientadas al Mediterráneo, Villa Sofía representa una interpretación singular del lujo contemporáneo, donde arquitectura, naturaleza y bienestar se encuentran.",
+          "Más que una villa, una manera de vivir el Mediterráneo."
+        ],
+        "en": [
+          "Poised between the mountains and the Mediterranean, Villa Sofia is an expression of contemporary architecture in perfect harmony with the landscape of Nerja, on the Costa del Sol.",
+          "Designed on a south-facing hillside, the villa is laid out over three levels that follow the natural lie of the land, making the most of the light, the privacy and the extraordinary panoramic sea views.",
+          "The upper level welcomes its owners with a two-car garage, an elegant entrance hall and a private courtyard centred on an olive tree. Two generous suites, each with a dressing room and private bathroom, open onto a spectacular 61 m² terrace sheltered by a pergola.",
+          "The heart of the home is the middle level. A spacious panoramic living room, the dining area and an open-plan kitchen with island and pantry form one continuous space, linked to the outdoor terraces through large floor-to-ceiling windows. The suspended fireplace, natural stone, timber and subtle turquoise accents give it a warm, sophisticated character.",
+          "The lower level holds the master suite with dressing room and private bathroom, two further bedrooms with their own bathrooms and a family lounge. All of these spaces open to the outdoor area, centred on a spectacular infinity pool with bespoke mosaics and two jump platforms at different heights.",
+          "Mediterranean gardens, palms, olive trees, private paths and places to rest are laid out organically across the hillside. At dusk, carefully designed architectural lighting transforms the property, bringing out its natural materials and creating an intimate, exclusive atmosphere.",
+          "With 366 m² built, five bedrooms, five bathrooms and generous terraces facing the Mediterranean, Villa Sofia is a singular interpretation of contemporary luxury, where architecture, nature and wellbeing meet.",
+          "More than a villa: a way of living the Mediterranean."
+        ],
+        "ru": [
+          "Вилла София, словно парящая между горами и Средиземным морем, — образец современной архитектуры в полной гармонии с пейзажем Нерхи на Коста-дель-Соль.",
+          "Вилла спроектирована на склоне с южной ориентацией и расположена на трёх уровнях, повторяющих естественный рельеф участка, чтобы в полной мере использовать свет, приватность и потрясающие панорамные виды на море.",
+          "Верхний уровень встречает владельцев гаражом на две машины, элегантным входным холлом и приватным двориком с оливой в центре. Две просторные спальни-сьюта, каждая с гардеробной и собственной ванной, выходят на впечатляющую террасу 61 м² под перголой.",
+          "Сердце дома — средний уровень. Просторная панорамная гостиная, столовая и открытая кухня с островом и кладовой образуют единое пространство, связанное с террасами большими окнами от пола до потолка. Подвесной камин, натуральный камень, дерево и деликатные бирюзовые акценты придают ему тёплый и изысканный характер.",
+          "На нижнем уровне — главная спальня с гардеробной и собственной ванной, ещё две спальни с отдельными ванными и семейная гостиная. Все эти пространства открываются к зоне отдыха, в центре которой — впечатляющий бассейн-инфинити с авторской мозаикой и двумя площадками для прыжков на разной высоте.",
+          "Средиземноморские сады, пальмы, оливы, приватные дорожки и места для отдыха органично распределены по склону. В сумерках продуманная архитектурная подсветка преображает виллу, подчёркивая натуральные материалы и создавая камерную, эксклюзивную атмосферу.",
+          "366 м² площади, пять спален, пять ванных и просторные террасы с видом на Средиземное море: Вилла София — особое прочтение современной роскоши, где встречаются архитектура, природа и благополучие.",
+          "Больше чем вилла — образ жизни на Средиземноморье."
+        ],
+        "uk": [
+          "Вілла Софія, ніби зависла між горами й Середземним морем, — це взірець сучасної архітектури в повній гармонії з краєвидом Нерхи на Коста-дель-Соль.",
+          "Віллу спроєктовано на схилі з південною орієнтацією; вона розташована на трьох рівнях, що повторюють природний рельєф ділянки, аби якнайкраще використати світло, приватність і неймовірні панорамні краєвиди на море.",
+          "Верхній рівень зустрічає власників гаражем на дві машини, елегантним вхідним холом і приватним двориком з оливою в центрі. Дві просторі спальні-сюїти, кожна з гардеробною та власною ванною, виходять на вражаючу терасу 61 м² під перголою.",
+          "Серце дому — середній рівень. Простора панорамна вітальня, їдальня та відкрита кухня з островом і коморою утворюють єдиний простір, поєднаний з терасами великими вікнами від підлоги до стелі. Підвісний камін, натуральний камінь, дерево та делікатні бірюзові акценти надають йому теплого й вишуканого характеру.",
+          "На нижньому рівні — головна спальня з гардеробною та власною ванною, ще дві спальні з окремими ванними та сімейна вітальня. Усі ці простори відкриваються до зони відпочинку, у центрі якої — вражаючий басейн-інфініті з авторською мозаїкою та двома майданчиками для стрибків на різній висоті.",
+          "Середземноморські сади, пальми, оливи, приватні доріжки й місця для відпочинку органічно розташовані на схилі. У сутінках продумане архітектурне підсвічування перетворює віллу, підкреслюючи природні матеріали й створюючи камерну, ексклюзивну атмосферу.",
+          "366 м² площі, п’ять спалень, п’ять ванних і просторі тераси з видом на Середземне море: Вілла Софія — особливе прочитання сучасної розкоші, де зустрічаються архітектура, природа й добробут.",
+          "Більше ніж вілла — спосіб жити Середземномор’ям."
+        ]
+      },
+      "features": {
+        "es": [
+          "5 dormitorios, dos de ellos suites con vestidor",
+          "5 baños y aseo de invitados",
+          "Piscina desbordante",
+          "Terraza al mar de 61 m² con pérgola",
+          "Salón panorámico y terraza comedor",
+          "Patio con olivo",
+          "Garaje para dos coches",
+          "Parcela de 1.598 m²"
+        ],
+        "en": [
+          "5 bedrooms, two of them suites with dressing room",
+          "5 bathrooms and a guest WC",
+          "Infinity pool",
+          "61 m² sea terrace with pergola",
+          "Panoramic living room and dining terrace",
+          "Olive tree courtyard",
+          "Two-car garage",
+          "1,598 m² plot"
+        ],
+        "ru": [
+          "5 спален, две из них — сьюты с гардеробной",
+          "5 ванных и гостевой санузел",
+          "Бассейн-инфинити",
+          "Терраса у моря 61 м² с перголой",
+          "Панорамная гостиная и обеденная терраса",
+          "Дворик с оливой",
+          "Гараж на две машины",
+          "Участок 1 598 м²"
+        ],
+        "uk": [
+          "5 спалень, дві з них — сюїти з гардеробною",
+          "5 ванних і гостьовий санвузол",
+          "Басейн-інфініті",
+          "Тераса біля моря 61 м² з перголою",
+          "Панорамна вітальня та обідня тераса",
+          "Дворик з оливою",
+          "Гараж на дві машини",
+          "Ділянка 1 598 м²"
+        ]
+      },
+      "images": [
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-noche.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-noche-800.webp",
+          "width": 1554,
+          "height": 1012,
+          "alt": {
+            "es": "Villa Sofía al anochecer: piscina desbordante iluminada, pérgolas y escalera del jardín",
+            "en": "Villa Sofia at dusk: the lit infinity pool, pergolas and garden steps",
+            "ru": "Вилла София в сумерках: подсвеченный бассейн-инфинити, перголы и садовая лестница",
+            "uk": "Вілла Софія в сутінках: підсвічений басейн-інфініті, перголи та садові сходи"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/salon-cocina.webp",
+          "small": "/images/real-estate/villa-sofia/salon-cocina-800.webp",
+          "width": 1553,
+          "height": 1013,
+          "alt": {
+            "es": "Salón panorámico, comedor y cocina con isla abiertos a la terraza y al mar",
+            "en": "Panoramic living room, dining area and kitchen with island opening onto the terrace and the sea",
+            "ru": "Панорамная гостиная, столовая и кухня с островом с выходом на террасу и видом на море",
+            "uk": "Панорамна вітальня, їдальня та кухня з островом із виходом на терасу й видом на море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/escalera-ladera-noche.webp",
+          "small": "/images/real-estate/villa-sofia/escalera-ladera-noche-800.webp",
+          "width": 1576,
+          "height": 998,
+          "alt": {
+            "es": "La escalera iluminada que baja por la ladera entre palmeras hasta la villa y el mar, al anochecer",
+            "en": "The lit stairway running down the hillside among palms to the villa and the sea, at dusk",
+            "ru": "Подсвеченная лестница, спускающаяся по склону среди пальм к вилле и морю, в сумерках",
+            "uk": "Підсвічені сходи, що спускаються схилом серед пальм до вілли й моря, у сутінках"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/entrada-dia.webp",
+          "small": "/images/real-estate/villa-sofia/entrada-dia-800.webp",
+          "width": 1565,
+          "height": 1005,
+          "alt": {
+            "es": "Entrada de Villa Sofía de día, con palmeras y el mar al fondo",
+            "en": "Villa Sofia entrance by day, with palm trees and the sea behind",
+            "ru": "Въезд Виллы София днём, пальмы и море",
+            "uk": "В’їзд Вілли Софія вдень, пальми й море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-mosaico-dia.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-mosaico-dia-800.webp",
+          "width": 1561,
+          "height": 1008,
+          "alt": {
+            "es": "La piscina desbordante de día, con el mosaico de flor y el mar abierto",
+            "en": "The infinity pool by day, with the flower mosaic and the open sea",
+            "ru": "Бассейн-инфинити днём, с мозаикой-цветком и открытым морем",
+            "uk": "Басейн-інфініті вдень, з мозаїкою-квіткою та відкритим морем"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/terraza-atardecer.webp",
+          "small": "/images/real-estate/villa-sofia/terraza-atardecer-800.webp",
+          "width": 1562,
+          "height": 1007,
+          "alt": {
+            "es": "La terraza al mar bajo la pérgola al atardecer, con el mirador volado sobre el agua",
+            "en": "The sea terrace under the pergola at sunset, with the cantilevered lookout over the water",
+            "ru": "Терраса у моря под перголой на закате, с консольной смотровой площадкой над водой",
+            "uk": "Тераса біля моря під перголою на заході сонця, з консольним оглядовим майданчиком над водою"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/vista-aerea.webp",
+          "small": "/images/real-estate/villa-sofia/vista-aerea-800.webp",
+          "width": 1565,
+          "height": 1005,
+          "alt": {
+            "es": "Vista aérea de Villa Sofía: cubiertas con placas solares, patio del olivo, jardín y el mar",
+            "en": "Aerial view of Villa Sofia: roofs with solar panels, olive tree courtyard, garden and the sea",
+            "ru": "Вид сверху на Виллу София: крыши с солнечными панелями, дворик с оливой, сад и море",
+            "uk": "Вид згори на Віллу Софія: дахи із сонячними панелями, дворик з оливою, сад і море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-tumbonas-noche.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-tumbonas-noche-800.webp",
+          "width": 1565,
+          "height": 1005,
+          "alt": {
+            "es": "Tumbonas junto a la piscina desbordante al anochecer, con los olivos iluminados y el mar",
+            "en": "Loungers beside the infinity pool at dusk, with the lit olive trees and the sea",
+            "ru": "Шезлонги у бассейна-инфинити в сумерках, подсвеченные оливы и море",
+            "uk": "Шезлонги біля басейну-інфініті в сутінках, підсвічені оливи й море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/dormitorio-principal.webp",
+          "small": "/images/real-estate/villa-sofia/dormitorio-principal-800.webp",
+          "width": 1564,
+          "height": 1006,
+          "alt": {
+            "es": "Dormitorio con ventanal de suelo a techo hacia la terraza y el mar al anochecer",
+            "en": "Bedroom with floor-to-ceiling glazing onto the terrace and the sea at dusk",
+            "ru": "Спальня с панорамным остеклением на террасу и море в сумерках",
+            "uk": "Спальня з панорамним склінням на терасу й море в сутінках"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/pasarela-dia.webp",
+          "small": "/images/real-estate/villa-sofia/pasarela-dia-800.webp",
+          "width": 1559,
+          "height": 1009,
+          "alt": {
+            "es": "La pasarela de madera entre las dos láminas de agua, enmarcada por la pérgola, con el mar al fondo",
+            "en": "The timber walkway between the two pools, framed by the pergola, with the sea beyond",
+            "ru": "Деревянный мостик между двумя бассейнами в рамке перголы, впереди море",
+            "uk": "Дерев’яний місток між двома басейнами в рамці перголи, попереду море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-borde-atardecer.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-borde-atardecer-800.webp",
+          "width": 1565,
+          "height": 1005,
+          "alt": {
+            "es": "El borde desbordante de la piscina con el mosaico de flor y el mar al atardecer",
+            "en": "The infinity edge of the pool with the flower mosaic and the sea at sunset",
+            "ru": "Перелив бассейна с мозаикой-цветком и море на закате",
+            "uk": "Перелив басейну з мозаїкою-квіткою та море на заході сонця"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-ladera.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-ladera-800.webp",
+          "width": 1552,
+          "height": 1013,
+          "alt": {
+            "es": "Villa Sofía de día: la piscina desbordante, las terrazas y la escalera del jardín sobre la ladera frente al mar",
+            "en": "Villa Sofia by day: the infinity pool, terraces and garden steps on the hillside facing the sea",
+            "ru": "Вилла София днём: бассейн-инфинити, террасы и садовая лестница на склоне напротив моря",
+            "uk": "Вілла Софія вдень: басейн-інфініті, тераси та садові сходи на схилі навпроти моря"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/terraza-piscina-anochecer.webp",
+          "small": "/images/real-estate/villa-sofia/terraza-piscina-anochecer-800.webp",
+          "width": 1562,
+          "height": 1007,
+          "alt": {
+            "es": "La terraza bajo la pérgola al anochecer, sobre la piscina iluminada y la costa",
+            "en": "The terrace under the pergola at dusk, above the lit pool and the coastline",
+            "ru": "Терраса под перголой в сумерках, над подсвеченным бассейном и побережьем",
+            "uk": "Тераса під перголою в сутінках, над підсвіченим басейном і узбережжям"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/comedor-cocina-noche.webp",
+          "small": "/images/real-estate/villa-sofia/comedor-cocina-noche-800.webp",
+          "width": 1556,
+          "height": 1011,
+          "alt": {
+            "es": "Comedor y cocina al anochecer, con el mar al fondo",
+            "en": "Dining area and kitchen at dusk, with the sea beyond",
+            "ru": "Столовая и кухня в сумерках, за окнами море",
+            "uk": "Їдальня та кухня в сутінках, за вікнами море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/terraza-mirador-noche.webp",
+          "small": "/images/real-estate/villa-sofia/terraza-mirador-noche-800.webp",
+          "width": 1564,
+          "height": 1006,
+          "alt": {
+            "es": "La terraza bajo la pérgola de noche, con el mirador volado sobre la piscina y el mar",
+            "en": "The terrace under the pergola at night, with the cantilevered lookout over the pool and the sea",
+            "ru": "Терраса под перголой ночью, консольная смотровая площадка над бассейном и морем",
+            "uk": "Тераса під перголою вночі, консольний оглядовий майданчик над басейном і морем"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/entrada-noche.webp",
+          "small": "/images/real-estate/villa-sofia/entrada-noche-800.webp",
+          "width": 1562,
+          "height": 1007,
+          "alt": {
+            "es": "Entrada de Villa Sofía de noche, con el muro iluminado y las palmeras frente al mar",
+            "en": "Villa Sofia entrance at night, with the lit wall and palm trees facing the sea",
+            "ru": "Въезд Виллы София ночью: подсвеченная стена и пальмы у моря",
+            "uk": "В’їзд Вілли Софія вночі: підсвічена стіна й пальми біля моря"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/salon-chimenea.webp",
+          "small": "/images/real-estate/villa-sofia/salon-chimenea-800.webp",
+          "width": 1555,
+          "height": 1011,
+          "alt": {
+            "es": "Zona de estar con chimenea suspendida, abierta a la terraza comedor y al mar",
+            "en": "Lounge with a suspended fireplace, opening onto the dining terrace and the sea",
+            "ru": "Зона отдыха с подвесным камином и выходом на обеденную террасу с видом на море",
+            "uk": "Зона відпочинку з підвісним каміном і виходом на обідню терасу з видом на море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/fachada-piscina.webp",
+          "small": "/images/real-estate/villa-sofia/fachada-piscina-800.webp",
+          "width": 1565,
+          "height": 1005,
+          "alt": {
+            "es": "Fachada de Villa Sofía con la piscina desbordante, las pérgolas y la ladera de olivos y palmeras",
+            "en": "Villa Sofia façade with the infinity pool, pergolas and the hillside of olive and palm trees",
+            "ru": "Фасад Виллы София с бассейном-инфинити, перголами и склоном с оливами и пальмами",
+            "uk": "Фасад Вілли Софія з басейном-інфініті, перголами та схилом з оливами й пальмами"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-mosaico-atardecer.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-mosaico-atardecer-800.webp",
+          "width": 1561,
+          "height": 1008,
+          "alt": {
+            "es": "La piscina desbordante al atardecer, con el sol poniéndose sobre el mar",
+            "en": "The infinity pool at sunset, with the sun going down over the sea",
+            "ru": "Бассейн-инфинити на закате, солнце садится в море",
+            "uk": "Басейн-інфініті на заході сонця, сонце сідає в море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/pasarela-noche.webp",
+          "small": "/images/real-estate/villa-sofia/pasarela-noche-800.webp",
+          "width": 1559,
+          "height": 1009,
+          "alt": {
+            "es": "La pasarela iluminada entre las piscinas al anochecer, vista desde la terraza bajo la pérgola",
+            "en": "The lit walkway between the pools at dusk, seen from the terrace under the pergola",
+            "ru": "Подсвеченный мостик между бассейнами в сумерках, вид с террасы под перголой",
+            "uk": "Підсвічений місток між басейнами в сутінках, вид з тераси під перголою"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/vista-camino.webp",
+          "small": "/images/real-estate/villa-sofia/vista-camino-800.webp",
+          "width": 1575,
+          "height": 998,
+          "alt": {
+            "es": "Villa Sofía desde el camino: la casa entre palmeras sobre la ladera, frente al mar",
+            "en": "Villa Sofia from the road: the house among palm trees on the hillside, facing the sea",
+            "ru": "Вилла София с дороги: дом среди пальм на склоне, напротив моря",
+            "uk": "Вілла Софія з дороги: будинок серед пальм на схилі, навпроти моря"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/terraza-noche.webp",
+          "small": "/images/real-estate/villa-sofia/terraza-noche-800.webp",
+          "width": 1564,
+          "height": 1006,
+          "alt": {
+            "es": "La terraza al mar al anochecer, con el mirador iluminado",
+            "en": "The sea terrace at dusk, with the lookout lit",
+            "ru": "Терраса у моря в сумерках, с подсвеченной смотровой площадкой",
+            "uk": "Тераса біля моря в сутінках, з підсвіченим оглядовим майданчиком"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-800.webp",
+          "width": 1556,
+          "height": 1011,
+          "alt": {
+            "es": "Villa Sofía: piscina y fachada con pérgola de madera",
+            "en": "Villa Sofia: pool and façade with timber pergola",
+            "ru": "Вилла София: бассейн и фасад с деревянной перголой",
+            "uk": "Вілла Софія: басейн і фасад із дерев’яною перголою"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/comedor-cocina.webp",
+          "small": "/images/real-estate/villa-sofia/comedor-cocina-800.webp",
+          "width": 1556,
+          "height": 1011,
+          "alt": {
+            "es": "Comedor y cocina con isla de mármol, abiertos a la terraza y al mar",
+            "en": "Dining area and kitchen with marble island, opening onto the terrace and the sea",
+            "ru": "Столовая и кухня с мраморным островом, с выходом на террасу и видом на море",
+            "uk": "Їдальня та кухня з мармуровим островом, з виходом на терасу й видом на море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-borde-noche.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-borde-noche-800.webp",
+          "width": 1584,
+          "height": 993,
+          "alt": {
+            "es": "La piscina desbordante iluminada de noche, fundida con el horizonte del mar",
+            "en": "The infinity pool lit at night, merging with the sea horizon",
+            "ru": "Подсвеченный бассейн-инфинити ночью, сливающийся с горизонтом моря",
+            "uk": "Підсвічений басейн-інфініті вночі, що зливається з горизонтом моря"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/noche.webp",
+          "small": "/images/real-estate/villa-sofia/noche-800.webp",
+          "width": 1560,
+          "height": 1008,
+          "alt": {
+            "es": "Villa Sofía de noche: escaleras iluminadas por la ladera, palmeras y el mar",
+            "en": "Villa Sofia at night: lit steps down the hillside, palm trees and the sea",
+            "ru": "Вилла София ночью: подсвеченные лестницы по склону, пальмы и море",
+            "uk": "Вілла Софія вночі: підсвічені сходи схилом, пальми та море"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/terraza-pergola.webp",
+          "small": "/images/real-estate/villa-sofia/terraza-pergola-800.webp",
+          "width": 1566,
+          "height": 1005,
+          "alt": {
+            "es": "La terraza al mar de día, bajo la pérgola de lamas, con zona de estar y comedor exterior",
+            "en": "The sea terrace by day under the slatted pergola, with outdoor lounge and dining",
+            "ru": "Терраса у моря днём под ламельной перголой, с уличной гостиной и столовой",
+            "uk": "Тераса біля моря вдень під ламельною перголою, з вуличною вітальнею та їдальнею"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/salon-cocina-noche.webp",
+          "small": "/images/real-estate/villa-sofia/salon-cocina-noche-800.webp",
+          "width": 1553,
+          "height": 1013,
+          "alt": {
+            "es": "El salón panorámico y la cocina al anochecer, con la chimenea encendida",
+            "en": "The panoramic living room and kitchen at dusk, with the fire lit",
+            "ru": "Панорамная гостиная и кухня в сумерках, с горящим камином",
+            "uk": "Панорамна вітальня та кухня в сутінках, із запаленим каміном"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-tumbonas.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-tumbonas-800.webp",
+          "width": 1565,
+          "height": 1005,
+          "alt": {
+            "es": "La terraza de la piscina con tumbonas y la fachada de piedra al anochecer",
+            "en": "The pool terrace with loungers and the stone façade at dusk",
+            "ru": "Терраса бассейна с шезлонгами и каменный фасад в сумерках",
+            "uk": "Тераса басейну з шезлонгами та кам’яний фасад у сутінках"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/entrada.webp",
+          "small": "/images/real-estate/villa-sofia/entrada-800.webp",
+          "width": 1565,
+          "height": 1005,
+          "alt": {
+            "es": "Villa Sofía al atardecer: muro de entrada con el nombre, puerta del garaje y el mar al fondo",
+            "en": "Villa Sofia at sunset: entrance wall with the name, garage gate and the sea behind",
+            "ru": "Вилла София на закате: въездная стена с названием, ворота гаража и море за ними",
+            "uk": "Вілла Софія на заході сонця: в’їзна стіна з назвою, ворота гаража й море позаду"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/terraza-pergola-noche.webp",
+          "small": "/images/real-estate/villa-sofia/terraza-pergola-noche-800.webp",
+          "width": 1567,
+          "height": 1004,
+          "alt": {
+            "es": "La terraza bajo la pérgola iluminada al anochecer, frente al mar",
+            "en": "The terrace under the lit pergola at dusk, facing the sea",
+            "ru": "Терраса под подсвеченной перголой в сумерках, напротив моря",
+            "uk": "Тераса під підсвіченою перголою в сутінках, навпроти моря"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/piscina-atardecer.webp",
+          "small": "/images/real-estate/villa-sofia/piscina-atardecer-800.webp",
+          "width": 1570,
+          "height": 1001,
+          "alt": {
+            "es": "Villa Sofía al atardecer: piscina desbordante sobre la ladera y el sol poniéndose en el mar",
+            "en": "Villa Sofia at sunset: infinity pool on the hillside and the sun setting over the sea",
+            "ru": "Вилла София на закате: бассейн-инфинити на склоне и солнце над морем",
+            "uk": "Вілла Софія на заході сонця: басейн-інфініті на схилі та сонце над морем"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/logo.webp",
+          "small": "/images/real-estate/villa-sofia/logo-800.webp",
+          "width": 1600,
+          "height": 1067,
+          "alt": {
+            "es": "Logotipo de Villa Sofía",
+            "en": "Villa Sofia logo",
+            "ru": "Логотип Виллы София",
+            "uk": "Логотип Вілли Софія"
+          }
+        }
+      ],
+      "imagesNote": true,
+      "hero": {
+        "image": {
+          "src": "/images/real-estate/villa-sofia/entrada-dia.webp",
+          "small": "/images/real-estate/villa-sofia/entrada-dia-800.webp",
+          "width": 1565,
+          "height": 1005,
+          "alt": {
+            "es": "Entrada de Villa Sofía de día, con palmeras y el mar al fondo",
+            "en": "Villa Sofia entrance by day, with palm trees and the sea behind",
+            "ru": "Въезд Виллы София днём, пальмы и море",
+            "uk": "В’їзд Вілли Софія вдень, пальми й море"
+          }
+        },
+        "position": "38% 50%",
+        "logo": {
+          "src": "/images/real-estate/villa-sofia/logo-blanco.webp",
+          "width": 1931,
+          "height": 577
+        },
+        "eyebrow": {
+          "es": "Nerja · Costa del Sol, España · En venta",
+          "en": "Nerja · Costa del Sol, Spain · For sale",
+          "ru": "Нерха · Коста-дель-Соль, Испания · Продаётся",
+          "uk": "Нерха · Коста-дель-Соль, Іспанія · Продається"
+        },
+        "text": {
+          "es": "Arquitectura modelada por el paisaje.",
+          "en": "Architecture shaped by the landscape.",
+          "ru": "Архитектура, созданная ландшафтом.",
+          "uk": "Архітектура, створена ландшафтом."
+        },
+        "cta": {
+          "es": "Descubrir la villa",
+          "en": "Discover the villa",
+          "ru": "Открыть виллу",
+          "uk": "Відкрити віллу"
+        }
+      },
+      "amenityGrid": {
+        "groups": [
+          {
+            "title": {
+              "es": "arquitectura y distribución",
+              "en": "architecture and layout",
+              "ru": "архитектура и планировка",
+              "uk": "архітектура та планування"
+            },
+            "items": [
+              {
+                "icon": "layers",
+                "label": {
+                  "es": "tres niveles escalonados",
+                  "en": "three stepped levels",
+                  "ru": "три уровня уступами",
+                  "uk": "три рівні уступами"
+                },
+                "detail": {
+                  "es": "sobre una ladera orientada al sur",
+                  "en": "on a south-facing hillside",
+                  "ru": "на склоне с южной ориентацией",
+                  "uk": "на схилі з південною орієнтацією"
+                }
+              },
+              {
+                "icon": "ruler",
+                "label": {
+                  "es": "366 m² construidos",
+                  "en": "366 m² built",
+                  "ru": "366 м² площади",
+                  "uk": "366 м² площі"
+                },
+                "detail": {
+                  "es": "superficie cerrada medida en el modelo",
+                  "en": "enclosed area measured in the model",
+                  "ru": "закрытая площадь по 3D-модели",
+                  "uk": "закрита площа за 3D-моделлю"
+                }
+              },
+              {
+                "icon": "land-plot",
+                "label": {
+                  "es": "parcela de 1.598 m²",
+                  "en": "1,598 m² plot",
+                  "ru": "участок 1 598 м²",
+                  "uk": "ділянка 1 598 м²"
+                },
+                "detail": {
+                  "es": "cerrada en todo su perímetro",
+                  "en": "enclosed on every side",
+                  "ru": "огорожен по всему периметру",
+                  "uk": "огороджена по всьому периметру"
+                }
+              },
+              {
+                "icon": "bed-double",
+                "label": {
+                  "es": "5 dormitorios",
+                  "en": "5 bedrooms",
+                  "ru": "5 спален",
+                  "uk": "5 спалень"
+                },
+                "detail": {
+                  "es": "todos con vistas al mar",
+                  "en": "all facing the sea",
+                  "ru": "все с видом на море",
+                  "uk": "усі з видом на море"
+                }
+              },
+              {
+                "icon": "bath",
+                "label": {
+                  "es": "5 baños y aseo de invitados",
+                  "en": "5 bathrooms and a guest wc",
+                  "ru": "5 ванных и гостевой санузел",
+                  "uk": "5 ванних і гостьовий санвузол"
+                },
+                "detail": {
+                  "es": "un baño propio por dormitorio",
+                  "en": "one en-suite per bedroom",
+                  "ru": "своя ванная у каждой спальни",
+                  "uk": "своя ванна в кожній спальні"
+                }
+              },
+              {
+                "icon": "compass",
+                "label": {
+                  "es": "orientación sur",
+                  "en": "south-facing",
+                  "ru": "южная ориентация",
+                  "uk": "південна орієнтація"
+                },
+                "detail": {
+                  "es": "fachadas principales abiertas al mar",
+                  "en": "main façades open to the sea",
+                  "ru": "главные фасады обращены к морю",
+                  "uk": "головні фасади звернені до моря"
+                }
+              },
+              {
+                "icon": "car",
+                "label": {
+                  "es": "garaje para dos coches",
+                  "en": "two-car garage",
+                  "ru": "гараж на две машины",
+                  "uk": "гараж на дві машини"
+                },
+                "detail": {
+                  "es": "27 m², con patio de llegada",
+                  "en": "27 m², with a forecourt",
+                  "ru": "27 м², с площадкой перед въездом",
+                  "uk": "27 м², з майданчиком перед в’їздом"
+                }
+              },
+              {
+                "icon": "washing-machine",
+                "label": {
+                  "es": "lavandería y almacén",
+                  "en": "laundry and store",
+                  "ru": "прачечная и кладовая",
+                  "uk": "пральня й комора"
+                },
+                "detail": {
+                  "es": "en el nivel inferior",
+                  "en": "on the lower level",
+                  "ru": "на нижнем уровне",
+                  "uk": "на нижньому рівні"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "es": "exterior y bienestar",
+              "en": "outdoors and wellbeing",
+              "ru": "экстерьер и отдых",
+              "uk": "екстер’єр і відпочинок"
+            },
+            "items": [
+              {
+                "icon": "waves",
+                "label": {
+                  "es": "piscina desbordante",
+                  "en": "infinity pool",
+                  "ru": "бассейн-инфинити",
+                  "uk": "басейн-інфініті"
+                },
+                "detail": {
+                  "es": "lámina de 16,4 × 7 m con borde hacia el mar",
+                  "en": "16.4 × 7 m of water, its edge facing the sea",
+                  "ru": "зеркало воды 16,4 × 7 м, перелив к морю",
+                  "uk": "дзеркало води 16,4 × 7 м, перелив до моря"
+                }
+              },
+              {
+                "icon": "arrow-down-to-line",
+                "label": {
+                  "es": "zona profunda de 4,5 m",
+                  "en": "4.5 m deep zone",
+                  "ru": "глубокая зона 4,5 м",
+                  "uk": "глибока зона 4,5 м"
+                },
+                "detail": {
+                  "es": "con plataformas de salto voladas",
+                  "en": "with cantilevered jump platforms",
+                  "ru": "с консольными площадками для прыжков",
+                  "uk": "з консольними майданчиками для стрибків"
+                }
+              },
+              {
+                "icon": "sun",
+                "label": {
+                  "es": "264 m² de terrazas",
+                  "en": "264 m² of terraces",
+                  "ru": "264 м² террас",
+                  "uk": "264 м² терас"
+                },
+                "detail": {
+                  "es": "en los tres niveles",
+                  "en": "on all three levels",
+                  "ru": "на всех трёх уровнях",
+                  "uk": "на всіх трьох рівнях"
+                }
+              },
+              {
+                "icon": "utensils-crossed",
+                "label": {
+                  "es": "terraza comedor de 145 m²",
+                  "en": "145 m² dining terrace",
+                  "ru": "обеденная терраса 145 м²",
+                  "uk": "обідня тераса 145 м²"
+                },
+                "detail": {
+                  "es": "con salón exterior bajo pérgola",
+                  "en": "with an outdoor lounge under a pergola",
+                  "ru": "с уличной гостиной под перголой",
+                  "uk": "з вуличною вітальнею під перголою"
+                }
+              },
+              {
+                "icon": "sunset",
+                "label": {
+                  "es": "terraza al mar de 61 m²",
+                  "en": "61 m² sea terrace",
+                  "ru": "терраса у моря 61 м²",
+                  "uk": "тераса біля моря 61 м²"
+                },
+                "detail": {
+                  "es": "delante de las dos suites superiores",
+                  "en": "in front of the two upper suites",
+                  "ru": "перед двумя верхними сьютами",
+                  "uk": "перед двома верхніми сюїтами"
+                }
+              },
+              {
+                "icon": "tree-deciduous",
+                "label": {
+                  "es": "patio del olivo",
+                  "en": "olive tree courtyard",
+                  "ru": "дворик с оливой",
+                  "uk": "дворик з оливою"
+                },
+                "detail": {
+                  "es": "46 m², con el olivo existente conservado",
+                  "en": "46 m², keeping the existing olive tree",
+                  "ru": "46 м², существующее оливковое дерево сохранено",
+                  "uk": "46 м², наявне оливкове дерево збережено"
+                }
+              },
+              {
+                "icon": "footprints",
+                "label": {
+                  "es": "escaleras exteriores",
+                  "en": "outdoor stairs",
+                  "ru": "наружные лестницы",
+                  "uk": "зовнішні сходи"
+                },
+                "detail": {
+                  "es": "unen las terrazas de los tres niveles",
+                  "en": "linking the terraces of all three levels",
+                  "ru": "соединяют террасы трёх уровней",
+                  "uk": "з’єднують тераси трьох рівнів"
+                }
+              },
+              {
+                "icon": "fence",
+                "label": {
+                  "es": "acceso cerrado",
+                  "en": "gated access",
+                  "ru": "закрытый въезд",
+                  "uk": "закритий в’їзд"
+                },
+                "detail": {
+                  "es": "cancela corredera de vehículos y puerta peatonal",
+                  "en": "sliding vehicle gate and pedestrian gate",
+                  "ru": "откатные ворота и калитка",
+                  "uk": "відкатні ворота й хвіртка"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "es": "interior y confort",
+              "en": "interior and comfort",
+              "ru": "интерьер и комфорт",
+              "uk": "інтер’єр і комфорт"
+            },
+            "items": [
+              {
+                "icon": "sofa",
+                "label": {
+                  "es": "salón panorámico de 51 m²",
+                  "en": "51 m² panoramic living room",
+                  "ru": "панорамная гостиная 51 м²",
+                  "uk": "панорамна вітальня 51 м²"
+                },
+                "detail": {
+                  "es": "con vistas al mar",
+                  "en": "with sea views",
+                  "ru": "с видом на море",
+                  "uk": "з видом на море"
+                }
+              },
+              {
+                "icon": "chef-hat",
+                "label": {
+                  "es": "cocina de 43 m² con despensa",
+                  "en": "43 m² kitchen with pantry",
+                  "ru": "кухня 43 м² с кладовой",
+                  "uk": "кухня 43 м² з коморою"
+                },
+                "detail": {
+                  "es": "junto al comedor de 35 m²",
+                  "en": "beside the 35 m² dining area",
+                  "ru": "рядом со столовой 35 м²",
+                  "uk": "поруч з їдальнею 35 м²"
+                }
+              },
+              {
+                "icon": "armchair",
+                "label": {
+                  "es": "sala familiar de 41 m²",
+                  "en": "41 m² family lounge",
+                  "ru": "семейная гостиная 41 м²",
+                  "uk": "сімейна вітальня 41 м²"
+                },
+                "detail": {
+                  "es": "en el nivel de la piscina",
+                  "en": "on the pool level",
+                  "ru": "на уровне бассейна",
+                  "uk": "на рівні басейну"
+                }
+              },
+              {
+                "icon": "flame",
+                "label": {
+                  "es": "dos chimeneas suspendidas",
+                  "en": "two suspended fireplaces",
+                  "ru": "два подвесных камина",
+                  "uk": "два підвісні каміни"
+                },
+                "detail": {
+                  "es": "en el salón y en la sala familiar",
+                  "en": "in the living room and the family lounge",
+                  "ru": "в гостиной и в семейной гостиной",
+                  "uk": "у вітальні та в сімейній вітальні"
+                }
+              },
+              {
+                "icon": "bed",
+                "label": {
+                  "es": "dormitorio principal de 46 m²",
+                  "en": "46 m² master bedroom",
+                  "ru": "главная спальня 46 м²",
+                  "uk": "головна спальня 46 м²"
+                },
+                "detail": {
+                  "es": "con vestidor y baño",
+                  "en": "with walk-in wardrobe and bathroom",
+                  "ru": "с гардеробной и ванной",
+                  "uk": "з гардеробною та ванною"
+                }
+              },
+              {
+                "icon": "shirt",
+                "label": {
+                  "es": "tres vestidores",
+                  "en": "three dressing rooms",
+                  "ru": "три гардеробные",
+                  "uk": "три гардеробні"
+                },
+                "detail": {
+                  "es": "en el dormitorio principal y las dos suites",
+                  "en": "in the master bedroom and both suites",
+                  "ru": "в главной спальне и обоих сьютах",
+                  "uk": "у головній спальні та обох сюїтах"
+                }
+              },
+              {
+                "icon": "panels-left-right",
+                "label": {
+                  "es": "ventanales correderos de suelo a techo",
+                  "en": "floor-to-ceiling sliding glazing",
+                  "ru": "раздвижное остекление в пол",
+                  "uk": "розсувне скління в підлогу"
+                },
+                "detail": {
+                  "es": "hacia el mar en salón y dormitorios",
+                  "en": "towards the sea in the living room and bedrooms",
+                  "ru": "к морю в гостиной и спальнях",
+                  "uk": "до моря у вітальні та спальнях"
+                }
+              },
+              {
+                "icon": "app-window",
+                "label": {
+                  "es": "lucernario sobre la escalera",
+                  "en": "rooflight over the stair",
+                  "ru": "зенитный фонарь над лестницей",
+                  "uk": "зенітний ліхтар над сходами"
+                },
+                "detail": {
+                  "es": "luz natural en el núcleo de los tres niveles",
+                  "en": "daylight down the three-level core",
+                  "ru": "дневной свет в лестничном ядре трёх уровней",
+                  "uk": "денне світло в сходовому ядрі трьох рівнів"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "es": "tecnología y sostenibilidad",
+              "en": "technology and sustainability",
+              "ru": "технологии и устойчивость",
+              "uk": "технології та сталість"
+            },
+            "items": [
+              {
+                "icon": "solar-panel",
+                "label": {
+                  "es": "paneles fotovoltaicos",
+                  "en": "photovoltaic panels",
+                  "ru": "солнечные панели",
+                  "uk": "сонячні панелі"
+                },
+                "detail": {
+                  "es": "en las cubiertas de la casa y del garaje",
+                  "en": "on the house and garage roofs",
+                  "ru": "на крышах дома и гаража",
+                  "uk": "на дахах будинку та гаража"
+                }
+              },
+              {
+                "icon": "thermometer-sun",
+                "label": {
+                  "es": "vidrio de control solar",
+                  "en": "solar-control glass",
+                  "ru": "солнцезащитное стекло",
+                  "uk": "сонцезахисне скло"
+                },
+                "detail": {
+                  "es": "doble acristalamiento extraclaro",
+                  "en": "low-iron double glazing",
+                  "ru": "двойной стеклопакет из осветлённого стекла",
+                  "uk": "подвійний склопакет з освітленого скла"
+                }
+              },
+              {
+                "icon": "blinds",
+                "label": {
+                  "es": "lamas de protección solar",
+                  "en": "solar shading louvres",
+                  "ru": "солнцезащитные ламели",
+                  "uk": "сонцезахисні ламелі"
+                },
+                "detail": {
+                  "es": "en las fachadas de los niveles de piscina y salón",
+                  "en": "on the pool- and living-level façades",
+                  "ru": "на фасадах уровней бассейна и гостиной",
+                  "uk": "на фасадах рівнів басейну й вітальні"
+                }
+              },
+              {
+                "icon": "sliders-horizontal",
+                "label": {
+                  "es": "control por escenas",
+                  "en": "scene control",
+                  "ru": "управление сценами",
+                  "uk": "керування сценами"
+                },
+                "detail": {
+                  "es": "luz, cortinas, lamas, puertas y piscina",
+                  "en": "lighting, curtains, louvres, doors and pool",
+                  "ru": "свет, шторы, ламели, двери и бассейн",
+                  "uk": "світло, штори, ламелі, двері й басейн"
+                }
+              },
+              {
+                "icon": "lightbulb",
+                "label": {
+                  "es": "iluminación integrada",
+                  "en": "integrated lighting",
+                  "ru": "встроенное освещение",
+                  "uk": "вбудоване освітлення"
+                },
+                "detail": {
+                  "es": "subacuática y de exteriores",
+                  "en": "underwater and outdoor",
+                  "ru": "подводное и наружное",
+                  "uk": "підводне й зовнішнє"
+                }
+              },
+              {
+                "icon": "settings",
+                "label": {
+                  "es": "cuarto técnico",
+                  "en": "plant room",
+                  "ru": "техническое помещение",
+                  "uk": "технічне приміщення"
+                },
+                "detail": {
+                  "es": "acumulador de agua caliente y filtración de piscina",
+                  "en": "hot-water cylinder and pool filtration",
+                  "ru": "бойлер горячей воды и фильтрация бассейна",
+                  "uk": "бойлер гарячої води та фільтрація басейну"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "descriptionTitle": {
+        "es": "Villa Sofía — una forma excepcional de vivir el Mediterráneo",
+        "en": "Villa Sofia — an exceptional way to live the Mediterranean",
+        "ru": "Вилла София — особый способ жить Средиземноморьем",
+        "uk": "Вілла Софія — особливий спосіб жити Середземномор’ям"
+      },
+      "viewer": {
+        "url": "/prototipos/villa-sofia/",
+        "poster": {
+          "src": "/images/real-estate/villa-sofia/vista-aerea.webp",
+          "width": 1565,
+          "height": 1005
+        },
+        "position": "50% 55%",
+        "cta": {
+          "es": "explorar en 3d",
+          "en": "explore in 3d",
+          "ru": "смотреть в 3d",
+          "uk": "дивитися в 3d"
+        },
+        "label": {
+          "es": "Modelo 3D interactivo de Villa Sofía",
+          "en": "Interactive 3D model of Villa Sofia",
+          "ru": "Интерактивная 3D-модель Villa Sofia",
+          "uk": "Інтерактивна 3D-модель Villa Sofia"
+        },
+        "fullscreen": {
+          "es": "pantalla completa",
+          "en": "fullscreen",
+          "ru": "во весь экран",
+          "uk": "на весь екран"
+        },
+        "exitFullscreen": {
+          "es": "salir de pantalla completa",
+          "en": "exit fullscreen",
+          "ru": "выйти из полноэкранного режима",
+          "uk": "вийти з повноекранного режиму"
+        }
+      },
+      "askImage": {
+        "src": "/images/real-estate/villa-sofia/piscina-noche.webp",
+        "position": "38% 50%"
+      },
+      "floorPlans": [
+        {
+          "src": "/images/real-estate/villa-sofia/plano-l03.webp",
+          "small": "/images/real-estate/villa-sofia/plano-l03-900.webp",
+          "width": 1674,
+          "height": 2418,
+          "level": "+6,60",
+          "label": {
+            "es": "nivel 03 · acceso",
+            "en": "level 03 · arrival",
+            "ru": "уровень 03 · въезд",
+            "uk": "рівень 03 · в’їзд"
+          },
+          "alt": {
+            "es": "Plano del nivel 03 de Villa Sofía: garaje, vestíbulo, patio del olivo, dos suites y terraza al mar",
+            "en": "Villa Sofia level 03 plan: garage, entrance hall, olive tree courtyard, two suites and sea terrace",
+            "ru": "План уровня 03 Виллы София: гараж, холл, дворик с оливой, две сьюты и терраса у моря",
+            "uk": "План рівня 03 Вілли Софія: гараж, хол, дворик з оливою, дві сюїти й тераса біля моря"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/plano-l02.webp",
+          "small": "/images/real-estate/villa-sofia/plano-l02-900.webp",
+          "width": 1860,
+          "height": 1767,
+          "level": "+3,30",
+          "label": {
+            "es": "nivel 02 · día",
+            "en": "level 02 · living",
+            "ru": "уровень 02 · дневная зона",
+            "uk": "рівень 02 · денна зона"
+          },
+          "alt": {
+            "es": "Plano del nivel 02 de Villa Sofía: salón panorámico, comedor, cocina con despensa y terraza",
+            "en": "Villa Sofia level 02 plan: panoramic living room, dining area, kitchen with pantry and terrace",
+            "ru": "План уровня 02 Виллы София: панорамная гостиная, столовая, кухня с кладовой и терраса",
+            "uk": "План рівня 02 Вілли Софія: панорамна вітальня, їдальня, кухня з коморою й тераса"
+          }
+        },
+        {
+          "src": "/images/real-estate/villa-sofia/plano-l01.webp",
+          "small": "/images/real-estate/villa-sofia/plano-l01-900.webp",
+          "width": 2015,
+          "height": 2108,
+          "level": "±0,00",
+          "label": {
+            "es": "nivel 01 · privado",
+            "en": "level 01 · private",
+            "ru": "уровень 01 · приватная зона",
+            "uk": "рівень 01 · приватна зона"
+          },
+          "alt": {
+            "es": "Plano del nivel 01 de Villa Sofía: dormitorio principal, dos dormitorios, sala familiar y piscina desbordante",
+            "en": "Villa Sofia level 01 plan: master bedroom, two bedrooms, family lounge and infinity pool",
+            "ru": "План уровня 01 Виллы София: главная спальня, две спальни, семейная гостиная и бассейн-инфинити",
+            "uk": "План рівня 01 Вілли Софія: головна спальня, дві спальні, сімейна вітальня й басейн-інфініті"
+          }
+        }
+      ],
+      "floorPlansPdf": "/images/real-estate/villa-sofia/villa-sofia-planos.pdf",
+      "closingImage": {
+        "src": "/images/real-estate/villa-sofia/piscina-tumbonas-noche.webp",
+        "position": "50% 60%",
+        "kicker": {
+          "es": "nerja · costa del sol",
+          "en": "nerja · costa del sol",
+          "ru": "нерха · коста-дель-соль",
+          "uk": "нерха · коста-дель-соль"
+        },
+        "text": {
+          "es": "Más que una villa,\nuna manera de vivir el Mediterráneo.",
+          "en": "More than a villa,\na way of living the Mediterranean.",
+          "ru": "Больше чем вилла —\nобраз жизни на Средиземноморье.",
+          "uk": "Більше ніж вілла —\nспосіб жити Середземномор’ям."
+        }
+      }
+    },
+    {
       "ref": "SUN-2D",
       "slug": "sunway-residence-2-dormitorios",
       "category": "residential",

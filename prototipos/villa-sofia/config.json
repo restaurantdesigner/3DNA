@@ -1,0 +1,15 @@
+{
+  "_comment": "Optional runtime configuration. The application works without any keys. See README › Geospatial services.",
+  "geospatial": {
+    "imagery": "esri-world-imagery",
+    "imageryFallback": "offline-natural-earth",
+    "cesiumIonToken": "",
+    "useCesiumWorldTerrain": false,
+    "flightSeconds": 16
+  },
+  "defaults": {
+    "language": "auto",
+    "quality": "auto",
+    "skipIntro": false
+  }
+}

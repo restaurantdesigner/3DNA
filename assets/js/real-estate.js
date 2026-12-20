@@ -85,6 +85,7 @@
     i = (n + photos.length) % photos.length;
     var p = photos[i];
     img.src = p.src; img.width = p.width; img.height = p.height; img.alt = p.alt;
+    box.style.setProperty("--re-lb-bg", 'url("' + String(p.src).replace(/["\\]/g, "") + '")');   // blurred fill (landing pages)
     count.textContent = of.replace("{i}", i + 1).replace("{n}", photos.length);
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-re-photo]"), function (b) {
@@ -141,4 +142,86 @@
     var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: "600px 0px" });
     io.observe(root);
   } else load();
+})();
+
+// Interactive 3D viewer (listing.viewer): the model loads in an iframe only after the visitor presses
+// «explorar en 3d» (or fullscreen); fullscreen uses the element's own fullscreen, or fills the window
+(function () {
+  "use strict";
+  var box = document.querySelector("[data-re-viewer]");
+  if (!box) return;
+  var go = box.querySelector("[data-re-viewer-go]");
+  var fs = box.querySelector("[data-re-viewer-fs]");
+  var enterLabel = fs ? fs.getAttribute("aria-label") : "";
+  var exitLabel = fs ? (fs.getAttribute("data-exit") || enterLabel) : "";
+  var frame = null;
+  var open = function (auto) {
+    if (frame) return;
+    box.classList.add("is-loading");
+    frame = document.createElement("iframe");
+    frame.src = box.getAttribute("data-src");
+    frame.title = box.getAttribute("data-title") || "";
+    frame.setAttribute("allow", "fullscreen; xr-spatial-tracking");
+    frame.setAttribute("allowfullscreen", "");
+    frame.addEventListener("load", function () {
+      box.classList.remove("is-loading"); box.classList.add("is-live");
+      if (auto !== true) { try { frame.focus({ preventScroll: true }); } catch (e) {} }
+    });
+    box.insertBefore(frame, box.firstChild);
+  };
+  go.addEventListener("click", open);
+  // the model starts loading as the block nears the screen, so it opens on the app's own branded landing
+  // screen; without IntersectionObserver the poster button stays the way in
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); open(true); }
+    }, { rootMargin: "300px 0px" });
+    io.observe(box);
+  }
+  // links to the model (the hero's «descubrir la villa») also press the app's own «explorar en 3d»
+  // once its landing screen is ready (same-origin frame); the page itself scrolls to the block
+  var enter = function () {
+    open(true);
+    var tries = 0;
+    var tick = function () {
+      tries += 1;
+      var btn = null;
+      try { btn = frame.contentDocument && frame.contentDocument.getElementById("landing-cta"); } catch (e) { return; }
+      if (btn && !btn.disabled) { btn.click(); return; }
+      if (tries < 720) setTimeout(tick, 250); // up to 3 min while the model loads (slow phones, background tabs)
+    };
+    tick();
+  };
+  var id = box.id;
+  if (id) {
+    document.querySelectorAll('a[href="#' + id + '"]').forEach(function (a) { a.addEventListener("click", enter); });
+    if (location.hash === "#" + id) enter();
+  }
+  if (!fs) return;
+  var native = !!(box.requestFullscreen && document.fullscreenEnabled);
+  var isFull = function () { return document.fullscreenElement === box || box.classList.contains("is-max"); };
+  var setMax = function (on) {
+    box.classList.toggle("is-max", on);
+    document.documentElement.classList.toggle("re-viewer-lock", on);
+    sync();
+  };
+  var sync = function () {
+    var on = isFull();
+    fs.setAttribute("aria-label", on ? exitLabel : enterLabel);
+    fs.setAttribute("title", on ? exitLabel : enterLabel);
+    fs.setAttribute("aria-pressed", on ? "true" : "false");
+  };
+  fs.addEventListener("click", function () {
+    open();
+    if (box.classList.contains("is-max")) { setMax(false); return; }
+    if (document.fullscreenElement === box) { document.exitFullscreen(); return; }
+    // the browser's own fullscreen where allowed; otherwise (iPhone, refused request) fill the window
+    if (native) box.requestFullscreen().catch(function () { setMax(true); });
+    else setMax(true);
+  });
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && box.classList.contains("is-max")) setMax(false);
+  });
+  sync();
 })();

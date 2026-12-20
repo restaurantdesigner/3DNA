@@ -29,6 +29,7 @@ Space planning, interior design and architectural 3D visualization for restauran
 - [Apartamento de 2 dormitorios en Sunway Residence · SUN-2D | 3DNA](https://3dna.es/inmobiliaria/sunway-residence-2-dormitorios/): Dos dormitorios y dos baños, terraza, garaje y trastero en una urbanización cerrada con piscina. Estepona, Málaga.
 - [Apartamento de 3 dormitorios en Sunway Residence · SUN-3D | 3DNA](https://3dna.es/inmobiliaria/sunway-residence-3-dormitorios/): Tres dormitorios y dos baños, salón comedor abierto a la terraza, garaje y trastero. Estepona, Málaga.
 - [Ático de 3 dormitorios con solárium en Sunway Residence · SUN-PH | 3DNA](https://3dna.es/inmobiliaria/sunway-residence-atico/): Última planta con solárium, terraza panorámica, tres dormitorios, dos baños y dos plazas de garaje. Estepona, Málaga.
+- [Villa Sofía · VS-01 | 3DNA](https://3dna.es/inmobiliaria/villa-sofia/): Cinco dormitorios, 366 m² en tres niveles, piscina desbordante y terraza al mar. Nerja, Málaga.
 - [Oferta Pública y Condiciones Generales | 3DNA](https://3dna.es/oferta-publica.html): Contrato de oferta pública y condiciones generales de uso del sistema digital de 3DNA.
 - [Política de Cookies | 3DNA](https://3dna.es/politica-cookies.html): Política de cookies de 3DNA: qué cookies usa el sitio, para qué sirven y cómo aceptarlas, rechazarlas o configurarlas.
 - [Política de Privacidad | 3DNA](https://3dna.es/politica-privacidad.html): Política de privacidad de 3DNA: cómo se tratan los datos personales, con qué finalidad y cómo ejercer tus derechos.
@@ -52,6 +53,7 @@ Space planning, interior design and architectural 3D visualization for restauran
 - [2-bedroom apartment at Sunway Residence · SUN-2D | 3DNA](https://3dna.es/en/real-estate/sunway-residence-2-dormitorios/): Two bedrooms and two bathrooms, terrace, parking and storage in a gated community with a pool. Estepona, Málaga.
 - [3-bedroom apartment at Sunway Residence · SUN-3D | 3DNA](https://3dna.es/en/real-estate/sunway-residence-3-dormitorios/): Three bedrooms and two bathrooms, living-dining room opening onto the terrace, parking and storage. Estepona, Málaga.
 - [3-bedroom penthouse with solarium at Sunway Residence · SUN-PH | 3DNA](https://3dna.es/en/real-estate/sunway-residence-atico/): Top floor with solarium, panoramic terrace, three bedrooms, two bathrooms and two parking spaces. Estepona, Málaga.
+- [Villa Sofia · VS-01 | 3DNA](https://3dna.es/en/real-estate/villa-sofia/): Five bedrooms, 366 m² on three levels, an infinity pool and a sea terrace. Nerja, Málaga.
 - [Restaurant Interior Design | Commercial Interiors | 3DNA](https://3dna.es/en/restaurants/): Restaurant interior design: layout, circulation, lighting, ergonomics and 3D visualization to avoid costly mistakes before construction.
 - [TVIT · Restaurant design project in development | 3DNA](https://3dna.es/en/restaurants/projects/ilia/): TVIT, a restaurant in development designed by 3DNA: warm light, natural-fibre lamps, marble and wood. Project video, washroom design and an interactive 3D model.
 
@@ -73,6 +75,7 @@ Space planning, interior design and architectural 3D visualization for restauran
 - [Квартира с 2 спальнями в Sunway Residence · SUN-2D | 3DNA](https://3dna.es/ru/real-estate/sunway-residence-2-dormitorios/): Две спальни и два санузла, терраса, паркинг и кладовая в закрытом комплексе с бассейном. Эстепона, Малага.
 - [Квартира с 3 спальнями в Sunway Residence · SUN-3D | 3DNA](https://3dna.es/ru/real-estate/sunway-residence-3-dormitorios/): Три спальни и два санузла, гостиная-столовая с выходом на террасу, паркинг и кладовая. Эстепона, Малага.
 - [Пентхаус с 3 спальнями и солярием в Sunway Residence · SUN-PH | 3DNA](https://3dna.es/ru/real-estate/sunway-residence-atico/): Верхний этаж: солярий, панорамная терраса, три спальни, два санузла и два машино-места. Эстепона, Малага.
+- [Вилла София · VS-01 | 3DNA](https://3dna.es/ru/real-estate/villa-sofia/): Пять спален, 366 м² на трёх уровнях, бассейн-инфинити и терраса у моря. Нерха, Малага.
 - [Дизайн интерьеров ресторанов | 3DNA](https://3dna.es/ru/restaurants/): Дизайн интерьеров ресторанов: планировка, потоки, освещение, эргономика и 3D-визуализация, чтобы избежать дорогих ошибок до начала работ.
 - [TVIT · Проект дизайна ресторана в разработке | 3DNA](https://3dna.es/ru/restaurants/projects/ilia/): TVIT — ресторан в разработке от 3DNA: тёплый свет, светильники из натуральных волокон, мрамор и дерево. Видео проекта, дизайн санузлов и интерактивная 3D-модель.
 
@@ -94,6 +97,7 @@ Space planning, interior design and architectural 3D visualization for restauran
 - [Квартира з 2 спальнями в Sunway Residence · SUN-2D | 3DNA](https://3dna.es/uk/real-estate/sunway-residence-2-dormitorios/): Дві спальні та два санвузли, тераса, паркінг і комора в закритому комплексі з басейном. Естепона, Малага.
 - [Квартира з 3 спальнями в Sunway Residence · SUN-3D | 3DNA](https://3dna.es/uk/real-estate/sunway-residence-3-dormitorios/): Три спальні та два санвузли, вітальня-їдальня з виходом на терасу, паркінг і комора. Естепона, Малага.
 - [Пентхаус із 3 спальнями та солярієм у Sunway Residence · SUN-PH | 3DNA](https://3dna.es/uk/real-estate/sunway-residence-atico/): Верхній поверх: солярій, панорамна тераса, три спальні, два санвузли та два машиномісця. Естепона, Малага.
+- [Вілла Софія · VS-01 | 3DNA](https://3dna.es/uk/real-estate/villa-sofia/): П’ять спалень, 366 м² на трьох рівнях, басейн-інфініті та тераса біля моря. Нерха, Малага.
 - [Дизайн інтер’єрів ресторанів | 3DNA](https://3dna.es/uk/restaurants/): Дизайн інтер’єрів ресторанів: планування, потоки, освітлення, ергономіка та 3D-візуалізація, щоб уникнути дорогих помилок до початку робіт.
 - [TVIT · Проєкт дизайну ресторану в розробці | 3DNA](https://3dna.es/uk/restaurants/projects/ilia/): TVIT — ресторан у розробці від 3DNA: тепле світло, світильники з натуральних волокон, мармур і дерево. Відео проєкту, дизайн санвузлів та інтерактивна 3D-модель.
 
