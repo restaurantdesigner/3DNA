@@ -588,3 +588,40 @@ table.scores tr.total td { font-weight: 800; font-size: 16px; }
   .twin-stage .viewer-ctrl .seg { flex-wrap: nowrap; flex: none; }
   .twin-stage .viewer-ctrl .seg button { white-space: nowrap; }
 }
+
+/* hero: the concept sketches drift slowly behind the plan and the copy */
+#heroFilm { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#heroFilm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.14); animation: hfilm 42s linear infinite; animation-delay: calc(var(--k) * 7s - 1s); will-change: opacity, transform; }
+#heroFilm img:nth-child(even) { transform-origin: 30% 50%; } #heroFilm img:nth-child(odd) { transform-origin: 70% 50%; }
+#heroFilm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,12,14,.94) 0%, rgba(11,12,14,.78) 34%, rgba(11,12,14,.42) 66%, rgba(11,12,14,.6) 100%), linear-gradient(180deg, rgba(11,12,14,.55) 0%, transparent 22%, transparent 70%, #0b0c0e 100%); }
+@keyframes hfilm { 0% { opacity: 0; transform: scale(1.14); } 4% { opacity: 1; } 16.7% { opacity: 1; } 21% { opacity: 0; transform: scale(1.02); } 100% { opacity: 0; transform: scale(1.02); } }
+@media (max-width: 900px) { #heroFilm img { object-position: 55% 50%; } #heroFilm::after { background: linear-gradient(180deg, rgba(11,12,14,.4) 0%, rgba(11,12,14,.5) 35%, rgba(11,12,14,.86) 72%, #0b0c0e 100%); } }
+@media (prefers-reduced-motion: reduce) { #heroFilm img { animation: none; transform: none; } #heroFilm img:first-child { opacity: 1; } }
+
+/* concept sketches gallery, under the 3D twin: a full-width slider (swipe, arrows, dots, keys) */
+#gallery { padding-top: 70px; }
+.gl-car { position: relative; margin-top: 28px; background: #070809; }
+.gl-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; outline: 0; }
+.gl-track::-webkit-scrollbar { display: none; }
+.gl-it { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; height: clamp(300px, calc(100vw / 2.75), 84svh); overflow: hidden; cursor: zoom-in; }
+.gl-it img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gl-it > span { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 54px; font-size: clamp(15px, 1.4vw, 20px); font-weight: 700; letter-spacing: .02em; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events: none; }
+.gl-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(10,11,13,.55); backdrop-filter: blur(6px); color: #fff; font-size: 32px; line-height: 1; cursor: pointer; z-index: 2; transition: background .2s, opacity .2s; }
+.gl-nav:hover { background: rgba(10,11,13,.85); } .gl-nav:disabled { opacity: .25; cursor: default; }
+.gl-nav--prev { left: 20px; } .gl-nav--next { right: 20px; }
+.gl-bar { position: absolute; left: 28px; right: 28px; bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; z-index: 2; pointer-events: none; }
+.gl-count { font-size: 13px; font-weight: 700; color: #cfc9bf; letter-spacing: .1em; }
+.gl-dots { display: flex; gap: 8px; pointer-events: auto; }
+.gl-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 9px; background: rgba(255,255,255,.35); cursor: pointer; transition: width .3s, background .3s; }
+.gl-dots button[aria-current="true"] { width: 28px; background: var(--acc); }
+.gl-note { margin-top: 14px; font-size: 12px; color: #8b857c; }
+@media (max-width: 700px) { .gl-it { height: 62vw; min-height: 240px; } .gl-it > span { padding: 40px 16px 44px; } .gl-nav { width: 42px; height: 42px; font-size: 26px; } .gl-nav--prev { left: 8px; } .gl-nav--next { right: 8px; } .gl-bar { left: 16px; right: 16px; bottom: 14px; } .gl-dots { gap: 6px; } .gl-dots button { width: 7px; height: 7px; } .gl-dots button[aria-current="true"] { width: 20px; } }
+.gl-box { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6,7,8,.96); color: #fff; }
+.gl-box[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.gl-box::backdrop { background: rgba(0,0,0,.8); }
+.gl-box img { max-width: 94vw; max-height: 80vh; object-fit: contain; border-radius: 10px; }
+.gl-box p { margin: 14px 16px 0; font-size: 14px; color: #cfc9bf; text-align: center; }
+.gl-box button { position: absolute; border: 0; background: rgba(255,255,255,.08); color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 28px; line-height: 1; cursor: pointer; }
+.gl-box button:hover { background: rgba(255,255,255,.18); }
+.gl-x { top: 16px; right: 16px; } .gl-prev { left: 16px; top: 50%; transform: translateY(-50%); } .gl-next { right: 16px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 700px) { .gl-box .gl-prev, .gl-box .gl-next { top: auto; bottom: 18px; transform: none; } }

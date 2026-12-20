@@ -1,12 +1,12 @@
 // Presentation website controller — MAXI X · SANTA BÁRBARA · 3DNA.ES
-import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxkm43k1';
-import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxkm43k1';
-import { CATEGORY_META } from '../data/equipment.js?v=mxkm43k1';
-import { MATERIALS } from '../data/materials.js?v=mxkm43k1';
-import { spec } from '../data/spec.js?v=mxkm43k1';
-import { area } from '../data/geom.js?v=mxkm43k1';
-import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxkm43k1';
-import { mountCalculator } from '../calc/calculator.js?v=mxkm43k1';
+import { PERIMETER, COLUMNS, FACTS, GROSS_AREA, NET_AREA, BAYS, EXCLUDED } from '../data/site.js?v=mxkn20g1';
+import { LAYOUTS, SELECTED, CRITERIA, SCORES, WEIGHTS, weightedScore } from '../data/layouts.js?v=mxkn20g1';
+import { CATEGORY_META } from '../data/equipment.js?v=mxkn20g1';
+import { MATERIALS } from '../data/materials.js?v=mxkn20g1';
+import { spec } from '../data/spec.js?v=mxkn20g1';
+import { area } from '../data/geom.js?v=mxkn20g1';
+import { renderPlan, ZONE_COLORS } from '../plan/svgplan.js?v=mxkn20g1';
+import { mountCalculator } from '../calc/calculator.js?v=mxkn20g1';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -328,3 +328,28 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 $$('.rv, .zbars').forEach((el) => io.observe(el));
 addEventListener('scroll', () => { const h = document.documentElement; $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%'; }, { passive: true });
 window.__site = { LAYOUTS, BAYS, EXCLUDED };
+// concept sketches gallery: a full-width slider (swipe, arrows, dots, keys); a click opens the picture full screen
+(function gallery() {
+  const car = $('#glCar'); if (!car) return;
+  const track = car.querySelector('.gl-track'), items = [...track.querySelectorAll('.gl-it')], dots = car.querySelector('.gl-dots'), count = car.querySelector('.gl-count');
+  const prev = car.querySelector('.gl-nav--prev'), next = car.querySelector('.gl-nav--next');
+  let cur = 0;
+  const go = (n) => { n = Math.max(0, Math.min(items.length - 1, n)); track.scrollTo({ left: items[n].offsetLeft, behavior: 'smooth' }); };
+  items.forEach((_, n) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${n + 1} / ${items.length}`); b.onclick = () => go(n); dots.append(b); });
+  const mark = () => { cur = Math.round(track.scrollLeft / track.clientWidth); count.textContent = `${cur + 1} / ${items.length}`; [...dots.children].forEach((d, n) => d.setAttribute('aria-current', n === cur)); prev.disabled = cur === 0; next.disabled = cur === items.length - 1; };
+  track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); addEventListener('resize', () => { track.scrollLeft = items[cur].offsetLeft; }); mark();
+  prev.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } });
+  const box = $('#glBox'); if (!box || !box.showModal) return;
+  let i = 0, x0 = null;
+  const show = (n) => { i = (n + items.length) % items.length; const a = items[i]; box.querySelector('img').src = a.href; box.querySelector('img').alt = a.querySelector('img').alt; box.querySelector('p').textContent = a.querySelector(`[lang="${lang}"]`)?.textContent || ''; };
+  items.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); show(n); box.showModal(); }));
+  box.addEventListener('close', () => { if (i !== cur) { track.style.scrollBehavior = 'auto'; track.scrollLeft = items[i].offsetLeft; track.style.scrollBehavior = ''; } });
+  box.querySelector('.gl-x').onclick = () => box.close();
+  box.querySelector('.gl-prev').onclick = () => show(i - 1);
+  box.querySelector('.gl-next').onclick = () => show(i + 1);
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); x0 = null; });
+})();
