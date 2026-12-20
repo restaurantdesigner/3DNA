@@ -166,16 +166,15 @@
       "linkLang": "es",
       "summaryKey": "cardSummary",
       "cover": {
-        "base": "/images/fitness/projects/santa-barbara/hero-card", "video": "/videos/fitness/projects/santa-barbara/card-film-854.mp4", "hover": "colour",
+        "base": "/images/fitness/projects/santa-barbara/studio-card", "hover": "colour",
         "widths": [
-          464,
-          928,
-          1856
+          960,
+          1600,
+          2000
         ],
-        "width": 464,
-        "height": 832,
+        "width": 2000,
+        "height": 698,
         "altKey": "cardCover",
-        "portrait": true,
         "mode": "hero",
         "logo": {
           "src": "/images/fitness/projects/santa-barbara/logo.webp",

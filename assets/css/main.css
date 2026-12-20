@@ -12694,3 +12694,5 @@ header.topbar .nav-dd-panel a{ border-radius: 8px; }
 .rproj__card[data-hover="colour"]:hover .rproj__media img, .rproj__card[data-hover="colour"]:hover .rproj__video,
 .rproj__card[data-hover="colour"]:focus-visible .rproj__media img, .rproj__card[data-hover="colour"]:focus-visible .rproj__video{ filter: none !important; }
 @media (hover: none){ .rproj__card[data-hover="colour"] .rproj__media img, .rproj__card[data-hover="colour"] .rproj__video{ filter: none !important; } }
+/* MAXI X Santa Bárbara: the podcast-studio sketch; on wide screens the two people sit right of the copy */
+@media (min-width: 901px){ #proyecto-santa-barbara .rproj__media img{ object-position: 14% 50%; } }

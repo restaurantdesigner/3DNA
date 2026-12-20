@@ -7,8 +7,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { getTexture } from './textures.js?v=mxkn20g1';
-import { DEFAULT_CEILING_HEIGHT as CEIL_H } from '../data/site.js?v=mxkn20g1';
+import { getTexture } from './textures.js?v=mxkn21h2';
+import { DEFAULT_CEILING_HEIGHT as CEIL_H } from '../data/site.js?v=mxkn21h2';
 
 export const MAT = {};
 export function initMaterials() {
