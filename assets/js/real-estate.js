@@ -180,6 +180,12 @@
   }
   // links to the model (the hero's «descubrir la villa») also press the app's own «explorar en 3d»
   // once its landing screen is ready (same-origin frame); the page itself scrolls to the block
+  // while the model fills most of the screen the page's floating buttons step aside (styled for phones)
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      document.body.classList.toggle("re-viewer-on", entries[0].intersectionRatio > 0.6);
+    }, { threshold: [0, 0.6, 1] }).observe(box);
+  }
   var enter = function () {
     open(true);
     var tries = 0;

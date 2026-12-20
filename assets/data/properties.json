@@ -1534,6 +1534,11 @@
           "en": "Discover the villa",
           "ru": "Открыть виллу",
           "uk": "Відкрити віллу"
+        },
+        "imageMobile": {
+          "src": "/images/real-estate/villa-sofia/hero-movil.webp",
+          "width": 941,
+          "height": 1672
         }
       },
       "amenityGrid": {

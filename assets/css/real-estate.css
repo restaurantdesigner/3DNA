@@ -573,3 +573,19 @@ html.re-viewer-lock, html.re-viewer-lock body { overflow: hidden; }
   .re-closing__logo { height: 40px; margin-bottom: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .re-closing__cta svg { transition: none; } }
+.re-land__media picture { display: contents; } /* hero.imageMobile: the <img> keeps the cover sizing */
+@media (max-width: 760px) { .re-land__media picture img { object-position: 50% 50%; } }
+/* hero.imageMobile: on phones the copy sits in the sky above the house */
+@media (max-width: 760px) {
+  .re-land--pic-m .re-land__copy { --u: 3.4vw; bottom: auto; top: calc(var(--layout-header-h, 68px) + env(safe-area-inset-top, 0px) + 44px); }
+  .re-land--pic-m .re-land__shade { background: linear-gradient(180deg, rgba(10,9,7,.42) 0%, rgba(10,9,7,.24) 34%, rgba(10,9,7,0) 50%); }
+}
+/* phones: the model's own controls fill its bottom edge, so the fullscreen button sits top right and the
+   floating WhatsApp button steps aside while the model fills the screen */
+@media (max-width: 760px) {
+  .re-viewer__fs { display: none; } /* the model has its own fullscreen button in its header */
+  body.re-viewer-on .wa-float { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
+}
+/* the model fits the screen under the site header, so nothing of its bottom edge is cut off */
+.re-viewer { height: calc(100vh - var(--layout-header-h, 60px)) !important; height: calc(100svh - var(--layout-header-h, 60px)) !important; }
+.re-viewer:fullscreen { height: 100% !important; }

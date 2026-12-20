@@ -471,6 +471,7 @@ ${devImages.length ? `<ul class="re-devgrid" aria-label="${esc(d.photos)}">${dev
       const film = hero.video;
       const media = film
         ? `<video poster="${esc(film.poster)}" width="${film.width}" height="${film.height}" muted loop playsinline preload="metadata" aria-hidden="true" data-re-hero-video data-src="${esc(film.src)}"></video>`
+        : hero.imageMobile ? `<picture><source media="(max-width: 760px)" srcset="${esc(hero.imageMobile.src)}" width="${hero.imageMobile.width}" height="${hero.imageMobile.height}">${img(hero.image, lang, { attrs: ' fetchpriority="high"' })}</picture>` // hero.imageMobile: its own portrait picture on phones
         : img(hero.image, lang, { attrs: ' fetchpriority="high"' });
       // crop points: position (all screens), positionMobile (portrait screens)
       const vars = [hero.position && `--re-hero-pos:${hero.position}`, hero.positionMobile && `--re-hero-pos-m:${hero.positionMobile}`].filter(Boolean);
@@ -479,7 +480,7 @@ ${devImages.length ? `<ul class="re-devgrid" aria-label="${esc(d.photos)}">${dev
         ? `<img src="${esc(hero.logo.src)}" width="${hero.logo.width}" height="${hero.logo.height}" alt="${esc(title)}" decoding="async">`
         : esc(title);
       // hero.align "top": the copy sits in the sky under the breadcrumb (pictures whose lower part is busy)
-      return `<header class="re-land${hero.align === "top" ? " re-land--top" : ""} sector-hero"${pos}>
+      return `<header class="re-land${hero.align === "top" ? " re-land--top" : ""}${hero.imageMobile && !film ? " re-land--pic-m" : ""} sector-hero"${pos}>
   <div class="re-land__media">${media}</div><div class="re-land__shade" aria-hidden="true"></div>
   <nav class="re-land__crumbs" aria-label="breadcrumb"><ol><li><a href="${sectionPath(lang)}">${esc(t.nav)}</a></li><li aria-current="page">${esc(title)}</li></ol></nav>
   <div class="re-land__copy">
